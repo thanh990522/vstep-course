@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 5 · Homes and Buildings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 5</span><h1><span class="hl">Homes and Buildings</span></h1><span class="vi-t">Nhà ở và công trình</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Articles, there is / there are and prepositions of place</h2><p class="lead">Introduce a building, say <b>what it has</b> and <b>where things are</b>, and refer to it clearly afterwards.</p></div>
+
+  <div class="box">
+    <h3>1 · Articles: a / an · the · no article</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>a / an</th><th>the</th><th>no article (Ø)</th></tr></thead>
+      <tbody>
+        <tr><td>Main use</td><td>First mention · one of many · a singular countable noun the reader does not know yet</td><td>The reader knows which one: it was mentioned before, there is only one, or the phrase limits it</td><td>Plural or uncountable nouns used <b>in general</b></td></tr>
+        <tr><td>Form</td><td><span class="fml f-pos">a / an + singular countable noun</span></td><td><span class="fml f-pos">the + any noun (specific)</span></td><td><span class="fml f-pos">Ø + plural / uncountable noun</span></td></tr>
+        <tr><td>Examples</td>
+          <td><span class="eg">There is <b>a</b> lift in the building.</span><span class="eg">We viewed <b>an</b> apartment near the station.</span><span class="eg">She lives in <b>a</b> flat on the fifth floor.</span></td>
+          <td><span class="eg">We viewed a flat. <b>The</b> flat had a balcony.</span><span class="eg"><b>The</b> lift is beside the stairs.</span><span class="eg"><b>the</b> housing near our campus</span></td>
+          <td><span class="eg"><b>Ø</b> Buildings need maintenance.</span><span class="eg"><b>Ø</b> Housing is expensive in big cities.</span><span class="eg">We need <b>Ø</b> new furniture.</span></td></tr>
+        <tr><td>a or an?</td><td colspan="3">Choose by the <b>first sound</b>, not the first letter: <b>an</b> old building · <b>an</b> hour · <b>a</b> university residence /juː/ · <b>a</b> one-bedroom flat /w/</td></tr>
+        <tr><td>Uncountable</td><td colspan="3"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">a furniture</span> → <b>a piece of</b> furniture / <b>some</b> furniture · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">an accommodation</span> → <b>a place to stay</b> / <b>some</b> accommodation</td></tr>
+        <tr><td>Watch out</td><td colspan="3"><b>the school</b> = a specific building · <b>at school</b> = studying there as a student. Keep your reference consistent: a flat → <b>the</b> flat → <b>it</b>.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · There is / There are</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>There is (singular / uncountable)</th><th>There are (plural)</th></tr></thead>
+      <tbody>
+        <tr><td>Use</td><td colspan="2">To say that something <b>exists</b> or is in a place, often when you mention it for the first time</td></tr>
+        <tr><td><span class="sign f-pos">+</span>Affirmative</td>
+          <td><span class="fml f-pos">There is / There's + a / an / Ø + noun</span><span class="eg"><b>There is</b> a balcony next to the kitchen.</span><span class="eg"><b>There's</b> some furniture in the living room.</span></td>
+          <td><span class="fml f-pos">There are + (some / two …) + plural noun</span><span class="eg"><b>There are</b> two entrances to the house.</span><span class="eg"><b>There are</b> some shops opposite the building.</span></td></tr>
+        <tr><td><span class="sign f-neg">−</span>Negative</td>
+          <td><span class="fml f-neg">There is not / isn't + a / any / much + noun</span><span class="eg"><b>There isn't</b> a lift.</span><span class="eg"><b>There is not</b> much space in the kitchen.</span></td>
+          <td><span class="fml f-neg">There are not / aren't + any / many + noun</span><span class="eg"><b>There aren't</b> any parking spaces.</span><span class="eg"><b>There aren't</b> many shops nearby.</span></td></tr>
+        <tr><td><span class="sign f-q">?</span>Question</td>
+          <td><span class="fml f-q">Is there + a / any + noun?</span><span class="eg"><b>Is there</b> a balcony? – Yes, there is.</span></td>
+          <td><span class="fml f-q">Are there + any + plural noun?</span><span class="eg"><b>Are there</b> any shared facilities? – No, there aren't.</span><span class="eg"><b>How many</b> bedrooms <b>are there</b>?</span></td></tr>
+        <tr><td>Watch out</td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">It has a lift in this building.</span><span class="eg"><b>There is</b> a lift in this building.</span></td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">There is three rooms.</span><span class="eg"><b>There are</b> three rooms.</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · Prepositions of place</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Use</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>on</td><td>a floor or level · a surface · a street (no number)</td><td><span class="eg">My room is <b>on</b> the third floor.</span><span class="eg">a painting <b>on</b> the wall · <b>on</b> Le Loi Street</span></td></tr>
+        <tr><td>in</td><td>inside a room, building or area</td><td><span class="eg"><b>in</b> the kitchen · <b>in</b> a residential area · <b>in</b> the city centre</span></td></tr>
+        <tr><td>at</td><td>a point · an exact address</td><td><span class="eg"><b>at</b> the entrance · <b>at</b> the end of the corridor · <b>at</b> 25 Le Loi Street</span></td></tr>
+        <tr><td>between</td><td>in the middle of two things</td><td><span class="eg">The café is <b>between</b> two buildings.</span></td></tr>
+        <tr><td>opposite</td><td>on the other side, facing</td><td><span class="eg">The flat is <b>opposite</b> the library.</span></td></tr>
+        <tr><td>next to / beside</td><td>at the side of</td><td><span class="eg">The lift is <b>beside</b> the stairs.</span></td></tr>
+        <tr><td>above / below</td><td>higher / lower, <b>not touching</b></td><td><span class="eg">a shelf <b>above</b> the desk · the flat <b>below</b> ours</span></td></tr>
+        <tr><td>in front of / behind</td><td>at the front / at the back</td><td><span class="eg">a small garden <b>in front of</b> the house · parking <b>behind</b> the building</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><b>above</b> = higher than, not touching · <b>on</b> = touching the surface: <span class="eg" style="display:inline">a lamp <b>above</b> the table / a lamp <b>on</b> the table</span> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">in the third floor</span> → <b>on</b> the third floor</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Complete the email</h3>
+    <p class="lead">Write one word or phrase in each gap: an article (a / an / the), there is / there are, a preposition, or much / many. Use the hint in brackets.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Your home</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Your neighbourhood</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Two students need accommodation for the next school year. There are three options. Compare the price, travel and privacy of each option, decide which one is the best choice, and explain why the other options are less suitable.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/></svg>a central studio</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>a larger shared flat farther away</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>a university room with shared facilities</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">cost</div>
+        <div class="center">Old buildings should be renovated rather than replaced.</div>
+        <div class="br">history and character</div>
+        <div class="br">the environment</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · A courtyard worth keeping</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Thirty square metres</button>
+      <button data-r="3" aria-pressed="false">Part 3 · From factory to flats</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Should cities build up or out?</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Formal enquiry email</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Problem–solution essay</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Formal email · asking for information · 120–150 words</span>
+      <div class="taskq">Write a 120–150 word email to a landlord asking about a flat. Describe your needs and ask three specific questions about access, facilities and maintenance.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your email</h3>
+          <textarea id="w1Txt" placeholder="Dear Mr / Ms …," aria-label="Your email"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and sign-off (Dear … / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>I described my needs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Three questions: access, facilities, maintenance.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Polite indirect questions (Could you tell me whether …?).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>a / an / the and there is / there are used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>No informal contractions (I'm, don't).</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample email</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal · enquiry · about 150 words</div>
+            <div class="letter">
+              <p>Dear Mr Tuan,</p>
+              <p>I am writing to ask for more information about <b>the</b> two-bedroom flat on Nguyen Trai Street that you advertised online.</p>
+              <p>I am a university student, and I am looking for <b>accommodation</b> for myself and a classmate from September. We need a quiet flat with <b>a</b> desk in each bedroom, as we often study at home. Ideally, we would like to <b>move in</b> at the end of August.</p>
+              <p>I would be grateful if you could answer three questions. First, which <b>floor</b> is <b>the</b> flat on, and <b>is there</b> a lift? Second, <b>are there</b> any shared <b>facilities</b> in <b>the</b> building, such as a laundry room or parking for motorbikes? Finally, could you tell me who is responsible for <b>maintenance</b> if something needs to be repaired?</p>
+              <p>I would also like to arrange a viewing if the flat is still available.</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours sincerely,<br>Nguyen Minh Anh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Problem–solution essay · causes and solutions · 250+ words</span>
+      <div class="taskq">In many cities, young people find it very difficult to afford a place to live. What are the causes of this problem, and what solutions can you suggest? Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="In many large cities, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction states the problem and says I will discuss causes and solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1 = causes, Body 2 = solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Each solution matches a cause.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>The conclusion summarises, with no new idea.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Linkers: the main cause, another reason, one solution, in addition, as a result.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>No article for general ideas (Housing is …); <i>the</i> for specific ones.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Subject–verb agreement checked.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · problem–solution · about 270 words</div>
+            <div class="letter">
+              <p>In many large cities, young people spend a large part of their salary on rent, and buying a home seems almost impossible. This essay will explain the main causes of this problem and suggest some possible solutions.</p>
+              <p><b>The main cause is</b> a <b>housing shortage</b>. Every year, thousands of young people move to cities for study and work, but new homes are not built quickly enough. <b>As a result</b>, landlords can charge high <b>rents</b>, and even small flats in the centre become expensive. <b>Another reason is that</b> salaries for young workers are often low compared with house prices. <b>For example</b>, a recent graduate in a big city may need to save for many years before he or she can buy even a small apartment. <b>In addition</b>, many new projects are luxury apartments, which do little to improve <b>affordability</b> for ordinary people.</p>
+              <p><b>There are, however, several solutions.</b> <b>Firstly</b>, governments could build more low-cost homes or ask developers to include affordable flats in every new <b>residential</b> project. This would increase the supply of homes for young people. <b>Secondly</b>, cities could <b>renovate</b> old or <b>dilapidated</b> buildings instead of leaving them empty. This is often cheaper than building new ones and makes better use of existing land. <b>Finally</b>, companies and universities could provide <b>accommodation</b> for young staff and students, so that they do not have to compete in the private rental market.</p>
+              <p><b>In conclusion</b>, housing is difficult for young people to afford mainly because there are not enough homes and salaries are low. If governments, developers and employers work together to increase the number of affordable homes, the situation can gradually improve.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep05-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+ person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
+ balcony:'<path d="M6 3h12v9H6zM12 3v9M3 12h18M5 12v8M9 12v8M15 12v8M19 12v8M3 20h18"/>',
+ door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12h.01"/>',
+ stairs:'<path d="M3 21h5v-5h5v-5h5V6h3M3 21h18"/>',
+ sofa:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
+ pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/>',
+ hammer:'<path d="M14 6l4 4M3 21l9-9M12 12l2 2M10 4l4-1 7 7-3 3-3-3-1 1-3-3 1-1z"/>',
+ thermo:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+ wheel:'<circle cx="10" cy="4.5" r="1.8"/><path d="M10 8v6h5l2 5M10 11h5"/><path d="M7 11.5a5 5 0 1 0 7.5 6"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ city:'<path d="M3 21V9l5-3v15M8 21V4h8v17M16 21v-9h5v9M3 21h18M11 8h2M11 12h2M11 16h2"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19l8-8"/>',
+ bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5h.01"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M6 6l9-3 1 3"/>',
+ beam:'<path d="M4 20V8l8-5 8 5v12M4 12h16M4 16h16M8 12v8M16 12v8"/>',
+ crack:'<path d="M3 21V9l9-6 9 6v12H3z"/><path d="M12 7l-2 4 3 2-2 4 1 4"/>'
+});
+const SETS=[
+ {words:[
+  ["accommodation","n","chỗ ở","affordable accommodation","home"],["rent","n, v","tiền thuê hoặc thuê","pay the rent","coin"],
+  ["landlord","n","chủ nhà cho thuê","contact the landlord","key"],["tenant","n","người thuê nhà","a long-term tenant","person"],
+  ["balcony","n","ban công","a small balcony","balcony"],["entrance","n","lối vào","the main entrance","door"],
+  ["floor","n","tầng hoặc sàn","on the second floor","stairs"],["furniture","n","đồ nội thất","wooden furniture","sofa"],
+  ["neighbourhood","n","khu dân cư","a quiet neighbourhood","pin"],["move in","phr v","chuyển vào ở","move in next month","box"]],
+  gaps:[
+   {s:"Many students in big cities struggle to find affordable ___ near their university.",a:["accommodation"]},
+   {s:"We share a flat, so each of us pays half of the ___ every month.",a:["rent"]},
+   {s:"The air-conditioner stopped working, so I had to contact the ___ and ask him to repair it.",a:["landlord"]},
+   {s:"Mrs Lan has lived in the same flat for twelve years. She is a long-term ___.",a:["tenant"]},
+   {s:"In the evening, I like to sit on the ___ and look at the street below.",a:["balcony"]},
+   {s:"Please meet me at the main ___ of the building, next to the security desk.",a:["entrance"]},
+   {s:"Our flat is on the tenth ___, so we usually take the lift.",a:["floor"]},
+   {s:"The flat comes with wooden ___: a bed, a wardrobe, a table and four chairs.",a:["furniture"]},
+   {s:"I'd like to live in a quiet ___ with a park and a few small shops.",a:["neighbourhood","neighborhood"]},
+   {s:"The flat will be ready at the end of this month, so we can ___ on the 1st.",a:["move in"]}]},
+ {words:[
+  ["spacious","adj","rộng rãi","a spacious living room","expand"],["renovate","v","cải tạo","renovate an old house","hammer"],
+  ["insulation","n","vật liệu hoặc khả năng cách nhiệt","improve insulation","thermo"],["accessible","adj","dễ tiếp cận và sử dụng","an accessible entrance","wheel"],
+  ["facilities","n pl","cơ sở tiện ích","shared facilities","grid"],["residential","adj","thuộc khu nhà ở","a residential area","city"],
+  ["maintenance","n","việc bảo trì","regular maintenance","wrench"],["housing shortage","n phr","tình trạng thiếu nhà ở","address a housing shortage","alert"]],
+  gaps:[
+   {s:"The new flat has a ___ living room, so we can easily fit a large sofa and a dining table.",a:["spacious"]},
+   {s:"My parents plan to ___ their old house by putting in a new kitchen and bathroom.",a:["renovate"]},
+   {s:"The top floor is very hot in summer because the roof has poor ___.",a:["insulation"]},
+   {s:"The building has a ramp and a wide lift, so it is ___ for wheelchair users.",a:["accessible"]},
+   {s:"The student residence has excellent ___, including a gym, a laundry room and a shared kitchen.",a:["facilities"]},
+   {s:"Factories are not allowed in this ___ area; there are only homes, schools and small shops.",a:["residential"]},
+   {s:"Without regular ___, old buildings quickly become unsafe.",a:["maintenance"]},
+   {s:"So many people have moved to the city that there is now a serious ___.",a:["housing shortage"],wide:true}]},
+ {words:[
+  ["retrofitting","n","việc nâng cấp công trình sẵn có","energy-efficient retrofitting","leaf"],["occupancy","n","mức độ sử dụng phòng nhà","an occupancy rate","bed"],
+  ["affordability","n","khả năng chi trả","housing affordability","wallet"],["structural","adj","thuộc kết cấu","structural damage","beam"],
+  ["communal","adj","dùng chung trong cộng đồng","a communal courtyard","users"],["dilapidated","adj","xuống cấp nặng","a dilapidated building","crack"]],
+  gaps:[
+   {s:"Energy-efficient ___, such as adding solar panels and better windows, can cut the bills of old buildings.",a:["retrofitting"]},
+   {s:"The hotel has an ___ rate of 90% in summer, so it is almost always full.",a:["occupancy"]},
+   {s:"Rising rents have made housing ___ a major problem for young workers.",a:["affordability"]},
+   {s:"After the earthquake, engineers checked the bridge for ___ damage.",a:["structural"]},
+   {s:"All residents can use the ___ courtyard for meetings and celebrations.",a:["communal"]},
+   {s:"Nobody has lived in that ___ building for years; the roof is broken and the walls are cracked.",a:["dilapidated"]}]}
+];
+const IPA={"accommodation":"/əˌkɒməˈdeɪʃn/","rent":"/rent/","landlord":"/ˈlændlɔːd/","tenant":"/ˈtenənt/","balcony":"/ˈbælkəni/","entrance":"/ˈentrəns/",
+ "floor":"/flɔː(r)/","furniture":"/ˈfɜːnɪtʃə(r)/","neighbourhood":"/ˈneɪbəhʊd/","move in":"/muːv ɪn/",
+ "spacious":"/ˈspeɪʃəs/","renovate":"/ˈrenəveɪt/","insulation":"/ˌɪnsjuˈleɪʃn/","accessible":"/əkˈsesəbl/","facilities":"/fəˈsɪlətiz/",
+ "residential":"/ˌrezɪˈdenʃl/","maintenance":"/ˈmeɪntənəns/","housing shortage":"/ˈhaʊzɪŋ ˌʃɔːtɪdʒ/",
+ "retrofitting":"/ˈretrəʊfɪtɪŋ/","occupancy":"/ˈɒkjəpənsi/","affordability":"/əˌfɔːdəˈbɪləti/","structural":"/ˈstrʌktʃərəl/","communal":"/kəˈmjuːnl/","dilapidated":"/dɪˈlæpɪdeɪtɪd/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[
+ {q:"There ____ a small balcony next to the living room.",o:["are","is","be","has"],a:"B",e:"A singular noun (<i>a balcony</i>) → <b>There is</b>."},
+ {q:"There ____ two bathrooms in the flat.",o:["is","has","are","be"],a:"C",e:"A plural noun (<i>two bathrooms</i>) → <b>There are</b>."},
+ {q:"I live in ____ old building near the market.",o:["a","the a","–","an"],a:"D",e:"<i>old</i> begins with a vowel sound → <b>an</b>; first mention."},
+ {q:"We viewed a flat yesterday. ____ flat was clean but very small.",o:["A","The","An","Some"],a:"B",e:"Second mention: the reader knows which flat → <b>The</b>."},
+ {q:"My bedroom is ____ the second floor.",o:["in","at","on","between"],a:"C",e:"<b>on</b> + floor."},
+ {q:"We need to buy some new ____.",o:["furnitures","a furniture","piece furniture","furniture"],a:"D",e:"<i>Furniture</i> is uncountable: no -s and no <i>a</i>."},
+ {q:"____ housing is very expensive in big cities.",o:["A","An","– (no article)","The"],a:"C",e:"An uncountable noun used in general → <b>no article</b>."},
+ {q:"She has just moved into ____ university residence near the campus.",o:["an","a","some","–"],a:"B",e:"<i>university</i> begins with the sound /juː/ (a consonant sound) → <b>a</b>."},
+ {q:"The landlord is waiting for us ____ the main entrance.",o:["at","on","in","between"],a:"A",e:"A point or place where you meet → <b>at</b> the entrance."},
+ {q:"There isn't ____ space in the kitchen for a table.",o:["many","a","much","few"],a:"C",e:"<i>space</i> is uncountable → <b>much</b> in negatives."}
+];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[
+ ["Good news – I've finally found","a / an / the","a",["a"],"First mention of a singular countable noun → <b>a</b> flat."],
+ ["flat! It's in","a / an / the","an",["an"],"First mention, and <i>old</i> starts with a vowel sound → <b>an</b> old building."],
+ ["old building near the river, and my flat is","in / on / at","on",["on"],"<b>on</b> + floor."],
+ ["the fourth floor. Luckily,","there is / there are","there is",["there is","there's"],"<i>a lift</i> is singular → <b>there is</b>."],
+ ["a lift, so I don't have to climb the stairs every day.","a / an / the","The",["the"],"Second mention: the lift we already know about → <b>The</b>."],
+ ["lift is quite small, but it works! Inside the flat,","there is / there are","there are",["there are"],"<i>two bedrooms and a balcony</i> is plural → <b>there are</b>."],
+ ["two bedrooms and a small balcony. I love","a / an / the","the",["the"],"The balcony I have just mentioned → <b>the</b>."],
+ ["balcony because it looks out over the river. The kitchen is quite old, and there isn't","much / many","much",["much"],"<i>furniture</i> is uncountable → <b>much</b>."],
+ ["furniture yet, so I need to buy a sofa. My landlord lives","in / on / at","at",["at"],"A point in a building → <b>at</b> the end of the corridor."],
+ ["the end of the corridor, and she seems very kind. By the way,","is there / are there","are there",["are there"],"A question with a plural noun (<i>any good cafés</i>) → <b>Are there</b>."]
+];
+$("#gConj").innerHTML="<p><i>Hi Nam,</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" any good cafés near your place? Come and visit me when I move in next week!</p><p style='margin-top:6px'><i>Best, Linh</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Building notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, all residents of Riverside Tower. The lift on the left of the main entrance will be closed for maintenance this Thursday from nine a.m. to four p.m. The lift on the right will work as normal. If you are expecting a large delivery, please arrange it for another day. We apologise for any inconvenience."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will happen on Thursday?",
+    "o": [
+     "Both lifts will stop working all day.",
+     "The main entrance will be closed.",
+     "One of the lifts will be closed for maintenance.",
+     "Residents must move their deliveries to the right side."
+    ],
+    "a": "C",
+    "e": "<i>The lift on the left … will be closed for maintenance … The lift on the right will work as normal.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from an estate agent",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Phong from Green Home Estate Agents, calling for Ms Ngoc. I'm sorry, but the flat on Hai Ba Trung Street that you wanted to see has already been rented. However, there's a similar flat in the same building, on the sixth floor, and it has a bigger balcony. The rent is exactly the same. Could you call me back to arrange a viewing?"
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is different about the new flat?",
+    "o": [
+     "It has a bigger balcony.",
+     "The rent is lower.",
+     "It is on a different street.",
+     "It is on the ground floor."
+    ],
+    "a": "A",
+    "e": "<i>there's a similar flat in the same building, on the sixth floor, and it has a bigger balcony. The rent is exactly the same.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Student residence open day",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thinking of living on campus next year? Come to the Student Residence Open Day this Saturday from ten a.m. to two p.m. You can look round the rooms, visit the shared kitchen and the gym, and talk to students who live here now. You don't need to book. Just bring your student card."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What do visitors need to bring?",
+    "o": [
+     "A booking confirmation.",
+     "Their student card.",
+     "Some food for the shared kitchen.",
+     "A form from the university."
+    ],
+    "a": "B",
+    "e": "<i>You don't need to book. Just bring your student card.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Moving into a new home? At HomeSpace, everything for small flats is twenty per cent off this month: folding tables, sofa beds and storage boxes. And if you spend more than three million dong, delivery is free. HomeSpace, open every day until nine p.m."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How can customers get free delivery?",
+    "o": [
+     "By buying a sofa bed.",
+     "By shopping before nine p.m.",
+     "By moving into a new home this month.",
+     "By spending more than three million dong."
+    ],
+    "a": "D",
+    "e": "<i>if you spend more than three million dong, delivery is free.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Estate agent advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Looking for a new home? We have a bright two-bedroom flat in District Three, just five minutes from a park. It has a large balcony, and all the furniture is included. The rent is nine million dong a month, and the flat is available from the first of January. Call us today to arrange a viewing."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When is the flat available?",
+    "o": [
+     "Immediately.",
+     "From the first of January.",
+     "In five minutes.",
+     "From next month."
+    ],
+    "a": "B",
+    "e": "<i>the flat is available from the first of January.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Voicemail from a landlord",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Mr Long, your landlord. The plumber will come on Wednesday morning, between nine and eleven, to repair the bathroom tap. If you can't be at home, please leave your key with the security guard downstairs. Thank you."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should the tenant do if they can't be at home?",
+    "o": [
+     "Call the plumber.",
+     "Leave the key with the security guard.",
+     "Change the appointment to Thursday.",
+     "Leave the door open."
+    ],
+    "a": "B",
+    "e": "<i>please leave your key with the security guard downstairs.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Building notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, all residents. The water supply will be turned off this Saturday from eight a.m. to two p.m., while workers clean and repair the building's water tank. Please make sure you store enough water for cooking and drinking before Saturday morning. We apologise for the inconvenience."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why will the water be turned off?",
+    "o": [
+     "The water tank needs cleaning and repair.",
+     "The building is being painted.",
+     "There is a problem with the electricity.",
+     "The pipes are being replaced in every flat."
+    ],
+    "a": "A",
+    "e": "<i>while workers clean and repair the building's water tank.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Museum guide",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Welcome to this traditional wooden house, which is now a small museum. Please take off your shoes before you go inside, and leave them on the shelf by the door. Inside, notice the beautifully carved doors and the small courtyard in the middle of the house. Photographs are allowed, but please don't use flash."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What must visitors do before they go inside?",
+    "o": [
+     "Buy a ticket.",
+     "Turn off their phones.",
+     "Take off their shoes.",
+     "Leave their cameras at the door."
+    ],
+    "a": "C",
+    "e": "<i>Please take off your shoes before you go inside.</i> Photos are allowed without flash."
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation · Khoa and Mrs Hanh",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Khoa",
+      "Good morning, Mrs Hanh. Thank you for showing me the flat."
+     ],
+     [
+      "Mrs Hanh",
+      "You're welcome. Come in. As you can see, the living room is quite spacious, and there's a balcony over there."
+     ],
+     [
+      "Khoa",
+      "It's lovely and bright. Is the furniture included in the rent?"
+     ],
+     [
+      "Mrs Hanh",
+      "Yes, everything except the desk in the bedroom. The last tenant is taking that with him."
+     ],
+     [
+      "Khoa",
+      "That's fine. I can buy a desk. What about the bills? Is electricity included?"
+     ],
+     [
+      "Mrs Hanh",
+      "Water and internet are included, but you pay for electricity yourself."
+     ],
+     [
+      "Khoa",
+      "I see. And if something breaks, who repairs it?"
+     ],
+     [
+      "Mrs Hanh",
+      "Just send me a message. My brother does all the maintenance, and he usually comes within two days."
+     ],
+     [
+      "Khoa",
+      "Great. When could I move in?"
+     ],
+     [
+      "Mrs Hanh",
+      "The flat is free from the first of next month. Before that, I'd need a deposit of one month's rent."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Which piece of furniture is NOT included?",
+     "o": [
+      "The sofa.",
+      "The desk.",
+      "The bed.",
+      "The wardrobe."
+     ],
+     "a": "B",
+     "e": "<i>everything except the desk in the bedroom. The last tenant is taking that with him.</i>"
+    },
+    {
+     "q": "Which bill does Khoa have to pay himself?",
+     "o": [
+      "Water.",
+      "Internet.",
+      "Electricity.",
+      "All the bills."
+     ],
+     "a": "C",
+     "e": "<i>Water and internet are included, but you pay for electricity yourself.</i>"
+    },
+    {
+     "q": "Who repairs things in the flat?",
+     "o": [
+      "Mrs Hanh's brother.",
+      "Mrs Hanh herself.",
+      "The last tenant.",
+      "A company that Khoa must call."
+     ],
+     "a": "A",
+     "e": "<i>My brother does all the maintenance, and he usually comes within two days.</i>"
+    },
+    {
+     "q": "What does Mrs Hanh need before Khoa moves in?",
+     "o": [
+      "Two months' rent.",
+      "A letter from his university.",
+      "A copy of his electricity bill.",
+      "A deposit of one month's rent."
+     ],
+     "a": "D",
+     "e": "<i>Before that, I'd need a deposit of one month's rent.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Minh and Lan",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Lan",
+      "So, Minh, have you decided which place you prefer?"
+     ],
+     [
+      "Minh",
+      "Not really. The flat in the city centre is really convenient. I could walk to work in ten minutes."
+     ],
+     [
+      "Lan",
+      "True, but it's tiny, and the rent is much higher. The house in the suburbs is almost twice as big, and it has a small garden."
+     ],
+     [
+      "Minh",
+      "I know, but I'd spend an hour each way travelling to work."
+     ],
+     [
+      "Lan",
+      "There's a new bus route that goes straight to your office. It might be quicker than you think."
+     ],
+     [
+      "Minh",
+      "Really? I didn't know that. Maybe we should visit the house again on Saturday and try the bus."
+     ],
+     [
+      "Lan",
+      "Good idea. Then we can make a decision on Sunday."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the main advantage of the flat in the city centre?",
+     "o": [
+      "It is very spacious.",
+      "It has a garden.",
+      "Minh could walk to work.",
+      "The rent is low."
+     ],
+     "a": "C",
+     "e": "<i>I could walk to work in ten minutes.</i>"
+    },
+    {
+     "q": "What does Lan say about the house in the suburbs?",
+     "o": [
+      "It is almost twice as big and has a garden.",
+      "It is more expensive.",
+      "It is near Minh's office.",
+      "It needs to be renovated."
+     ],
+     "a": "A",
+     "e": "<i>The house in the suburbs is almost twice as big, and it has a small garden.</i>"
+    },
+    {
+     "q": "What is Minh worried about?",
+     "o": [
+      "The size of the garden.",
+      "The neighbours.",
+      "Paying the rent.",
+      "The long journey to work."
+     ],
+     "a": "D",
+     "e": "<i>I'd spend an hour each way travelling to work.</i>"
+    },
+    {
+     "q": "What will they do on Saturday?",
+     "o": [
+      "Sign the contract.",
+      "Visit the house again and try the bus.",
+      "Look at more flats in the centre.",
+      "Move into the house."
+     ],
+     "a": "B",
+     "e": "<i>Maybe we should visit the house again on Saturday and try the bus.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Ha and her landlord",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Ha",
+      "Hello, Mrs Phuong. It's Ha from flat 7B. I'm sorry to bother you, but the air-conditioner in my bedroom stopped working last night."
+     ],
+     [
+      "Landlord",
+      "Oh dear, in this heat! I'll ask a technician to come tomorrow afternoon. Will you be at home?"
+     ],
+     [
+      "Ha",
+      "Yes, I'm working from home tomorrow, so that's fine."
+     ],
+     [
+      "Landlord",
+      "Good. Is there anything else?"
+     ],
+     [
+      "Ha",
+      "Actually, yes. My contract ends in March. I'd like to stay another year, but I was wondering whether the rent will go up."
+     ],
+     [
+      "Landlord",
+      "You've always paid on time and looked after the flat well, so if you sign for another year, I'll keep the rent the same."
+     ],
+     [
+      "Ha",
+      "That's very kind of you. Thank you so much."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why is Ha calling her landlord?",
+     "o": [
+      "The air-conditioner in her bedroom has stopped working.",
+      "She wants to move out.",
+      "Her neighbours are noisy.",
+      "She has lost her key."
+     ],
+     "a": "A",
+     "e": "<i>the air-conditioner in my bedroom stopped working last night.</i>"
+    },
+    {
+     "q": "When will the technician come?",
+     "o": [
+      "This evening.",
+      "Tomorrow morning.",
+      "Tomorrow afternoon.",
+      "Next week."
+     ],
+     "a": "C",
+     "e": "<i>I'll ask a technician to come tomorrow afternoon.</i>"
+    },
+    {
+     "q": "When does Ha's contract end?",
+     "o": [
+      "In January.",
+      "In March.",
+      "Next week.",
+      "In two years."
+     ],
+     "a": "B",
+     "e": "<i>My contract ends in March.</i>"
+    },
+    {
+     "q": "What does the landlord offer?",
+     "o": [
+      "A bigger flat.",
+      "A new air-conditioner.",
+      "A shorter contract.",
+      "To keep the rent the same if Ha stays another year."
+     ],
+     "a": "D",
+     "e": "<i>if you sign for another year, I'll keep the rent the same.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk · Keeping homes cool without air-conditioning",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good evening, and thank you for coming to tonight's talk at the Home Design Club. My name is Dung, and I'm an architect. Tonight I'd like to talk about something that matters to almost everyone in Vietnam: how to keep a home cool without spending a fortune on air-conditioning."
+     ],
+     [
+      "",
+      "Many people think the only solution is to buy a bigger air-conditioner. But in older buildings, a lot of the heat comes in through the roof and the walls. So the first, and often the cheapest, step is better insulation, especially in the roof. In one house we worked on last year, adding insulation to the roof made the top bedroom about four degrees cooler."
+     ],
+     [
+      "",
+      "The second idea is shade. Plants on a balcony, a simple awning over a window, or even light-coloured curtains can stop sunlight from heating a room. Finally, think about air flow. If you open windows on opposite sides of a flat in the early morning and in the evening, cool air can move through it naturally."
+     ],
+     [
+      "",
+      "Of course, these changes won't replace air-conditioning completely during the hottest weeks. But they can reduce your electricity bills and make your home more comfortable. After the break, I'll show you some photos of real homes that we've retrofitted."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "According to the speaker, where does much of the heat come from in older buildings?",
+     "o": [
+      "The windows and doors.",
+      "The roof and the walls.",
+      "The air-conditioner.",
+      "The neighbours' flats."
+     ],
+     "a": "B",
+     "e": "<i>in older buildings, a lot of the heat comes in through the roof and the walls.</i>"
+    },
+    {
+     "q": "What happened in the house the speaker worked on last year?",
+     "o": [
+      "The family bought a bigger air-conditioner.",
+      "The roof was replaced with glass.",
+      "The top bedroom became about four degrees cooler.",
+      "The electricity bill doubled."
+     ],
+     "a": "C",
+     "e": "<i>adding insulation to the roof made the top bedroom about four degrees cooler.</i>"
+    },
+    {
+     "q": "Which of these is NOT mentioned as a way to create shade?",
+     "o": [
+      "Plants on a balcony.",
+      "An awning over a window.",
+      "Light-coloured curtains.",
+      "Painting the floor white."
+     ],
+     "a": "D",
+     "e": "The speaker mentions plants, an awning and light-coloured curtains. Painting the floor is <b>not</b> mentioned."
+    },
+    {
+     "q": "What does the speaker say about these changes during the hottest weeks?",
+     "o": [
+      "They will replace air-conditioning completely.",
+      "They are too expensive.",
+      "They won't replace air-conditioning completely.",
+      "They only work in new buildings."
+     ],
+     "a": "C",
+     "e": "<i>these changes won't replace air-conditioning completely during the hottest weeks.</i>"
+    },
+    {
+     "q": "What will the speaker do after the break?",
+     "o": [
+      "Show photos of homes that have been retrofitted.",
+      "Answer questions about air-conditioners.",
+      "Visit a house with the audience.",
+      "Explain how to build a new roof."
+     ],
+     "a": "A",
+     "e": "<i>After the break, I'll show you some photos of real homes that we've retrofitted.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Why cities need green spaces",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning. I'm an urban planner, and today I want to explain why parks and green spaces are not a luxury in a modern city, but a necessity."
+     ],
+     [
+      "",
+      "First, green spaces help to keep cities cooler. Trees provide shade, and plants release water into the air, which lowers the temperature around them. On a hot afternoon, a park can feel noticeably cooler than a nearby street full of concrete and traffic."
+     ],
+     [
+      "",
+      "Second, parks are good for our health. People who live near green spaces are more likely to walk, jog or play sports. Parks also give people a place to relax and meet their neighbours, which is especially important in crowded residential areas."
+     ],
+     [
+      "",
+      "The biggest challenge, of course, is land. In a busy city, land is very expensive, and there is pressure to use every empty space for housing or offices. That's why many planners now focus on smaller solutions: tiny pocket parks between buildings, trees along the streets, and gardens on rooftops."
+     ],
+     [
+      "",
+      "In the second half of this session, I'll show you some examples of rooftop gardens in our own city."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the speaker's job?",
+     "o": [
+      "An architect.",
+      "A gardener.",
+      "An urban planner.",
+      "A teacher."
+     ],
+     "a": "C",
+     "e": "<i>I'm an urban planner.</i>"
+    },
+    {
+     "q": "How do green spaces help to keep cities cooler?",
+     "o": [
+      "Trees provide shade and plants release water into the air.",
+      "They reduce the number of cars.",
+      "They reflect sunlight back into the sky.",
+      "They are always near rivers."
+     ],
+     "a": "A",
+     "e": "<i>Trees provide shade, and plants release water into the air, which lowers the temperature.</i>"
+    },
+    {
+     "q": "Which health benefit does the speaker mention?",
+     "o": [
+      "People sleep longer.",
+      "People eat more vegetables.",
+      "People visit doctors less often.",
+      "People are more likely to walk, jog or play sports."
+     ],
+     "a": "D",
+     "e": "<i>People who live near green spaces are more likely to walk, jog or play sports.</i>"
+    },
+    {
+     "q": "What is the biggest challenge in creating green spaces?",
+     "o": [
+      "Finding enough gardeners.",
+      "Land is very expensive.",
+      "People do not like parks.",
+      "Plants die in the heat."
+     ],
+     "a": "B",
+     "e": "<i>The biggest challenge, of course, is land. In a busy city, land is very expensive.</i>"
+    },
+    {
+     "q": "Which is NOT mentioned as a smaller solution?",
+     "o": [
+      "Pocket parks between buildings.",
+      "Trees along the streets.",
+      "Gardens on rooftops.",
+      "Plants inside every flat."
+     ],
+     "a": "D",
+     "e": "The speaker mentions pocket parks, street trees and rooftop gardens. Plants inside every flat are <b>not</b> mentioned."
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · A traditional wooden house",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, everyone, and welcome. Today we're visiting a traditional wooden house that has been carefully restored. I'd like to explain how its design kept families comfortable long before air-conditioning existed."
+     ],
+     [
+      "",
+      "First, look up at the roof. It's high and steep. Hot air rises, so a high roof keeps the living space below cooler, and the steep shape helps heavy rain run off quickly."
+     ],
+     [
+      "",
+      "Next, notice the small courtyard in the centre of the house. It brings light and fresh air into the rooms, and the plants and the small water tank help to cool the air. Families often gathered here in the evening."
+     ],
+     [
+      "",
+      "The structure itself is interesting too. Many parts of the frame are joined with wooden pegs rather than metal nails. This allowed builders to take the house apart and repair individual pieces when they became old or damaged."
+     ],
+     [
+      "",
+      "Finally, the deep overhanging roof protects the walls and doors from strong sun and rain, which is one reason the wood has lasted so long. Now, let's go inside and look at the carved doors more closely."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the main topic of the talk?",
+     "o": [
+      "How the design of a traditional house kept people comfortable.",
+      "How to build a modern house.",
+      "The history of air-conditioning.",
+      "Why wooden houses are expensive."
+     ],
+     "a": "A",
+     "e": "<i>I'd like to explain how its design kept families comfortable long before air-conditioning existed.</i>"
+    },
+    {
+     "q": "Why does a high roof keep the living space cooler?",
+     "o": [
+      "It blocks the wind.",
+      "Hot air rises.",
+      "It is painted white.",
+      "It has many windows."
+     ],
+     "a": "B",
+     "e": "<i>Hot air rises, so a high roof keeps the living space below cooler.</i>"
+    },
+    {
+     "q": "What does the courtyard provide?",
+     "o": [
+      "Extra bedrooms.",
+      "A place to park.",
+      "Light and fresh air.",
+      "Storage for wood."
+     ],
+     "a": "C",
+     "e": "<i>It brings light and fresh air into the rooms.</i>"
+    },
+    {
+     "q": "Why were wooden pegs used instead of metal nails?",
+     "o": [
+      "Nails were too expensive.",
+      "Pegs are stronger than nails.",
+      "Pegs look more beautiful.",
+      "The house could be taken apart and repaired."
+     ],
+     "a": "D",
+     "e": "<i>This allowed builders to take the house apart and repair individual pieces.</i>"
+    },
+    {
+     "q": "What protects the walls and doors from sun and rain?",
+     "o": [
+      "The deep overhanging roof.",
+      "The courtyard plants.",
+      "The water tank.",
+      "The carved doors."
+     ],
+     "a": "A",
+     "e": "<i>the deep overhanging roof protects the walls and doors from strong sun and rain.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Can you describe the place where you live?",["live in a flat / house","on the … floor","there is","there are","spacious","balcony","quiet neighbourhood","overall"],
+  [["Answer","I live in a … on the … floor of … in …"],["Layout","There are … and there is a … next to / opposite …"],["Favourite part","My favourite part is … because …"],["Overall","Overall, it's a … place to live, especially because …"]],
+  "<p>I live in a <b>flat</b> on the fifth <b>floor</b> of an apartment building in District 7. It isn't very large, but it's quite bright. There are two bedrooms, a living room and a small kitchen, and there is a <b>balcony</b> next to the living room. My favourite part is the balcony, because I can grow some plants there and look at the river in the evening. Overall, it's a comfortable place to live, especially because the <b>neighbourhood</b> is quiet.</p>")+
+ sq("Q2","What is your favourite room in your home? Why?",["my favourite room","the main reason","in the corner","next to the window","furniture","relax","spend time"],
+  [["Answer","My favourite room is definitely the …"],["Description","It isn't very …, but there is a … in the corner and a … next to the window."],["Reason","The main reason I like it is that I can … there."],["Example","For example, after a long day, I usually …"]],
+  "<p>My favourite room is definitely my bedroom. It isn't very <b>spacious</b>, but there is a comfortable bed in the corner and a desk next to the window, so I get plenty of daylight when I study. The main reason I like it is that it's the only place where I can be completely quiet and private. For example, after a long day at school, I usually lie on the bed, listen to music and relax for half an hour before dinner.</p>")+
+ sq("Q3","If you could change one thing about your home, what would it be?",["if I could","I would","renovate","the kitchen","insulation","more space","so that"],
+  [["Answer","If I could change one thing, I would …"],["Problem","At the moment, the … is quite …, so …"],["Change","I'd like to … so that …"],["Result","That would make … much more …"]],
+  "<p>If I could change one thing, I would <b>renovate</b> the kitchen. At the moment, it's quite old and dark, and there isn't much space for two people to cook at the same time. I'd like to replace the old cupboards and put in a bigger window, so that more light could come in. I would also add better <b>insulation</b> to the roof, because the flat gets very hot in summer. That would make our home much more comfortable.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","What facilities are there in your neighbourhood?",["there are","there is","a park","within walking distance","convenient","however","there isn't"],
+  [["Answer","My neighbourhood is quite convenient. There are … and there is …"],["Detail","The … is within walking distance, so I …"],["Missing","However, there isn't a … nearby, so …"],["Wish","I hope that one day there will be …"]],
+  "<p>My neighbourhood is quite convenient. There are two supermarkets, several small cafés and a primary school, and there is a park opposite my building. The park is within walking distance, so I often go jogging there in the early morning. However, there isn't a public library nearby, so I have to take a bus to borrow books. I hope that one day there will be a small library or a community centre in our area.</p>")+
+ sq("Q5","Would you prefer to live in the city centre or in the suburbs? Why?",["I'd rather","in the city centre","in the suburbs","close to","traffic","rent","on the other hand"],
+  [["Answer","I'd rather live in the …"],["Reason 1","The main reason is that … is close to …"],["Reason 2","Another advantage is that …"],["Other side","On the other hand, the … is more …, so …"]],
+  "<p>I'd rather live in the suburbs. The main reason is that the suburbs are usually quieter and greener, and the air is cleaner than in the centre. Another advantage is that the <b>rent</b> is much lower, so I could afford a more <b>spacious</b> flat. On the other hand, the city centre is more convenient for work and entertainment, so living in the suburbs means spending more time in traffic. For me, though, a peaceful home is more important.</p>")+
+ sq("Q6","Describe your ideal flat to your partner so that he or she can draw a plan of it. Use there is / there are and at least four prepositions of place.",
+  ["there is","there are","on the … floor","at the entrance","next to","opposite","between","in the corner","above"],
+  [["Where","My ideal flat is on the … floor of a … building."],["Entrance","When you come in, there is … at the entrance."],["Main room","The living room is on the left / right. There is … next to …, and … opposite …"],["Other rooms","There are … bedrooms between … and …"],["Special feature","The best part is the … , which is above / behind …"]],
+  "<p>My ideal flat is on the top <b>floor</b> of a quiet building. When you come in, there is a small cupboard for shoes at the <b>entrance</b>. The living room is on the left. There is a large sofa next to the window, and a TV opposite the sofa. The kitchen is behind the living room, with a round table in the corner. There are two bedrooms between the kitchen and the bathroom. The best part is a wide <b>balcony</b> with plants, which looks out over a park.</p>");
+
+
+$("#sp2").innerHTML=sq("Q","Which accommodation would you choose for the two students?",
+  ["most suitable","shared facilities","within walking distance","save money","as a result","privacy","rent","travel time","taking everything into account"],
+  [["Choose","In this situation, I would choose …"],["Reason 1 + result","The main reason is that … . As a result, …"],["Reason 2 + example","Another advantage is that … For example, …"],["Accept a weakness","It's true that … , but …"],["Reject option 2","Although a central studio would …, it would …"],["Reject option 3","Similarly, a larger shared flat farther away would …, but …"],["Conclude","Taking everything into account, I believe … is the most suitable choice because …"]],
+  "<p>In this situation, I would choose <b>the university room with shared facilities</b>. The main reason is that it is usually the cheapest option, and it is on campus. As a result, the students would <b>save money</b> on both rent and transport, and they could walk to their classes. Another advantage is the <b>shared facilities</b>. For example, there is often a library, a gym and a laundry room in the same building, so they would not need to buy a washing machine. It's true that they would have less <b>privacy</b>, but they would still have their own beds and desks.</p><p>Although a central studio would be close to shops and cafés, it would be expensive, and one small room is not enough space for two people to study. Similarly, a larger shared flat farther away would give them more space, but they would spend a lot of time and money on travel every day.</p><p><b>Taking everything into account</b>, I believe the university room is the most suitable choice because it is affordable and convenient for students.</p>",true);
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",
+  ["renovate","replace","dilapidated","structural","character","history","waste","materials","retrofitting","insulation","overall"],
+  [["Opening","Today I'd like to talk about whether old buildings should be renovated rather than replaced. In my opinion, …"],["Point 1","First of all, old buildings give a city its history and character. When they are knocked down, …"],["Example 1","For example, in my city, …"],["Point 2","Second, renovation is often better for the environment. Demolishing a building creates …, whereas …"],["Example 2","With modern retrofitting, such as …, an old building can …"],["Balance","Of course, if a building is dilapidated or has serious structural damage, …"],["Conclusion","Overall, I believe that …"]],
+  "<p>Today I'd like to talk about whether old buildings should be renovated rather than replaced. In my opinion, renovation is usually the better choice, although there are some exceptions.</p><p>First of all, old buildings give a city its history and <b>character</b>. When they are knocked down and replaced with modern towers, every city starts to look the same. For example, in my city, some old French-style houses have been <b>renovated</b> and turned into cafés and small museums, and they now attract many tourists.</p><p>Second, renovation is often better for the environment. Demolishing a building creates a huge amount of waste and uses a lot of new materials, whereas renovation keeps most of the original structure. With modern <b>retrofitting</b>, such as better <b>insulation</b> and new windows, an old building can become almost as energy-efficient as a new one.</p><p>Of course, if a building is <b>dilapidated</b> or has serious <b>structural</b> damage, it may be safer and cheaper to replace it. Overall, I believe that cities should try to renovate old buildings first and only replace them when it is really necessary.</p>",true);
+$("#sp3f").innerHTML=
+ sq("F1","Is it better to rent or to buy a home?",["it depends on","flexible","move","a long-term investment","save up","landlord","in my case"],
+  [["Answer","I think it depends on …"],["Rent","Renting is better for people who …, because …"],["Buy","On the other hand, buying a home is …, since …"],["Personal","In my case, I would …"]],
+  "<p>I think it depends on a person's age and situation. Renting is better for young people who may need to move for work, because it's flexible and you don't need a lot of money at the start. On the other hand, buying a home is a good long-term investment, since you don't have to pay rent to a <b>landlord</b> for the rest of your life. In my case, I would rent for a few years first and save up to buy a flat later.</p>")+
+ sq("F2","What can governments do about the housing shortage in big cities?",["build more","affordable homes","public transport","suburbs","renovate","empty buildings","as a result"],
+  [["Answer","I think governments could do several things."],["Solution 1","Firstly, they could build more …"],["Solution 2","Secondly, they could improve … so that people can live in … and travel easily."],["Result","As a result, …"]],
+  "<p>I think governments could do several things. Firstly, they could build more affordable homes for young workers and low-income families, or <b>renovate</b> empty buildings and turn them into flats. Secondly, they could improve public transport so that people can live in the suburbs, where land is cheaper, and still travel to work easily. As a result, fewer people would need to compete for homes in the city centre, and the <b>housing shortage</b> would become less serious.</p>")+
+ sq("F3","What makes a neighbourhood a good place to live?",["several things","safe","convenient","green spaces","facilities","friendly neighbours","above all"],
+  [["Answer","In my opinion, several things make a neighbourhood a good place to live."],["Point 1","First, it should be … and …"],["Point 2","It also helps if there are … such as …"],["Above all","Above all, …"]],
+  "<p>In my opinion, several things make a neighbourhood a good place to live. First, it should be safe and clean, so that children can play outside. It also helps if there are useful <b>facilities</b> nearby, such as a market, a clinic and a park, because people don't need to travel far every day. Above all, I think friendly neighbours are the most important thing, because they make you feel at home and help each other when there is a problem.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[
+ ["Opening","Formal greeting + purpose",["Dear Mr / Ms + surname,","purpose: ask about the flat you saw advertised"],["I am writing to ask for more information about…","that you advertised online"]],
+ ["Paragraph 1","Who you are + your needs",["student, looking for accommodation for two","need: quiet, a desk in each bedroom","move-in date: end of August"],["I am looking for…","We need…","Ideally, we would like to…"]],
+ ["Paragraph 2","Three questions",["access: which floor? a lift?","facilities: laundry room, parking?","maintenance: who repairs things?"],["I would be grateful if you could…","First, … is there …?","Second, are there any …?","Finally, could you tell me…?"]],
+ ["Closing","Request a viewing + formal sign-off",["ask to arrange a viewing","polite ending"],["I would also like to arrange a viewing…","I look forward to hearing from you.","Yours sincerely,"]]
+]);
+outline($("#w2Outline"),[
+ ["Introduction","Paraphrase the problem + outline",["young people spend much of their salary on rent","buying a home seems impossible","this essay: causes + solutions"],["In many large cities,…","This essay will explain … and suggest…"]],
+ ["Body 1","Causes",["housing shortage: many people move to cities, not enough new homes → high rents","low salaries vs high house prices (e.g. graduates save for years)","new projects = luxury apartments"],["The main cause is…","As a result,","Another reason is that…","For example,","In addition,"]],
+ ["Body 2","Solutions (match the causes)",["build more low-cost homes / affordable flats in new projects","renovate old, dilapidated buildings","employers and universities provide accommodation"],["There are, however, several solutions.","Firstly,","Secondly,","Finally,","so that…"]],
+ ["Conclusion","Summarise causes + solutions",["not enough homes + low salaries","cooperation → more affordable homes"],["In conclusion,","If …, the situation can gradually improve."]]
+]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{id:"ra",part:"Part 1",meta:"488 words · 10 questions · 15 minutes",title:"A courtyard worth keeping",
+ paras:[
+"Residents of a small apartment block received two proposals for improving their building. The first would turn the central courtyard into covered parking spaces. The second would keep the courtyard and use the available money to improve lighting, repair the entrance ramp and add benches. The building committee expected parking to be the popular choice. Several residents had complained about leaving their vehicles on a nearby street. Yet the discussion revealed that the open space served more purposes than the committee had recognised.",
+"During the day, older residents sat there because their upstairs flats became hot. Parents waited while children played within sight. A tenant who worked from home sometimes used a quiet corner for a break. None of these activities appeared in the building's maintenance records. Those records listed repairs and costs, not informal uses of space. When committee members visited the courtyard at different times, they began to understand why a place that looked empty in an early morning photograph could still matter to many people.",
+"The parking proposal had genuine benefits. It would provide more convenient vehicle storage and might reduce arguments about spaces outside. However, covering the courtyard would also reduce daylight reaching some ground-floor rooms. The architect warned that it would not be enough to count parking spaces alone. Residents needed to consider who gained convenience and who lost light, air or a place to sit. A solution could be efficient for one group while making daily life harder for another.",
+"Cost also required a broader discussion. The cheaper proposal at the start might not remain cheaper after years of cleaning, repairs and electricity bills. One resident suggested obtaining written estimates for ongoing maintenance as well as construction. Another asked whether everyone would pay equally, including people who did not own vehicles. The committee did not answer these questions immediately. Instead, it postponed the vote and displayed a comparison of the two options where residents could read it before the next meeting.",
+"A revised plan eventually combined improvements to the courtyard with a smaller secure cycle area near the side entrance. It did not give every vehicle owner the parking place they wanted. Some remained disappointed. Nevertheless, residents approved it after the committee explained the costs and the reasons for keeping most of the open space. The entrance ramp was repaired first because it affected access for several residents every day. Benches and planting followed when the remaining work could be scheduled.",
+"The experience did not turn the apartment block into a community without disagreements. Its value lay in a more careful decision process. Looking at a building as a set of rooms and parking spaces had missed the relationships between people, activities and shared areas. By observing actual use and considering future maintenance, residents could discuss trade-offs more clearly. The courtyard survived because its everyday functions became visible, not because every resident agreed that open space should always take priority over parking."],
+ qs:[
+ {t:"Main idea",q:"What is the central idea?",o:["Maintenance records reveal every use of a building.","Parking must always be prohibited in residential areas.","All residents have the same housing priorities.","Decisions about shared buildings should consider actual use and trade-offs."],a:"D",e:"The whole passage weighs how the space is actually used, the costs, and the different benefits for different groups.",p:[]},
+ {t:"Detail",q:"What did the committee initially expect?",o:["Older residents would move out.","The courtyard would become a private flat.","Residents would prefer more parking.","Residents would reject both plans immediately."],a:"C",e:"Paragraph 1: <i>The building committee expected parking to be the popular choice.</i>",p:[1]},
+ {t:"Detail",q:"Why were maintenance records insufficient?",o:["They contained no repair costs.","They did not show informal uses of the courtyard.","They included only vehicle owners' names.","They had been destroyed by rain."],a:"B",e:"Paragraph 2: <i>Those records listed repairs and costs, not informal uses of space.</i>",p:[2]},
+ {t:"Detail",q:"What could the covered parking reduce?",o:["The age of the building.","The number of stairs inside flats.","The distance to the nearest school.","Daylight in some rooms."],a:"D",e:"Paragraph 3: <i>covering the courtyard would also reduce daylight reaching some ground-floor rooms</i>.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 3, 'genuine' is closest to ____.",o:["temporary","real","hidden","minor"],a:"B",e:"<i>Genuine benefits</i> are real benefits.",p:[3]},
+ {t:"Detail",q:"Why was the vote postponed?",o:["Residents needed clearer information about costs and responsibilities.","The architect had cancelled every proposal.","Construction had already finished.","Nobody was interested in the decision."],a:"A",e:"Paragraph 4: questions about long-term costs and who would pay were not yet answered, so the committee displayed a comparison first.",p:[4]},
+ {t:"Reference",q:"What does 'it' in 'residents approved it' refer to?",o:["A proposal to close the entrance.","The original parking-only proposal.","The revised plan.","The written maintenance record."],a:"C",e:"Paragraph 5: the <i>revised plan</i> is what residents approved.",p:[5]},
+ {t:"Detail",q:"Which improvement happened first?",o:["Repairing the entrance ramp.","Installing all benches.","Building parking for every vehicle.","Planting the courtyard."],a:"A",e:"Paragraph 5: <i>The entrance ramp was repaired first.</i>",p:[5]},
+ {t:"Inference",q:"What can be inferred about the final decision?",o:["It involved compromises and did not satisfy everyone fully.","It was made without discussing costs.","It provided every requested parking space.","It eliminated all later disagreements."],a:"A",e:"Paragraphs 5–6: some residents <i>remained disappointed</i>, and disagreements did not disappear.",p:[5,6]},
+ {t:"Detail",q:"Why did the courtyard survive according to the author?",o:["The original photograph showed it full of people.","Residents understood its everyday functions more clearly.","Everyone always preferred gardens to vehicles.","A rule made parking legally impossible."],a:"B",e:"Paragraph 6: <i>The courtyard survived because its everyday functions became visible.</i>",p:[6]}]});
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 540 words · 10 questions · 15 minutes",title:"Thirty square metres",
+ paras:[
+"When Vy got her first job as a graphic designer in Hanoi, she faced a choice that many young workers in the city know well. She could share a large flat in the suburbs with three other people, or she could rent a tiny studio in the city centre on her own. The studio was only thirty square metres, and the rent was almost forty per cent of her salary. Her parents thought she was making a mistake. Vy chose the studio anyway, mainly because it was a ten-minute walk from her office.",
+"The first few weeks were difficult. There was no space for the large wardrobe her mother had given her, so it stood in the corridor for a month before she finally sold it. Her desk was also her dining table, and her bed was only two metres from the kitchen. When friends visited, two of them had to sit on the floor. Vy admitted that she sometimes felt as if the walls were moving closer.",
+"Instead of giving up, she started to think about the flat differently. She measured every wall and drew a plan on paper before buying anything else. She chose furniture that could do more than one job: a sofa that opened into a bed for guests, a table that folded against the wall, and steps up to a sleeping platform with drawers built into each step. She also painted the walls a light colour and hung a large mirror opposite the window, which made the room feel brighter and more spacious.",
+"The building itself helped as well. Although the flats were small, there was a communal rooftop where residents could dry clothes, grow vegetables and sit in the evening. There was also a shared laundry room on the ground floor, so Vy did not need a washing machine of her own. She soon got to know several neighbours on the roof, something that had never happened in the large apartment block where she had grown up.",
+"Living small had costs that Vy did not ignore. Because she paid so much rent, she saved less money than friends who lived further out. The building was old, and the landlord was slow to deal with maintenance problems: a leak in the bathroom took three weeks to repair. In the hot season, her single air-conditioner struggled to cool the room because the walls had almost no insulation.",
+"After two years, Vy still lives in the studio, but she does not recommend it to everyone. \"It works for me because I spend most of my time outside, at work or in cafés,\" she says. \"If I worked from home, I'd need more space.\" For her, the real lesson was not that small homes are better, but that people should think carefully about how they actually use a home before deciding how much of it they need."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How a young woman adapted to living in a very small flat and what she learned.","Why young people should always live with their parents.","How to become a successful graphic designer in Hanoi.","Why landlords in old buildings are slow to make repairs."],a:"A",e:"The passage follows Vy's difficulties, her solutions and the lesson she learned about living small.",p:[]},
+ {t:"Detail",q:"Why did Vy choose the studio?",o:["Her parents recommended it.","It was cheaper than the shared flat.","It was close to her office.","It had space for her wardrobe."],a:"C",e:"Paragraph 1: <i>mainly because it was a ten-minute walk from her office</i>.",p:[1]},
+ {t:"Detail",q:"What happened to the wardrobe her mother gave her?",o:["She put it on the rooftop.","It stood in the corridor until she sold it.","She used it as a dining table.","She gave it to a neighbour."],a:"B",e:"Paragraph 2: <i>it stood in the corridor for a month before she finally sold it</i>.",p:[2]},
+ {t:"Detail",q:"Which of these is NOT mentioned as furniture that could do more than one job?",o:["A sofa that opened into a bed.","A table that folded against the wall.","A bed with a desk built into it.","Steps with drawers built into them."],a:"C",e:"Paragraph 3 lists the sofa bed, the folding table and the steps with drawers. A bed with a desk is <b>not</b> mentioned.",p:[3]},
+ {t:"Purpose",q:"Why did Vy hang a mirror opposite the window?",o:["To make the room feel brighter and bigger.","To hide a crack in the wall.","To check her appearance before work.","To keep the room cool."],a:"A",e:"Paragraph 3: <i>which made the room feel brighter and more spacious</i>.",p:[3]},
+ {t:"Reference",q:"In paragraph 4, 'something' in 'something that had never happened' refers to ____.",o:["drying clothes on the roof","using a shared laundry room","growing vegetables","getting to know her neighbours"],a:"D",e:"The phrase refers back to <i>She soon got to know several neighbours on the roof</i>.",p:[4]},
+ {t:"Vocabulary",q:"In paragraph 5, 'ignore' is closest in meaning to ____.",o:["pay attention to","pay no attention to","pay for","complain about"],a:"B",e:"<i>Costs that Vy did not ignore</i> = costs she did not pretend were not there; <i>ignore</i> means <i>pay no attention to</i>.",p:[5]},
+ {t:"Detail",q:"Which problem took three weeks to fix?",o:["A broken air-conditioner.","A leak in the bathroom.","A problem with the lift.","A crack in the roof."],a:"B",e:"Paragraph 5: <i>a leak in the bathroom took three weeks to repair</i>.",p:[5]},
+ {t:"Inference",q:"Why was the studio hard to keep cool?",o:["The walls had very little insulation.","The window faced the sun all day.","The landlord had removed the air-conditioner.","There was no rooftop."],a:"A",e:"Paragraph 5: <i>the walls had almost no insulation</i>.",p:[5]},
+ {t:"Attitude",q:"What is Vy's opinion of small homes now?",o:["They are better than large homes for everyone.","They are always a mistake for young workers.","They can suit some people, depending on how they use a home.","They are only suitable for people who work from home."],a:"C",e:"Paragraph 6: she <i>does not recommend it to everyone</i>; people should think about <i>how they actually use a home</i>.",p:[6]}]});
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 550 words · 10 questions · 15 minutes",title:"From factory to flats",
+ paras:[
+"For almost forty years, the large brick building near the river produced textiles. When the factory closed, it stood empty for nearly a decade. Its windows were broken, weeds grew through the floor, and local residents saw it as a dangerous eyesore. Many expected it to be knocked down and replaced with a modern tower. Instead, a small development company decided to convert the old factory into apartments.",
+"The decision surprised many people, including some of the company's own investors. Converting an old industrial building is rarely simple. Engineers first had to check whether the structure was still safe. Fortunately, the thick brick walls and heavy wooden beams were in better condition than expected, although parts of the roof had to be replaced. The building also needed modern insulation, new plumbing and lifts, all of which had to fit around the original structure.",
+"The architects decided to keep as many original features as possible. The tall windows, high ceilings and exposed brick walls became the main attraction of the new flats. Because the factory floors were so large, the designers could create apartments of very different sizes, from compact studios for single professionals to spacious flats for families. The old loading area at the back of the building became a communal garden, and part of the ground floor was turned into a small café and a children's playroom.",
+"Not everything went according to plan. The renovation took eighteen months longer than expected, partly because workers discovered hidden problems, such as old pipes that had to be removed safely. Costs rose as a result, and the company had to raise the price of some flats. A few local residents also complained that the new flats were too expensive for people who had grown up in the area. In response, the company agreed to rent a number of the smaller units at lower prices to young workers.",
+"Today, most of the flats are occupied, and the building has become a popular part of the neighbourhood. Residents often mention the character of the building as the main reason they chose to live there. \"You can feel the history in the walls,\" says one tenant, a teacher who moved in last year. Local shop owners also report more customers, because the new residents use nearby cafés and markets.",
+"Supporters of projects like this argue that reusing old buildings has several advantages. It keeps a link with the past, avoids the waste created by demolition and can be faster to approve than a completely new building. Critics point out that conversions are not always cheaper, and that some old buildings are simply too damaged to be saved. Both sides agree, however, that the decision should depend on careful assessment rather than on a general rule that new is always better or that old must always be kept."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How an old factory was converted into apartments, and the results.","Why textile factories closed.","How to build a modern tower.","Why rents are rising in cities."],a:"A",e:"The passage follows the conversion from the decision to the results and the wider debate.",p:[]},
+ {t:"Detail",q:"How did local residents see the empty factory?",o:["As a useful space for markets.","As a dangerous eyesore.","As a historic museum.","As a good place for children to play."],a:"B",e:"Paragraph 1: <i>local residents saw it as a dangerous eyesore</i>.",p:[1]},
+ {t:"Detail",q:"What did engineers find when they checked the structure?",o:["The whole building had to be knocked down.","The walls were too weak.","The walls and beams were in better condition than expected.","The roof was in perfect condition."],a:"C",e:"Paragraph 2: <i>the thick brick walls and heavy wooden beams were in better condition than expected</i>.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 3, 'exposed' brick walls are walls that ____.",o:["have been painted","are covered with wood","are damaged","can be seen, not covered"],a:"D",e:"<i>exposed brick walls</i> are left uncovered, so the bricks can be seen.",p:[3]},
+ {t:"Detail",q:"What did the old loading area become?",o:["A car park.","A communal garden.","A café.","A children's playroom."],a:"B",e:"Paragraph 3: <i>The old loading area at the back of the building became a communal garden.</i>",p:[3]},
+ {t:"Detail",q:"Why did the renovation take longer than expected?",o:["Workers discovered hidden problems such as old pipes.","The company ran out of money.","The architects changed the design completely.","Residents stopped the work."],a:"A",e:"Paragraph 4: <i>workers discovered hidden problems, such as old pipes that had to be removed safely</i>.",p:[4]},
+ {t:"Detail",q:"How did the company respond to complaints about high prices?",o:["It reduced the price of all flats.","It refused to change anything.","It rented some smaller units at lower prices to young workers.","It built a second building."],a:"C",e:"Paragraph 4: <i>the company agreed to rent a number of the smaller units at lower prices to young workers</i>.",p:[4]},
+ {t:"Reference",q:"In paragraph 5, 'there' in 'chose to live there' refers to ____.",o:["the neighbourhood's cafés","the river","the city centre","the converted building"],a:"D",e:"Residents mention <i>the character of the building</i> as the reason they chose to live <b>in the building</b>.",p:[5]},
+ {t:"Inference",q:"What can be inferred about local shops?",o:["They have benefited from the new residents.","They had to close.","They moved into the building.","They raised their prices."],a:"A",e:"Paragraph 5: <i>Local shop owners also report more customers.</i>",p:[5]},
+ {t:"Attitude",q:"What do both supporters and critics agree on?",o:["Old buildings must always be kept.","New buildings are always better.","Decisions should depend on careful assessment of each building.","Conversions are always cheaper."],a:"C",e:"Paragraph 6: <i>the decision should depend on careful assessment rather than on a general rule</i>.",p:[6]}]});
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions · 15 minutes",title:"Should cities build up or out?",
+ paras:[
+"As cities grow, they face a basic choice: should new homes be built upwards, in taller buildings close to the centre, or outwards, on new land at the edge of the city? Each option has supporters, and the debate touches on almost every aspect of urban life, from transport and the environment to affordability and community.",
+"Those who favour building upwards argue that higher density makes cities more efficient. When more people live close together, public transport becomes more practical, because buses and trains have enough passengers to run frequently. Shops, schools and clinics can be reached on foot, which reduces car use and pollution. Dense development also protects farmland and natural areas around the city from being covered in concrete.",
+"Critics of high-rise living raise several concerns. Tall buildings are expensive to construct and maintain, and the cost is often passed on to residents through high prices and service charges. Poorly designed towers can feel isolating, with residents rarely meeting their neighbours. There are also practical questions: lifts may break down, and in an emergency, evacuating hundreds of people from upper floors is far more complicated than leaving a two-storey house.",
+"Building outwards has its own attractions. Land at the edge of a city is usually cheaper, so homes can be larger and more affordable, often with gardens or extra space for growing families. For many people, a quieter suburban environment with less traffic and more greenery is exactly what they want. However, this pattern of growth, often called urban sprawl, has costs. Residents may face long journeys to work, and because distances are greater, they tend to depend heavily on cars. Providing roads, water pipes and other services to widely spread neighbourhoods is also expensive for local governments.",
+"Increasingly, planners argue that the choice need not be extreme. Between isolated towers and endless suburbs lies what is sometimes called 'gentle density': low- to mid-rise buildings of perhaps four to eight storeys, arranged along streets with shops on the ground floor and homes above. Such neighbourhoods can house many people without the costs and isolation associated with very tall towers, while still supporting public transport and local businesses. Many older city districts around the world already follow this pattern.",
+"Ultimately, the right answer depends on local conditions, including the available land, the strength of public transport, building costs and the preferences of residents. What most experts agree on is that density alone does not guarantee a good place to live. Well-designed public spaces, reliable services and opportunities for people to meet one another matter as much as the height of the buildings. A city that grows without considering these factors, whether upwards or outwards, risks creating homes that are affordable on paper but difficult to live in."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["The debate about whether cities should grow upwards or outwards.","How to design a garden in the suburbs.","Why public transport is expensive.","How to evacuate tall buildings."],a:"A",e:"The passage compares building upwards and outwards and suggests a middle way.",p:[]},
+ {t:"Detail",q:"According to supporters of building upwards, why does higher density help public transport?",o:["Buses and trains have enough passengers to run frequently.","Roads become wider.","Tickets become free.","People stop using cars completely."],a:"A",e:"Paragraph 2: <i>buses and trains have enough passengers to run frequently</i>.",p:[2]},
+ {t:"Detail",q:"Which is NOT mentioned as a concern about high-rise living?",o:["High construction and maintenance costs.","Residents feeling isolated.","Difficult evacuation in an emergency.","Poor views from upper floors."],a:"D",e:"Paragraph 3 mentions costs, isolation, lifts and evacuation. Views are <b>not</b> mentioned.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 3, 'evacuating' is closest in meaning to ____.",o:["moving people out of a dangerous place","counting people","cleaning a building","building more floors"],a:"A",e:"<i>evacuating hundreds of people from upper floors</i> in an emergency: moving them out to safety.",p:[3]},
+ {t:"Detail",q:"Why can homes at the edge of a city be larger and more affordable?",o:["The government pays for them.","Land there is usually cheaper.","They are built faster.","They have no gardens."],a:"B",e:"Paragraph 4: <i>Land at the edge of a city is usually cheaper.</i>",p:[4]},
+ {t:"Detail",q:"What is a cost of urban sprawl, according to paragraph 4?",o:["Residents have too many shops nearby.","There is too much public transport.","Providing services to spread-out neighbourhoods is expensive.","Homes become too small."],a:"C",e:"Paragraph 4: <i>Providing roads, water pipes and other services to widely spread neighbourhoods is also expensive.</i>",p:[4]},
+ {t:"Detail",q:"What is 'gentle density'?",o:["Very tall towers in the city centre.","Single houses with large gardens.","Low- to mid-rise buildings with shops below and homes above.","Parks between tall buildings."],a:"C",e:"Paragraph 5: <i>low- to mid-rise buildings of perhaps four to eight storeys … with shops on the ground floor and homes above</i>.",p:[5]},
+ {t:"Reference",q:"In paragraph 5, 'Such neighbourhoods' refers to ____.",o:["isolated towers","endless suburbs","farmland around the city","areas built with gentle density"],a:"D",e:"The phrase refers back to the gentle-density streets just described.",p:[5]},
+ {t:"Inference",q:"What does the writer suggest by saying density alone does not guarantee a good place to live?",o:["Tall buildings should be banned.","Other factors such as public spaces and services are also essential.","Suburbs are always better.","Density makes cities worse."],a:"B",e:"Paragraph 6: <i>Well-designed public spaces, reliable services and opportunities for people to meet one another matter as much as the height of the buildings.</i>",p:[6]},
+ {t:"Attitude",q:"What is the writer's overall view?",o:["Cities should always build upwards.","Cities should always build outwards.","The best choice depends on local conditions and good design.","The debate is not important."],a:"C",e:"Paragraph 6: <i>the right answer depends on local conditions</i>, and design matters in either case.",p:[6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep05-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep05-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep05-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep05-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[
+ /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
+ {q:"A building that can be used easily by wheelchair users is ____.",o:["accessible","vacant","remote","dilapidated"],a:"A",e:"<b>accessible</b>: easy to reach, enter and use."},
+ {q:"The owner who lets a property to someone is the ____.",o:["tenant","applicant","visitor","landlord"],a:"D",e:"<b>landlord</b>: the person who rents a property out."},
+ {q:"Work to improve an old kitchen and bathroom is a ____.",o:["rehearsal","relocation fee","renovation","reservation"],a:"C",e:"<b>renovation</b>: work to repair and improve a building."},
+ {q:"Many students struggle to find affordable ____ near their university.",o:["furniture", "accommodation", "entrance", "balcony"],a:"B",e:"<b>accommodation</b>: a place to live or stay."},
+ {q:"We share the flat, so each of us pays half of the ____ every month.",o:["floor", "rent", "tenant", "entrance"],a:"B",e:"<b>rent</b>: money paid regularly to live in a place."},
+ {q:"Mrs Lan has rented the same flat for twelve years. She is a long-term ____.",o:["landlord", "tenant", "neighbour", "resident owner"],a:"B",e:"<b>tenant</b>: a person who rents a home from a landlord."},
+ {q:"In the evening, I like to sit on the ____ and look at the street below.",o:["entrance", "furniture", "balcony", "floor"],a:"C",e:"<b>balcony</b>: a platform on the outside wall of a flat."},
+ {q:"Please meet me at the main ____ of the building, next to the security desk.",o:["balcony", "floor", "furniture", "entrance"],a:"D",e:"<b>entrance</b>: the door or place where you go in."},
+ {q:"Our flat is on the tenth ____, so we usually take the lift.",o:["floor", "level up", "stair", "storey up"],a:"A",e:"<b>on the … floor</b>."},
+ {q:"The flat comes with ____: a bed, a wardrobe and a table.",o:["furnitures", "furniture", "a furniture", "furnish"],a:"B",e:"<b>furniture</b> is uncountable."},
+ {q:"I'd like to live in a quiet ____ with a park and a few small shops.",o:["entrance", "tenant", "neighbourhood", "rent"],a:"C",e:"<b>neighbourhood</b>: the area where you live."},
+ {q:"The flat will be ready at the end of the month, so we can ____ on the 1st.",o:["move out", "take part", "pick up", "move in"],a:"D",e:"<b>move in</b>: start living in a new home."},
+ {q:"The living room is very ____, so a large sofa fits easily.",o:["spacious", "accessible", "residential", "narrow"],a:"A",e:"<b>spacious</b>: having a lot of space."},
+ {q:"My parents plan to ____ their old house by putting in a new kitchen.",o:["rent", "renovate", "move in", "insulate out"],a:"B",e:"<b>renovate</b>: repair and improve a building."},
+ {q:"The top floor is very hot in summer because the roof has poor ____.",o:["maintenance", "facilities", "insulation", "entrance"],a:"C",e:"<b>insulation</b>: material that stops heat passing through."},
+ {q:"The student residence has excellent ____, including a gym and a laundry room.",o:["furniture", "insulation", "tenants", "facilities"],a:"D",e:"<b>facilities</b>: buildings or equipment for a particular use."},
+ {q:"Factories are not allowed in this ____ area; there are only homes and schools.",o:["residential", "industrial", "spacious", "accessible"],a:"A",e:"<b>residential</b>: an area where people live."},
+ {q:"Without regular ____, old buildings quickly become unsafe.",o:["insulation", "maintenance", "accommodation", "rent"],a:"B",e:"<b>maintenance</b>: work to keep something in good condition."},
+ {q:"So many people have moved to the city that there is now a serious ____.",o:["neighbourhood", "residential area", "housing shortage", "maintenance"],a:"C",e:"<b>housing shortage</b>: not enough homes for the people who need them."},
+ {q:"Which word is closest in meaning to 'spacious'?",o:["crowded", "noisy", "dark", "roomy"],a:"D",e:"<b>roomy</b> = spacious."},
+ {q:"Which person owns a flat and rents it to others?",o:["a landlord", "a tenant", "a neighbour", "a resident"],a:"A",e:"A <b>landlord</b> rents a property to tenants."},
+ {q:"The ____ of the old house took six months.",o:["renovate", "renovation", "renovated", "renovating"],a:"B",e:"After <i>the</i> we need a noun: <b>renovation</b>."},
+ {q:"We need to ____ the windows to keep the heat out.",o:["insulation", "insulated", "insulate", "insulating"],a:"C",e:"After <i>to</i> we need a base verb: <b>insulate</b>."},
+ {q:"The building is easy to reach by bus; it is very ____.",o:["access", "accessibly", "accessed", "accessible"],a:"D",e:"After <i>very</i> we need an adjective: <b>accessible</b>."},
+ {q:"How much is the ____ for this flat?",o:["rent", "renter", "rented", "renting"],a:"A",e:"<b>the rent</b>: the money you pay to rent a home."},
+ /* ---- Part B · Grammar ---- */
+ {q:"There ____ three rooms in the apartment.",o:["are","be","is","has"],a:"A",e:"<b>are</b>: <i>three rooms</i> is plural."},
+ {q:"We viewed ____ apartment near the station yesterday.",o:["no","a","an","the an"],a:"C",e:"<b>an</b>: <i>apartment</i> begins with a vowel sound, and it is mentioned for the first time."},
+ {q:"We viewed a flat. ____ flat had a balcony.",o:["A","An","The","Some"],a:"C",e:"<b>The</b>: the flat has already been mentioned, so it is specific."},
+ {q:"The communal room is ____ the first floor.",o:["in","between","through","on"],a:"D",e:"<b>on</b> + floor."},
+ {q:"____ furniture takes up too much space in this room.",o:["A","Many","An","The"],a:"D",e:"<b>The</b>: specific furniture in this room; <i>furniture</i> is uncountable, so not <i>a / an / many</i>."},
+ {q:"This room is ____ than our old one.",o:["more spacious","more spaciouser","spaciousest","most spacious"],a:"A",e:"<b>more spacious</b>: comparative of a long adjective (review of Unit 2)."},
+ {q:"There ____ a small balcony next to the kitchen.",o:["are", "is", "be", "has"],a:"B",e:"A singular noun → <b>There is</b>."},
+ {q:"There ____ two bathrooms in our new flat.",o:["are", "is", "has", "be"],a:"A",e:"A plural noun → <b>There are</b>."},
+ {q:"____ there a lift in your building?",o:["Are", "Is", "Has", "Does"],a:"B",e:"Question with a singular noun → <b>Is there</b>."},
+ {q:"There aren't ____ parking spaces near the building.",o:["some", "much", "any", "a"],a:"C",e:"Negative with a plural noun → <b>any</b>."},
+ {q:"There isn't ____ space in the kitchen for a table.",o:["many", "a", "few", "much"],a:"D",e:"<i>space</i> is uncountable → <b>much</b>."},
+ {q:"She lives in ____ old house near the river.",o:["an", "a", "the", "–"],a:"A",e:"<i>old</i> begins with a vowel sound → <b>an</b>."},
+ {q:"He has just moved into ____ university dormitory.",o:["an", "a", "–", "some"],a:"B",e:"<i>university</i> begins with the sound /juː/ → <b>a</b>."},
+ {q:"We looked at a flat and a house. ____ house was bigger.",o:["A", "An", "The", "–"],a:"C",e:"Second mention → <b>The</b>."},
+ {q:"____ housing is very expensive in big cities.",o:["The", "A", "An", "– (no article)"],a:"D",e:"An uncountable noun used in general → <b>no article</b>."},
+ {q:"My room is ____ the third floor.",o:["on", "in", "at", "between"],a:"A",e:"<b>on</b> + floor."},
+ {q:"They live ____ 25 Le Loi Street.",o:["on", "at", "in", "to"],a:"B",e:"An exact address → <b>at</b>."},
+ {q:"The supermarket is ____ the bank and the post office.",o:["opposite of", "next", "between", "among of"],a:"C",e:"<b>between</b> two things."},
+ {q:"There is a lamp ____ the table, but it isn't touching it.",o:["on", "in", "at", "above"],a:"D",e:"<b>above</b> = higher than, not touching."},
+ {q:"The café is ____ the library, on the other side of the road.",o:["opposite", "between", "above", "in"],a:"A",e:"<b>opposite</b> = facing, on the other side."},
+ {q:"There is a small garden ____ the house, where we park the bikes.",o:["between", "behind", "at", "on"],a:"B",e:"<b>behind</b> = at the back of."},
+ {q:"The children are playing ____ the living room.",o:["at", "on", "in", "to"],a:"C",e:"Inside a room → <b>in</b>."},
+ {q:"There ____ some furniture in the flat already.",o:["are", "have", "be", "is"],a:"D",e:"<i>furniture</i> is uncountable → <b>There is</b>."},
+ {q:"How many bedrooms ____ in the flat?",o:["are there", "is there", "there are", "there is"],a:"A",e:"<b>How many + plural noun + are there?</b>"},
+ {q:"This flat is ____ than the one we saw yesterday.",o:["more bright", "brighter", "brightest", "the brightest"],a:"B",e:"Short adjective → <b>brighter than</b> (review of Unit 2)."}
+];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep05-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 2 · Appearance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 2</span><h1><span class="hl">Appearance</span></h1><span class="vi-t">Ngoại hình</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Linking verbs, adjective order and comparisons</h2><p class="lead">How to describe what someone <b>looks like</b>, put adjectives in the right order, and compare people and pictures.</p></div>
+
+  <div class="box">
+    <h3>1 · Linking verbs and describing features</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>look / seem / appear + adjective</th><th>look like + noun</th><th>have / has + feature</th></tr></thead>
+      <tbody>
+        <tr><td>Use</td><td>How someone appears (an impression)</td><td>Similarity to a person or thing</td><td>Physical features</td></tr>
+        <tr><td><span class="sign f-pos">+</span>Affirmative</td>
+          <td><span class="fml f-pos">S + look / seem + adj</span><span class="eg">She <b>looks</b> tired.</span><span class="eg">He <b>seems</b> confident.</span></td>
+          <td><span class="fml f-pos">S + look(s) like + noun</span><span class="eg">She <b>looks like</b> her sister.</span><span class="eg">He <b>looks like</b> a famous actor.</span></td>
+          <td><span class="fml f-pos">S + have / has + (adj) + noun</span><span class="eg">He <b>has</b> short curly hair.</span><span class="eg">They <b>have</b> brown eyes.</span></td></tr>
+        <tr><td><span class="sign f-neg">−</span>Negative</td>
+          <td><span class="fml f-neg">S + don't / doesn't + look + adj</span><span class="eg">She <b>doesn't look</b> nervous.</span></td>
+          <td><span class="fml f-neg">S + don't / doesn't + look like + noun</span><span class="eg">He <b>doesn't look like</b> his brother.</span></td>
+          <td><span class="fml f-neg">S + don't / doesn't + have + noun</span><span class="eg">He <b>doesn't have</b> a beard.</span></td></tr>
+        <tr><td><span class="sign f-q">?</span>Question</td>
+          <td><span class="fml f-q">Do / Does + S + look + adj?</span><span class="eg"><b>Does</b> she <b>look</b> happy in the photo?</span></td>
+          <td><span class="fml f-q">What does + S + look like?</span><span class="eg"><b>What does</b> your teacher <b>look like</b>?</span><span class="eg"><b>Does</b> he <b>look like</b> his dad?</span></td>
+          <td><span class="fml f-q">Do / Does + S + have + noun?</span><span class="eg"><b>Does</b> he <b>have</b> a moustache?</span></td></tr>
+        <tr><td>Watch out</td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">She looks confidently.</span><span class="eg">She looks <b>confident</b>. (adjective, not adverb)</span></td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">She looks her sister.</span><span class="eg">But: She <b>resembles</b> her sister. (no <i>like</i>)</span></td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">He has long hairs.</span><span class="eg"><i>Hair</i> on your head is uncountable.</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="contrast">
+      <div><div class="lab">Appearance</div><div class="s">What does she look like?</div><p class="abbr">– She's tall and slim, with long straight hair.</p></div>
+      <div><div class="lab">Personality</div><div class="s">What is she like?</div><p class="abbr">– She's friendly and very patient.</p></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Adjective order</h3>
+    <div class="order">
+      <div><b>opinion</b><span>lovely</span></div><div><b>size</b><span>small</span></div><div><b>age</b><span>old</span></div><div><b>shape</b><span>curly</span></div><div><b>colour</b><span>black</span></div><div><b>origin</b><span>Vietnamese</span></div><div><b>material</b><span>leather</span></div><div class="noun"><b>noun</b><span>bag</span></div>
+    </div>
+    <ul>
+      <li><span class="eg" style="display:inline">a <b>lovely small leather</b> bag</span> · <span class="eg" style="display:inline"><b>short curly black</b> hair</span> · <span class="eg" style="display:inline">a <b>tall middle-aged</b> man</span> · <span class="eg" style="display:inline">a <b>short black</b> beard</span></li>
+      <li>For hair, the usual order is <b>length → shape → colour</b>: <span class="eg" style="display:inline">long straight brown hair</span>.</li>
+      <li>Do not use too many adjectives. Choose <b>two or three</b> useful features.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>3 · Comparisons</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Form</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Comparative · short adj</td><td><span class="fml f-pos">adj-er + than</span></td><td><span class="eg">She is <b>taller than</b> me.</span><span class="eg">This photo is <b>sharper than</b> the original.</span></td></tr>
+        <tr><td>Comparative · long adj</td><td><span class="fml f-pos">more + adj + than</span></td><td><span class="eg">A natural photo is <b>more honest than</b> an edited one.</span></td></tr>
+        <tr><td>Superlative</td><td><span class="fml f-q">the + adj-est / the most + adj</span></td><td><span class="eg">He is <b>the tallest</b> in the family.</span><span class="eg">It's <b>the most distinctive</b> smile I know.</span></td></tr>
+        <tr><td>Equality</td><td><span class="fml f-pos">as + adj + as</span></td><td><span class="eg">My hair is <b>as long as</b> my sister's.</span></td></tr>
+        <tr><td>Not equal</td><td><span class="fml f-neg">not as + adj + as / less + adj + than</span></td><td><span class="eg">That photo is <b>not as clear as</b> this one.</span><span class="eg">This photo is <b>less clear than</b> that one.</span></td></tr>
+        <tr><td>How much?</td><td><span class="fml f-pos">much / far / slightly / a bit + comparative</span></td><td><span class="eg">He is <b>much taller</b> than his father.</span><span class="eg">She looks <b>slightly older</b> in this picture.</span></td></tr>
+        <tr><td>Spelling</td><td colspan="2">tall → taller · big → big<b>ger</b> · slim → slim<b>mer</b> · curly → curl<b>ier</b> · nice → nic<b>er</b> · good → <b>better / best</b> · bad → <b>worse / worst</b></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="text-decoration:line-through;color:var(--muted);display:inline">more taller</span> → <b>taller</b> · <span class="eg" style="text-decoration:line-through;color:var(--muted);display:inline">the most tall</span> → <b>the tallest</b> · <span class="eg" style="text-decoration:line-through;color:var(--muted);display:inline">as clearer as</span> → <b>as clear as</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>appear / seem</b> show an impression, not a fact: <span class="eg" style="display:inline">He <b>appears</b> confident, but appearance alone proves little.</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Write the correct form</h3>
+    <p class="lead">Write the correct form of the word in brackets (comparative, superlative or present simple). Type only the missing word(s).</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Your appearance</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Photos</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your class is making a graduation yearbook, and every student needs a profile photo. There are three options. Which option do you think is the best choice? Give reasons and explain why the other options are less suitable.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>a professional studio photo</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>a natural photo taken by a friend</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4 1.4.6-1.4.6L19 15l-.6-1.4-1.4-.6 1.4-.6z"/></svg>an edited photo from a beauty app</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">social media</div>
+        <div class="center">People pay too much attention to appearance nowadays.</div>
+        <div class="br">job interviews</div>
+        <div class="br">self-confidence</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Beyond the profile picture</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A week without mirrors</button>
+      <button data-r="3" aria-pressed="false">Part 3 · What should we wear to work?</button>
+      <button data-r="4" aria-pressed="false">Part 4 · The face we show online</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Letter</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Essay</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Informal letter · 120–150 words</span>
+      <div class="taskq">Write 120–150 words to a friend explaining why professional photographs should show people accurately. Include two comparisons and one example of a misleading first impression.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" placeholder="Hi …," aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Friendly greeting, opening and sign-off.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>I explained why photos should be accurate.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Two comparisons (taller than / not as … as / much more …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>One example of a misleading first impression.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>One paragraph for each point.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>look + adjective, look like + noun used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Linkers: first of all, also, because, so.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and verb forms checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal · about 150 words</div>
+            <div class="letter">
+              <p>Hi Minh,</p>
+              <p>Thanks for your message. You asked whether you should edit your profile photo for your job applications. Honestly, I don't think it's a good idea.</p>
+              <p>First of all, a professional photo should help people <b>recognise</b> you at an interview. A natural photo is <b>much more useful than</b> a heavily edited one, because the interviewer can see what you really <b>look like</b>.</p>
+              <p>Also, an expensive studio photo is <b>not always as effective as</b> a clear, simple one. What matters most is that you look neat and <b>well-groomed</b>.</p>
+              <p>Let me tell you what happened to my cousin. In his photo, he looked <b>much older</b> and more serious because he had used an app to change his face. When he arrived for the interview, the manager didn't recognise him at first, which made a poor <b>first impression</b>.</p>
+              <p>So my advice is to use a recent, natural photo. Good luck!</p>
+              <p>Best wishes,<br>Lan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Opinion essay · 250+ words</span>
+      <div class="taskq">Some people believe that employers should not be allowed to ask job applicants for a photograph. Do you agree or disagree? Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="In many countries, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>A clear position in the introduction.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Two body paragraphs, one idea each.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Each idea is explained with an example.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>No new idea in the conclusion.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Linkers: since, for example, in contrast, of course.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least one comparison (less … than, more … than).</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Subject–verb agreement checked.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion · about 290 words</div>
+            <div class="letter">
+              <p>In many countries, job applicants are still asked to attach a photograph to their CV. I agree that employers should not be allowed to request photos, because they can lead to unfair decisions and they give little useful information about a candidate's ability.</p>
+              <p><b>One important reason is that</b> photographs encourage <b>superficial</b> judgements. <b>Since</b> people form a <b>first impression</b> within seconds, an employer may decide that a candidate looks reliable or unprofessional before reading a single line of the application. <b>For example</b>, an applicant who is not smiling in a photo might be seen as unfriendly, even though his <b>facial expression</b> says nothing about how well he works. <b>In contrast</b>, a CV without a photo forces employers to focus on qualifications and experience.</p>
+              <p><b>Another reason is that</b> a photograph does not show the skills that a job requires. A <b>well-groomed</b> appearance in a picture cannot prove that someone is good at teamwork, problem-solving or communication. <b>For instance</b>, a talented programmer may feel <b>self-conscious</b> in front of a camera and send a photo that is less attractive than other candidates' photos, but this should not affect his chances. <b>Of course</b>, employers will see candidates when they meet them at the interview, but by then they will already know about their abilities.</p>
+              <p><b>In conclusion</b>, I believe that asking for photographs should not be allowed because it encourages <b>preconceived</b> ideas and gives no real information about a person's ability to do the job. Employers should judge applicants by what they can do, not by how they look.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep02-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{
+ person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
+ ruler:'<rect x="8" y="2" width="8" height="20" rx="1.5"/><path d="M8 6h3M8 10h4M8 14h3M8 18h4"/>',
+ figure:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M9 10h6M12 14l-2 7M12 14l2 7"/>',
+ curly:'<path d="M4 6c2-3 5 3 7 0s5 3 7 0M4 12c2-3 5 3 7 0s5 3 7 0M4 18c2-3 5 3 7 0s5 3 7 0"/>',
+ straight:'<path d="M6 3v18M10 3v18M14 3v18M18 3v18"/>',
+ beard:'<circle cx="12" cy="10" r="7"/><path d="M5 11c0 6 3 10 7 10s7-4 7-10M9 9h.01M15 9h.01"/>',
+ moustache:'<path d="M3 13c2 2 5 2 6-1 1-2 2-2 3-1 1-1 2-1 3 1 1 3 4 3 6 1"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c.8-2 2.2-3 4-3s3.2 1 4 3"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+ finger:'<path d="M12 11v4M8 9a4 4 0 0 1 8 0v3M6 15c0-2 0-4 .5-6M18 9c.4 2 .4 5-.5 8M10 21c-1-2-2-4-2-7M14 13c0 3-.5 6-2 8"/>',
+ scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.4-1-1.6-1-2.9 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+ mirror:'<ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M12 18v4M8 22h8M10 7l3-2"/>',
+ leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19l8-8"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+ camera:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',
+ wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4 1.4.6-1.4.6L19 15l-.6-1.4-1.4-.6 1.4-.6z"/>'
+});
+const SETS=[
+ {words:[
+  ["appearance","n","ngoại hình","physical appearance","person"],["height","n","chiều cao","average height","ruler"],
+  ["slim","adj","thon thả","a slim figure","figure"],["curly","adj","xoăn","curly hair","curly"],
+  ["straight","adj","thẳng","straight hair","straight"],["beard","n","râu cằm","grow a beard","beard"],
+  ["moustache","n","ria mép","have a moustache","moustache"],["middle-aged","adj","trung niên","a middle-aged man","clock"],
+  ["look like","v phr","trông giống","look like a relative","users"],["recognise","v","nhận ra","recognise a face","scan"]],
+  gaps:[
+   {s:"My brother is of average ___ – not very tall and not very short.",a:["height"]},
+   {s:"She has beautiful ___ hair that falls in small rings around her face.",a:["curly"]},
+   {s:"I'd describe my aunt as a ___ woman in her late forties.",a:["middle-aged"]},
+   {s:"He goes running every morning, so he has a ___ figure.",a:["slim"]},
+   {s:"My father decided to grow a ___ during the holidays, and now his chin is covered in dark hair.",a:["beard"]},
+   {s:"My grandfather has a thick grey ___ above his upper lip.",a:["moustache"]},
+   {s:"In my opinion, your ___ is less important than your personality.",a:["appearance"]},
+   {s:"Many people say I ___ my mother, especially when I smile.",a:["look like"]},
+   {s:"I hadn't seen my cousin for ten years, so I didn't ___ him at the airport.",a:["recognise","recognize"]},
+   {s:"Her hair is completely ___ – it has no waves or curls at all.",a:["straight"]}]},
+ {words:[
+  ["resemble","v","giống về diện mạo","resemble a parent","copy"],["distinctive","adj","dễ phân biệt","distinctive features","finger"],
+  ["well-groomed","adj","chỉn chu về vẻ ngoài","a well-groomed applicant","scissors"],["complexion","n","nước da","a clear complexion","palette"],
+  ["facial expression","n phr","biểu cảm khuôn mặt","read a facial expression","smile"],["body image","n phr","cảm nhận về cơ thể bản thân","positive body image","mirror"],
+  ["self-conscious","adj","ngượng vì quá để ý bản thân","self-conscious about appearance","shy"],["first impression","n phr","ấn tượng ban đầu","form a first impression","sparkles"]],
+  gaps:[
+   {s:"People often say that I ___ my father because we have the same nose.",a:["resemble"]},
+   {s:"A good profile photo should show your ___ features clearly, such as a dimple or a scar.",a:["distinctive"]},
+   {s:"The receptionist was very ___: her hair was neat and her uniform was perfectly ironed.",a:["well-groomed"]},
+   {s:"Drinking enough water and sleeping well can help you keep a clear ___.",a:["complexion"]},
+   {s:"It is hard to read his ___ because he rarely smiles or frowns.",a:["facial expression"],wide:true},
+   {s:"Social media can damage teenagers' ___ when they compare themselves with edited photos.",a:["body image"]},
+   {s:"He feels ___ about his height, so he avoids standing next to taller friends in photos.",a:["self-conscious"]},
+   {s:"People usually form a ___ within a few seconds of meeting someone new.",a:["first impression"],wide:true}]},
+ {words:[
+  ["unassuming","adj","giản dị, không phô trương","an unassuming appearance","leaf"],["conspicuous","adj","dễ gây chú ý","conspicuous clothing","target"],
+  ["perception","n","sự nhìn nhận","public perception","eye"],["resemblance","n","sự giống nhau","a striking resemblance","users"],
+  ["superficial","adj","hời hợt, chỉ xét bề ngoài","a superficial judgement","layers"],["preconceived","adj","có sẵn trước khi tìm hiểu","preconceived ideas","tag"]],
+  gaps:[
+   {s:"Despite being very rich, he has an ___ appearance and always wears simple clothes.",a:["unassuming"]},
+   {s:"Wearing a bright orange jacket to a formal ceremony would be very ___.",a:["conspicuous"]},
+   {s:"The new advertisement changed the public ___ of the brand.",a:["perception"]},
+   {s:"There is a striking ___ between the two sisters – people often mix them up.",a:["resemblance"]},
+   {s:"Judging someone only by their haircut is a ___ judgement.",a:["superficial"]},
+   {s:"Before I met my new neighbour, I had some ___ ideas about him, but they were all wrong.",a:["preconceived"]}]}
+];
+const IPA={"appearance":"/əˈpɪərəns/","height":"/haɪt/","slim":"/slɪm/","curly":"/ˈkɜːli/","straight":"/streɪt/","beard":"/bɪəd/",
+ "moustache":"/məˈstɑːʃ/","middle-aged":"/ˌmɪdl ˈeɪdʒd/","look like":"/lʊk laɪk/","recognise":"/ˈrekəɡnaɪz/",
+ "resemble":"/rɪˈzembl/","distinctive":"/dɪˈstɪŋktɪv/","well-groomed":"/ˌwel ˈɡruːmd/","complexion":"/kəmˈplekʃn/",
+ "facial expression":"/ˌfeɪʃl ɪkˈspreʃn/","body image":"/ˈbɒdi ˌɪmɪdʒ/","self-conscious":"/ˌself ˈkɒnʃəs/","first impression":"/ˌfɜːst ɪmˈpreʃn/",
+ "unassuming":"/ˌʌnəˈsjuːmɪŋ/","conspicuous":"/kənˈspɪkjuəs/","perception":"/pəˈsepʃn/","resemblance":"/rɪˈzembləns/","superficial":"/ˌsuːpəˈfɪʃl/","preconceived":"/ˌpriːkənˈsiːvd/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[
+ {q:"She ____ her older sister – they have the same eyes.",o:["looks","looks like","is look","looks as"],a:"B",e:"Similarity to a person → <b>look like + noun</b>."},
+ {q:"You look ____ today. Did you sleep badly?",o:["tiredly","tired","tiring","tire"],a:"B",e:"<i>Look</i> is a linking verb → adjective: <b>tired</b>."},
+ {q:"He has ____ hair.",o:["black short curly","curly short black","short curly black","short black curly"],a:"C",e:"Hair: length → shape → colour: <b>short curly black</b>."},
+ {q:"My brother is ____ than me, although I am older.",o:["more tall","taller","tallest","more taller"],a:"B",e:"Short adjective → <b>adj-er + than</b>. Never <i>more taller</i>."},
+ {q:"This is ____ photo of you I have ever seen.",o:["the most natural","more natural","most natural","the more natural"],a:"A",e:"Superlative of a long adjective → <b>the most + adj</b>."},
+ {q:"My hair isn't as ____ as my mother's.",o:["longer","long","longest","the longest"],a:"B",e:"<b>as + base adjective + as</b>."},
+ {q:"____ does your new teacher look like?",o:["How","Who","What","Which"],a:"C",e:"To ask about appearance → <b>What does … look like?</b>"},
+ {q:"She looks ____ older in this picture than in real life.",o:["much","more","most","very"],a:"A",e:"Use <b>much / far / slightly</b> before a comparative, not <i>very</i>."},
+ {q:"My grandfather ____ a grey moustache.",o:["have","is having","has","is"],a:"C",e:"Physical features → <b>have / has</b>; he → <b>has</b>."},
+ {q:"The edited photo is ____ accurate than the original.",o:["less","fewer","least","lesser"],a:"A",e:"<b>less + adj + than</b> means <i>not as … as</i>."}
+];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[
+ ["I'm sending you a photo of my family. My brother Nam is","tall","the tallest",["the tallest"],"Superlative of a short adjective → <b>the + adj-est</b>."],
+ ["person in our family – he's almost two metres tall! He","have","has",["has"],"Physical features → <b>have</b>; he → <b>has</b>."],
+ ["short curly hair and a small beard. My sister Lan is two years younger, but she looks","old","older",["older"],"Comparative + <i>than</i> → <b>older</b>."],
+ ["than him because she wears glasses. Everyone says she","look like","looks like",["looks like"],"<b>look like + noun</b>; she → -s."],
+ ["my mother – they have the same smile. In real life, Mum's hair is","as / long","as long",["as long"],"Equality → <b>as + adj + as</b>."],
+ ["as mine, but in the photo it looks","short","shorter",["shorter"],"Comparing two things → <b>shorter</b>."],
+ ["because it's tied back. My dad is in the middle. He","not / have","doesn't have",["doesn't have"],"Present simple negative → <b>doesn't have</b>."],
+ ["a moustache any more, and I think he looks much","young","younger",["younger"],"<i>much</i> + comparative → <b>younger</b>."],
+ ["without it. This is probably","good","the best",["the best"],"Irregular superlative: good → better → <b>the best</b>."],
+ ["photo of all of us, so I've printed a copy for my grandparents. Do you think we","look / similar","look similar",["look similar"],"<i>look</i> + adjective → <b>look similar</b>."]
+];
+$("#gConj").innerHTML="<p><i>Hi Mai,</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+"?</p><p style='margin-top:6px'><i>Write soon, Nam</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value);const ok=c[3].some(a=>norm(a)===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Shopping centre announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, please. We are looking for a six-year-old boy called Bao, who was last seen near the toy shop on the second floor. He has short black hair, and he is wearing a red T-shirt and blue shorts. If you see him, please take him to the information desk on the ground floor."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is the boy wearing?",
+    "o": [
+     "A blue T-shirt and red shorts.",
+     "A red T-shirt and blue shorts.",
+     "A red jacket and black trousers.",
+     "A white shirt and blue shorts."
+    ],
+    "a": "B",
+    "e": "<i>He is wearing a red T-shirt and blue shorts.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from a hair salon",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Kim's Hair Salon calling for Ms Trang. Unfortunately, your stylist, Hana, is ill tomorrow, so we need to change your appointment. We can offer you the same time on Friday, or another stylist tomorrow at three p.m. Please call us back to let us know."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why is the salon calling Ms Trang?",
+    "o": [
+     "To confirm the price.",
+     "To offer her a discount.",
+     "Because her stylist is ill.",
+     "Because the salon is closed on Friday."
+    ],
+    "a": "C",
+    "e": "<i>Your stylist, Hana, is ill tomorrow, so we need to change your appointment.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Need a professional photo for your CV? At Bright Studio, we take natural, clear photos in just fifteen minutes. We don't use heavy editing, so you'll still look like you. Students get a twenty per cent discount on weekdays."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When can students get a discount?",
+    "o": [
+     "On weekdays.",
+     "At weekends.",
+     "After three p.m.",
+     "On their birthday."
+    ],
+    "a": "A",
+    "e": "<i>Students get a twenty per cent discount on weekdays.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · School announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "From next Monday, all students must wear the new school uniform: a white shirt and navy trousers or a navy skirt. Students may still wear their own jackets, but they must be plain and dark. Hair must be neat and tidy, but there are no rules about hairstyles."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What can students choose for themselves?",
+    "o": [
+     "The colour of their shirt.",
+     "Any bright jacket.",
+     "The colour of their trousers.",
+     "Their hairstyle."
+    ],
+    "a": "D",
+    "e": "<i>There are no rules about hairstyles.</i> Jackets must be plain and dark, so students cannot wear bright ones."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Lost property",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good afternoon, everyone. A pair of glasses was found in Room twelve after this morning's lecture. They are round, with a thin gold frame, and they are in a small brown case. If they are yours, please collect them from the reception desk before five p.m. today."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What do the glasses look like?",
+    "o": [
+     "Square, with a thick black frame.",
+     "Round, with a thin gold frame.",
+     "Round, with a brown frame.",
+     "Square, with no frame."
+    ],
+    "a": "B",
+    "e": "<i>They are round, with a thin gold frame</i>. The <b>case</b> is brown."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Charity fashion show",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Just a reminder about tonight's charity fashion show in the school hall. The show starts at half past seven. All models should arrive by six o'clock, so that there is enough time for hair and make-up. Tickets cost fifty thousand dong, and all the money goes to the children's hospital."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why should the models arrive by six o'clock?",
+    "o": [
+     "To sell tickets.",
+     "To practise walking on stage.",
+     "To have their hair and make-up done.",
+     "To meet the hospital staff."
+    ],
+    "a": "C",
+    "e": "<i>All models should arrive by six o'clock, so that there is enough time for hair and make-up.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Nam, it's Vy, your cousin's friend. I'll meet you at the bus station at four o'clock. In case you don't recognise me, I'm quite tall, and I've got long curly hair. I'll be wearing a yellow jacket and carrying a black backpack. See you soon!"
+     ]
+    ]
+   },
+   "q": {
+    "q": "How will Nam recognise Vy?",
+    "o": [
+     "She will be wearing a yellow jacket.",
+     "She will be holding a sign.",
+     "She will have short straight hair.",
+     "She will be carrying a yellow bag."
+    ],
+    "a": "A",
+    "e": "<i>I'll be wearing a yellow jacket and carrying a black backpack.</i> Her hair is long and curly."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Is it time for new glasses? At Clear View Opticians, your new glasses can be ready in just one hour. This week, all frames are thirty per cent off, and we offer a free eye test to everyone over the age of sixty. Visit us on Hai Ba Trung Street, open every day from nine till nine."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Who can get a free eye test?",
+    "o": [
+     "Everyone who buys new frames.",
+     "Students.",
+     "Children under twelve.",
+     "People over the age of sixty."
+    ],
+    "a": "D",
+    "e": "<i>we offer a free eye test to everyone over the age of sixty.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation · Lan and Tuan",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Lan",
+      "Tuan, could you pick up my cousin Mai at the airport tomorrow? I've got an exam in the afternoon."
+     ],
+     [
+      "Tuan",
+      "Sure, but I've never met her. What does she look like?"
+     ],
+     [
+      "Lan",
+      "She's about my height, quite slim, and she's got long straight black hair. She usually wears glasses."
+     ],
+     [
+      "Tuan",
+      "That describes half the people at the airport!"
+     ],
+     [
+      "Lan",
+      "True. Well, she has a very distinctive smile – there's a dimple on her left cheek. And I'll ask her to wear her yellow jacket."
+     ],
+     [
+      "Tuan",
+      "Great, yellow is easy to see. What time does her flight land?"
+     ],
+     [
+      "Lan",
+      "At four fifteen, but she'll need about twenty minutes to collect her luggage, so meet her at around four thirty-five at Gate B."
+     ],
+     [
+      "Tuan",
+      "OK. I'll hold a sign with her name on it, just in case."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why can't Lan go to the airport?",
+     "o": [
+      "She has an exam.",
+      "She is ill.",
+      "She has to work.",
+      "She doesn't know Mai."
+     ],
+     "a": "A",
+     "e": "<i>I've got an exam in the afternoon.</i>"
+    },
+    {
+     "q": "Which feature does Lan describe as distinctive?",
+     "o": [
+      "Her glasses.",
+      "Her long hair.",
+      "Her height.",
+      "The dimple when she smiles."
+     ],
+     "a": "D",
+     "e": "<i>She has a very distinctive smile – there's a dimple on her left cheek.</i>"
+    },
+    {
+     "q": "What will Mai wear so that Tuan can recognise her?",
+     "o": [
+      "A red dress.",
+      "Dark glasses.",
+      "A yellow jacket.",
+      "A sign with her name."
+     ],
+     "a": "C",
+     "e": "<i>I'll ask her to wear her yellow jacket.</i> Tuan, not Mai, will hold the sign."
+    },
+    {
+     "q": "What time should Tuan meet Mai?",
+     "o": [
+      "At 4:15.",
+      "At about 4:35.",
+      "At 4:20.",
+      "At about 5:00."
+     ],
+     "a": "B",
+     "e": "The flight lands at 4:15, plus about twenty minutes for luggage: <i>meet her at around four thirty-five</i>."
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Hoa and her mother",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Mother",
+      "Hoa, have you decided what to wear for your interview at the bank tomorrow?"
+     ],
+     [
+      "Hoa",
+      "I was thinking of my red dress. It's bright and it makes me feel confident."
+     ],
+     [
+      "Mother",
+      "It's lovely, but it might be a bit too bright for a bank. Why not wear your white shirt and dark trousers? You'd look very professional."
+     ],
+     [
+      "Hoa",
+      "But I'd look exactly like every other candidate."
+     ],
+     [
+      "Mother",
+      "What about your plain blue dress with the grey jacket? It's smart, but it's still you."
+     ],
+     [
+      "Hoa",
+      "OK, that's a good compromise. And should I wear my hair down?"
+     ],
+     [
+      "Mother",
+      "I'd tie it back. It looks neater, and you won't have to touch it when you're nervous."
+     ],
+     [
+      "Hoa",
+      "Good idea. Thanks, Mum."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is Hoa preparing for?",
+     "o": [
+      "A wedding.",
+      "A job interview at a bank.",
+      "A school photo.",
+      "A party."
+     ],
+     "a": "B",
+     "e": "<i>your interview at the bank tomorrow</i>."
+    },
+    {
+     "q": "What does her mother think of the red dress?",
+     "o": [
+      "It is too old.",
+      "It is too small.",
+      "It might be too bright for a bank.",
+      "It is perfect."
+     ],
+     "a": "C",
+     "e": "<i>it might be a bit too bright for a bank.</i>"
+    },
+    {
+     "q": "What does Hoa decide to wear?",
+     "o": [
+      "A plain blue dress with a grey jacket.",
+      "Her red dress.",
+      "A white shirt and dark trousers.",
+      "A new suit."
+     ],
+     "a": "A",
+     "e": "Her mother suggests <i>your plain blue dress with the grey jacket</i>, and Hoa calls it <i>a good compromise</i>."
+    },
+    {
+     "q": "Why does her mother suggest tying her hair back?",
+     "o": [
+      "It is the bank's rule.",
+      "It is too long.",
+      "It is a new fashion.",
+      "It looks neater and she won't touch it when nervous."
+     ],
+     "a": "D",
+     "e": "<i>It looks neater, and you won't have to touch it when you're nervous.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Linh and Minh",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Linh",
+      "Minh, look at this photo from the trip. I'm going to use this app to make my face a bit slimmer before I post it."
+     ],
+     [
+      "Minh",
+      "Why? You look great in it. Everyone's laughing and it looks really natural."
+     ],
+     [
+      "Linh",
+      "I know, but everyone else's photos look so perfect."
+     ],
+     [
+      "Minh",
+      "That's because they edit them too! And if you change your face, your friends might not even recognise you."
+     ],
+     [
+      "Linh",
+      "Hmm. I suppose I used to edit everything, and I always felt worse about myself afterwards."
+     ],
+     [
+      "Minh",
+      "Exactly. It's bad for your body image. Why don't you just make the photo a little brighter? The light was quite dark that day."
+     ],
+     [
+      "Linh",
+      "OK. I'll fix the light and leave my face as it is."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does Linh want to do at first?",
+     "o": [
+      "Delete the photo.",
+      "Use an app to make her face slimmer.",
+      "Take a new photo.",
+      "Send the photo to Minh."
+     ],
+     "a": "B",
+     "e": "<i>I'm going to use this app to make my face a bit slimmer before I post it.</i>"
+    },
+    {
+     "q": "Why does Linh want to edit the photo?",
+     "o": [
+      "Other people's photos look perfect.",
+      "The photo is blurry.",
+      "Minh asked her to.",
+      "Her face is not in the photo."
+     ],
+     "a": "A",
+     "e": "<i>everyone else's photos look so perfect.</i>"
+    },
+    {
+     "q": "How did Linh feel when she used to edit all her photos?",
+     "o": [
+      "More confident.",
+      "Happier.",
+      "Worse about herself.",
+      "More popular."
+     ],
+     "a": "C",
+     "e": "<i>I always felt worse about myself afterwards.</i>"
+    },
+    {
+     "q": "What will Linh change in the photo?",
+     "o": [
+      "Her face.",
+      "Her hair.",
+      "The background.",
+      "The light."
+     ],
+     "a": "D",
+     "e": "<i>I'll fix the light and leave my face as it is.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk · First impressions",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, and welcome to Mind Matters. Today's topic is first impressions. We often decide what we think about someone within a few seconds of meeting them, and much of that decision is based on appearance."
+     ],
+     [
+      "",
+      "Psychologists call one common mistake the halo effect. This happens when one positive feature, such as an attractive face or smart clothes, makes us believe that a person also has other good qualities, like intelligence or honesty, even though we have no evidence. The opposite can happen too: one negative detail can make us judge a person unfairly."
+     ],
+     [
+      "",
+      "So how can we avoid these superficial judgements? First, notice your first impression, but treat it as a guess, not a fact. Second, look for real evidence, such as how the person behaves over time. Third, if you are interviewing or choosing someone, ask everyone the same questions."
+     ],
+     [
+      "",
+      "Of course, appearance still matters in some situations. Looking neat at a job interview shows respect. But it shouldn't be the main reason we trust or reject someone. After the break, a listener will tell us how her first impression of a colleague completely changed after one week in a new job."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "According to the speaker, how quickly do we often decide what we think about someone?",
+     "o": [
+      "Within a few seconds.",
+      "After a few days.",
+      "After one week.",
+      "After several conversations."
+     ],
+     "a": "A",
+     "e": "<i>We often decide what we think about someone within a few seconds of meeting them.</i>"
+    },
+    {
+     "q": "What is the halo effect?",
+     "o": [
+      "Always judging people's appearance negatively.",
+      "Believing that one good feature means a person has other good qualities.",
+      "Changing your appearance to impress others.",
+      "Remembering faces easily."
+     ],
+     "a": "B",
+     "e": "<i>One positive feature … makes us believe that a person also has other good qualities … even though we have no evidence.</i>"
+    },
+    {
+     "q": "How should listeners treat their first impression?",
+     "o": [
+      "As a fact.",
+      "As a secret.",
+      "As a guess.",
+      "As a mistake."
+     ],
+     "a": "C",
+     "e": "<i>Notice your first impression, but treat it as a guess, not a fact.</i>"
+    },
+    {
+     "q": "Why does the speaker say looking neat at a job interview matters?",
+     "o": [
+      "It shows respect.",
+      "It proves you are intelligent.",
+      "It guarantees the job.",
+      "Employers do not look at skills."
+     ],
+     "a": "A",
+     "e": "<i>Looking neat at a job interview shows respect.</i>"
+    },
+    {
+     "q": "What will happen after the break?",
+     "o": [
+      "The news.",
+      "An interview with a psychologist.",
+      "Some music.",
+      "A listener will tell her story."
+     ],
+     "a": "D",
+     "e": "<i>After the break, a listener will tell us how her first impression … completely changed.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Why do we look like our parents?",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone. Today's science talk is about a question that many of you have probably asked: why do we look like our parents?"
+     ],
+     [
+      "",
+      "The main reason is genes. We get half of our genes from our mother and half from our father, and these genes affect features such as our height, the colour of our eyes and the shape of our nose. That's why brothers and sisters often share a family resemblance, even if they don't look exactly the same."
+     ],
+     [
+      "",
+      "But genes are not the whole story. Identical twins share almost all of their genes, yet many people notice that twins look slightly different as they get older. Things like sun, diet and lifestyle can change our skin and our weight over the years."
+     ],
+     [
+      "",
+      "There's one more interesting factor: behaviour. Children often copy the facial expressions of the people they live with, such as the way they smile or frown. So when someone says you look like your father, it may partly be because you smile like him."
+     ],
+     [
+      "",
+      "In the next part of the lesson, you'll compare some family photos in small groups."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the main topic of the talk?",
+     "o": [
+      "How to take family photos.",
+      "Why we look like our parents.",
+      "How twins are born.",
+      "Why people change their appearance."
+     ],
+     "a": "B",
+     "e": "<i>Today's science talk is about … why do we look like our parents?</i>"
+    },
+    {
+     "q": "According to the speaker, what do genes affect?",
+     "o": [
+      "Only the colour of our eyes.",
+      "Our favourite food.",
+      "Features such as height, eye colour and the shape of our nose.",
+      "The way we smile."
+     ],
+     "a": "C",
+     "e": "<i>these genes affect features such as our height, the colour of our eyes and the shape of our nose.</i>"
+    },
+    {
+     "q": "What does the speaker say about identical twins?",
+     "o": [
+      "They always look exactly the same.",
+      "They share no genes.",
+      "They never share a resemblance.",
+      "They may look slightly different as they get older."
+     ],
+     "a": "D",
+     "e": "<i>many people notice that twins look slightly different as they get older.</i>"
+    },
+    {
+     "q": "Which of these is NOT mentioned as something that can change our appearance?",
+     "o": [
+      "Sun.",
+      "Diet.",
+      "Lifestyle.",
+      "Clothes."
+     ],
+     "a": "D",
+     "e": "The speaker mentions sun, diet and lifestyle. Clothes are <b>not</b> mentioned."
+    },
+    {
+     "q": "Why might you look like your father, apart from genes?",
+     "o": [
+      "You copy his facial expressions.",
+      "You wear the same clothes.",
+      "You live in the same city.",
+      "You have the same hairstyle."
+     ],
+     "a": "A",
+     "e": "<i>Children often copy the facial expressions of the people they live with … it may partly be because you smile like him.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Portraits through the ages",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Welcome to the portrait gallery. Before we walk through the rooms, I'd like to tell you a little about why people have always wanted pictures of themselves."
+     ],
+     [
+      "",
+      "For hundreds of years, only rich and powerful people could pay an artist to paint their portrait. These paintings were not only about appearance. They also showed the person's wealth, through expensive clothes, jewellery and furniture."
+     ],
+     [
+      "",
+      "Interestingly, portraits were not always accurate. Artists often made their customers look younger, slimmer or more attractive than they really were, because a happy customer would pay more and recommend them to others."
+     ],
+     [
+      "",
+      "When photography became popular, portraits became much cheaper, and ordinary families could have pictures of themselves for the first time. Today, of course, almost everyone carries a camera in their pocket."
+     ],
+     [
+      "",
+      "So, are today's beauty filters something new? Not really. The tools have changed, but the wish to look our best in a picture is very old. Now, please follow me into the first room, where you'll see some of the gallery's oldest paintings."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Where is the talk taking place?",
+     "o": [
+      "In a photo studio.",
+      "In a school.",
+      "In a portrait gallery.",
+      "In a shop."
+     ],
+     "a": "C",
+     "e": "<i>Welcome to the portrait gallery.</i>"
+    },
+    {
+     "q": "Who could pay for painted portraits for hundreds of years?",
+     "o": [
+      "Only rich and powerful people.",
+      "All families.",
+      "Only artists.",
+      "Only children."
+     ],
+     "a": "A",
+     "e": "<i>only rich and powerful people could pay an artist to paint their portrait.</i>"
+    },
+    {
+     "q": "What else did old portraits show, apart from appearance?",
+     "o": [
+      "The person's job.",
+      "The person's wealth.",
+      "The person's age.",
+      "The person's hometown."
+     ],
+     "a": "B",
+     "e": "<i>They also showed the person's wealth, through expensive clothes, jewellery and furniture.</i>"
+    },
+    {
+     "q": "Why did artists sometimes make customers look better than they were?",
+     "o": [
+      "They could not paint well.",
+      "The law required it.",
+      "The customers could not see well.",
+      "A happy customer would pay more and recommend them."
+     ],
+     "a": "D",
+     "e": "<i>because a happy customer would pay more and recommend them to others.</i>"
+    },
+    {
+     "q": "What is the speaker's view of today's beauty filters?",
+     "o": [
+      "They are a completely new idea.",
+      "They should be banned.",
+      "They show an old wish to look our best in pictures.",
+      "They are better than paintings."
+     ],
+     "a": "C",
+     "e": "<i>The tools have changed, but the wish to look our best in a picture is very old.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Who do you look like in your family?",["look like","especially","the same","distinctive","much taller","whereas","tell us apart"],
+  [["Answer","Most people say I look like my ___, especially when …"],["Detail","We both have ___ and ___, and the same …"],["Difference","However, I'm much ___ than him / her, whereas …"],["Extra","My relatives often joke that …"]],
+  "<p>Most people say I <b>look like</b> my mother, especially when I smile. We both have round faces, dark brown eyes and the same <b>distinctive</b> dimple on our left cheek. However, I'm much taller than her, whereas my father is quite tall, so I think I get my <b>height</b> from him. My relatives often joke that if you put our childhood photos side by side, you can't tell us apart.</p>")+
+ sq("Q2","Has your appearance changed much since you were a child?",["quite a lot","used to","chubby","straight hair","much slimmer","I've grown","recognise"],
+  [["Answer","Yes, quite a lot. / Not really."],["Past","When I was a child, I used to be … and I had …"],["Now","These days, I'm much ___ and I've + V3 …"],["Reaction","When my old classmates see me now, they …, which is …"]],
+  "<p>Yes, quite a lot. When I was a child, I used to be quite chubby, and I had very short <b>straight</b> hair because my mum cut it herself. These days, I'm much <b>slimmer</b> and taller, and I've grown my hair long. When my old primary school classmates see me now, they sometimes don't <b>recognise</b> me at first, which is quite funny.</p>")+
+ sq("Q3","Do you spend a lot of time on your appearance?",["not really","get ready","special occasion","take more care","iron","well-groomed","more important than"],
+  [["Answer","Not really. On a normal day, I only spend about … + V-ing …"],["Reason","because I prefer to …"],["Exception","However, when I have a special occasion, such as …, I take more care. For example, I …"],["Opinion","In my view, looking ___ is more important than …"]],
+  "<p>Not really. On a normal day, I only spend about ten minutes getting ready, because I prefer to sleep a little longer. However, when I have a special occasion, such as a job interview or a wedding, I take more care. For example, I iron my shirt and try to look <b>well-groomed</b>. In my view, looking neat and clean is more important than wearing expensive clothes.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Do you like having your photo taken? Why or why not?",["to be honest","tend to","self-conscious","unnatural","pose","having said that","capture memories"],
+  [["Answer","To be honest, I (don't) really enjoy …"],["Reason","because I tend to feel ___ in front of a camera."],["Contrast","Having said that, I love photos that …"],["Example","For example, my favourite photo is one that …"]],
+  "<p>To be honest, I don't really enjoy having my photo taken, because I tend to feel a bit <b>self-conscious</b> in front of a camera. My smile often looks unnatural when someone tells me to pose. Having said that, I love natural photos that capture special memories. For example, my favourite photo is one my friend took while we were laughing at a joke, and I didn't even know she was taking it.</p>")+
+ sq("Q5","Do you think people edit their photos too much on social media?",["definitely","filters","beauty apps","slimmer","unrealistic","compare themselves","body image","as they really are"],
+  [["Answer","Yes, I definitely think so. / I don't think so."],["Reason","Many people use ___ to make their … look …"],["Effect","As a result, young people may …, which can damage …"],["Personal view","Personally, I prefer …, even if …"]],
+  "<p>Yes, I definitely think so. Many people use filters and beauty apps to make their skin look perfect or their faces look slimmer. As a result, young people may compare themselves with these unrealistic images, which can damage their <b>body image</b> and confidence. Personally, I prefer photos that show people as they really are, even if they're not perfect.</p>")+
+ sq("Q6","Describe two people in an imaginary group photograph so your partner can identify them. Use four neutral appearance words and two comparisons. Avoid assumptions about personality.",
+  ["on the left","at the back","in the middle","middle-aged","curly","straight","beard","slightly taller than","the shortest"],
+  [["Person 1 · where","The first person is standing on the left / at the back."],["Person 1 · features","She's a ___ woman with ___ hair. She's wearing …"],["Comparison 1","She's slightly ___ than the man next to her."],["Person 2 · where","The second person is sitting in the middle / at the front."],["Person 2 · features","He's a ___ man with ___ hair and a …"],["Comparison 2","He's the ___ person in the photo, and he's holding …"]],
+  "<p>The first person is standing on the left at the back. She's a <b>middle-aged</b> woman with long <b>curly</b> grey hair, and she's wearing glasses and a blue jacket. She's slightly taller than the man next to her. The second person is sitting in the middle at the front. He's a young man with short <b>straight</b> black hair and a small <b>beard</b>. He's the shortest person in the photo, and he's holding a camera.</p>");
+
+
+$("#sp2").innerHTML=sq("Q","Which option would you choose for the yearbook profile photo?",
+  ["most suitable","natural","relaxed","as a result","recognise","polished","stiff","expensive","beauty app","accurate","taking everything into account"],
+  [["Choose","In this situation, I would choose … ."],["Reason 1 + result","The main reason is that … . As a result, …"],["Reason 2 + example","Another advantage is that … For example, …"],["Reject option 2","Although a … would …, it might …"],["Reject option 3","Similarly, a … would …, but …"],["Conclude","Taking everything into account, I believe … is the most suitable choice because …"]],
+  "<p>In this situation, I would choose a <b>natural</b> photo taken by a friend. The main reason is that students usually feel more <b>relaxed</b> with a friend than with a stranger. As a result, their smiles look more natural and the photo shows what they are really like. Another advantage is that it costs nothing. For example, a friend could take photos during a break at school, using good daylight and a plain wall as the background.</p><p>Although a professional studio photo would look clearer and more polished, it might be <b>expensive</b>, and some students may look stiff and nervous in front of a professional camera. Similarly, an edited photo from a beauty app would make everyone look perfect, but it would be less <b>accurate</b>, and in ten years' time people might not even <b>recognise</b> their classmates.</p><p><b>Taking everything into account</b>, I believe a natural photo is the most suitable choice because a yearbook should help people remember each other as they really were.</p>",true);
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",
+  ["pressure","edited photos","flawless","whereas","self-conscious","complexion","candidates","hairstyle","research","well-groomed","to some extent"],
+  [["Opening","Today I'd like to talk about whether … In my opinion, …"],["Point 1","First of all, social media puts a lot of pressure on people to … Every day, we see …, whereas real people …"],["Example 1","For example, my younger cousin used to … because she felt …"],["Point 2","Second, appearance still affects important decisions such as … Many candidates worry more about … than about …"],["Example 2","I remember that one of my friends …, but …, so …"],["Balance","Of course, looking neat and well-groomed is …"],["Conclusion","Overall, I believe that appearance matters to some extent, but …"]],
+  "<p>Today I'd like to talk about whether people pay too much attention to appearance nowadays. In my opinion, they often do, and social media is one of the main reasons.</p><p>First of all, social media puts a lot of <b>pressure</b> on people to look perfect. Every day, we see edited photos of celebrities and influencers with flawless skin and slim bodies, whereas real people have spots, wrinkles and different body shapes. For example, my younger cousin used to spend almost an hour choosing filters before posting a single selfie, because she felt <b>self-conscious</b> about her <b>complexion</b>.</p><p>Second, appearance still affects important decisions such as job interviews. Many candidates worry more about their clothes and hairstyle than about preparing good answers. I remember that one of my friends spent a lot of money on a new suit, but he forgot to research the company, so the interview didn't go well.</p><p>Of course, looking neat and <b>well-groomed</b> is a sign of respect, especially at work. Overall, I believe that appearance matters <b>to some extent</b>, but people should focus more on their skills and personality than on how they look.</p>",true);
+$("#sp3f").innerHTML=
+ sq("F1","Should schools have strict rules about students' appearance?",["to some extent","uniforms","equal","embarrassed","hairstyles","unnecessary","reasonable"],
+  [["Answer","To some extent, yes."],["Reason","School uniforms help students …, so nobody …"],["Limit","However, I think very strict rules about … are unnecessary, because …"],["Conclude","In my view, school rules should be … and focus on …"]],
+  "<p>To some extent, yes. School uniforms help students look equal, so nobody feels embarrassed about not having expensive clothes. However, I think very strict rules about hairstyles or hair colour are unnecessary, because they don't affect how well students learn. In my view, school rules should be reasonable and focus on safety and neatness.</p>")+
+ sq("F2","Is it right to judge people by the way they dress?",["not really","style","budget","character","may actually be","superficial","get to know"],
+  [["Answer","Not really."],["Reason","Clothes only show a person's …, not their …"],["Example","For instance, someone who wears … may actually be …"],["Conclude","Judging people this way is …, so it's fairer to …"]],
+  "<p>Not really. Clothes only show a person's style or budget, not their character or ability. For instance, someone who wears old, simple clothes may actually be a very successful and generous person who just doesn't care about fashion. Judging people this way is <b>superficial</b>, so I think it's fairer to get to know them before forming an opinion.</p>")+
+ sq("F3","Why do some people feel self-conscious about their appearance?",["several reasons","compare themselves","advertisements","negative comments","stay in their mind","body image","confidence"],
+  [["Answer","I think there are several reasons."],["Reason 1","One main reason is that people often compare themselves with …"],["Reason 2","Another reason is …, which can …"],["Result","As a result, many people, especially …, develop … and lose …"]],
+  "<p>I think there are several reasons. One main reason is that people often compare themselves with the edited images they see on social media and in advertisements. Another reason is negative comments from classmates or even family members, which can stay in a person's mind for years. As a result, many people, especially teenagers, develop a poor <b>body image</b> and lose confidence.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[
+ ["Opening","Reply to your friend",["friend asked: edit my profile photo?","your answer: not a good idea"],["Thanks for your message.","You asked whether…"]],
+ ["Paragraph 1","Reason + comparison 1",["photo should help people recognise you","natural photo vs heavily edited photo","interviewer sees what you really look like"],["First of all,","much more useful than"]],
+ ["Paragraph 2","Comparison 2",["expensive studio photo vs clear, simple photo","what matters: neat, well-groomed"],["Also,","not always as … as","What matters most is…"]],
+ ["Paragraph 3","Misleading first impression",["cousin used an app to change his face","photo: much older, more serious","interview: manager didn't recognise him"],["Let me tell you what happened to…","looked much older","a poor first impression"]],
+ ["Closing","Advice + friendly ending",["use a recent, natural photo","wish good luck"],["So my advice is to…","Good luck!","Best wishes,"]]
+]);
+outline($("#w2Outline"),[
+ ["Introduction","Paraphrase + position",["many applicants still asked for photos","agree: employers should not ask","reasons: unfair decisions + little useful information"],["In many countries,…","I agree that … because … and …"]],
+ ["Body 1","Reason 1: superficial judgements",["first impression in seconds","judge before reading the CV","e.g. no smile → seen as unfriendly","contrast: no photo → focus on qualifications"],["One important reason is that…","Since…","For example,","In contrast,"]],
+ ["Body 2","Reason 2: photos don't show skills",["well-groomed ≠ teamwork, problem-solving","e.g. talented programmer, self-conscious on camera","balance: employers see candidates at the interview anyway"],["Another reason is that…","For instance,","Of course,"]],
+ ["Conclusion","Restate + summarise",["photos → preconceived ideas, no real information","judge by ability, not looks"],["In conclusion, I believe that…","not by how they look"]]
+]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{id:"ra",part:"Part 1",meta:"482 words · 10 questions · 15 minutes",title:"Beyond the profile picture",
+ paras:[
+"A careers centre once invited a group of students to update their professional profile photographs. The original plan was simple: offer a plain background, good lighting and advice about choosing a clear image. However, the workshop soon became a discussion about appearance. Some students wanted to look older, while others asked for their faces to be made thinner. Several believed that a more attractive photograph would automatically make employers take their applications more seriously.",
+"The photographer, Sara, explained what she could change responsibly. She could improve the lighting or remove a temporary mark on the background, but she would not reshape faces. A professional photograph, she argued, should help someone recognise an applicant at an interview. It should not create a different person. She also pointed out that an expensive outfit was unnecessary. Clothes that were clean and appropriate to the intended workplace could be more useful than clothes chosen only to impress.",
+"To explore first impressions, the students examined two photographs of the same volunteer. In one, he looked serious and wore a dark jacket. In the other, he smiled and wore a plain shirt. Students described the first image as more reliable and the second as friendlier. Yet they had no evidence about the volunteer's actual behaviour. When they learned that both pictures had been taken within ten minutes, several laughed at how quickly they had attached a whole personality to a facial expression.",
+"The careers adviser did not conclude that photographs never matter. A clear image can help people remember a speaker after an event, for example. Her concern was the jump from noticing an appearance to judging competence. For that reason, the centre's practice interview forms did not include photographs. Interviewers first assessed examples of teamwork and problem-solving. They then met candidates and asked the same core questions. This arrangement could not remove every source of bias, but it reduced the importance of the initial image.",
+"One student, Huy, remained unconvinced. He said that applicants still had to operate in a world where appearances affected decisions. The adviser agreed that students needed practical advice rather than an idealised picture of recruitment. She suggested checking an organisation's expectations, choosing a recognisable photograph when one was requested, and spending more time improving the evidence in the application than editing the image. Students could take presentation seriously without treating it as their most valuable qualification.",
+"At the next workshop, Sara added a short discussion before the camera session. Students compared photographs using words such as clearer, more natural and easier to recognise, rather than simply better-looking. Nobody was required to use a photograph publicly. The centre also collected feedback about whether students felt more comfortable with their images. Its goal had shifted from producing a perfect face to helping people present themselves accurately and confidently. That change did not end anxiety about appearance, but it gave students a more manageable task."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["Requiring every applicant to change their appearance.","Balancing accurate presentation with caution about appearance-based judgements.","Teaching students advanced camera repair.","Proving that employers never use photographs."],a:"B",e:"Every paragraph is about presenting yourself accurately and avoiding judgements based on appearance.",p:[]},
+ {t:"Detail",q:"What did several students initially believe?",o:["A photograph had to be taken outdoors.","Older photographs were always more reliable.","Employers preferred applications without qualifications.","A more attractive photograph would improve how employers viewed them."],a:"D",e:"Paragraph 1: <i>a more attractive photograph would automatically make employers take their applications more seriously</i>.",p:[1]},
+ {t:"Detail",q:"Which change would Sara refuse to make?",o:["Reshaping a student's face.","Improving the lighting.","Using a plain background.","Removing a mark on the background."],a:"A",e:"Paragraph 2: <i>she would not reshape faces</i>.",p:[2]},
+ {t:"Purpose",q:"Why were two photographs of one volunteer used?",o:["To select a new photographer.","To show how images could trigger unsupported personality judgements.","To measure the volunteer's teamwork skills.","To identify which outfit cost more."],a:"B",e:"Paragraph 3 shows the same person being given different personalities from two photos.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 3, 'attached' is closest to ____.",o:["attributed","removed","forgotten","measured"],a:"A",e:"<i>Attach a personality to an expression</i> here means to give or attribute a quality to it.",p:[3]},
+ {t:"Reference",q:"What does 'This arrangement' in paragraph 4 refer to?",o:["Assessing evidence before conducting interviews with shared core questions.","Letting candidates choose all interview questions.","Asking applicants to supply several edited pictures.","Hiring only people remembered from events."],a:"A",e:"Paragraph 4: forms without photos were assessed first, then everyone was asked the same core questions.",p:[4]},
+ {t:"Detail",q:"What was Huy concerned about?",o:["The cost of the centre's camera.","The lack of photographs at social events.","The continuing practical influence of appearance.","The number of applicants with teamwork experience."],a:"C",e:"Paragraph 5: <i>appearances affected decisions</i>.",p:[5]},
+ {t:"Detail",q:"What did the adviser recommend prioritising?",o:["Producing many different online identities.","Changing facial features.","Evidence supporting the application.","Buying the most expensive outfit."],a:"C",e:"Paragraph 5: <i>spending more time improving the evidence in the application than editing the image</i>.",p:[5]},
+ {t:"Detail",q:"Which statement is supported by the final paragraph?",o:["Every student had to publish a photograph.","The centre stopped taking photographs.","All students had stopped worrying about appearance.","Students could choose whether to make their photograph public."],a:"D",e:"Paragraph 6: <i>Nobody was required to use a photograph publicly.</i>",p:[6]},
+ {t:"Attitude",q:"The author's attitude towards the centre's changes is ____.",o:["Hostile and dismissive.","Positive but realistic.","Indifferent to student concerns.","Certain that all bias has disappeared."],a:"B",e:"Paragraphs 4 and 6 admit that bias and anxiety were not completely removed.",p:[4,6]}]});
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 520 words · 10 questions · 15 minutes",title:"A week without mirrors",
+ paras:[
+"When Ms Hoa, a teacher at a secondary school in Da Nang, asked her Grade 10 class how often they checked their appearance, most students guessed \"five or six times a day\". She then asked them to keep a simple record for two days. The real numbers were much higher. Several students had looked at their reflection or their phone camera more than thirty times a day, often without noticing. Some admitted that they checked their hair before every class and felt anxious if they could not.",
+"Ms Hoa suggested an experiment. For one week, volunteers would avoid mirrors and phone cameras as much as possible, except when safety or hygiene required it. They would also keep a short diary about how they felt. Twenty-two of the thirty-four students agreed to take part. The others preferred to act as a comparison group, and Ms Hoa made it clear that nobody would be judged for their decision.",
+"The first two days were the hardest. Linh, who usually spent twenty minutes on her hair every morning, wrote that she felt \"strangely exposed\" when she walked into school without checking her reflection. Another student, Quan, kept reaching for his phone to look at himself before remembering the rules. By the third day, however, several diaries mentioned the same surprise: nobody else seemed to notice any difference in their appearance.",
+"As the week continued, the volunteers began to describe other changes. Some said they paid more attention to conversations because they were less busy thinking about how they looked. Linh noticed that she was more willing to answer questions in class. Not every result was positive, though. Two students said they felt more anxious, not less, and one stopped the experiment after four days. Ms Hoa treated these responses as useful information rather than failures.",
+"At the end of the week, the class compared the diaries of the two groups. The volunteers reported slightly lower worry about their appearance, but the difference was small, and the students themselves pointed out that a single week in one class could not prove very much. Some volunteers may also have felt better simply because they were doing something unusual together with their friends.",
+"Even so, the project changed the way the class talked about appearance. Instead of commenting on who looked attractive, students began to discuss why they felt pressure to look a certain way and where that pressure came from. Several decided to keep a few \"mirror-free mornings\" each month. Ms Hoa did not claim that the experiment had solved the problem of self-consciousness. Her aim was more modest: to help students notice a habit and decide for themselves whether it was helping them."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["A classroom experiment that helped students think about how much they focus on appearance.","Why mirrors should be removed from all schools.","How to choose the best hairstyle for school.","A teacher who punished students for using phones."],a:"A",e:"The passage describes the experiment, its mixed results and how it changed students' thinking about appearance.",p:[]},
+ {t:"Detail",q:"What did the two-day record show?",o:["Most students never looked in a mirror.","Students had guessed the numbers correctly.","Many students checked their appearance far more often than they thought.","Only the teacher checked her phone often."],a:"C",e:"Paragraph 1: <i>The real numbers were much higher … more than thirty times a day</i>.",p:[1]},
+ {t:"Detail",q:"What happened to the students who did not volunteer?",o:["They were given extra homework.","They acted as a comparison group.","They were moved to another class.","Ms Hoa chose them to lead the project."],a:"B",e:"Paragraph 2: <i>The others preferred to act as a comparison group.</i>",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 3, 'exposed' is closest in meaning to ____.",o:["protected","bored","famous","unprotected and easy to see"],a:"D",e:"Without checking her reflection, Linh felt <i>open to other people's eyes</i>, with nothing to hide behind.",p:[3]},
+ {t:"Detail",q:"What surprised several volunteers by the third day?",o:["Other people did not seem to notice any change in how they looked.","Their hair looked much better without a mirror.","Ms Hoa had stopped the experiment.","Their friends asked them to start using mirrors again."],a:"A",e:"Paragraph 3: <i>nobody else seemed to notice any difference in their appearance</i>.",p:[3]},
+ {t:"Reference",q:"In paragraph 4, 'they' in 'because they were less busy' refers to ____.",o:["the conversations","the diaries","the teachers","the volunteers"],a:"D",e:"The volunteers paid more attention because <b>the volunteers</b> were less busy thinking about their looks.",p:[4]},
+ {t:"Detail",q:"Which statement about the negative results is TRUE?",o:["Most volunteers left the experiment early.","Some students felt more anxious, and one stopped after four days.","Ms Hoa ended the project because of them.","The comparison group complained about the rules."],a:"B",e:"Paragraph 4: <i>Two students said they felt more anxious … one stopped the experiment after four days.</i>",p:[4]},
+ {t:"Inference",q:"Why did the students say the experiment could not prove very much?",o:["The diaries were lost.","The teacher changed the results.","It lasted only one week and involved only one class.","Nobody wrote anything in their diary."],a:"C",e:"Paragraph 5: <i>a single week in one class could not prove very much</i>.",p:[5]},
+ {t:"Detail",q:"How did the project change the way the class talked about appearance?",o:["Students discussed why they felt pressure to look a certain way.","Students compared who looked the most attractive.","Students stopped talking about appearance completely.","Students asked the school to ban mirrors."],a:"A",e:"Paragraph 6: <i>students began to discuss why they felt pressure to look a certain way</i>.",p:[6]},
+ {t:"Purpose",q:"According to the last paragraph, what was Ms Hoa's aim?",o:["To prove that mirrors are harmful.","To help students notice a habit and decide for themselves.","To stop students from using phones at school.","To make students look more attractive."],a:"B",e:"Paragraph 6: <i>to help students notice a habit and decide for themselves whether it was helping them</i>.",p:[6]}]});
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 540 words · 10 questions · 15 minutes",title:"What should we wear to work?",
+ paras:[
+"For more than fifteen years, every employee at a medium-sized insurance company in Ho Chi Minh City wore the same thing: a white shirt, dark trousers or a dark skirt, and a name badge. The rule was simple, and few people questioned it. Then, two years ago, the company's new director announced that staff could choose their own clothes, as long as they looked \"neat and appropriate for the day's work\".",
+"The decision surprised many employees. Some were delighted. Thao, who works in the finance department, said that she had always felt uncomfortable in the stiff uniform shirt, especially during the hot season. \"Now I can wear something cooler and still look professional,\" she explained. Younger staff in particular welcomed the chance to show a little more of their personality through their clothes.",
+"Others were less enthusiastic. Some employees admitted that the uniform had made their mornings easier, because they never had to think about what to wear. A few worried that the new rule would lead to competition, with colleagues judging each other's clothes and spending more money to keep up. Mr Long, a manager with twenty years' experience, felt that customers might trust the company less if staff no longer looked identical. \"A uniform tells people that we are serious,\" he said.",
+"To deal with these concerns, the company did not simply remove the old rule and leave employees to guess. Instead, it produced a short guide with photographs showing examples of suitable clothing for different situations: everyday office work, meetings with customers and company events. Staff who met customers face to face were asked to wear a jacket, while those who worked mainly at their desks could dress more casually. The guide also listed a few clear limits, such as no beachwear and no clothes with large slogans.",
+"After a year, the company asked staff and customers for feedback. Most employees said that they felt more comfortable at work, and several said that they felt more trusted. Customer satisfaction remained roughly the same, which suggested that customers cared more about how they were treated than about what staff were wearing. However, a small number of employees still preferred the old uniform, and the company decided to let them continue wearing it if they wished.",
+"The experience shows that a dress code is not only about appearance. It also sends messages about trust, comfort and the kind of workplace a company wants to be. A rule that suits one organisation may not suit another. What seemed to matter most in this case was not the clothes themselves, but the fact that the change was explained clearly and that employees were given guidance rather than left to make guesses about what was acceptable."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How a company changed its dress code and what happened afterwards.","Why uniforms are always better than casual clothes.","How to start an insurance company.","Why customers prefer young employees."],a:"A",e:"The passage describes the change, the different reactions, the guide and the results.",p:[]},
+ {t:"Detail",q:"What did the new director announce?",o:["Staff had to buy new uniforms.","Staff could choose their own clothes if they looked neat and appropriate.","Staff could work from home.","Staff had to wear jackets every day."],a:"B",e:"Paragraph 1: <i>staff could choose their own clothes, as long as they looked \"neat and appropriate\"</i>.",p:[1]},
+ {t:"Detail",q:"Why was Thao pleased with the change?",o:["She could spend more money on clothes.","She did not like her colleagues.","She could wear something cooler and still look professional.","She wanted to look like her manager."],a:"C",e:"Paragraph 2: <i>Now I can wear something cooler and still look professional.</i>",p:[2]},
+ {t:"Detail",q:"Which worry is NOT mentioned in paragraph 3?",o:["Mornings would become more difficult.","Colleagues might judge each other's clothes.","Customers might trust the company less.","Staff might arrive late more often."],a:"D",e:"Paragraph 3 mentions mornings, competition and customer trust. Arriving late is <b>not</b> mentioned.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 3, 'identical' is closest in meaning to ____.",o:["exactly the same","very smart","unfriendly","expensive"],a:"A",e:"<i>if staff no longer looked identical</i>: if they no longer looked exactly the same.",p:[3]},
+ {t:"Detail",q:"What did the company's guide include?",o:["Prices of clothes in local shops.","Photographs showing suitable clothing for different situations.","A list of staff who broke the rules.","Designs for a new uniform."],a:"B",e:"Paragraph 4: <i>a short guide with photographs showing examples of suitable clothing for different situations</i>.",p:[4]},
+ {t:"Detail",q:"Who were asked to wear a jacket?",o:["All managers.","Staff at company events.","Staff who met customers face to face.","Staff who worked at their desks."],a:"C",e:"Paragraph 4: <i>Staff who met customers face to face were asked to wear a jacket.</i>",p:[4]},
+ {t:"Inference",q:"What does the customer feedback suggest?",o:["Customers wanted the uniform back.","Customers were much less satisfied.","Customers did not notice the staff.","Customers cared more about how they were treated than about staff clothes."],a:"D",e:"Paragraph 5: satisfaction stayed the same, <i>which suggested that customers cared more about how they were treated</i>.",p:[5]},
+ {t:"Reference",q:"In paragraph 5, 'them' in 'let them continue wearing it' refers to ____.",o:["employees who preferred the old uniform","customers","managers","the company's directors"],a:"A",e:"<i>a small number of employees still preferred the old uniform, and the company decided to let them continue</i>.",p:[5]},
+ {t:"Attitude",q:"According to the writer, what mattered most in this case?",o:["The colour of the clothes.","The cost of the new clothes.","Explaining the change clearly and giving guidance.","Copying the rules of other companies."],a:"C",e:"Paragraph 6: <i>the fact that the change was explained clearly and that employees were given guidance</i>.",p:[6]}]});
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 590 words · 10 questions · 15 minutes",title:"The face we show online",
+ paras:[
+"Not long ago, changing the way a person looked in a photograph required expensive software and considerable skill. Today, a teenager with a smartphone can smooth their skin, enlarge their eyes or reshape their face in seconds, often without even opening a separate app. Many camera apps apply such changes automatically. As a result, the faces that fill our social media feeds are increasingly not quite the faces that people see in the mirror.",
+"Supporters of editing tools argue that they are simply the latest version of a very old practice. People have always presented themselves at their best: wearing their finest clothes for a portrait, choosing flattering light, or asking a photographer to take another picture. A filter that hides a spot or adds a little colour, they suggest, is no different in principle from make-up. Many users describe editing as a creative and enjoyable activity rather than a form of deception.",
+"Critics, however, point to a difference of scale and visibility. Earlier forms of self-presentation were usually obvious: everyone knew that a studio portrait was posed. Digital changes, by contrast, are often invisible, and viewers may compare themselves with images that no real person could match. Some researchers and doctors have expressed concern that constant exposure to edited faces may contribute to dissatisfaction with one's own appearance, particularly among young people who are still developing their sense of identity. Some cosmetic surgeons have even reported patients bringing edited selfies as examples of how they would like to look.",
+"The issue has also attracted the attention of lawmakers. Some countries now require advertisers to label commercial images in which a person's body or face has been retouched. Supporters of such rules believe that labels help viewers understand that what they are seeing is not entirely real. Sceptics doubt that a small label has much effect, especially on images that are viewed for only a second or two. They also note that such rules usually apply to paid advertising, not to the millions of ordinary users who edit their own photos.",
+"Between these positions lies a more practical question: how can individuals, especially young people, develop a healthier relationship with online images? Some schools have introduced lessons in which students compare original and edited photographs, learning to recognise common techniques. Others encourage discussion about why people feel pressure to look a certain way and where that pressure comes from. The aim is not to ban editing, which would be neither realistic nor necessary, but to help viewers remember that a picture is a selection, not a complete record.",
+"There is no simple answer to whether editing tools are harmful. Much depends on how they are used, how often, and by whom. A light adjustment for fun is very different from a habit of presenting a face that the user feels they cannot live up to. What seems clear is that the ease of editing has changed the relationship between how people look and how they appear online, and that understanding this change is now part of being able to read the world we live in."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How to become a professional photographer.","The debate about photo-editing tools and their effects.","Why make-up is better than filters.","The history of studio portraits."],a:"B",e:"The passage presents the arguments for and against editing, legal responses and education.",p:[]},
+ {t:"Detail",q:"According to paragraph 1, what has changed about editing photos?",o:["It is now quick and easy, and often automatic.","It is now more expensive.","It now requires special training.","It is no longer possible on phones."],a:"A",e:"Paragraph 1: <i>in seconds … Many camera apps apply such changes automatically.</i>",p:[1]},
+ {t:"Detail",q:"How do supporters of editing tools describe them?",o:["As a completely new invention.","As a form of cheating.","As the latest version of an old practice of presenting yourself at your best.","As a medical treatment."],a:"C",e:"Paragraph 2: <i>they are simply the latest version of a very old practice</i>.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 2, 'deception' is closest in meaning to ____.",o:["decoration","celebration","communication","tricking people into believing something false"],a:"D",e:"<i>a creative and enjoyable activity rather than a form of deception</i>: not a way of tricking people.",p:[2]},
+ {t:"Detail",q:"What difference do critics point to between old and new self-presentation?",o:["Digital changes are often invisible.","Old portraits were more colourful.","New photos are always posed.","Old portraits were more honest about wealth."],a:"A",e:"Paragraph 3: <i>Digital changes, by contrast, are often invisible.</i>",p:[3]},
+ {t:"Purpose",q:"Why does the writer mention cosmetic surgeons in paragraph 3?",o:["To recommend cosmetic surgery.","To show how edited images may influence how people want to look.","To explain how editing apps are made.","To criticise doctors."],a:"B",e:"Patients bring edited selfies <i>as examples of how they would like to look</i>, which supports the critics' concern.",p:[3]},
+ {t:"Detail",q:"What do sceptics say about labels on retouched advertisements?",o:["They are too large.","They are too expensive to print.","They may have little effect and usually apply only to paid advertising.","They should be used on every photo."],a:"C",e:"Paragraph 4: they doubt <i>a small label has much effect</i> and note the rules <i>usually apply to paid advertising</i>.",p:[4]},
+ {t:"Reference",q:"In paragraph 5, 'which' in 'which would be neither realistic nor necessary' refers to ____.",o:["recognising common techniques","comparing photographs","feeling pressure","banning editing"],a:"D",e:"<i>The aim is not to ban editing, which would be neither realistic nor necessary</i>: which = banning editing.",p:[5]},
+ {t:"Detail",q:"What do some schools do to help students?",o:["Teach students to compare original and edited photos.","Ban phones completely.","Teach students to edit professionally.","Require students to post only natural photos."],a:"A",e:"Paragraph 5: <i>lessons in which students compare original and edited photographs</i>.",p:[5]},
+ {t:"Attitude",q:"What is the writer's overall position?",o:["Editing tools should be banned.","Editing tools are always harmless.","The effects depend on how editing is used, and understanding the change matters.","Only advertisers should be allowed to edit photos."],a:"C",e:"Paragraph 6: <i>Much depends on how they are used … understanding this change is now part of being able to read the world</i>.",p:[6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep02-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep02-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep02-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep02-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[
+ /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
+ {q:"A smile unlike anyone else's can be described as ____.",o:["identical","distinctive","invisible","ordinary"],a:"B",e:"<b>distinctive</b>: having a feature that makes it easy to recognise."},
+ {q:"Feeling embarrassed because people may judge your appearance means being ____.",o:["generous","reliable","self-conscious","open-minded"],a:"C",e:"<b>self-conscious</b>: embarrassed and too aware of yourself."},
+ {q:"The way someone feels about their own body is their ____.",o:["body image","work schedule","bank balance","job title"],a:"A",e:"<b>body image</b>: how a person feels about their own body."},
+ {q:"A person who is neat and carefully presented is ____.",o:["well-groomed","disorganised","careless","unwashed"],a:"A",e:"<b>well-groomed</b>: describes an appearance that is clean and carefully cared for."},
+ {q:"In my opinion, a person's ____ is less important than their personality.",o:["height", "appearance", "beard", "expression"],a:"B",e:"<b>appearance</b>: the way someone looks."},
+ {q:"My brother is of average ____: not very tall and not very short.",o:["weight", "size", "height", "shape"],a:"C",e:"<b>height</b>: how tall a person is."},
+ {q:"She goes running every day, so she has a ____ figure.",o:["curly", "middle-aged", "slim", "straight"],a:"C",e:"<b>slim</b>: thin in an attractive way."},
+ {q:"Her hair falls in small rings around her face. It is ____.",o:["straight", "bald", "short", "curly"],a:"D",e:"<b>curly</b>: having curls."},
+ {q:"His hair has no waves or curls at all. It is completely ____.",o:["straight", "curly", "wavy", "rough"],a:"A",e:"<b>straight</b>: without curls."},
+ {q:"My father decided to grow a ____, and now his chin is covered in hair.",o:["moustache", "beard", "fringe", "wrinkle"],a:"B",e:"<b>beard</b>: hair growing on the chin and cheeks."},
+ {q:"My grandfather has a thick grey ____ above his upper lip.",o:["beard", "eyebrow", "moustache", "fringe"],a:"C",e:"<b>moustache</b>: hair above the upper lip."},
+ {q:"A man who is about fifty years old can be described as ____.",o:["teenage", "elderly", "young", "middle-aged"],a:"D",e:"<b>middle-aged</b>: roughly between 40 and 60 years old."},
+ {q:"Many people say I ____ my mother, especially when I smile.",o:["look like", "look", "seem", "look as"],a:"A",e:"<b>look like</b> + a person: be similar in appearance."},
+ {q:"I hadn't seen my cousin for ten years, so I didn't ____ him at the airport.",o:["resemble", "recognise", "look", "notice like"],a:"B",e:"<b>recognise</b>: know someone because you have seen them before."},
+ {q:"People often say that I ____ my father because we have the same nose.",o:["resemble like", "look", "resemble", "recognise"],a:"C",e:"<b>resemble</b> + object (no <i>like</i>): look similar to."},
+ {q:"Drinking enough water can help you keep a clear ____.",o:["expression", "impression", "appearance", "complexion"],a:"D",e:"<b>complexion</b>: the natural colour and condition of the skin on your face."},
+ {q:"It is hard to tell how he feels because his ____ rarely changes.",o:["facial expression", "body image", "complexion", "height"],a:"A",e:"<b>facial expression</b>: the look on someone's face that shows feelings."},
+ {q:"People usually form a ____ within a few seconds of meeting someone.",o:["facial expression", "first impression", "complexion", "body image"],a:"B",e:"<b>first impression</b>: the opinion you form when you first meet someone."},
+ {q:"Which word is closest in meaning to 'resemble'?",o:["recognise", "remember", "look similar to", "respect"],a:"C",e:"<b>resemble</b> = look similar to."},
+ {q:"Which word is the opposite of 'well-groomed'?",o:["neat", "smart", "tidy", "untidy"],a:"D",e:"<b>untidy</b> is the opposite of well-groomed."},
+ {q:"There is a strong ____ between the two brothers.",o:["resemblance", "resemble", "resembling", "resembled"],a:"A",e:"After <i>a strong</i> we need a noun: <b>resemblance</b>."},
+ {q:"He is very ____ about his height, so he never stands at the front in photos.",o:["distinctive", "self-conscious", "well-groomed", "recognised"],a:"B",e:"<b>self-conscious about</b> something: worried about how others see it."},
+ {q:"She made a good first ____ on the interviewers.",o:["expression", "complexion", "impression", "appearance"],a:"C",e:"The collocation is <b>make a good first impression</b>."},
+ {q:"The singer has a very ____ voice; you can recognise it immediately.",o:["identical", "ordinary", "similar", "distinctive"],a:"D",e:"<b>distinctive</b>: easy to recognise because it is different."},
+ {q:"Social media can damage teenagers' ____ when they compare themselves with edited photos.",o:["body image", "height", "first impression", "complexion"],a:"A",e:"<b>body image</b>: how someone feels about their own body."},
+ /* ---- Part B · Grammar ---- */
+ {q:"He looks ____ his grandfather.",o:["to","as","like","than"],a:"C",e:"<b>look like</b> + a person or thing."},
+ {q:"This image is ____ than the original.",o:["sharpest","more sharper","most sharp","sharper"],a:"D",e:"The comparative of <i>sharp</i> is <b>sharper</b>."},
+ {q:"She has ____ hair.",o:["brown long straight","long straight brown","brown straight long","straight brown long"],a:"B",e:"<b>long straight brown</b>: length → shape → colour."},
+ {q:"The second portrait is not as ____ as the first.",o:["clear","clearly","clearest","clearer"],a:"A",e:"<b>as + base adjective + as</b>."},
+ {q:"The jacket makes him look ____.",o:["professionalism","profession","professionally","professional"],a:"D",e:"<b>professional</b>: the linking verb <i>look</i> is followed by an adjective."},
+ {q:"He usually ____ glasses, but today he is wearing contact lenses.",o:["wearing","wear","is wear","wears"],a:"D",e:"<b>wears</b>: a habit → present simple (review of Unit 1)."},
+ {q:"You look ____ today. Are you OK?",o:["tiredly", "tired", "tiring", "tire"],a:"B",e:"<i>Look</i> (= seem) is a linking verb → adjective <b>tired</b>."},
+ {q:"\"What ____ your new teacher look like?\" – \"She's tall, with short hair.\"",o:["does", "is", "do", "has"],a:"A",e:"<b>What does … look like?</b> asks about appearance."},
+ {q:"\"What is your sister like?\" – \"____\"",o:["She's tall and slim.", "She's friendly and patient.", "She likes music.", "She looks like my mother."],a:"B",e:"<b>What is … like?</b> asks about personality."},
+ {q:"My grandfather ____ a grey beard.",o:["is", "have", "has", "is having"],a:"C",e:"Physical features → <b>have / has</b>; he → <b>has</b>."},
+ {q:"She ____ confident, but she is actually very shy.",o:["seems like", "is seeming", "seem", "seems"],a:"D",e:"<b>seem + adjective</b>; she → seems."},
+ {q:"He doesn't ____ a moustache any more.",o:["have", "has", "having", "is"],a:"A",e:"<b>doesn't + base verb</b> → have."},
+ {q:"She bought a ____ bag.",o:["leather small lovely", "lovely small leather", "small lovely leather", "lovely leather small"],a:"B",e:"Opinion → size → material: <b>lovely small leather</b>."},
+ {q:"He has ____ eyes.",o:["blue big", "bigly blue", "big blue", "blue and big blue"],a:"C",e:"Size → colour: <b>big blue</b> eyes."},
+ {q:"My hair is ____ than my sister's.",o:["more long", "longest", "the longer", "longer"],a:"D",e:"Short adjective → <b>longer than</b>."},
+ {q:"He is ____ person in our family.",o:["the tallest", "taller", "the most tall", "tallest"],a:"A",e:"Superlative → <b>the tallest</b>."},
+ {q:"She looks ____ older in this photo than in real life.",o:["very", "much", "most", "more"],a:"B",e:"<b>much / far / slightly</b> + comparative, not <i>very</i>."},
+ {q:"A natural photo is ____ than a heavily edited one.",o:["honester", "most honest", "more honest", "the most honest"],a:"C",e:"<i>honest</i> takes <b>more honest</b>."},
+ {q:"This photo is less ____ than that one.",o:["clearer", "clearest", "clearly", "clear"],a:"D",e:"<b>less + base adjective + than</b>."},
+ {q:"My brother is ____ than me, although he is younger.",o:["taller", "more taller", "tallest", "the tallest"],a:"A",e:"Never <i>more taller</i> → <b>taller</b>."},
+ {q:"Her eyes are ____ her mother's.",o:["like as", "the same as", "as like", "same like"],a:"B",e:"<b>the same as</b> + noun."},
+ {q:"In this photo, he ____ a famous actor.",o:["looks", "looks as", "looks like", "is look"],a:"C",e:"<b>look like</b> + noun."},
+ {q:"The twins look ____ that even their friends mix them up.",o:["such similar", "too similar", "similar enough", "so similar"],a:"D",e:"<b>so + adjective + that</b> (preview of Unit 6)."},
+ {q:"She has ____ hair.",o:["short curly black", "curly short black", "black curly short", "short black curly"],a:"A",e:"Hair: length → shape → colour: <b>short curly black</b>."},
+ {q:"Today she ____ a blue dress for the party.",o:["wears", "is wearing", "wear", "wearing"],a:"B",e:"An action happening now → <b>is wearing</b> (review of Unit 1)."}
+];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep02-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

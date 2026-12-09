@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 4 · Relationships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 4</span><h1><span class="hl">Relationships</span></h1><span class="vi-t">Các mối quan hệ</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Present perfect, since / for and used to</h2><p class="lead">Talk about relationships that <b>started in the past and continue now</b>, experiences, and <b>past habits that have changed</b>.</p></div>
+
+  <div class="box">
+    <h3>1 · Present perfect vs past simple</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Present perfect</th><th>Past simple</th></tr></thead>
+      <tbody>
+        <tr><td>Main use</td><td>Experiences (no finished time) · situations that started in the past and continue now · recent actions with a result now</td><td>Finished actions at a <b>finished</b> past time (yesterday, last week, in 2018)</td></tr>
+        <tr><td><span class="sign f-pos">+</span>Affirmative</td>
+          <td><span class="fml f-pos">S + have / has + V3</span><span class="eg">We <b>have known</b> each other for years.</span><span class="eg">She <b>has moved</b> to Da Nang.</span></td>
+          <td><span class="fml f-pos">S + V-ed / V2</span><span class="eg">They <b>met</b> at university in 2018.</span><span class="eg">I <b>visited</b> my cousin last Sunday.</span></td></tr>
+        <tr><td><span class="sign f-neg">−</span>Negative</td>
+          <td><span class="fml f-neg">S + have / has + not + V3</span><span class="eg">I <b>haven't spoken</b> to him yet.</span></td>
+          <td><span class="fml f-neg">S + did not + V</span><span class="eg">We <b>didn't argue</b> yesterday.</span></td></tr>
+        <tr><td><span class="sign f-q">?</span>Question</td>
+          <td><span class="fml f-q">Have / Has + S + V3?</span><span class="eg"><b>Have</b> you ever <b>lost</b> touch with a friend?</span><span class="eg">How long <b>have</b> you <b>been</b> friends?</span></td>
+          <td><span class="fml f-q">Did + S + V?</span><span class="eg">When <b>did</b> you <b>meet</b>?</span></td></tr>
+        <tr><td>Signal words</td><td>for, since, ever, never, already, yet, just, so far, recently</td><td>yesterday, last …, … ago, in 2020, when I was a child</td></tr>
+        <tr><td>Watch out</td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">I have met my cousin last Sunday.</span><span class="eg">A finished time → past simple: I <b>met</b> my cousin last Sunday.</span></td>
+          <td><span class="eg" style="text-decoration:line-through;color:var(--muted)">We have been knowing each other for years.</span><span class="eg"><i>Know</i> is a state verb → <b>have known</b>.</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · since / for · already / yet · been / gone</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Rule</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>since</td><td><span class="fml f-pos">since + a starting point</span></td><td><span class="eg">We have been friends <b>since 2021</b> / <b>since</b> we were ten.</span></td></tr>
+        <tr><td>for</td><td><span class="fml f-pos">for + a length of time</span></td><td><span class="eg">I have lived here <b>for six years</b> / <b>for</b> a long time.</span></td></tr>
+        <tr><td>already</td><td>usually before V3, in positive sentences</td><td><span class="eg">She has <b>already</b> replied to my message.</span></td></tr>
+        <tr><td>yet</td><td>at the end of questions and negatives</td><td><span class="eg">Have you called him <b>yet</b>? · I haven't called him <b>yet</b>.</span></td></tr>
+        <tr><td>been / gone</td><td><b>have been to</b> = went and came back · <b>have gone to</b> = went and is still there</td><td><span class="eg">I've <b>been</b> to Hue twice. · Lan isn't here – she's <b>gone</b> to the library.</span></td></tr>
+        <tr><td>process</td><td><span class="fml f-q">have / has been + V-ing</span> stresses a continuing activity</td><td><span class="eg">We <b>have been rebuilding</b> trust since the argument.</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · used to · be used to · get used to</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>used to + V</th><th>be used to + V-ing / noun</th><th>get used to + V-ing / noun</th></tr></thead>
+      <tbody>
+        <tr><td>Meaning</td><td>A past habit or state that has changed</td><td>Something is normal and familiar for you</td><td>Something is becoming normal for you</td></tr>
+        <tr><td><span class="sign f-pos">+</span>Affirmative</td>
+          <td><span class="fml f-pos">S + used to + V</span><span class="eg">We <b>used to argue</b> a lot.</span></td>
+          <td><span class="fml f-pos">S + am / is / are + used to + V-ing</span><span class="eg">I'<b>m used to sharing</b> a room.</span></td>
+          <td><span class="fml f-pos">S + get(s) / got + used to + V-ing</span><span class="eg">He <b>is getting used to living</b> with a roommate.</span></td></tr>
+        <tr><td><span class="sign f-neg">−</span>Negative</td>
+          <td><span class="fml f-neg">S + didn't use to + V</span><span class="eg">She <b>didn't use to</b> be so sociable.</span></td>
+          <td><span class="fml f-neg">S + am / is / are + not + used to + V-ing</span><span class="eg">I'<b>m not used to</b> living alone.</span></td>
+          <td><span class="fml f-neg">S + can't get used to + V-ing</span><span class="eg">I <b>can't get used to</b> waking up so early.</span></td></tr>
+        <tr><td><span class="sign f-q">?</span>Question</td>
+          <td><span class="fml f-q">Did + S + use to + V?</span><span class="eg"><b>Did</b> you <b>use to</b> live near your grandparents?</span></td>
+          <td><span class="fml f-q">Are / Is + S + used to + V-ing?</span><span class="eg"><b>Are</b> you <b>used to</b> working in a team?</span></td>
+          <td><span class="fml f-q">Have / Has + S + got used to + V-ing?</span><span class="eg"><b>Have</b> you <b>got used to</b> the new city?</span></td></tr>
+        <tr><td>Watch out</td><td colspan="3"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">She is used to share responsibilities.</span> → She is used to <b>sharing</b> responsibilities. · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I use to play</span> → I <b>used to</b> play</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Put the verbs in the correct form</h3>
+    <p class="lead">Use the present perfect, past simple or used to. Type only the verb form.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Friends</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Family and neighbours</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A close friend has moved to a new city. Choose the best way to maintain the friendship. Explain your choice, and say when another option might work better.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h11v7H8l-3 3v-3H3zM10 15v2h6l3 3v-3h2v-7h-4"/></svg>daily messages</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>a weekly call</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>occasional visits</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">support</div>
+        <div class="center">Family members should live close to each other.</div>
+        <div class="br">childcare</div>
+        <div class="br">independence</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Keeping a friendship without keeping score</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Strangers next door</button>
+      <button data-r="3" aria-pressed="false">Part 3 · House rules</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Lonely in a crowd</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Informal letter</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Discussion essay</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Informal letter · catching up and suggesting a meeting · 120–150 words</span>
+      <div class="taskq">Write 120–150 words to an old friend. Explain what has changed since you last met, recall one shared event using the past simple, and suggest meeting again.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" placeholder="Hi …," aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Friendly greeting, opening and sign-off.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>I explained what has changed (present perfect).</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>I recalled one shared event (past simple).</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>I suggested a time and place to meet.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>since / for used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>used to + V for a past habit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>One paragraph for each point.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and verb forms checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal · about 150 words</div>
+            <div class="letter">
+              <p>Hi Hoa,</p>
+              <p>It's been ages since we last met! How have you been?</p>
+              <p>A lot <b>has changed</b> since our graduation. I <b>moved</b> to Da Nang two years ago, and I<b>'ve been working</b> for a travel company <b>since</b> last spring. I <b>used to be</b> really shy, but meeting tourists every day has made me much more confident.</p>
+              <p>Do you remember the trip we <b>took</b> to Ha Long Bay after our final exams? We <b>missed</b> the last boat, so we <b>had to</b> spend the night in a tiny guesthouse. We <b>laughed</b> all night! I<b>'ve never had</b> such a funny holiday since then.</p>
+              <p>I'm visiting Hanoi next month, so why don't we meet at our old café near the university? We could have lunch and catch up properly. Let me know which day suits you.</p>
+              <p>Can't wait to see you!</p>
+              <p>Best wishes,<br>Mai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Discussion essay · discuss both views and give your opinion · 250+ words</span>
+      <div class="taskq">Some people think that social media helps people maintain friendships, while others believe it makes relationships more superficial. Discuss both views and give your own opinion. Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="Nowadays, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction mentions both views and my opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1 explains view A with an example.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2 explains view B and gives my own view.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>The conclusion restates my opinion, with no new idea.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Linkers: some people believe, while, on the other hand, however.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Present perfect used correctly (have studied, have never lost).</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Subject–verb agreement checked.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion · about 290 words</div>
+            <div class="letter">
+              <p>Nowadays, social media has become one of the main ways people communicate with their friends. <b>Some people believe that</b> it helps us maintain friendships, <b>while others argue that</b> it makes relationships more superficial. <b>In my opinion</b>, social media is a useful tool for keeping friendships alive, as long as people use it carefully.</p>
+              <p><b>Those who support</b> social media <b>argue that</b> it makes it easy to <b>keep in touch</b>, even across long distances. Messages and video calls are fast and almost free, so friends who live in different cities or countries can still share their daily lives. <b>For example</b>, my best friend <b>has studied</b> in Australia for three years, but we <b>have never lost touch</b> because we have a video call every weekend. <b>As a result</b>, our <b>friendship</b> feels as strong as it was at school.</p>
+              <p><b>On the other hand</b>, critics believe that online communication is often shallow. <b>Instead of</b> having long conversations, people simply "like" a photo or write a two-word comment, and they may have hundreds of online "friends" but very few people they can really <b>trust</b>. <b>However, I believe that</b> this depends on how people use social media. If friends use it to have real conversations and to plan meetings in person, it can actually strengthen their <b>bond</b>.</p>
+              <p><b>In conclusion</b>, although social media can make some relationships less meaningful, it can also help people stay close when they cannot meet often. It should <b>support</b> face-to-face friendships rather than replace them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep04-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ unlink:'<path d="M9 15l-2 2a3 3 0 0 1-4-4l2-2M15 9l2-2a3 3 0 0 1 4 4l-2 2M8 4v3M4 8h3M16 20v-3M20 16h-3"/>',
+ bubbles:'<path d="M3 5h11v7H8l-3 3v-3H3zM10 15v2h6l3 3v-3h2v-7h-4"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>',
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ family:'<circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="13" r="2"/><path d="M3 21v-5a4 4 0 0 1 8 0M13 21v-5a4 4 0 0 1 8 0M10 21v-2a2 2 0 0 1 4 0v2"/>',
+ checkc:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+ swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',
+ pressure:'<circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M10 5l2 2 2-2M10 19l2-2 2 2M5 10l2 2-2 2M19 10l-2 2 2 2"/>',
+ flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ fence:'<path d="M5 21V6l2-3 2 3v15M15 21V6l2-3 2 3v15M3 10h18M3 16h18"/>',
+ handshake:'<path d="M2 11l4-4 4 2 3-2 4 1 5 4M2 11l5 5 2-1 2 2 2-1 2 2 2-1 3-4M9 9l3 3"/>',
+ split:'<path d="M12 21V12M12 12L5 4M12 12l7-8M5 4v4M5 4h4M19 4v4M19 4h-4"/>',
+ puzzle:'<path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/>',
+ alone:'<circle cx="17" cy="7" r="2.5"/><path d="M13 20c0-2.8 1.8-5 4-5s4 2.2 4 5"/><circle cx="5" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><path d="M2 16c0-2 1.3-3 3-3M12 16c0-2-1.3-3-3-3"/>'
+});
+const SETS=[
+ {words:[
+  ["get along","phr v","hòa thuận","get along with classmates","users"],["keep in touch","v phr","giữ liên lạc","keep in touch with friends","phone"],
+  ["lose touch","v phr","mất liên lạc","lose touch with someone","unlink"],["trust","v","tin tưởng","trust a friend","shield"],
+  ["support","v","ủng hộ hoặc hỗ trợ","support each other","care"],["argument","n","cuộc tranh cãi","have an argument","bubbles"],
+  ["share","v","chia sẻ","share responsibilities","share"],["relative","n","người họ hàng","a close relative","family"],
+  ["neighbour","n","người hàng xóm","a helpful neighbour","home"],["friendship","n","tình bạn","a lasting friendship","heart"]],
+  gaps:[
+   {s:"It's easier to work in a group if you ___ with your classmates.",a:["get along"]},
+   {s:"After my best friend moved abroad, we promised to ___ by video call every week.",a:["keep in touch"]},
+   {s:"Many people ___ with their school friends after they start work.",a:["lose touch"]},
+   {s:"I can ___ my sister completely – she has never told anyone my secrets.",a:["trust"]},
+   {s:"Good friends ___ each other when times are difficult.",a:["support"]},
+   {s:"My brother and I had an ___ about who should use the computer.",a:["argument"]},
+   {s:"In our family, we ___ the housework, so nobody has to do everything.",a:["share"]},
+   {s:"My uncle is my closest ___; we meet almost every weekend.",a:["relative"]},
+   {s:"Our ___ looked after our cat while we were on holiday.",a:["neighbour","neighbor"]},
+   {s:"Our ___ began in primary school and has lasted for fifteen years.",a:["friendship"]}]},
+ {words:[
+  ["resolve","v","giải quyết","resolve a conflict","checkc"],["compromise","v","thỏa hiệp","compromise on a plan","scales"],
+  ["mutual","adj","lẫn nhau hoặc chung","mutual respect","swap"],["bond","n","mối gắn kết","a strong bond","link"],
+  ["peer pressure","n phr","áp lực đồng trang lứa","resist peer pressure","pressure"],["commitment","n","sự cam kết","a long-term commitment","flag"],
+  ["set boundaries","v phr","đặt giới hạn","set healthy boundaries","fence"],["take for granted","v phr","xem là điều đương nhiên","take support for granted","gift"]],
+  gaps:[
+   {s:"The two friends talked for hours to ___ the conflict.",a:["resolve"]},
+   {s:"I wanted to go out and my roommate wanted to stay in, so we agreed to ___ and invite friends over.",a:["compromise"]},
+   {s:"A good relationship is based on ___ respect.",a:["mutual"]},
+   {s:"Playing in the same team created a strong ___ between the players.",a:["bond"]},
+   {s:"Some teenagers start smoking because of ___ from their friends.",a:["peer pressure"]},
+   {s:"Looking after a pet is a long-term ___.",a:["commitment"]},
+   {s:"If a friend keeps calling you late at night, it's important to ___.",a:["set boundaries"]},
+   {s:"Don't ___ your friends' support – say thank you sometimes.",a:["take for granted"],wide:true}]},
+ {words:[
+  ["reconciliation","n","sự hòa giải","seek reconciliation","handshake"],["reciprocity","n","sự có đi có lại","a sense of reciprocity","adapt"],
+  ["estranged","adj","xa cách do rạn nứt","an estranged relative","split"],["rapport","n","sự hòa hợp trong giao tiếp","establish rapport","empathy"],
+  ["interdependence","n","sự phụ thuộc lẫn nhau","recognise interdependence","puzzle"],["alienation","n","cảm giác bị xa lánh","a sense of alienation","alone"]],
+  gaps:[
+   {s:"After years of silence, the two brothers finally sought ___.",a:["reconciliation"]},
+   {s:"Friendship needs ___: if one person always gives and the other only takes, it won't last.",a:["reciprocity"]},
+   {s:"He hasn't spoken to his ___ cousin since a family argument ten years ago.",a:["estranged"]},
+   {s:"A good teacher quickly establishes ___ with new students.",a:["rapport"]},
+   {s:"The project showed the ___ of the two teams: neither could succeed alone.",a:["interdependence"]},
+   {s:"Moving to a new country can cause a sense of ___ if you don't know anyone there.",a:["alienation"]}]}
+];
+const IPA={"get along":"/ɡet əˈlɒŋ/","keep in touch":"/kiːp ɪn tʌtʃ/","lose touch":"/luːz tʌtʃ/","trust":"/trʌst/","support":"/səˈpɔːt/","argument":"/ˈɑːɡjumənt/",
+ "share":"/ʃeə(r)/","relative":"/ˈrelətɪv/","neighbour":"/ˈneɪbə(r)/","friendship":"/ˈfrendʃɪp/",
+ "resolve":"/rɪˈzɒlv/","compromise":"/ˈkɒmprəmaɪz/","mutual":"/ˈmjuːtʃuəl/","bond":"/bɒnd/","peer pressure":"/ˈpɪə ˌpreʃə(r)/",
+ "commitment":"/kəˈmɪtmənt/","set boundaries":"/set ˈbaʊndriz/","take for granted":"/teɪk fə ˈɡrɑːntɪd/",
+ "reconciliation":"/ˌrekənsɪliˈeɪʃn/","reciprocity":"/ˌresɪˈprɒsəti/","estranged":"/ɪˈstreɪndʒd/","rapport":"/ræˈpɔː(r)/","interdependence":"/ˌɪntədɪˈpendəns/","alienation":"/ˌeɪliəˈneɪʃn/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[
+ {q:"We ____ each other since we were ten.",o:["know","knew","have known","are knowing"],a:"C",e:"<i>since</i> + a situation that continues now → <b>have known</b> (state verb, not continuous)."},
+ {q:"I ____ my cousin last weekend.",o:["have visited","visited","have been visiting","visit"],a:"B",e:"<i>last weekend</i> is a finished time → past simple <b>visited</b>."},
+ {q:"They have been friends ____ 2019.",o:["for","since","ago","during"],a:"B",e:"A starting point → <b>since</b> 2019."},
+ {q:"She has lived next door ____ five years.",o:["since","for","ago","from"],a:"B",e:"A length of time → <b>for</b> five years."},
+ {q:"Have you replied to his message ____?",o:["already","ever","yet","since"],a:"C",e:"<b>yet</b> goes at the end of questions."},
+ {q:"My parents ____ live in the countryside, but now they live in the city.",o:["used to","are used to","use to","get used to"],a:"A",e:"A past situation that has changed → <b>used to</b> + V."},
+ {q:"I'm not used to ____ up so early.",o:["get","getting","got","gets"],a:"B",e:"<b>be used to + V-ing</b>."},
+ {q:"Lan isn't here. She ____ to the library.",o:["has been","has gone","went","was"],a:"B",e:"She went and is still there → <b>has gone</b>."},
+ {q:"How long ____ your best friend?",o:["do you know","did you know","have you known","are you knowing"],a:"C",e:"Duration until now → <b>have you known</b>."},
+ {q:"I ____ never ____ an argument with my best friend.",o:["have / had","did / have","have / have","was / having"],a:"A",e:"Experience up to now → <b>have never had</b>."}
+];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[
+ ["It's been ages! I","not / see","haven't seen",["haven't seen","have not seen"],"Since + a starting point, continuing until now → present perfect negative."],
+ ["you since our graduation party. So much","change","has changed",["has changed"],"A change from then until now → present perfect."],
+ ["since then. I","move","moved",["moved"],"<i>two years ago</i> is a finished time → past simple."],
+ ["to Da Nang two years ago, and I","work","have worked",["have worked","have been working"],"<i>since last spring</i> and still true → present perfect (simple or continuous)."],
+ ["for a travel company since last spring. I","used to / be","used to be",["used to be"],"A past state that has changed → <i>used to</i> + V."],
+ ["very shy, but this job has made me more confident. Do you remember the day we","get","got",["got"],"A finished event in the past → past simple."],
+ ["lost on the way to Ha Long Bay? We","walk","walked",["walked"],"Part of the same finished story → past simple."],
+ ["for hours! I","never / laugh","have never laughed",["have never laughed","'ve never laughed"],"Experience up to now (<i>since then</i>) → present perfect with <i>never</i>."],
+ ["so much since then. Have you","hear","heard",["heard"],"<i>Have you</i> + V3 → <b>heard</b>."],
+ ["from Minh recently? I","lose touch","have lost touch",["have lost touch","'ve lost touch"],"A past action with a result now → present perfect."]
+];
+$("#gConj").innerHTML="<p><i>Hi Hoa,</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Verb ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" with him, unfortunately. Let's meet up when I visit Hanoi next month!</p><p style='margin-top:6px'><i>Love, Mai</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Community centre announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The Green Park Community Centre invites all residents to our neighbours' dinner this Saturday at six p.m. Please bring one dish to share. Children are welcome, and there will be games in the garden. To help us plan, please sign up at reception by Thursday."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should residents bring to the dinner?",
+    "o": [
+     "A game for the children.",
+     "A dish to share.",
+     "A small gift.",
+     "A signed form."
+    ],
+    "a": "B",
+    "e": "<i>Please bring one dish to share.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from an old friend",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hey Hoa, it's Mai! I've just moved back to Hanoi for my new job, so I was hoping we could meet up. I'm free on Sunday afternoon. How about the café near our old university? Text me if that works for you."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why is Mai calling Hoa?",
+    "o": [
+     "To invite her to a wedding.",
+     "To ask her about a job.",
+     "To suggest meeting up.",
+     "To cancel their plans."
+    ],
+    "a": "C",
+    "e": "<i>I was hoping we could meet up … How about the café near our old university?</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · School announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Are you having problems with friends, or feeling pressure from your classmates? The school counsellor, Ms Thao, is available every Wednesday from one to three p.m. in Room 105. You don't need an appointment, and everything you say will stay private."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When can students see the counsellor?",
+    "o": [
+     "Every Wednesday afternoon from 1 to 3 p.m.",
+     "Every day in Room 105.",
+     "Only with an appointment.",
+     "Every Wednesday morning."
+    ],
+    "a": "A",
+    "e": "<i>available every Wednesday from one to three p.m. … You don't need an appointment.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Family Weekend at Sunny Farm! Pick fruit, feed the animals and enjoy a picnic together. Tickets are half price for grandparents, and children under five go free. Book online before the end of the month."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Who can visit the farm for free?",
+    "o": [
+     "Grandparents.",
+     "Families who book online.",
+     "Groups of four or more.",
+     "Children under five."
+    ],
+    "a": "D",
+    "e": "<i>Children under five go free.</i> Grandparents pay <b>half price</b>."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · School announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good morning, staff and students. As many of you know, Mrs Hanh is retiring after thirty years at our school. There will be a small farewell party for her on Friday at four p.m. in the staff room. If you would like to sign her card, please go to the school office before Thursday afternoon."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where can people sign Mrs Hanh's card?",
+    "o": [
+     "In the staff room.",
+     "In the school office.",
+     "In Mrs Hanh's classroom.",
+     "At the party."
+    ],
+    "a": "B",
+    "e": "<i>If you would like to sign her card, please go to the school office before Thursday afternoon.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Voicemail from a grandmother",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello Linh, it's Grandma. I wanted to tell you that your cousin Tuan is getting married in June! The whole family will be there. You're so good with a camera, so I was hoping you could take some photos at the wedding. Call me back when you have time, dear."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does Linh's grandmother ask her to do?",
+    "o": [
+     "Help plan the wedding.",
+     "Buy a present for Tuan.",
+     "Take photos at the wedding.",
+     "Call Tuan."
+    ],
+    "a": "C",
+    "e": "<i>I was hoping you could take some photos at the wedding.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Would you like to make a friend on the other side of the world? Our free Pen Pal Programme connects students in Vietnam with students in Australia. It's open to students aged thirteen to eighteen. Sign up on our website before the end of November."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Who can join the programme?",
+    "o": [
+     "Students aged thirteen to eighteen.",
+     "Teachers in Vietnam.",
+     "University students only.",
+     "Anyone who pays a fee."
+    ],
+    "a": "A",
+    "e": "<i>It's open to students aged thirteen to eighteen.</i> The programme is free."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Building notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This is a message for all residents of Sunrise Apartments. There will be a residents' meeting this Sunday at nine a.m. in the community room to discuss new rules about noise in the evenings. Every household is welcome, and free childcare will be provided during the meeting."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will the meeting be about?",
+    "o": [
+     "Parking spaces.",
+     "A summer party.",
+     "Childcare services.",
+     "Rules about noise in the evenings."
+    ],
+    "a": "D",
+    "e": "<i>to discuss new rules about noise in the evenings.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation · Linh and Trang",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Linh",
+      "Trang, can we talk for a minute? I think we need to sort something out."
+     ],
+     [
+      "Trang",
+      "Sure. Is it about last night?"
+     ],
+     [
+      "Linh",
+      "Yes. When your friends stayed until midnight, I couldn't sleep, and I had an exam this morning."
+     ],
+     [
+      "Trang",
+      "I'm really sorry. I didn't know you had an exam. You should have told me."
+     ],
+     [
+      "Linh",
+      "You're right, I should have said something. But it has happened a few times now."
+     ],
+     [
+      "Trang",
+      "OK. What if we agree on a rule? Guests have to leave by ten o'clock on weekdays."
+     ],
+     [
+      "Linh",
+      "That sounds fair. And at weekends?"
+     ],
+     [
+      "Trang",
+      "Maybe midnight, but I'll always tell you first."
+     ],
+     [
+      "Linh",
+      "Perfect. And I'll put my exam dates on the fridge, so you know when I need some quiet."
+     ],
+     [
+      "Trang",
+      "Great idea. I'm glad we talked about it."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the problem between Linh and Trang?",
+     "o": [
+      "Trang's friends stayed very late.",
+      "Linh failed an exam.",
+      "Their neighbours are noisy.",
+      "Trang never cleans the flat."
+     ],
+     "a": "A",
+     "e": "<i>When your friends stayed until midnight, I couldn't sleep.</i>"
+    },
+    {
+     "q": "Why didn't Trang know about the exam?",
+     "o": [
+      "She forgot about it.",
+      "She was away last week.",
+      "Linh hadn't told her.",
+      "The exam was moved."
+     ],
+     "a": "C",
+     "e": "<i>I didn't know you had an exam. You should have told me. – You're right, I should have said something.</i>"
+    },
+    {
+     "q": "By what time must guests leave on weekdays?",
+     "o": [
+      "9 p.m.",
+      "11 p.m.",
+      "Midnight.",
+      "10 p.m."
+     ],
+     "a": "D",
+     "e": "<i>Guests have to leave by ten o'clock on weekdays.</i> Midnight is for weekends."
+    },
+    {
+     "q": "What will Linh do?",
+     "o": [
+      "Study at the library.",
+      "Put her exam dates on the fridge.",
+      "Move to another flat.",
+      "Invite her own friends."
+     ],
+     "a": "B",
+     "e": "<i>I'll put my exam dates on the fridge, so you know when I need some quiet.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Hai and Mai",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Mai",
+      "Hai, you look upset. What's wrong?"
+     ],
+     [
+      "Hai",
+      "It was my birthday yesterday, and Duc didn't even send me a message. We've been best friends since primary school."
+     ],
+     [
+      "Mai",
+      "Oh, that must hurt. Has he been busy recently?"
+     ],
+     [
+      "Hai",
+      "Well, he started a new job last month, and he's been working late every night."
+     ],
+     [
+      "Mai",
+      "Maybe he just forgot. It doesn't mean he doesn't care. Why don't you talk to him honestly about how you feel?"
+     ],
+     [
+      "Hai",
+      "I don't want to sound childish."
+     ],
+     [
+      "Mai",
+      "You won't. Good friends should be able to tell each other the truth. If you say nothing, you might start to feel angry with him."
+     ],
+     [
+      "Hai",
+      "You're right. I'll call him tonight."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why is Hai upset?",
+     "o": [
+      "He lost his job.",
+      "His best friend forgot his birthday.",
+      "He had an argument with Mai.",
+      "He moved to a new city."
+     ],
+     "a": "B",
+     "e": "<i>It was my birthday yesterday, and Duc didn't even send me a message.</i>"
+    },
+    {
+     "q": "How long have Hai and Duc been friends?",
+     "o": [
+      "Since university.",
+      "For one month.",
+      "Since primary school.",
+      "Since last year."
+     ],
+     "a": "C",
+     "e": "<i>We've been best friends since primary school.</i>"
+    },
+    {
+     "q": "What has Duc been doing recently?",
+     "o": [
+      "Working late at a new job.",
+      "Studying for exams.",
+      "Travelling abroad.",
+      "Looking after a relative."
+     ],
+     "a": "A",
+     "e": "<i>he started a new job last month, and he's been working late every night.</i>"
+    },
+    {
+     "q": "What will Hai do?",
+     "o": [
+      "Send Duc a message.",
+      "Wait for Duc to call.",
+      "Stop talking to Duc.",
+      "Call Duc tonight."
+     ],
+     "a": "D",
+     "e": "<i>I'll call him tonight.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Nam and his mother",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Mother",
+      "So, Nam, how's life in the dormitory? Have you got used to sharing a room yet?"
+     ],
+     [
+      "Nam",
+      "Not completely. My roommate goes to bed really late, and he plays music while he studies."
+     ],
+     [
+      "Mother",
+      "Have you talked to him about it?"
+     ],
+     [
+      "Nam",
+      "Yes, last week. We agreed that he'll use headphones after eleven o'clock. It's much better now."
+     ],
+     [
+      "Mother",
+      "Good for you. It's important to set boundaries early. Do you miss home?"
+     ],
+     [
+      "Nam",
+      "A bit. I miss your cooking!"
+     ],
+     [
+      "Mother",
+      "Then let's have a video call every Sunday evening. And I'll visit you next month with some food."
+     ],
+     [
+      "Nam",
+      "That would be great, Mum."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What problem does Nam have with his roommate?",
+     "o": [
+      "He is very untidy.",
+      "He goes to bed late and plays music.",
+      "He never talks to Nam.",
+      "He borrows Nam's things."
+     ],
+     "a": "B",
+     "e": "<i>My roommate goes to bed really late, and he plays music while he studies.</i>"
+    },
+    {
+     "q": "What did Nam and his roommate agree?",
+     "o": [
+      "The roommate will use headphones after eleven.",
+      "They will change rooms.",
+      "Nam will go to bed later.",
+      "They will study in the library."
+     ],
+     "a": "A",
+     "e": "<i>We agreed that he'll use headphones after eleven o'clock.</i>"
+    },
+    {
+     "q": "What does Nam miss about home?",
+     "o": [
+      "His friends.",
+      "His bedroom.",
+      "His mother's cooking.",
+      "His pet."
+     ],
+     "a": "C",
+     "e": "<i>I miss your cooking!</i>"
+    },
+    {
+     "q": "What will Nam's mother do next month?",
+     "o": [
+      "Call him every day.",
+      "Move closer to the university.",
+      "Speak to his roommate.",
+      "Visit him with some food."
+     ],
+     "a": "D",
+     "e": "<i>I'll visit you next month with some food.</i> They will have a video call every <b>Sunday</b>."
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk · Keeping friends as an adult",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Welcome back to Life Skills. Today we're talking about friendship, and in particular, why many adults find it harder to keep friends than they did at school."
+     ],
+     [
+      "",
+      "At school or university, friendships often happen naturally. You see the same people every day, you share experiences, and you have plenty of free time. After you start work, however, all three of these things change. Friends move to different cities, schedules become busy, and some people start families. As a result, many friendships slowly fade, not because of an argument, but simply because nobody makes the first move."
+     ],
+     [
+      "",
+      "So what can we do? First, accept that adult friendships need planning. It might feel strange to put a friend's name in your calendar, but regular contact, even a short call, keeps the bond alive. Second, be the person who reaches out. Many people are waiting for someone else to send the first message. Third, remember that a friendship doesn't have to look the same as it did when you were twenty. Meeting once every three months can still be a close friendship if both people feel supported."
+     ],
+     [
+      "",
+      "Next week, we'll talk about how to make new friends when you move to a new city."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the name of the programme?",
+     "o": [
+      "Life Skills.",
+      "Mind Matters.",
+      "Smart Buyer.",
+      "Family Time."
+     ],
+     "a": "A",
+     "e": "<i>Welcome back to Life Skills.</i>"
+    },
+    {
+     "q": "Why do many adult friendships fade, according to the speaker?",
+     "o": [
+      "Because of serious arguments.",
+      "Because nobody makes the first move.",
+      "Because people dislike each other.",
+      "Because friends earn different salaries."
+     ],
+     "a": "B",
+     "e": "<i>not because of an argument, but simply because nobody makes the first move</i>."
+    },
+    {
+     "q": "Which of these does the speaker NOT mention about school or university?",
+     "o": [
+      "Seeing the same people every day.",
+      "Sharing experiences.",
+      "Living with your friends.",
+      "Having plenty of free time."
+     ],
+     "a": "C",
+     "e": "The speaker lists seeing the same people, sharing experiences and free time. Living together is <b>not</b> mentioned."
+    },
+    {
+     "q": "What does the speaker say about putting a friend's name in your calendar?",
+     "o": [
+      "It may feel strange, but it helps keep the bond alive.",
+      "It is a bad idea for close friends.",
+      "It is only useful for colleagues.",
+      "It should replace phone calls."
+     ],
+     "a": "A",
+     "e": "<i>It might feel strange … but regular contact, even a short call, keeps the bond alive.</i>"
+    },
+    {
+     "q": "What will next week's episode be about?",
+     "o": [
+      "Solving arguments between friends.",
+      "Starting a family.",
+      "Planning a busy schedule.",
+      "Making new friends in a new city."
+     ],
+     "a": "D",
+     "e": "<i>Next week, we'll talk about how to make new friends when you move to a new city.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Peer pressure: good and bad",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, everyone. I'm the school counsellor, and today I'd like to talk about peer pressure. When people hear this term, they usually think of something negative, like being pushed to smoke, skip classes or spend money you don't have."
+     ],
+     [
+      "",
+      "That kind of pressure is real, and it can be hard to resist, because nobody wants to feel left out. But peer pressure can also be positive. If your friends study hard, exercise regularly or volunteer at weekends, you are more likely to do the same. In other words, the people around us shape our habits, for better or for worse."
+     ],
+     [
+      "",
+      "So how can you deal with negative pressure? First, prepare a simple answer in advance, such as, \"No thanks, I've got training tomorrow.\" Second, spend more time with people who share your values. Third, remember that real friends respect your decisions, even when they disagree."
+     ],
+     [
+      "",
+      "Finally, think about the pressure you put on others. A kind word or a good example can influence a friend more than you think. Next week, we'll practise some of these answers in role-plays."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who is the speaker?",
+     "o": [
+      "A sports coach.",
+      "A school counsellor.",
+      "A parent.",
+      "A doctor."
+     ],
+     "a": "B",
+     "e": "<i>I'm the school counsellor.</i>"
+    },
+    {
+     "q": "Why is negative peer pressure hard to resist, according to the speaker?",
+     "o": [
+      "Nobody wants to feel left out.",
+      "Teachers do not notice it.",
+      "It only happens online.",
+      "Parents encourage it."
+     ],
+     "a": "A",
+     "e": "<i>it can be hard to resist, because nobody wants to feel left out.</i>"
+    },
+    {
+     "q": "Which is an example of positive peer pressure?",
+     "o": [
+      "Skipping classes with friends.",
+      "Spending money you don't have.",
+      "Exercising because your friends do.",
+      "Smoking at parties."
+     ],
+     "a": "C",
+     "e": "<i>If your friends study hard, exercise regularly or volunteer at weekends, you are more likely to do the same.</i>"
+    },
+    {
+     "q": "What does the speaker say about real friends?",
+     "o": [
+      "They always agree with you.",
+      "They never disagree.",
+      "They tell you what to do.",
+      "They respect your decisions even when they disagree."
+     ],
+     "a": "D",
+     "e": "<i>real friends respect your decisions, even when they disagree.</i>"
+    },
+    {
+     "q": "What will happen next week?",
+     "o": [
+      "Students will practise answers in role-plays.",
+      "Students will take a test.",
+      "Parents will visit the school.",
+      "The counsellor will give a lecture on smoking."
+     ],
+     "a": "A",
+     "e": "<i>Next week, we'll practise some of these answers in role-plays.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Three generations under one roof",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good evening, and welcome to Family Matters. In many Vietnamese families, grandparents, parents and children have traditionally lived together in the same house. Tonight, we're looking at the benefits and challenges of these multigenerational homes."
+     ],
+     [
+      "",
+      "Let's start with the benefits. Grandparents can help with childcare, which saves money and gives working parents more peace of mind. Children often develop a strong bond with their grandparents and learn family traditions and stories. And when grandparents get older, help is close by."
+     ],
+     [
+      "",
+      "Of course, there are challenges too. The biggest one is usually privacy. Different generations may also have different ideas about raising children, cooking or even how late to stay up. Small disagreements can become serious arguments if nobody talks about them."
+     ],
+     [
+      "",
+      "Families who live together happily often do a few things well. They set clear boundaries, for example, about personal space. They share responsibilities fairly, so that no one feels taken for granted. And they talk openly when problems appear, instead of waiting until they become bigger."
+     ],
+     [
+      "",
+      "After the break, we'll hear from a family in Can Tho who have lived together for twenty years."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the talk about?",
+     "o": [
+      "How to buy a bigger house.",
+      "Families in which grandparents, parents and children live together.",
+      "Why young people leave home.",
+      "Cooking traditional food."
+     ],
+     "a": "B",
+     "e": "<i>we're looking at the benefits and challenges of these multigenerational homes.</i>"
+    },
+    {
+     "q": "Which is NOT mentioned as a benefit?",
+     "o": [
+      "Help with childcare.",
+      "A strong bond between children and grandparents.",
+      "Help nearby for older grandparents.",
+      "Lower electricity bills."
+     ],
+     "a": "D",
+     "e": "The speaker mentions childcare, strong bonds and help for grandparents. Electricity bills are <b>not</b> mentioned."
+    },
+    {
+     "q": "According to the speaker, what is usually the biggest challenge?",
+     "o": [
+      "Money.",
+      "Noise.",
+      "Privacy.",
+      "Food."
+     ],
+     "a": "C",
+     "e": "<i>The biggest one is usually privacy.</i>"
+    },
+    {
+     "q": "Why should families share responsibilities fairly?",
+     "o": [
+      "So that no one feels taken for granted.",
+      "So that they can save money.",
+      "So that grandparents can rest.",
+      "So that children learn to cook."
+     ],
+     "a": "A",
+     "e": "<i>They share responsibilities fairly, so that no one feels taken for granted.</i>"
+    },
+    {
+     "q": "What will happen after the break?",
+     "o": [
+      "A doctor will give advice.",
+      "Listeners will call the programme.",
+      "A family from Can Tho will share their experience.",
+      "The speaker will read some letters."
+     ],
+     "a": "C",
+     "e": "<i>After the break, we'll hear from a family in Can Tho who have lived together for twenty years.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","How long have you known your best friend?",["have known","since","for","met","get along","trust","a strong bond"],
+  [["Answer","I've known my best friend, …, for … years / since …"],["Past","We met when … (past simple)"],["Since then","Since then, we've + V3 …"],["Why close","I think we get along well because …"]],
+  "<p>I've known my best friend, Linh, for almost ten years, since we were in Grade 6. We <b>met</b> on the first day of secondary school, when the teacher asked us to share a desk. Since then, we've been through a lot together, including exams, family problems and even a few silly arguments. I think we <b>get along</b> so well because we can <b>trust</b> each other completely.</p>")+
+ sq("Q2","What do you usually do with your friends?",["hang out","at weekends","catch up","share","used to","these days","busy"],
+  [["Answer","We usually … at weekends."],["Detail","Sometimes we …, and we often …"],["Change","We used to …, but these days we …"],["Reason","because …"]],
+  "<p>We usually hang out at a café near my house at weekends and <b>catch up</b> on each other's news. Sometimes we go to the cinema, and we often <b>share</b> a big meal at a street food stall. We <b>used to</b> play badminton every afternoon after school, but these days we're all busier with work and study, so we meet less often.</p>")+
+ sq("Q3","Have you ever lost touch with a friend? What happened?",["lose touch","moved","gradually","stopped","got back in touch","have kept in touch"],
+  [["Answer","Yes, I have. / No, I haven't, but …"],["What happened","We were close when …, but then he / she moved to …"],["Change","Gradually, we stopped + V-ing …"],["Now","Last year, I … , and since then we've …"]],
+  "<p>Yes, I have. My closest friend in primary school, Nam, moved to Hanoi when we were twelve. At first, we wrote to each other, but gradually we stopped replying, and we completely <b>lost touch</b>. Last year, I found him on social media by chance. We've <b>kept in touch</b> since then, and we're planning to meet when he visits Saigon.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Do you get along well with your neighbours?",["get along","say hello","help each other","lend","borrow","have lived","noisy"],
+  [["Answer","Yes, quite well. / Not really, because …"],["How long","We've lived next to them for / since …"],["Example","For example, they … / last month, they …"],["Opinion","I think good neighbours are important because …"]],
+  "<p>Yes, quite well. We've lived next to the same family for about eight years, so we know each other well. We always say hello and sometimes help each other. For example, last month, when my family went on holiday, our <b>neighbours</b> watered our plants and fed our cat. I think good neighbours are important because they are the first people you can ask for help in an emergency.</p>")+
+ sq("Q5","How has your relationship with your parents changed since you were a child?",["used to","strict","have become","closer","understand","share","support"],
+  [["Answer","It has changed quite a lot."],["Past","When I was a child, my parents used to …"],["Now","These days, we've become …, and I …"],["Reason","I think this is because …"]],
+  "<p>It has changed quite a lot. When I was a child, my parents <b>used to</b> be quite strict. They decided almost everything for me, even what I wore. These days, we've become much closer, and they treat me more like an adult. I often <b>share</b> my problems with them, and they <b>support</b> my decisions. I think this is because I've shown them that I can be responsible.</p>");
+
+$("#sp1b").insertAdjacentHTML("beforeend",
+ sq("Q6","Do you think neighbours today are as close as they were in the past?",["not as close as","used to","drop by","these days","busy","keep to themselves","have lived"],
+  [["Answer","In my opinion, neighbours today are not as close as they used to be."],["Past","In the past, people used to …"],["Now","These days, many people …, so …"],["Personal example","In my building, for example, I have lived there for … years, but …"]],
+  "<p>In my opinion, neighbours today are not as close as they used to be. In the past, people <b>used to</b> drop by without calling first, and they often shared food or looked after each other's children. These days, many people work long hours and live in apartment buildings, so they tend to keep to themselves. In my building, for example, I have lived there for five years, but I only know the names of two families on my floor. However, when there is a problem, such as a power cut, neighbours still <b>support</b> each other.</p>"));
+
+$("#sp2").innerHTML=sq("Q","Which option is the best way to maintain the friendship?",
+  ["most suitable","a weekly call","catch up properly","busy","as a result","daily messages","pressure","occasional visits","expensive","keep in touch","taking everything into account"],
+  [["Choose","In my opinion, the best way to keep in touch is …"],["Reason 1 + result","The main reason is that … . As a result, …"],["Reason 2 + example","Another advantage is that … For example, …"],["Option 2","Although daily messages would …, they might …"],["Option 3","Occasional visits would be …, but …"],["When another works","However, if …, then … might work better."],["Conclude","Taking everything into account, I believe …"]],
+  "<p>In my opinion, the best way to <b>keep in touch</b> is <b>a weekly call</b>. The main reason is that people who move to a new city are usually very busy, so a fixed time each week is easy to remember. As a result, both friends can <b>catch up properly</b> without feeling stressed. Another advantage is that hearing someone's voice feels much closer than reading text. For example, my cousin and her best friend have called each other every Sunday evening since she moved to Hanoi, and they're still very close.</p><p>Although daily messages would let friends share small moments, they might create <b>pressure</b> to reply immediately. Occasional visits would be the most enjoyable, but they are expensive and hard to arrange. However, if the two cities are close, then visits every few months might work better.</p><p><b>Taking everything into account</b>, I believe a weekly call is the most realistic way to maintain a strong friendship.</p>",true);
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",
+  ["support","emotional","practical","look after","childcare","grandparents","independence","interfere","on the other hand","overall"],
+  [["Opening","Today I'd like to talk about whether … In my opinion, …"],["Point 1","First of all, living close to each other means family members can support each other, both … and …"],["Example 1","For example, when my grandmother was ill last year, …"],["Point 2","Second, it helps with childcare. Working parents can …, whereas …"],["Example 2","In my family, my grandparents have looked after …"],["Balance","On the other hand, some young people need independence …"],["Conclusion","Overall, I believe that …"]],
+  "<p>Today I'd like to talk about whether family members should live close to each other. In my opinion, it brings more advantages than disadvantages, especially in Vietnam.</p><p>First of all, living close to each other means family members can <b>support</b> each other, both emotionally and practically. For example, when my grandmother was ill last year, my aunt, who lives on the next street, was able to visit her every day and take her to the hospital. If they had lived in different cities, it would have been much more difficult.</p><p>Second, it helps a lot with <b>childcare</b>. Working parents can leave their children with the grandparents, whereas families who live far apart often have to pay for a babysitter. In my family, my grandparents have looked after my younger brother since he was born, and they have a very strong bond.</p><p><b>On the other hand</b>, some young people need <b>independence</b>, and relatives who live too close may interfere in their decisions. <b>Overall</b>, I believe that living near your family is a great advantage, as long as everyone respects each other's privacy.</p>",true);
+$("#sp3f").innerHTML=
+ sq("F1","Is it better to have many friends or a few close friends?",["a few close friends","trust","count on","acquaintances","fun","deep"],
+  [["Answer","I think it's better to have …"],["Reason","This is because …"],["Contrast","Of course, having many friends can be …, but …"],["Conclude","So for me, …"]],
+  "<p>I think it's better to have a few close friends. This is because you can <b>trust</b> them and <b>count on</b> them when you have a real problem. Of course, having many friends can be fun, especially at parties, but most of them are only acquaintances. So for me, two or three true friends are worth more than a hundred online contacts.</p>")+
+ sq("F2","How can people resolve an argument with a friend?",["calm down","talk face to face","listen","apologise","compromise","resolve"],
+  [["Answer","I think the first step is to …"],["Next","Then, both people should …"],["Key idea","It's also important to … rather than …"],["Result","In this way, …"]],
+  "<p>I think the first step is to calm down and wait until both people are less angry. Then, both people should talk face to face and listen to each other carefully. It's also important to apologise for your own part and be ready to <b>compromise</b>, rather than trying to win the argument. In this way, friends can <b>resolve</b> the problem and even become closer.</p>")+
+ sq("F3","Why do some people lose touch with their old friends?",["move away","busy","new friends","priorities","make an effort","lose touch"],
+  [["Answer","There are several reasons."],["Reason 1","One common reason is that people … and …"],["Reason 2","Another reason is that …"],["Comment","I think friendships need …"]],
+  "<p>There are several reasons. One common reason is that people move to a different city for work or study and become very busy with their new lives. Another reason is that their interests and priorities change, so they have less to talk about. I think friendships need effort from both sides; otherwise, people slowly <b>lose touch</b> without even noticing.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[
+ ["Opening","Greeting + catching up",["it's been a long time","ask how your friend is"],["Hi Hoa,","It's been ages since…","How have you been?"]],
+ ["Paragraph 1","What has changed",["moved to a new city (when?)","new job since …","used to …, but now …"],["I moved to … ago","I've been working … since …","I used to …, but…"]],
+ ["Paragraph 2","A shared memory (past simple)",["when: the trip after our final exams","what happened: missed the last boat","feeling: laughed all night"],["Do you remember the … we …?","We …, so we …","I've never … since then."]],
+ ["Paragraph 3","Suggest meeting again",["when: next month","where: our old café","what: lunch, catch up"],["Why don't we…?","We could…","Let me know which day suits you."]],
+ ["Closing","Friendly ending",["look forward to seeing them"],["Can't wait to see you!","Best wishes,"]]
+]);
+outline($("#w2Outline"),[
+ ["Introduction","Paraphrase + both views + your opinion",["social media = main way to talk to friends","view A: helps · view B: superficial","opinion: useful, if used carefully"],["Nowadays,…","Some people believe that… while others argue that…","In my opinion,…"]],
+ ["Body 1","View A: social media helps friendships",["easy to keep in touch across distance","fast, almost free: messages, video calls","e.g. friend in Australia → weekly video call"],["Those who support … argue that…","For example,","As a result,"]],
+ ["Body 2","View B + your opinion",["likes and short comments replace real conversation","many online 'friends', few you can trust","my view: depends on how you use it → real chats, plan meetings"],["On the other hand, critics believe that…","Instead of…,","However, I believe that…"]],
+ ["Conclusion","Restate your opinion",["both views have some truth","support, not replace, face-to-face friendship"],["In conclusion, although…,","It should … rather than…"]]
+]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{id:"ra",part:"Part 1",meta:"476 words · 10 questions · 15 minutes",title:"Keeping a friendship without keeping score",
+ paras:[
+"When Mai and Trang finished university, they expected their friendship to continue much as before. They had shared a room for two years and were used to discussing small daily problems over dinner. Then Mai accepted a job in another city, while Trang stayed near their old campus. At first, they exchanged messages throughout the day. After a few months, the messages became shorter, and replies sometimes arrived several days later. Both noticed the change, but neither mentioned it.",
+"Mai assumed that Trang had found more interesting friends. Trang, meanwhile, thought Mai no longer had time for her. Their interpretations were different, yet both came from the same limited evidence: a delayed reply. In reality, Mai was working irregular shifts, and Trang was helping a relative move house. Each knew little about the other's new routine. A friendship that had once depended on shared space now required information that neither person had needed to explain before.",
+"The tension became clear when Trang sent a message saying, 'I suppose you are too busy again.' Mai read it as criticism and did not respond that evening. The next day, however, she called instead of sending another short message. They discovered that both had been feeling neglected. Neither wanted to end the friendship. They simply had different expectations about how quickly a close friend should reply and had treated those expectations as obvious rather than discussing them.",
+"They agreed to try a weekly call, with no obligation to answer ordinary messages immediately. Urgent requests would be clearly marked. If a call had to be cancelled, the person cancelling would suggest another time. These arrangements might sound formal for a friendship, but Mai and Trang found them reassuring. The purpose was not to monitor each other's behaviour. It was to stop interpreting every delay as evidence of reduced affection. Clear expectations created more freedom, rather than less.",
+"The new routine did not mean that both friends always gave exactly the same amount of support. When Trang later faced a difficult examination, Mai listened to her worries more often. Several weeks afterwards, Trang helped Mai prepare for a job interview. They did not record the minutes spent helping each other. Instead, they looked at the relationship over a longer period. Temporary differences felt acceptable because both people could ask for support and both were willing to offer it when possible.",
+"Their experience suggests that maintaining a friendship is partly a process of adapting its form. Daily contact may be natural when people live together, but a different pattern can still express commitment after circumstances change. This does not mean every distant friendship will survive or that repeated disrespect should be ignored. Mai and Trang remained close because they were prepared to explain, listen and make adjustments. The weekly call helped, but the willingness behind it mattered more than the timetable itself."],
+ qs:[
+ {t:"Main idea",q:"What is the main idea?",o:["Friendships can remain strong when people discuss and adapt expectations.","Distance inevitably ends friendships.","Close friends must exchange messages every day.","Formal schedules always damage affection."],a:"A",e:"The whole passage is about discussing expectations and adapting to new circumstances.",p:[]},
+ {t:"Detail",q:"What had Mai and Trang done at university?",o:["Worked irregular shifts together.","Shared a room.","Run a messaging business.","Lived in different cities."],a:"B",e:"Paragraph 1: <i>They had shared a room for two years</i>.",p:[1]},
+ {t:"Detail",q:"What caused their initial misunderstanding?",o:["Both refused to use phones.","One had deliberately ended the friendship.","They interpreted delayed replies without knowing each other's routines.","They disagreed about university fees."],a:"C",e:"Paragraph 2: <i>limited evidence: a delayed reply</i>, and each knew little about the other's routine.",p:[2]},
+ {t:"Reference",q:"What does 'those expectations' in paragraph 3 refer to?",o:["Ideas about how quickly a friend should reply.","Plans to move to the same city.","Promises to share a room again.","Rules for taking an examination."],a:"A",e:"Paragraph 3: <i>expectations about how quickly a close friend should reply</i>.",p:[3]},
+ {t:"Detail",q:"Why did Mai call Trang?",o:["A conversation could address the tension between them.","She needed directions to the campus.","She wanted to cancel every future meeting.","Her phone could no longer send messages."],a:"A",e:"Paragraph 3: the call helped them discover that both had been feeling neglected.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 4, 'reassuring' most nearly means ____.",o:["creating competition","causing surprise","demanding payment","reducing worry"],a:"D",e:"<i>Reassuring</i> means making someone feel less worried.",p:[4]},
+ {t:"Detail",q:"What did they agree about ordinary messages?",o:["Only one person could send them.","Replies must arrive within ten minutes.","Immediate replies were not required.","Every message had to be marked urgent."],a:"C",e:"Paragraph 4: <i>no obligation to answer ordinary messages immediately</i>.",p:[4]},
+ {t:"Detail",q:"What illustrates their approach to mutual support?",o:["They counted every minute of assistance.","Each offered more help when the other needed it.","They always exchanged identical favours on the same day.","They avoided discussing personal problems."],a:"B",e:"Paragraph 5: Mai helped during Trang's exam; Trang later helped with Mai's job interview.",p:[5]},
+ {t:"Inference",q:"Which conclusion would the author reject?",o:["Willingness matters more than a rigid timetable.","Repeated disrespect should be accepted to preserve any friendship.","Contact patterns may change with circumstances.","Listening can prevent misunderstandings."],a:"B",e:"Paragraph 6: <i>This does not mean … that repeated disrespect should be ignored.</i>",p:[6]},
+ {t:"Inference",q:"What can be inferred about the weekly call?",o:["It removed the need for any further communication.","It was imposed by their university.","It alone guaranteed lifelong friendship.","It worked because both friends accepted its purpose."],a:"D",e:"Paragraph 6: <i>the willingness behind it mattered more than the timetable itself</i>.",p:[6]}]});
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 510 words · 10 questions · 15 minutes",title:"Strangers next door",
+ paras:[
+"When Hung moved into a twelve-storey apartment building in Ho Chi Minh City three years ago, he did not know a single neighbour. People nodded in the lift, but conversations rarely went beyond the weather. Most residents had lived there for years, yet many admitted that they could not name the family next door. Hung, a primary school teacher, found this strange. In the small town where he had grown up, neighbours used to drop by without warning and share food at every festival.",
+"His chance to change things came during a long power cut one summer evening. With the lifts out of order, residents gathered in the ground-floor lobby, where it was cooler. An elderly woman from the tenth floor was struggling to breathe in the heat, and several people helped her downstairs. Others shared water and battery-powered phone chargers. By the time the electricity returned, people had exchanged more names and phone numbers than in the previous five years.",
+"A week later, Hung put a notice in the lift suggesting a monthly \"lobby evening\", where residents could bring a snack and meet each other. He expected about ten people. Almost forty came to the first meeting. Some were simply curious; others wanted to discuss practical problems, such as noisy renovation work and unclear rules about parking motorbikes. Hung realised that the gatherings could be useful as well as friendly.",
+"Not everything went smoothly. A few residents felt that the evenings were becoming too focused on complaints. One argument about rubbish collection became so heated that two neighbours stopped speaking to each other for weeks. Hung and a retired engineer, Mrs Lan, decided to introduce a simple rule: each meeting would include only one practical issue, and the rest of the time would be for socialising. They also asked people to suggest solutions, not just describe problems.",
+"Over the next two years, the atmosphere in the building changed noticeably. Residents created a group chat to share information about deliveries, repairs and lost keys. Older residents began teaching children traditional games on weekend mornings, while younger residents helped elderly neighbours use online banking. The two neighbours who had argued about rubbish eventually resolved their disagreement when one of them helped the other carry heavy furniture up the stairs.",
+"Hung is careful not to exaggerate the project's success. Many residents still prefer to keep to themselves, and he believes they have every right to do so. Attendance has dropped to around twenty people a month. However, he says that the real change is not the number of people at the meetings but the fact that neighbours now know who to ask for help. \"We don't have to be close friends,\" he explains. \"We just need to stop being strangers.\""],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How residents of an apartment building built better relationships with their neighbours.","Why people should move back to small towns.","How to organise a festival in a big city.","The problems caused by power cuts in tall buildings."],a:"A",e:"The passage follows how neighbours in Hung's building got to know each other over two years.",p:[]},
+ {t:"Detail",q:"What was life like in Hung's hometown?",o:["Neighbours rarely met each other.","Most people lived in tall buildings.","Neighbours used to visit each other and share food.","Festivals were not celebrated."],a:"C",e:"Paragraph 1: <i>neighbours used to drop by without warning and share food at every festival</i>.",p:[1]},
+ {t:"Detail",q:"What first brought the residents together?",o:["A festival in the lobby.","A long power cut.","A notice in the lift.","A complaint about parking."],a:"B",e:"Paragraph 2: <i>His chance to change things came during a long power cut</i>.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 2, 'struggling' is closest in meaning to ____.",o:["refusing","pretending","waiting","having difficulty"],a:"D",e:"The elderly woman <i>was struggling to breathe</i>: she found it difficult to breathe.",p:[2]},
+ {t:"Detail",q:"How many people came to the first lobby evening?",o:["About ten.","About twenty.","Almost forty.","More than a hundred."],a:"C",e:"Paragraph 3: <i>He expected about ten people. Almost forty came</i>.",p:[3]},
+ {t:"Reference",q:"In paragraph 4, 'They' in 'They also asked people to suggest solutions' refers to ____.",o:["the two neighbours who argued","Hung and Mrs Lan","the residents who complained","the children"],a:"B",e:"The sentence before says <i>Hung and a retired engineer, Mrs Lan, decided to introduce a simple rule</i>.",p:[4]},
+ {t:"Detail",q:"What rule did Hung and Mrs Lan introduce?",o:["Each meeting would deal with only one practical issue.","Complaints were no longer allowed.","Only owners could attend the meetings.","Meetings would take place every week."],a:"A",e:"Paragraph 4: <i>each meeting would include only one practical issue</i>.",p:[4]},
+ {t:"Detail",q:"How did the two neighbours resolve their disagreement?",o:["They voted at a lobby evening.","Hung asked them to apologise.","One of them moved to another building.","One helped the other carry heavy furniture."],a:"D",e:"Paragraph 5: <i>when one of them helped the other carry heavy furniture up the stairs</i>.",p:[5]},
+ {t:"Inference",q:"Why does Hung think the project succeeded even though attendance has dropped?",o:["More people now attend every meeting.","Neighbours now know who to ask for help.","Everyone in the building has become close friends.","The building no longer has any problems."],a:"B",e:"Paragraph 6: <i>the real change is … that neighbours now know who to ask for help</i>.",p:[6]},
+ {t:"Attitude",q:"What is Hung's attitude towards residents who keep to themselves?",o:["Respectful.","Critical.","Angry.","Worried."],a:"A",e:"Paragraph 6: <i>he believes they have every right to do so</i>.",p:[6]}]});
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 540 words · 10 questions · 15 minutes",title:"House rules",
+ paras:[
+"When four university students rented a house together in Ho Chi Minh City last year, they expected sharing to be easy. They had been classmates for two years and got along well. Within a month, however, small problems had started to build up. Dirty dishes stayed in the sink for days, one housemate often had friends over late at night, and nobody could agree on how to divide the electricity bill. By the second month, the four friends were hardly speaking to each other.",
+"The turning point came when one of them, Vy, suggested a house meeting. At first, the others were reluctant. They worried that talking about the problems would only lead to more arguments. Vy, however, insisted that saying nothing was making things worse. \"We were all annoyed,\" she remembers, \"but each of us thought the others should know what was wrong without being told.\"",
+"At the meeting, they agreed to follow two simple rules. First, everyone would describe a problem by talking about its effect rather than blaming a person. Instead of saying \"You are so messy,\" for example, they would say \"When the dishes stay in the sink, the kitchen smells and I can't cook.\" Second, every complaint had to come with a suggestion. These rules made the discussion calmer than anyone had expected.",
+"By the end of the evening, the housemates had written a short agreement and stuck it on the fridge. It included a weekly cleaning timetable, a rule that guests should leave by eleven on weeknights, and a fairer way to divide the bills based on who used air-conditioning in their room. They also agreed to meet for fifteen minutes every Sunday to check how things were going.",
+"The agreement did not solve every problem immediately. In the first few weeks, there were still occasional complaints, and the timetable had to be changed twice when one housemate started a part-time job. However, the regular meetings meant that problems were discussed while they were still small. Several months later, the four friends say they are closer than before. \"Living together taught us that friendship needs maintenance,\" says Khoa, another housemate. \"It's not enough to like each other; you have to be clear about what you expect.\"",
+"Housing advisers often recommend this kind of written agreement for people who share accommodation, whether they are friends or strangers. They point out that most conflicts in shared homes come from different expectations rather than from bad intentions. Writing rules down makes those expectations visible. Of course, an agreement is only useful if everyone feels it is fair. The most successful ones, advisers say, are created together, not imposed by one person."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How four housemates solved their problems by communicating and making an agreement.","Why students should not live with friends.","How to find a cheap house in a big city.","Why electricity bills are expensive."],a:"A",e:"The passage describes the problems, the meeting, the agreement and the results.",p:[]},
+ {t:"Detail",q:"Which problem is NOT mentioned in paragraph 1?",o:["Dirty dishes in the sink.","Friends visiting late at night.","Disagreement about the electricity bill.","A broken air-conditioner."],a:"D",e:"Paragraph 1 mentions dishes, late guests and the bill. A broken air-conditioner is <b>not</b> mentioned.",p:[1]},
+ {t:"Detail",q:"Why were the others reluctant to have a house meeting?",o:["They were too busy.","They thought it would lead to more arguments.","They wanted to move out.","They did not like Vy."],a:"B",e:"Paragraph 2: <i>They worried that talking about the problems would only lead to more arguments.</i>",p:[2]},
+ {t:"Inference",q:"What does Vy's comment in paragraph 2 suggest?",o:["Each housemate expected the others to understand the problems without discussing them.","Vy was the only one who was annoyed.","The housemates had already discussed every problem.","Nobody cared about the problems."],a:"A",e:"<i>each of us thought the others should know what was wrong without being told</i>.",p:[2]},
+ {t:"Detail",q:"What was the first rule for the meeting?",o:["Only one person could speak.","Describe a problem by its effect rather than blaming a person.","Every meeting had to last one hour.","Nobody could make complaints."],a:"B",e:"Paragraph 3: <i>everyone would describe a problem by talking about its effect rather than blaming a person</i>.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 2, 'reluctant' is closest in meaning to ____.",o:["excited","angry","unwilling","prepared"],a:"C",e:"They did not want to have the meeting at first: they were unwilling.",p:[2]},
+ {t:"Detail",q:"How did the housemates decide to divide the bills?",o:["Equally between the four of them.","Based on who had the most guests.","The landlord paid them.","Based on who used air-conditioning in their room."],a:"D",e:"Paragraph 4: <i>a fairer way to divide the bills based on who used air-conditioning in their room</i>.",p:[4]},
+ {t:"Reference",q:"In paragraph 5, 'it' in 'It's not enough to like each other' refers to ____.",o:["the timetable","the agreement","living together","a general statement about friendship"],a:"D",e:"Here <i>it</i> is an empty subject introducing a general statement: <i>It's not enough to like each other</i>.",p:[5]},
+ {t:"Detail",q:"Why did the timetable have to be changed?",o:["A housemate started a part-time job.","The landlord asked them to.","A new housemate moved in.","They stopped having meetings."],a:"A",e:"Paragraph 5: <i>the timetable had to be changed twice when one housemate started a part-time job</i>.",p:[5]},
+ {t:"Detail",q:"According to housing advisers, where do most conflicts in shared homes come from?",o:["Bad intentions.","High rents.","Different expectations.","Noisy neighbours."],a:"C",e:"Paragraph 6: <i>most conflicts in shared homes come from different expectations rather than from bad intentions</i>.",p:[6]}]});
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions · 15 minutes",title:"Lonely in a crowd",
+ paras:[
+"It might seem strange that loneliness should be a common problem in an age when people can contact friends anywhere in the world in seconds. Yet surveys in many countries suggest that a significant number of people, including young adults, often feel lonely. The concern has become serious enough that some governments, such as those of the United Kingdom and Japan, have appointed ministers with responsibility for loneliness.",
+"Part of the difficulty is that loneliness is not the same as being alone. Some people live by themselves and rarely feel lonely; others are surrounded by colleagues, classmates and online followers and still feel that nobody really knows them. Researchers often define loneliness as the gap between the social connections a person wants and the ones they actually have. In other words, it depends less on the number of relationships than on their quality.",
+"Moving to a big city is a common trigger. Young people who leave their hometowns for study or work often lose the networks of family and childhood friends that supported them. At the same time, long working hours, frequent changes of accommodation and the fact that neighbours rarely know each other can make it difficult to build new relationships. Many people in this situation keep in touch with old friends online, which helps, but messages cannot always replace the comfort of sharing a meal or a conversation face to face.",
+"Social media has an ambiguous role. On the one hand, it allows people to maintain bonds across distance and to find communities of others with similar interests. On the other, constantly seeing other people's carefully chosen photographs of parties and holidays can make users feel that everyone else has a richer social life. Much seems to depend on how it is used: actively talking to friends appears to be more beneficial than passively scrolling through other people's posts.",
+"What helps? Experts suggest that small, regular contact matters more than occasional grand gestures. Joining a club, a sports team or a volunteer group gives people repeated opportunities to see the same faces, which is how acquaintances gradually become friends. Some cities have also experimented with community projects, such as shared gardens or neighbourhood cafés, designed to bring residents together. Importantly, these activities do not focus on loneliness directly; they create situations in which connection can develop naturally.",
+"There is also a role for individuals who are not lonely themselves. A simple invitation, a message to a colleague who has recently moved, or a few minutes of conversation with a neighbour may mean more than the person offering it realises. Because loneliness often carries a sense of embarrassment, those who experience it may be reluctant to ask for company. Recognising this, and taking the first step, is one of the most practical ways to strengthen the social ties that a healthy community depends on."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["Loneliness: what it is, why it happens and what can help.","How to use social media safely.","Why young people should not move to cities.","How governments choose ministers."],a:"A",e:"The passage defines loneliness, explains its causes and suggests solutions.",p:[]},
+ {t:"Detail",q:"What have some governments done about loneliness?",o:["Banned social media.","Appointed ministers with responsibility for loneliness.","Built new cities.","Closed their borders."],a:"B",e:"Paragraph 1: <i>some governments … have appointed ministers with responsibility for loneliness</i>.",p:[1]},
+ {t:"Detail",q:"How do researchers often define loneliness?",o:["Living alone.","Having no online followers.","The gap between the connections a person wants and the ones they have.","Not having a family."],a:"C",e:"Paragraph 2: <i>the gap between the social connections a person wants and the ones they actually have</i>.",p:[2]},
+ {t:"Inference",q:"What can be inferred from paragraph 2?",o:["People who live alone are always lonely.","Having many friends guarantees happiness.","Online followers are better than real friends.","A person with few relationships may not feel lonely."],a:"D",e:"Paragraph 2: <i>Some people live by themselves and rarely feel lonely</i>; loneliness depends on quality, not number.",p:[2]},
+ {t:"Detail",q:"Which is NOT mentioned as a reason why it is hard to build new relationships in a big city?",o:["Long working hours.","Frequent changes of accommodation.","Neighbours rarely knowing each other.","High prices in restaurants."],a:"D",e:"Paragraph 3 mentions working hours, moving often and neighbours. Restaurant prices are <b>not</b> mentioned.",p:[3]},
+ {t:"Vocabulary",q:"In paragraph 4, 'ambiguous' is closest in meaning to ____.",o:["having both positive and negative sides","completely harmful","very important","easy to understand"],a:"A",e:"The paragraph shows both a positive side (<i>On the one hand</i>) and a negative side (<i>On the other</i>).",p:[4]},
+ {t:"Detail",q:"Which way of using social media seems more beneficial?",o:["Posting more photos.","Actively talking to friends.","Following more people.","Scrolling through other people's posts."],a:"B",e:"Paragraph 4: <i>actively talking to friends appears to be more beneficial than passively scrolling</i>.",p:[4]},
+ {t:"Detail",q:"Why do clubs and volunteer groups help, according to experts?",o:["They are free.","They focus directly on loneliness.","They give repeated opportunities to see the same people.","They are organised by the government."],a:"C",e:"Paragraph 5: <i>repeated opportunities to see the same faces, which is how acquaintances gradually become friends</i>.",p:[5]},
+ {t:"Reference",q:"In paragraph 5, 'they' in 'they create situations' refers to ____.",o:["experts","these activities","residents","cities"],a:"B",e:"<i>these activities do not focus on loneliness directly; they create situations …</i>: they = these activities.",p:[5]},
+ {t:"Purpose",q:"Why does the writer mention that loneliness often carries a sense of embarrassment?",o:["To explain why lonely people may not ask for company, so others should take the first step.","To show that lonely people are shy.","To suggest that loneliness is not a real problem.","To criticise people who live alone."],a:"A",e:"Paragraph 6: those who experience it <i>may be reluctant to ask for company</i>, so <i>taking the first step</i> is practical.",p:[6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep04-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep04-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep04-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep04-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[
+ /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
+ {q:"People who adjust their different demands to reach an agreement ____.",o:["accuse","withdraw","compete","compromise"],a:"D",e:"<b>compromise</b>: each side gives up something to agree."},
+ {q:"Expecting a friend's help without appreciating it is taking it ____.",o:["for granted","on time","by chance","in advance"],a:"A",e:"<b>take something for granted</b>: to expect it without being thankful."},
+ {q:"Agreeing when you are available and when you need privacy means ____.",o:["losing touch","giving in to pressure","ending all contact","setting boundaries"],a:"D",e:"<b>setting boundaries</b>: deciding the limits in a relationship."},
+ {q:"It's easier to work in a team if you ____ with your colleagues.",o:["lose touch", "take part", "get along", "look after"],a:"C",e:"<b>get along (with)</b>: have a friendly relationship."},
+ {q:"After she moved abroad, we promised to ____ by video call.",o:["keep in touch", "lose touch", "get along", "take part"],a:"A",e:"<b>keep in touch</b>: stay in contact."},
+ {q:"Many people ____ with their school friends after they start work.",o:["keep in touch", "get along", "lose touch", "make friends"],a:"C",e:"<b>lose touch (with)</b>: stop being in contact."},
+ {q:"I can ____ my sister completely; she never tells my secrets.",o:["argue", "share", "trust", "resolve"],a:"C",e:"<b>trust</b>: believe that someone is honest and reliable."},
+ {q:"Good friends ____ each other when times are difficult.",o:["argue", "compete", "ignore", "support"],a:"D",e:"<b>support</b>: help and encourage."},
+ {q:"My brother and I had an ____ about who should use the computer.",o:["argument", "agreement", "advice", "attention"],a:"A",e:"<b>have an argument</b>: disagree angrily."},
+ {q:"In our family, we ____ the housework, so nobody has to do everything.",o:["trust", "share", "resolve", "borrow"],a:"B",e:"<b>share</b> responsibilities: divide them between people."},
+ {q:"My uncle is my closest ____; we meet almost every weekend.",o:["neighbour", "colleague", "relative", "stranger"],a:"C",e:"<b>relative</b>: a member of your family."},
+ {q:"Our ____ looked after our cat while we were on holiday.",o:["relative", "landlord", "teacher", "neighbour"],a:"D",e:"<b>neighbour</b>: someone who lives near you."},
+ {q:"Their ____ began in primary school and has lasted for fifteen years.",o:["friendship", "friendly", "friend", "friendless"],a:"A",e:"After <i>their</i> we need a noun: <b>friendship</b>."},
+ {q:"The two friends talked for hours to ____ the conflict.",o:["share", "resolve", "compromise", "support"],a:"B",e:"<b>resolve</b> a conflict: find a solution to it."},
+ {q:"A good relationship is based on ____ respect.",o:["single", "lonely", "mutual", "personal"],a:"C",e:"<b>mutual</b> respect: respect felt by both people."},
+ {q:"Playing in the same team created a strong ____ between the players.",o:["argument", "pressure", "distance", "bond"],a:"D",e:"<b>bond</b>: a close connection."},
+ {q:"Some teenagers start smoking because of ____ from their friends.",o:["peer pressure", "commitment", "bond", "support"],a:"A",e:"<b>peer pressure</b>: pressure from people of your own age."},
+ {q:"Getting married is a long-term ____.",o:["commit", "commitment", "committed", "committing"],a:"B",e:"After <i>a long-term</i> we need a noun: <b>commitment</b>."},
+ {q:"Which word is closest in meaning to 'resolve'?",o:["start", "cause", "solve", "forget"],a:"C",e:"<b>resolve</b> = solve / settle."},
+ {q:"Which phrase means 'stop being in contact with someone'?",o:["get along", "keep in touch", "make up", "lose touch"],a:"D",e:"<b>lose touch</b> with someone."},
+ {q:"Which word is the opposite of 'trust'?",o:["distrust", "believe", "support", "respect"],a:"A",e:"<b>distrust</b>: not trust."},
+ {q:"We couldn't agree on a restaurant, so we reached a ____ and chose a place near both of us.",o:["commitment", "compromise", "bond", "boundary"],a:"B",e:"<b>reach a compromise</b>: agree by each giving up something."},
+ {q:"Thank you for your ____ during my exams; it really helped.",o:["supportive", "supported", "support", "supporter"],a:"C",e:"After <i>your</i> we need a noun: <b>support</b>."},
+ {q:"Moving to a new city, she found it hard to ____ new friends.",o:["do", "take", "get along", "make"],a:"D",e:"The collocation is <b>make friends</b>."},
+ {q:"It's important to set ____ with friends who call you late at night.",o:["boundaries", "bonds", "commitments", "arguments"],a:"A",e:"<b>set boundaries</b>: make clear limits."},
+ /* ---- Part B · Grammar ---- */
+ {q:"We have known our neighbours ____ ten years.",o:["since","during of","for","from since"],a:"C",e:"<b>for</b> + a length of time."},
+ {q:"They ____ each other at university in 2018.",o:["have meet","met","meeting","have met"],a:"B",e:"<b>met</b>: <i>in 2018</i> is a finished past time."},
+ {q:"I have not spoken to him ____.",o:["ago","already yesterday","last night","yet"],a:"D",e:"<b>yet</b> goes at the end of present perfect negatives."},
+ {q:"She ____ be shy, but she is now very sociable.",o:["is used to","used to","use to","was use to"],a:"B",e:"<b>used to</b> + V: a past state that has changed."},
+ {q:"He is getting used to ____ with a roommate.",o:["lives","living","lived","live"],a:"B",e:"<b>get used to</b> + V-ing."},
+ {q:"How long ____ friends?",o:["have you been","you have be","are you being","did you been"],a:"A",e:"<b>have you been</b>: asking about a period that continues until now."},
+ {q:"I ____ my best friend for more than ten years.",o:["know", "have known", "knew", "am knowing"],a:"B",e:"A situation that started in the past and continues → <b>have known</b> (state verb)."},
+ {q:"We ____ at a summer camp in 2019.",o:["met", "have met", "meet", "have been meeting"],a:"A",e:"<i>in 2019</i> is a finished time → past simple <b>met</b>."},
+ {q:"She has lived next door ____ 2020.",o:["for", "since", "ago", "during"],a:"B",e:"A starting point → <b>since</b>."},
+ {q:"They have been friends ____ a long time.",o:["since", "ago", "for", "from"],a:"C",e:"A length of time → <b>for</b>."},
+ {q:"Have you called your grandparents ____?",o:["already", "since", "ago", "yet"],a:"D",e:"<b>yet</b> goes at the end of questions."},
+ {q:"I've ____ replied to her message.",o:["already", "yet", "ever", "since"],a:"A",e:"<b>already</b> usually goes before V3 in positive sentences."},
+ {q:"My brother isn't here; he has ____ to the gym.",o:["been", "gone", "went", "going"],a:"B",e:"He went and is still there → <b>has gone</b>."},
+ {q:"I have ____ to Hue twice, and I loved it both times.",o:["gone", "went", "been", "going"],a:"C",e:"Went and came back → <b>have been</b>."},
+ {q:"\"How long ____ your neighbours?\" – \"About five years.\"",o:["do you know", "did you know", "are you knowing", "have you known"],a:"D",e:"Duration up to now → <b>have you known</b>."},
+ {q:"I ____ never ____ an argument with my best friend.",o:["have / had", "did / have", "was / having", "had / have"],a:"A",e:"Experience up to now → <b>have never had</b>."},
+ {q:"My grandparents ____ live in the countryside, but now they live with us.",o:["use to", "used to", "are used to", "get used to"],a:"B",e:"A past situation that has changed → <b>used to + V</b>."},
+ {q:"____ you use to fight with your brother when you were young?",o:["Do", "Were", "Did", "Have"],a:"C",e:"Question form: <b>Did + S + use to + V?</b>"},
+ {q:"I'm not used to ____ with a roommate.",o:["live", "lived", "lives", "living"],a:"D",e:"<b>be used to + V-ing</b>."},
+ {q:"She is slowly getting used to ____ in a big city.",o:["living", "live", "lived", "lives"],a:"A",e:"<b>get used to + V-ing</b>."},
+ {q:"We ____ each other since we were at primary school.",o:["didn't see", "haven't seen", "don't see", "weren't seeing"],a:"B",e:"<i>since</i> + a period up to now → present perfect negative <b>haven't seen</b>."},
+ {q:"When ____ you first ____ your best friend?",o:["have / met", "do / meet", "did / meet", "had / meet"],a:"C",e:"<i>When</i> asks about a finished time → past simple <b>did you meet</b>."},
+ {q:"Lan and Mai ____ in touch since they left school.",o:["kept", "keep", "are keeping", "have kept"],a:"D",e:"<i>since</i> → present perfect <b>have kept</b>."},
+ {q:"He ____ to call me every day, but now he's too busy.",o:["used", "is used", "uses", "was used"],a:"A",e:"<b>used to + V</b>: a past habit that has stopped."},
+ {q:"We usually ____ dinner together on Sundays.",o:["are having", "have", "had", "have had"],a:"B",e:"A regular habit → present simple <b>have</b> (review of Unit 1)."}
+];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep04-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

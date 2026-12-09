@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Bài 01 Tính cách</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 1</span><h1><span class="hl">Personality</span></h1><span class="vi-t">Tính cách</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Present simple vs present continuous</h2><p class="lead">Is it how the person <b>usually is</b>, or how they are <b>behaving right now</b>?</p></div>
+  <div class="box">
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Present simple</th><th>Present continuous</th></tr></thead>
+      <tbody>
+        <tr><td>Main use</td><td>Habits and routines · permanent traits · facts and general truths · states</td><td>Actions happening now · temporary situations · temporary behaviour · changing situations</td></tr>
+        <tr><td><span class="sign f-pos">+</span>Affirmative</td>
+          <td><span class="fml f-pos">S + V(s/es)</span><span class="eg">I / You / We / They <b>work</b> hard.</span><span class="eg">He / She / It <b>works</b> hard.</span><span class="eg">Mai usually <b>listens</b> carefully.</span><span class="eg">With <i>be</i>: She <b>is</b> patient.</span></td>
+          <td><span class="fml f-pos">S + am / is / are + V-ing</span><span class="eg">I <b>am helping</b> a new classmate.</span><span class="eg">He <b>is being</b> unusually quiet today.</span><span class="eg">They <b>are working</b> on a project this week.</span></td></tr>
+        <tr><td><span class="sign f-neg">−</span>Negative</td>
+          <td><span class="fml f-neg">S + do / does + not + V</span><span class="eg">They <b>don't interrupt</b> people.</span><span class="eg">He <b>doesn't complain</b> much.</span><span class="eg">With <i>be</i>: She <b>isn't</b> shy.</span></td>
+          <td><span class="fml f-neg">S + am / is / are + not + V-ing</span><span class="eg">I<b>'m not listening</b> right now.</span><span class="eg">She <b>isn't being</b> very patient today.</span><span class="eg">We <b>aren't working</b> together this month.</span></td></tr>
+        <tr><td><span class="sign f-q">?</span>Question</td>
+          <td><span class="fml f-q">Do / Does + S + V?</span><span class="eg"><b>Does</b> she always <b>arrive</b> early? – Yes, she does.</span><span class="eg">Why <b>do</b> you <b>trust</b> him?</span><span class="eg">With <i>be</i>: <b>Is</b> he reliable? – Yes, he is.</span></td>
+          <td><span class="fml f-q">Am / Is / Are + S + V-ing?</span><span class="eg"><b>Is</b> he <b>telling</b> a joke? – Yes, he is.</span><span class="eg">Why <b>are</b> you <b>being</b> so stubborn?</span><span class="eg"><b>Are</b> they <b>listening</b>? – No, they aren't.</span></td></tr>
+        <tr><td>Signal words</td><td>always, usually, often, normally, sometimes, rarely, never, every day, on weekends</td><td>now, right now, at the moment, today, this week, currently, <i>Listen!</i>, <i>Look!</i></td></tr>
+        <tr><td>Spelling</td><td>work → works · watch → watch<b>es</b> · go → go<b>es</b> · try → tr<b>ies</b> · have → <b>has</b></td><td>make → mak<b>ing</b> · sit → sit<b>ting</b> · lie → l<b>ying</b> · listen → listen<b>ing</b></td></tr>
+        <tr><td>Personality</td><td>Describes character: <span class="eg">He <b>is</b> selfish. (He is like this in general.)</span></td><td>Describes behaviour now: <span class="eg">He <b>is being</b> selfish. (Only at the moment.)</span></td></tr>
+        <tr><td>State verbs</td><td>Use the simple form: <span class="eg">I <b>believe</b> he is honest. · I <b>know</b> her well. · She <b>understands</b> me.</span></td><td>Not normally used: <span class="eg" style="text-decoration:line-through;color:var(--muted)">I am believing he is honest.</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="cols2">
+    <div class="contrast">
+      <div><div class="lab">Character</div><div class="s">She is patient.</div><p class="abbr">She is like this most of the time.</p></div>
+      <div><div class="lab">Behaviour now</div><div class="s">She is being patient.</div><p class="abbr">She is behaving like this right now.</p></div>
+    </div>
+    <div class="box">
+      <h4>Useful patterns</h4>
+      <ul>
+        <li><b>tend to + V</b> to sound less absolute: <i>He tends to stay calm under pressure.</i></li>
+        <li><b>be / seem + adjective:</b> <i>She seems considerate.</i> · <b>verb + adverb:</b> <i>She responds considerately.</i></li>
+        <li><b>adjective → noun:</b> honest → honesty · reliable → reliability · kind → kindness · patient → patience</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cols2">
+    <div class="box">
+      <h3>Practice 1 · Multiple choice</h3>
+      <p class="lead">Choose the best answer A, B, C or D.</p>
+      <div id="gMcq"></div>
+      <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+    </div>
+    <div class="box">
+      <h3>Practice 2 · Put the verbs in the correct form</h3>
+      <p class="lead">Use the present simple or the present continuous. Type only the verb form.</p>
+      <div class="qline" id="gConj"></div>
+      <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+      <div id="gConjFb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · You and the people around you</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · First impressions</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your local library is starting a volunteer reading club for children, and it needs a leader. There are three candidates. Which candidate do you think is the best choice? Give reasons and explain why the other options are less suitable.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/></svg>a confident speaker</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>a careful organiser</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/></svg>an empathetic listener</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">teamwork</div>
+        <div class="center">Personality is more important than qualifications when choosing a team member.</div>
+        <div class="br">communication</div>
+        <div class="br">reliability</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · A quieter kind of leadership</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Learning to speak up</button>
+      <button data-r="3" aria-pressed="false">Part 3 · The person behind the profile</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Testing for personality</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Letter</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Essay</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Informal letter · 120–150 words</span>
+      <div class="taskq">Write 120–150 words to a friend describing a new colleague. Give two examples of their behaviour, distinguish a usual trait from a temporary action, and explain how you work together.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" placeholder="Hi …," aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Friendly greeting, opening and sign-off.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Two examples of behaviour.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>A usual trait and a temporary action.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>How we work together.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>One paragraph for each point.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Present simple for traits, continuous for now.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Linkers: so, because, while, though.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and verb forms checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal · about 150 words</div>
+            <div class="letter">
+              <p>Hi Linh,</p>
+              <p>How are things with you? Sorry I haven't written for a while – I've been really busy at work. I'm writing to tell you about Huong, a new colleague who joined my team last month.</p>
+              <p>Huong is one of the most <b>reliable</b> people I have ever worked with. She <b>tends to check</b> every detail before she sends a report, so her work rarely has mistakes. She is also very <b>considerate</b>. For example, whenever we have a meeting, she always <b>asks</b> the quieter members for their opinions.</p>
+              <p>At the moment, though, she <b>is being</b> unusually quiet because she <b>is preparing</b> for an important presentation. I<b>'m trying</b> to help her by listening to her practise.</p>
+              <p>We get on really well because we share tasks fairly. I'm better at speaking to clients, while she is better at planning.</p>
+              <p>I hope you can meet her when you visit. Write back soon!</p>
+              <p>Best wishes,<br>Nam</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Opinion essay · 250+ words</span>
+      <div class="taskq">Some people believe that a person's personality is mainly shaped by their family. Do you agree or disagree? Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="It is often said that…" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>A clear position in the introduction.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Two body paragraphs, one idea each.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Each idea is explained with an example.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>No new idea in the conclusion.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Linkers: since, for example, in contrast, of course.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Some complex sentences (if…, who…, because…).</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Subject–verb agreement checked.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion · about 270 words</div>
+            <div class="letter">
+              <p>It is often said that our family has the biggest influence on the kind of person we become. I mostly agree with this view because children learn their first values and habits at home, although friends and school also play a role.</p>
+              <p><b>One important reason is that</b> children copy the behaviour of their parents. <b>Since</b> young children spend most of their time at home, they watch how their parents speak, solve problems and treat other people. <b>For example</b>, if parents are <b>patient</b> and <b>honest</b> with each other, their children are more likely to become patient and honest too. <b>In contrast</b>, children who often see their parents argue may find it harder to control their feelings.</p>
+              <p><b>Another reason is that</b> families teach children their first values and habits. Parents usually decide what is right and wrong at home, and they encourage good habits such as being <b>hard-working</b> or <b>considerate</b>. <b>For instance</b>, a child who helps with the housework every day may become more responsible and <b>reliable</b>. These early lessons often stay with people when they grow up. <b>Of course</b>, friends, teachers and personal experiences can also change a person's character, especially during the teenage years.</p>
+              <p><b>In conclusion</b>, I believe that family is the main influence on a person's personality because children copy their parents and learn their first values at home. However, it is also true that other people and experiences help to shape who we are.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep01-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+const SETS=[
+ {words:[
+  ["reliable","adj","đáng tin cậy","a reliable colleague","shield"],["patient","adj","kiên nhẫn","patient with children","hourglass"],
+  ["confident","adj","tự tin","confident about a decision","star"],["shy","adj","nhút nhát","feel shy","shy"],
+  ["honest","adj","trung thực","an honest answer","honest"],["kind","adj","tử tế","kind to others","heart"],
+  ["sociable","adj","hòa đồng","a sociable person","users"],["hard-working","adj","chăm chỉ","a hard-working student","briefcase"],
+  ["generous","adj","hào phóng","generous with time","gift"],["selfish","adj","ích kỷ","selfish behaviour","selfish"]],
+  gaps:[
+   {s:"I would choose Minh as our team leader because he is very ___. He speaks in front of large groups without feeling nervous.",a:["confident"]},
+   {s:"My new colleague usually arrives early and stays late to finish her tasks. She is really ___.",a:["hard-working"]},
+   {s:"Another advantage is that Lan is ___: she always tells the truth, even when it is difficult.",a:["honest"]},
+   {s:"My best friend is so ___. She often shares her lunch and gives up her free time to help me.",a:["generous"]},
+   {s:"You can always count on Nam. If he promises to help, he will be there. He is completely ___.",a:["reliable"]},
+   {s:"However, he is a little ___ with strangers, so he doesn't talk much at the first meeting.",a:["shy"]},
+   {s:"A good teacher needs to be ___ with children who need more time to answer.",a:["patient"]},
+   {s:"I'd like to tell you about my neighbour. She is very ___ to everyone and always asks how we are.",a:["kind"]},
+   {s:"My cousin loves parties and chatting with new people. He is the most ___ person in our family.",a:["sociable"]},
+   {s:"Some people only think about what they want. This kind of ___ behaviour makes teamwork difficult.",a:["selfish"]}]},
+ {words:[
+  ["open-minded","adj","cởi mở","an open-minded leader","bulb"],["considerate","adj","biết nghĩ cho người khác","considerate towards others","care"],
+  ["ambitious","adj","có tham vọng","an ambitious graduate","mountain"],["stubborn","adj","bướng bỉnh","a stubborn attitude","wall"],
+  ["sensitive","adj","nhạy cảm","sensitive to criticism","drop"],["adaptable","adj","dễ thích nghi","adaptable employees","adapt"],
+  ["self-esteem","n","lòng tự trọng và sự tự tin","build self-esteem","sun"],["make an impression","phr","tạo ấn tượng","make a good impression","sparkles"]],
+  gaps:[
+   {s:"In my opinion, a good leader should be ___ and listen to ideas that are different from his own.",a:["open-minded"]},
+   {s:"My roommate is very ___. She always turns her music down when I am studying.",a:["considerate"]},
+   {s:"Hoa is an ___ graduate. She wants to become a manager within five years.",a:["ambitious"]},
+   {s:"He is so ___ that he never changes his mind, even when he is clearly wrong.",a:["stubborn"]},
+   {s:"Be careful with your comments. Tuan is quite ___ to criticism.",a:["sensitive"]},
+   {s:"Our company needs ___ employees who can work well when plans suddenly change.",a:["adaptable"]},
+   {s:"Praising children for their effort can help them build ___.",a:["self-esteem"]},
+   {s:"I wanted to ___ on my new manager, so I prepared carefully for our first meeting.",a:["make a good impression","make an impression"],wide:true}]},
+ {words:[
+  ["conscientious","adj","tận tâm và cẩn thận","a conscientious worker","clipboard"],["resilient","adj","có khả năng phục hồi","remain resilient","sprout"],
+  ["assertive","adj","quyết đoán đúng mực","assertive communication","megaphone"],["empathetic","adj","biết đồng cảm","an empathetic listener","empathy"],
+  ["disposition","n","tính khí","a calm disposition","weather"],["integrity","n","sự chính trực","act with integrity","scales"]],
+  gaps:[
+   {s:"She is a ___ worker who checks every detail before sending a report.",a:["conscientious"]},
+   {s:"Although he failed the exam twice, he remained ___ and passed on his third try.",a:["resilient"]},
+   {s:"If you disagree with your manager, be ___: explain your view clearly but respectfully.",a:["assertive"]},
+   {s:"An ___ listener tries to understand how you feel before giving advice.",a:["empathetic"]},
+   {s:"My grandfather has a calm ___; he rarely gets angry.",a:["disposition"]},
+   {s:"A leader with ___ keeps promises and acts honestly even when nobody is watching.",a:["integrity"]}]}
+];
+const IPA={"reliable":"/rɪˈlaɪəbl/","patient":"/ˈpeɪʃnt/","confident":"/ˈkɒnfɪdənt/","shy":"/ʃaɪ/","honest":"/ˈɒnɪst/","kind":"/kaɪnd/",
+ "sociable":"/ˈsəʊʃəbl/","hard-working":"/ˌhɑːdˈwɜːkɪŋ/","generous":"/ˈdʒenərəs/","selfish":"/ˈselfɪʃ/",
+ "open-minded":"/ˌəʊpənˈmaɪndɪd/","considerate":"/kənˈsɪdərət/","ambitious":"/æmˈbɪʃəs/","stubborn":"/ˈstʌbən/","sensitive":"/ˈsensətɪv/",
+ "adaptable":"/əˈdæptəbl/","self-esteem":"/ˌself ɪˈstiːm/","make an impression":"/meɪk ən ɪmˈpreʃn/",
+ "conscientious":"/ˌkɒnʃiˈenʃəs/","resilient":"/rɪˈzɪliənt/","assertive":"/əˈsɜːtɪv/","empathetic":"/ˌempəˈθetɪk/","disposition":"/ˌdɪspəˈzɪʃn/","integrity":"/ɪnˈteɡrəti/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[
+ {q:"My sister ____ very patient with young children.",o:["is","is being","are","does"],a:"A",e:"A permanent trait → present simple of <i>be</i>: <b>is</b>."},
+ {q:"Listen! The new student ____ a presentation very confidently.",o:["gives","is giving","give","gave"],a:"B",e:"<i>Listen!</i> shows an action happening now → <b>is giving</b>."},
+ {q:"Nam ____ to strangers because he is shy.",o:["doesn't usually talk","isn't usually talking","don't usually talk","usually doesn't talks"],a:"A",e:"A habit → present simple negative: <b>doesn't + V</b> (no -s after doesn't)."},
+ {q:"Why ____ so stubborn today? He normally accepts other ideas.",o:["does he be","is he being","he is being","is he be"],a:"B",e:"<i>Today</i> + behaviour that is not typical → <b>is he being</b> + adjective."},
+ {q:"____ your manager often give you helpful feedback?",o:["Is","Do","Does","Are"],a:"C",e:"Present simple question with a singular subject → <b>Does</b> + S + V."},
+ {q:"I ____ that she is an honest person.",o:["am believing","believe","believes","am believe"],a:"B",e:"<i>Believe</i> is a state verb → present simple <b>believe</b>."},
+ {q:"At the moment, Hoa ____ in a new team, so she ____ to be adaptable.",o:["works / needs","is working / needs","is working / is needing","works / is needing"],a:"B",e:"<i>At the moment</i> → <b>is working</b>; <i>need</i> is a state verb → <b>needs</b>."},
+ {q:"Kind people ____ to help others without being asked.",o:["tends","is tending","tend","are tend"],a:"C",e:"Plural subject + general truth → <b>tend</b> (tend to + V)."},
+ {q:"Look! Minh ____ his lunch with the new classmate. How generous!",o:["shares","is sharing","share","has share"],a:"B",e:"<i>Look!</i> → an action happening now: <b>is sharing</b>."},
+ {q:"A conscientious worker ____ every detail before submitting a report.",o:["check","is checking","checks","checking"],a:"C",e:"General truth, singular subject → <b>checks</b>."}
+];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[
+ ["She","be","is",["is"],"Permanent trait → present simple."],
+ ["very reliable – she","never / forget","never forgets",["never forgets"],"Habit with <i>never</i>; she → -s."],
+ ["a deadline. She usually","listen","listens",["listens"],"<i>Usually</i> → present simple; she → -s."],
+ ["carefully before she gives her opinion. At the moment, we","work","are working",["are working"],"<i>At the moment</i> → present continuous."],
+ ["on a big project together, so I","learn","am learning",["am learning"],"A temporary situation now → present continuous."],
+ ["a lot from her. Today she","be","is being",["is being"],"Behaviour that is unusual today → <i>is being</i> + adjective."],
+ ["unusually quiet because she","prepare","is preparing",["is preparing"],"An action in progress now → present continuous."],
+ ["for an important meeting, but she","not / usually / complain","doesn't usually complain",["doesn't usually complain","usually doesn't complain"],"A habit → present simple negative."],
+ ["– by the way,","you / remember","Do you remember",["do you remember"],"<i>Remember</i> is a state verb → present simple question."],
+ ["my old boss? He still","not / understand","doesn't understand",["doesn't understand"],"<i>Understand</i> is a state verb → present simple negative."]
+];
+$("#gConj").innerHTML="<p><i>Hi Mai,</i></p><p style='margin-top:6px'>I want to tell you about my new colleague, Huong. "+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Verb ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" how to motivate people!</p><p style='margin-top:6px'><i>Write soon, Nam</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"");const ok=c[3].some(a=>norm(a)===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ p1:[
+  {clip:{label:"Recording 1 · Library announcement",meta:"One speaker",lines:[["","Good morning, everyone. The Riverside Library is looking for patient and reliable volunteers to read stories to children on Saturday mornings. No experience is necessary, but you must be able to come every week for at least three months. If you are interested, please leave your name at the front desk before Friday."]]},
+   q:{q:"What is required of the volunteers?",o:["Previous experience with children.","Working at the front desk.","Coming every week for at least three months.","Reading to children on Friday evenings."],a:"C",e:"<i>You must be able to come every week for at least three months.</i> Experience is <b>not</b> necessary."}},
+  {clip:{label:"Recording 2 · Voicemail",meta:"One speaker",lines:[["","Hi Minh, it's Lan from the English club. I just wanted to say thanks for leading yesterday's discussion. You were much more confident than last time! By the way, our next meeting has moved from Tuesday to Thursday, because our room is being painted. See you then."]]},
+   q:{q:"Why has the next meeting been moved?",o:["Lan is too busy on Tuesday.","The room is being painted.","Minh is ill.","The club has a new leader."],a:"B",e:"<i>Our next meeting has moved from Tuesday to Thursday, because our room is being painted.</i>"}},
+  {clip:{label:"Recording 3 · Advertisement",meta:"One speaker",lines:[["","Are you shy about speaking in public? Join our six-week Speak Up course at the City Youth Centre. Classes are small, with no more than ten students, so everyone gets a chance to practise. The first lesson is free. Call us today to book your place."]]},
+   q:{q:"What is special about the course?",o:["It is completely free.","It lasts six months.","It is only for adults.","Each class has a maximum of ten students."],a:"D",e:"<i>no more than ten students</i>. Only the <b>first lesson</b> is free, and the course lasts six <b>weeks</b>."}},
+  {clip:{label:"Recording 4 · Teacher's instructions",meta:"One speaker",lines:[["","Before we start the group project, I'd like each team to choose a leader. Please don't just choose the most talkative person. Think about who is organised and who listens to other people. You have five minutes to decide, and then the leader should come and collect your topic sheet."]]},
+   q:{q:"What does the teacher advise the students to do?",o:["Choose someone who is organised and listens to others.","Choose the most talkative person.","Let the teacher choose the leader.","Work without a leader."],a:"A",e:"<i>Don't just choose the most talkative person. Think about who is organised and who listens to other people.</i>"}},
+  {clip:{label:"Recording 5 · Job advertisement",meta:"One speaker",lines:[["","Green Leaf Bookshop is looking for a friendly and hard-working shop assistant to join our team at weekends. You should enjoy talking to customers and be good at working with others. Experience is useful but not essential. To apply, please send your CV by email to our manager before the fifteenth of this month. We do not accept applications by phone."]]},
+   q:{q:"How should people apply for the job?",o:["By phoning the shop.","By visiting the shop at the weekend.","By sending a CV by email.","By talking to a customer."],a:"C",e:"<i>please send your CV by email … We do not accept applications by phone.</i>"}},
+  {clip:{label:"Recording 6 · Workshop announcement",meta:"One speaker",lines:[["","Welcome to today's Know Yourself workshop. We'll begin with a short personality quiz. Please answer honestly, because there are no right or wrong answers. After the quiz, we'll divide into small groups to discuss your results. Lunch will be served at half past twelve in the café on the ground floor."]]},
+   q:{q:"What will happen after the quiz?",o:["Everyone will have lunch.","The participants will work in small groups.","The participants will receive certificates.","The workshop will finish."],a:"B",e:"<i>After the quiz, we'll divide into small groups to discuss your results.</i> Lunch is at 12.30."}},
+  {clip:{label:"Recording 7 · Voicemail from a parent",meta:"One speaker",lines:[["","Hi Tuan, it's Mum. Just a reminder that Grandad's birthday lunch is on Sunday, not Saturday. You know he's quite shy, so please don't plan a big surprise party. A quiet family lunch is perfect for him. Oh, and could you collect the cake from the bakery on your way here? Thanks, love."]]},
+   q:{q:"What does Tuan's mother ask him to do?",o:["Plan a surprise party.","Collect the cake from the bakery.","Come on Saturday instead of Sunday.","Invite Grandad's friends."],a:"B",e:"<i>could you collect the cake from the bakery on your way here?</i> She asks him <b>not</b> to plan a big surprise party."}},
+  {clip:{label:"Recording 8 · Coach's instructions",meta:"One speaker",lines:[["","Before tomorrow's match, remember one thing: a good team member supports the others. If someone makes a mistake, don't shout at them. Encourage them instead. Please arrive at the stadium by two o'clock, one hour before the match starts, so we have time to warm up together."]]},
+   q:{q:"What time does the match start?",o:["At one o'clock.","At two o'clock.","At half past two.","At three o'clock."],a:"D",e:"Players arrive <i>by two o'clock, one hour before the match starts</i>, so the match starts at <b>three</b>."}}
+ ],
+ p2:[
+  {clip:{label:"Conversation 1 · Hoa and Nam",meta:"Two speakers",lines:[
+   ["Hoa","Nam, how's your new manager? I heard your department got someone new last month."],
+   ["Nam","Yes, Mr Duc. At first I thought he was quite cold, because he hardly smiled in the first meeting."],
+   ["Hoa","And now?"],
+   ["Nam","Now I think he's just a bit shy. He's actually very considerate. Last week, when I was ill, he called to check that I was OK and told me not to worry about my deadline."],
+   ["Hoa","That's kind. Is he good at managing the team?"],
+   ["Nam","He's very organised. He sends everyone a clear plan every Monday morning, so we always know what to do. The only problem is that he doesn't like long meetings, so sometimes we don't have enough time to discuss new ideas."],
+   ["Hoa","Maybe you could suggest a short brainstorming session once a month?"],
+   ["Nam","That's a good idea. I'll mention it at Friday's meeting."]]},
+   qs:[
+   {q:"What was Nam's first impression of Mr Duc?",o:["He seemed friendly.","He seemed rude.","He seemed cold.","He seemed funny."],a:"C",e:"<i>At first I thought he was quite cold, because he hardly smiled.</i>"},
+   {q:"What did Mr Duc do when Nam was ill?",o:["He called to check that Nam was OK.","He gave Nam extra work.","He visited Nam at home.","He moved Nam's deadline to Friday."],a:"A",e:"<i>He called to check that I was OK and told me not to worry about my deadline.</i>"},
+   {q:"What happens every Monday morning?",o:["The team has a long meeting.","The team has a brainstorming session.","Nam reports to Hoa.","Mr Duc sends everyone a clear plan."],a:"D",e:"<i>He sends everyone a clear plan every Monday morning.</i>"},
+   {q:"What will Nam probably do on Friday?",o:["Ask for a day off.","Suggest a monthly brainstorming session.","Complain about Mr Duc.","Organise a long meeting."],a:"B",e:"Hoa suggests a monthly brainstorming session, and Nam says <i>I'll mention it at Friday's meeting.</i>"}]},
+  {clip:{label:"Conversation 2 · Ms Thu and Mr Khanh",meta:"Two speakers",lines:[
+   ["Ms Thu","So, Khanh, we've interviewed both candidates for the receptionist job. Who do you prefer?"],
+   ["Mr Khanh","Well, Phuong made a great first impression. She's very confident and she spoke really well."],
+   ["Ms Thu","True, but she arrived twenty minutes late, and she didn't apologise."],
+   ["Mr Khanh","That's a fair point. What did you think of Dat?"],
+   ["Ms Thu","He was nervous at first, but his answers were careful and honest. And his previous manager says he's extremely reliable. He never missed a day of work in two years."],
+   ["Mr Khanh","A receptionist has to be reliable. But he'll need to talk to visitors all day. Will he be comfortable with that?"],
+   ["Ms Thu","I'm not sure. Why don't we invite him back for a trial day next week? Then we can see how he deals with real visitors."],
+   ["Mr Khanh","Good idea. I'll call him this afternoon."]]},
+   qs:[
+   {q:"What are Ms Thu and Mr Khanh discussing?",o:["Which candidate to choose for a job.","How to train a new receptionist.","Why a colleague was late.","Where to hold an interview."],a:"A",e:"<i>we've interviewed both candidates for the receptionist job. Who do you prefer?</i>"},
+   {q:"Why is Ms Thu unsure about Phuong?",o:["She was too nervous.","She arrived late and did not apologise.","She did not answer the questions.","She has no experience."],a:"B",e:"<i>she arrived twenty minutes late, and she didn't apologise.</i>"},
+   {q:"What did Dat's previous manager say about him?",o:["He is very talkative.","He often missed work.","He is extremely reliable.","He is good with visitors."],a:"C",e:"<i>his previous manager says he's extremely reliable. He never missed a day of work in two years.</i>"},
+   {q:"What do they decide to do?",o:["Offer the job to Phuong.","Interview more candidates.","Ask Phuong to call them back.","Invite Dat for a trial day."],a:"D",e:"<i>Why don't we invite him back for a trial day next week? – Good idea. I'll call him this afternoon.</i>"}]},
+  {clip:{label:"Conversation 3 · Mai and the counsellor",meta:"Two speakers",lines:[
+   ["Counsellor","Come in, Mai. What would you like to talk about today?"],
+   ["Mai","It's about my group project. When my teammates criticise my work, I feel really upset, and then I can't concentrate for the rest of the day."],
+   ["Counsellor","Many people are sensitive to criticism, so you're not alone. What kind of comments do they make?"],
+   ["Mai","Usually just short things like \"This part isn't good.\" They don't explain why."],
+   ["Counsellor","Then here's one idea. Next time, ask them for a specific example: which sentence, and how could it be better? Specific feedback is much easier to use, and it feels less personal."],
+   ["Mai","That makes sense. Anything else?"],
+   ["Counsellor","Try writing down one thing you did well after each meeting. It helps to build your self-esteem. And remember, criticism of your work is not criticism of you as a person."],
+   ["Mai","OK. I'll try both before our next meeting on Wednesday."]]},
+   qs:[
+   {q:"What is Mai's problem?",o:["She has too much homework.","She feels very upset when her work is criticised.","She does not like her teammates.","She is always late for meetings."],a:"B",e:"<i>When my teammates criticise my work, I feel really upset.</i>"},
+   {q:"What is wrong with her teammates' comments?",o:["They are too long.","They are always positive.","They do not explain why.","They are written in English."],a:"C",e:"<i>Usually just short things like \"This part isn't good.\" They don't explain why.</i>"},
+   {q:"What does the counsellor suggest first?",o:["Asking for a specific example.","Leaving the group.","Talking to the teacher.","Ignoring the comments."],a:"A",e:"<i>Next time, ask them for a specific example.</i>"},
+   {q:"Why does the counsellor suggest writing down one thing Mai did well?",o:["To show it to her teacher.","To prepare for an exam.","To remember her teammates' comments.","To help build her self-esteem."],a:"D",e:"<i>Try writing down one thing you did well after each meeting. It helps to build your self-esteem.</i>"}]}
+ ],
+ p3:[
+  {clip:{label:"Talk 1 · Quiet and talkative team members",meta:"One speaker · about 2 minutes",lines:[
+   ["","Good afternoon. Today I'd like to talk about a common idea: that confident, talkative people make the best leaders. Many companies still choose leaders this way, but personality is more complicated than that."],
+   ["","Psychologists often describe people as introverts or extroverts. Extroverts usually get energy from being with other people, while introverts often need quiet time to recharge. However, most of us are somewhere in the middle, and our behaviour changes depending on the situation."],
+   ["","So what does this mean for teams? First, quieter team members often notice details that others miss, because they spend more time listening. Second, they may not share their ideas in a busy meeting. This is not because they have nothing to say, but because they need more time to think. One simple solution is to send the agenda before the meeting, so that everyone can prepare. Another is to ask for written ideas afterwards."],
+   ["","Of course, this doesn't mean that talkative people are worse leaders. They are often good at motivating a team and representing it outside the company. The point is that a good team needs both styles. In our next session, we'll look at how to give feedback to different personality types."]]},
+   qs:[
+   {q:"What is the main idea of the talk?",o:["How to become more talkative at work.","How psychologists test personality.","Why a good team needs both quiet and talkative members.","Why extroverts are always better leaders."],a:"C",e:"<i>The point is that a good team needs both styles.</i>"},
+   {q:"According to the speaker, what do introverts often need?",o:["Quiet time to recharge.","More team meetings.","A talkative leader.","Extra training."],a:"A",e:"<i>Introverts often need quiet time to recharge.</i>"},
+   {q:"Why may quieter members not share ideas in a busy meeting?",o:["They have nothing to say.","They need more time to think.","They do not like their team.","They prefer to work alone."],a:"B",e:"<i>This is not because they have nothing to say, but because they need more time to think.</i>"},
+   {q:"Which solution does the speaker suggest?",o:["Holding shorter meetings.","Letting quiet members lead every meeting.","Cancelling meetings completely.","Sending the agenda before the meeting."],a:"D",e:"<i>One simple solution is to send the agenda before the meeting, so that everyone can prepare.</i>"},
+   {q:"What will the next session be about?",o:["Choosing team leaders.","Giving feedback to different personality types.","Writing meeting agendas.","Representing the company outside."],a:"B",e:"<i>In our next session, we'll look at how to give feedback to different personality types.</i>"}]},
+  {clip:{label:"Talk 2 · Can your personality change?",meta:"One speaker · about 2 minutes",lines:[
+   ["","Hello and welcome to Mind Matters. A listener sent us this question last week: can a person's personality really change, or are we born the way we are?"],
+   ["","The short answer is: both. Part of our personality seems to be present from a very early age. Some babies are calm, while others react strongly to every new sound. These basic differences often remain as we grow up. A shy child, for example, will probably not become the loudest person in the office."],
+   ["","However, researchers who have followed the same people for many years have noticed that personality does change, slowly. Many people become more organised, more patient and calmer between their twenties and their fifties. Life experiences play a part. Starting a job, becoming a parent or living in another country can all push us to develop new habits."],
+   ["","Can we change on purpose? To some extent, yes. The key is to focus on behaviour, not on labels. Instead of saying, \"I want to be confident,\" try a small, specific action, such as asking one question in every meeting. Repeated over several months, small actions like this can become part of who you are."],
+   ["","After the news, we'll talk to a teacher who helps shy students speak in public."]]},
+   qs:[
+   {q:"What question does the programme answer?",o:["Whether personality can change.","How to choose a career.","Why babies cry.","How to become a parent."],a:"A",e:"<i>can a person's personality really change, or are we born the way we are?</i>"},
+   {q:"What does the speaker say about a shy child?",o:["They will become very confident.","They will probably not become the loudest person in the office.","They should change schools.","They are usually very organised."],a:"B",e:"<i>A shy child, for example, will probably not become the loudest person in the office.</i>"},
+   {q:"According to the speaker, how do many people change between their twenties and fifties?",o:["They become more talkative.","They become more selfish.","They become more organised, patient and calm.","They become less sociable."],a:"C",e:"<i>Many people become more organised, more patient and calmer between their twenties and their fifties.</i>"},
+   {q:"Which of these is NOT mentioned as a life experience that can change us?",o:["Starting a job.","Becoming a parent.","Living in another country.","Getting married."],a:"D",e:"The speaker mentions a job, becoming a parent and living abroad. Getting married is <b>not</b> mentioned."},
+   {q:"What does the speaker recommend for people who want to change?",o:["Repeating small, specific actions.","Choosing a new label for yourself.","Taking a personality test every month.","Avoiding meetings."],a:"A",e:"<i>try a small, specific action … Repeated over several months, small actions like this can become part of who you are.</i>"}]},
+  {clip:{label:"Talk 3 · Making a good first impression at interviews",meta:"One speaker · about 2 minutes",lines:[
+   ["","Good morning, everyone, and welcome to the careers centre. My name is Hanh, and today I'm going to give you some practical advice about job interviews, and in particular, about first impressions."],
+   ["","Interviewers often form an opinion about a candidate in the first few minutes. That doesn't mean the rest of the interview is unimportant, but a poor start can be hard to recover from. So, first of all, arrive early. I recommend ten to fifteen minutes before your interview. Arriving late, even with a good excuse, makes you look unreliable."],
+   ["","Second, think about your body language. Smile, make eye contact and sit up straight. You don't need to pretend to be an extrovert, but you do need to look interested."],
+   ["","Third, prepare examples, not just adjectives. Many candidates say, \"I'm hard-working and reliable,\" but anyone can say that. Instead, tell a short story about a time you showed these qualities."],
+   ["","Finally, be honest. If you don't know the answer to a question, say so politely rather than inventing something. And after the interview, send a short thank-you email within twenty-four hours. Now, let's practise with a few role-plays."]]},
+   qs:[
+   {q:"Who is the speaker talking to?",o:["Interviewers at a company.","People preparing for job interviews.","New employees on their first day.","Teachers at a school."],a:"B",e:"<i>welcome to the careers centre … today I'm going to give you some practical advice about job interviews.</i>"},
+   {q:"How early does the speaker recommend arriving?",o:["Five minutes.","Thirty minutes.","Ten to fifteen minutes.","One hour."],a:"C",e:"<i>I recommend ten to fifteen minutes before your interview.</i>"},
+   {q:"What does the speaker say about body language?",o:["Candidates should pretend to be extroverts.","Candidates should look interested.","Candidates should avoid eye contact.","Candidates should talk with their hands."],a:"B",e:"<i>You don't need to pretend to be an extrovert, but you do need to look interested.</i>"},
+   {q:"Why should candidates prepare examples?",o:["Anyone can describe themselves with adjectives.","Interviewers do not like stories.","Examples make the interview shorter.","Adjectives are difficult to pronounce."],a:"A",e:"<i>Many candidates say, \"I'm hard-working and reliable,\" but anyone can say that. Instead, tell a short story.</i>"},
+   {q:"What will the audience do next?",o:["Write a thank-you email.","Take a personality test.","Watch a video.","Practise with role-plays."],a:"D",e:"<i>Now, let's practise with a few role-plays.</i>"}]}
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+/* struct = [[label, frame], ...] */
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","How would you describe your personality?",["fairly sociable","hard-working","tend to","which means","having said that","a bit shy","build my confidence"],
+  [["Answer","I'd describe myself as a fairly ___ and ___ person."],["Evidence","For instance, I tend to + V …, which means …"],["Contrast","Having said that, I can be a bit ___ when …"],["Now","These days, I'm trying to + V … by + V-ing …"]],
+  "<p>I'd describe myself as a fairly <b>sociable</b> and <b>hard-working</b> person. For instance, I <b>tend to</b> chat with new classmates quite easily, which means I make friends quickly. Having said that, I can be <b>a bit shy</b> when I have to speak in front of a large group. These days, I'm trying to build my <b>confidence</b> by joining an English club at my school.</p>")+
+ sq("Q2","What kind of people do you like to spend time with? Why?",["people who…","honest","open-minded","judged","reliable","count on","revise"],
+  [["Answer","I enjoy spending time with people who are ___ and ___."],["Reason","The main reason is that + clause."],["Add","I also value friends who are ___, because …"],["Example","For example, when I was …-ing last year, my best friend …"]],
+  "<p>I enjoy spending time with people who are <b>honest</b> and <b>open-minded</b>. The main reason is that I can share my ideas with them without worrying about being judged. I also value friends who are <b>reliable</b>, because I know I can <b>count on</b> them when I have a problem. For example, when I was preparing for an important exam last year, my best friend helped me revise every evening.</p>")+
+ sq("Q3","Are you more like your mother or your father? In what ways?",["take after","calm","patient","tend to","rather than","unlike","whereas","talkative"],
+  [["Answer","I think I take after my ___ more than my ___."],["Similarity","We're both quite ___, and we tend to + V …"],["Example","For instance, whenever …, we both prefer to + V … rather than + V …"],["Difference","However, unlike him / her, I'm …, whereas …"]],
+  "<p>I think I <b>take after</b> my father more than my mother. We're both quite <b>calm</b> and <b>patient</b>, and we tend to think carefully before making decisions. For instance, whenever there's a problem at home, we both prefer to discuss it quietly rather than argue. However, <b>unlike</b> my father, who is rather quiet, I'm quite <b>talkative</b>, whereas my mother loves chatting with everyone, so maybe that part comes from her.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Do you think first impressions are important? Why or why not?",["to some extent","job interview","get to know","accurate","may actually be","judge","behaviour over time"],
+  [["Answer","To some extent, I think first impressions are important, especially when / in …"],["Reason","This is because + clause, so …"],["Contrast","However, they are not always accurate. Someone who seems … may actually be …"],["Conclude","So in my view, it's fairer to judge people by …"]],
+  "<p>To some extent, I think first impressions are important, especially in job interviews. This is because the interviewer only has a few minutes to <b>get to know</b> you, so the way you dress and speak really matters. However, first impressions are not always <b>accurate</b>. Someone who seems shy at first may actually be very friendly and funny once you know them better. So in my view, it's fairer to <b>judge</b> people by their <b>behaviour</b> over time.</p>")+
+ sq("Q5","How do you try to make a good impression when you meet new people?",["for the first time","smile","make eye contact","make an effort to","listen carefully","polite","natural","rather than"],
+  [["Answer","When I meet someone for the first time, I usually try to + V …"],["Reason","… because it shows that I'm …"],["Add","I also make an effort to + V …, since most people …"],["Conclude","Above all, I think it's important to …, rather than + V-ing …"]],
+  "<p>When I meet someone for the first time, I usually try to <b>smile</b> and <b>make eye contact</b>, because it shows that I'm friendly and <b>confident</b>. I also make an effort to <b>listen carefully</b> and ask a few questions about their interests, since most people enjoy talking about themselves. Above all, I think it's important to be <b>polite</b> and <b>natural</b>, rather than pretending to be someone I'm not.</p>");
+
+$("#sp1b").insertAdjacentHTML("beforeend",
+ sq("Q6","Tell me about a time when your first impression of someone was wrong.",["at first","seemed","turned out to be","get to know","actually","since then","lesson"],
+  [["Situation","When I first met …, I thought he / she was … because …"],["What changed","However, when I got to know him / her, …"],["Example","For example, one day he / she …"],["Lesson","Since then, I've learnt that … / I try not to …"]],
+  "<p>When I first met my roommate at university, I thought she was quite unfriendly, because she hardly spoke and always wore headphones. However, when I got to know her better, she turned out to be very <b>considerate</b> and funny. For example, one evening when I was ill, she cooked soup for me and helped me finish my assignment. Since then, I've learnt that quiet people are not always unfriendly, and I try not to <b>judge</b> people too quickly.</p>"));
+
+$("#sp2").innerHTML=sq("Q","Which candidate would you choose to lead the reading club?",
+  ["most suitable","empathetic","patient","feel comfortable","as a result","notice problems early","make a good impression","interrupt","reliable","keep good records","taking everything into account"],
+  [["Choose","In this situation, I would choose … as the leader of the club."],["Reason 1 + result","The main reason is that … . As a result, …"],["Reason 2 + example","Another advantage is that … For example, he / she would …"],["Reject option 2","Although a … could …, he / she might …"],["Reject option 3","Similarly, a … would be …, but …"],["Conclude","Taking everything into account, I believe … is the most suitable choice because …"]],
+  "<p>In this situation, I would choose the <b>empathetic</b> listener as the leader of the reading club. The main reason is that many children feel nervous when they read aloud, and an empathetic leader tends to be <b>patient</b> and calm. As a result, the children would <b>feel comfortable</b> and enjoy reading more. Another advantage is that this person usually <b>notices problems early</b>. For example, he or she would quickly see if a child is bored or upset and could change the activity.</p><p>Although a confident speaker could <b>make a good impression</b> on parents, he or she might talk too much and <b>interrupt</b> children who need more time. Similarly, a careful organiser would be <b>reliable</b> and <b>keep good records</b>, but good organisation alone does not help a shy child enjoy books.</p><p><b>Taking everything into account</b>, I believe the empathetic listener is the most suitable choice because a children's club needs someone who makes young readers feel confident.</p>",true);
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",
+  ["play an important role","considerate","cooperative","whereas","selfish","conflict","reliability","keep promises","meet deadlines","qualifications","overall"],
+  [["Opening","Today I'd like to talk about whether … In my opinion, …"],["Point 1","First of all, … plays an important role in teamwork. A person who is … can …, whereas …"],["Example 1","For example, in my last group project, one student …, so …"],["Point 2","Second, reliability is something that qualifications cannot show. A certificate tells you …, but it doesn't tell you …"],["Example 2","I remember that our most reliable team member …, so everyone …"],["Balance","Of course, qualifications are still necessary for jobs such as …"],["Conclusion","Overall, I believe that …"]],
+  "<p>Today I'd like to talk about whether personality is more important than qualifications when choosing a team member. In my opinion, personality often makes the bigger difference.</p><p>First of all, personality <b>plays an important role</b> in teamwork. A person who is <b>considerate</b> and <b>cooperative</b> helps the whole group work smoothly, whereas a <b>selfish</b> member can create <b>conflict</b> and slow everyone down. For example, in my last group project, one student had excellent marks but refused to listen to other people's ideas, so we wasted a lot of time arguing.</p><p>Second, <b>reliability</b> is something that qualifications cannot show. A certificate tells you what someone knows, but it doesn't tell you whether they <b>keep promises</b> or <b>meet deadlines</b>. I remember that our most reliable team member was not the best student, but he always finished his tasks on time, so everyone trusted him.</p><p>Of course, <b>qualifications</b> are still necessary for jobs such as doctors or engineers. <b>Overall</b>, I believe that employers should check qualifications first and then choose the person whose personality suits the team best.</p>",true);
+$("#sp3f").innerHTML=
+ sq("F1","Can people change their personality?",["to some extent","habits","gradually","speak up","basic disposition","enjoy time alone"],
+  [["Answer","I think people can change to some extent, especially …"],["Example","For example, a shy person who … can gradually …"],["Limit","However, I don't think … changes much, because …"]],
+  "<p>I think people can change <b>to some extent</b>, especially their habits and the way they behave. For example, a shy person who joins a club or takes a part-time job can gradually learn to <b>speak up</b> and feel more confident. However, I don't think our basic <b>disposition</b> changes much, because a quiet person will probably always enjoy some time alone.</p>")+
+ sq("F2","Is it fair to judge people by first impressions?",["not really","nervous","have a bad day","unfriendly","get to know","in different situations"],
+  [["Answer","Not really, in my opinion."],["Reason","People may be … or … when we first meet them."],["Example","For instance, a new classmate may seem …, but it might just be because …"],["Conclude","I think it's fairer to … and look at …"]],
+  "<p>Not really, in my opinion. People may be <b>nervous</b> or simply having a bad day when we first meet them. For instance, a new classmate may seem unfriendly on the first day, but it might just be because he doesn't know anyone yet. I think it's fairer to <b>get to know</b> people over time and look at how they behave in different situations.</p>")+
+ sq("F3","Should schools teach skills such as empathy and teamwork?",["definitely","workplace","organise","group projects","volunteering","cooperate","get on with"],
+  [["Answer","Yes, definitely."],["Reason","I think schools should … because students will need these skills …"],["How","Schools could organise more …, where students have to …"],["Result","As a result, they would learn to …"]],
+  "<p>Yes, definitely. I think schools should teach these skills because students will need them in the <b>workplace</b>, not just in exams. Schools could organise more <b>group projects</b> and <b>volunteering</b> activities, where students have to <b>cooperate</b> and understand other people's feelings. As a result, they would learn to <b>get on with</b> different kinds of people before they start work.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines: [[paragraph, purpose, keywords[], frames[]], ...] */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[
+ ["Opening","Greet + say why you are writing",["ask how your friend is","new colleague: Huong, joined last month"],["Hi Linh,","How are things?","I'm writing to tell you about…"]],
+ ["Paragraph 1","Usual trait + two examples",["trait: reliable","example 1: checks every detail → few mistakes","example 2: considerate → asks quiet members' opinions"],["one of the most … people","tends to + V","For example, whenever…"]],
+ ["Paragraph 2","Temporary action",["now: unusually quiet","reason: preparing a presentation","you: help her practise"],["At the moment, though,","is being + adj","I'm trying to…"]],
+ ["Paragraph 3","How you work together",["share tasks fairly","you: clients · she: planning"],["We get on well because…","while"]],
+ ["Closing","End in a friendly way",["hope you meet her","ask for news"],["Write back soon!","Best wishes,"]]
+]);
+outline($("#w2Outline"),[
+ ["Introduction","Paraphrase + position",["family = biggest influence on who we become","mostly agree: first values and habits come from home","but: friends and school also matter"],["It is often said that…","I mostly agree … because …, although …"]],
+ ["Body 1","Reason 1: children copy their parents",["young children spend most time at home","watch how parents speak, solve problems","e.g. patient, honest parents → patient, honest children","contrast: parents often argue → children less calm"],["One important reason is that…","Since…","For example, if…","In contrast,"]],
+ ["Body 2","Reason 2: family teaches values and habits",["parents decide right and wrong","encourage habits: hard-working, considerate","e.g. housework every day → responsible, reliable","balance: friends, teachers also shape character"],["Another reason is that…","For instance,","Of course,"]],
+ ["Conclusion","Restate + summarise",["family = main influence (copy parents + first values)","other people and experiences also matter"],["In conclusion, I believe that…","However, it is also true that…"]]
+]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{id:"ra",part:"Part 1",meta:"478 words · 10 questions · 15 minutes",title:"A quieter kind of leadership",
+ paras:[
+"When a neighbourhood library started a volunteer reading club, its coordinator, An, wanted a confident person to lead it. During the first meeting, she noticed Minh immediately. He spoke easily, suggested several activities and seemed comfortable with strangers. Lan, another applicant, said very little. An nearly offered Minh the role on the spot. Instead, she decided that both applicants should work with the group for three Saturday mornings before she made a final decision. She wanted a decision based on more than one conversation.",
+"The first Saturday changed her view. Minh gave an entertaining introduction, but he interrupted children when they took too long to answer. Lan sat beside a nervous child and waited patiently while he read a short sentence. Later, she quietly checked which books needed replacing. Neither action attracted much attention. However, the children gradually began asking her for help. An realised that speaking confidently and making other people feel confident were not necessarily the same skill.",
+"Over the next two weeks, the volunteers tried different responsibilities. Minh welcomed visitors and explained the programme to parents. Lan organised small reading groups and kept accurate records. She also reminded colleagues about agreed tasks without blaming anyone. When a volunteer arrived late, Lan first asked whether something had happened. She then explained clearly why the group needed everyone on time. An described this response as considerate but also assertive: understanding a problem did not mean ignoring its consequences.",
+"At the end of the trial, An asked the children, parents and volunteers for feedback. Some preferred Minh's lively style, while others valued Lan's calm approach. One parent warned against turning these observations into permanent labels. A person might be quiet in an unfamiliar group but lively among friends. Similarly, someone could behave impatiently on a difficult day without being an impatient person in every situation. The trial offered useful evidence, the parent said, but it did not reveal everything about either applicant.",
+"An eventually divided the leadership responsibilities. Minh would handle public events, and Lan would coordinate the weekly sessions. Both agreed to discuss problems at a short meeting every Friday. They also chose one skill to develop. Minh wanted to become a more patient listener; Lan wanted to feel more confident when addressing large groups. After a month, the club was running more smoothly, although attendance still varied because families had other weekend commitments. An did not claim that the new arrangement had solved every problem.",
+"The experience changed the way the library selected volunteers. Applicants were still interviewed, but they were also given a practical task and time to reflect on it. An continued to value confidence. She simply stopped treating it as a substitute for reliability, empathy or good judgement. The question was no longer who made the strongest first impression, but whose behaviour suited the work and how different strengths could support one another."],
+ qs:[
+ {t:"Main idea",q:"What is the main idea of the passage?",o:["Leadership suitability is better judged through behaviour and complementary strengths.","Volunteer clubs need one permanent leader.","Interviews should replace practical tasks.","Quiet people always make better leaders."],a:"A",e:"The whole passage shows how the trial revealed complementary strengths; it does not say quiet people are always better.",p:[]},
+ {t:"Detail",q:"Why did An initially notice Minh?",o:["He kept the most accurate records.","He had managed the library before.","He spoke comfortably and offered ideas.","He arrived before all the other applicants."],a:"C",e:"Paragraph 1: <i>spoke easily, suggested several activities</i>.",p:[1]},
+ {t:"Detail",q:"What did Lan do with the nervous child?",o:["She replaced his book immediately.","She allowed him time to read.","She read every sentence for him.","She asked Minh to take over."],a:"B",e:"Paragraph 2: <i>waited patiently while he read</i>.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 2, 'attracted' is closest in meaning to ____.",o:["drew","divided","avoided","required"],a:"A",e:"<i>Attract attention</i> means to draw attention.",p:[2]},
+ {t:"Detail",q:"Why was Lan's response to lateness described as assertive?",o:["She publicly criticised the volunteer.","She explained an expectation while respecting the volunteer.","She pretended the delay had no effect.","She refused to hear any explanation."],a:"B",e:"Paragraph 3: she first asked what had happened, then clearly explained why everyone needed to be on time.",p:[3]},
+ {t:"Reference",q:"What does 'these observations' in paragraph 4 refer to?",o:["The library's book replacement costs.","The children's reading scores at school.","Comments about how the applicants behaved during the trial.","The families' weekend schedules."],a:"C",e:"Paragraph 4 links it to the feedback about the two applicants' styles during the trial.",p:[4]},
+ {t:"Inference",q:"What can be inferred from the parent's warning?",o:["First impressions are always false.","Three Saturdays reveal a whole personality.","Personality can never be discussed.","Behaviour can vary with the situation."],a:"D",e:"Paragraph 4: people behave differently in an unfamiliar group, among friends and on a difficult day.",p:[4]},
+ {t:"Detail",q:"Which responsibility was given to Minh?",o:["Replacing damaged books.","Weekly reading coordination.","Keeping all attendance records.","Public events."],a:"D",e:"Paragraph 5 clearly gives Minh <i>public events</i>.",p:[5]},
+ {t:"Detail",q:"Which issue remained after the change?",o:["Neither volunteer accepted the plan.","Attendance was uneven.","The Friday meetings were cancelled.","Parents refused to give feedback."],a:"B",e:"Paragraph 5: <i>attendance still varied</i>.",p:[5]},
+ {t:"Attitude",q:"What is the author's attitude towards An's final approach?",o:["Supportive but aware of its limits.","Certain that it guarantees success.","Completely dismissive.","Concerned only with its financial cost."],a:"A",e:"The change is described positively, but paragraphs 4–5 still mention its limits.",p:[4,5]}]});
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 490 words · 10 questions · 15 minutes",title:"Learning to speak up",
+ paras:[
+"When Thu joined a software company as a junior engineer, her manager described her as \"technically excellent but very quiet\". In meetings, she rarely shared her opinions, even when she had noticed a problem in the team's plan. She was not unfriendly; she simply felt uncomfortable speaking in front of more experienced colleagues. After six months, she realised that her silence was beginning to affect her work. Other people received credit for ideas she had suggested privately.",
+"The company offered a mentoring scheme, and Thu was paired with Duc, a senior developer known for his calm and patient manner. At their first meeting, Thu expected him to give her a list of public-speaking tips. Instead, Duc asked her to describe a recent meeting in detail. He wanted to understand exactly when she had decided to stay silent and why. Thu discovered that she usually had something to say but waited until she felt completely certain. By then, the discussion had often moved on.",
+"Duc suggested a few small changes rather than a complete transformation. Before each meeting, Thu would write down one question or comment. She would try to speak within the first ten minutes, before her nerves grew stronger. If she was unsure, she could use tentative phrases such as \"I might be wrong, but…\". Duc stressed that being assertive did not mean becoming loud or aggressive. It meant expressing a view clearly while respecting other people's views.",
+"The first attempts were uncomfortable. During one meeting, Thu's voice shook, and a colleague interrupted her before she had finished. Afterwards, she told Duc that the plan was not working. He reminded her that confidence usually follows action rather than coming before it. He also spoke privately to the team leader, who agreed to give everyone a short turn to comment at the end of each discussion. This change helped other quiet team members as well.",
+"Three months later, Thu was not the most talkative person in the room, and she did not want to be. However, she regularly contributed ideas, and her careful questions often prevented costly mistakes. Her manager noted that she had become more confident without losing the qualities that made her valuable: she still listened closely and thought carefully before acting.",
+"Thu now mentors new staff herself. She tells them that personality is not something they have to replace in order to succeed. Quiet people can learn particular skills, such as speaking up at the right moment, in the same way that talkative people can learn to listen. In her view, the aim is not to become someone else, but to give others a chance to benefit from what you already notice."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How a quiet employee learned to share her ideas without changing who she is.","Why quiet people should avoid technical jobs.","How to become the most talkative person in meetings.","Why mentors should replace team leaders."],a:"A",e:"The passage follows Thu as she learns to speak up, and paragraphs 5–6 stress that she kept her own qualities.",p:[5,6]},
+ {t:"Detail",q:"What problem did Thu's silence cause at first?",o:["She lost her job.","Her manager stopped inviting her to meetings.","Other people got credit for her ideas.","She made several technical mistakes."],a:"C",e:"Paragraph 1: <i>Other people received credit for ideas she had suggested privately.</i>",p:[1]},
+ {t:"Detail",q:"What did Duc do at their first meeting?",o:["He gave her a list of public-speaking tips.","He asked her to describe a recent meeting in detail.","He introduced her to the team leader.","He told her to speak more loudly."],a:"B",e:"Paragraph 2: <i>Instead, Duc asked her to describe a recent meeting in detail.</i> Option A is what Thu expected, not what happened.",p:[2]},
+ {t:"Inference",q:"Why did Thu often say nothing in meetings?",o:["She had no ideas to offer.","She did not like her colleagues.","She was not allowed to speak.","She waited until she felt completely sure."],a:"D",e:"Paragraph 2: she <i>usually had something to say but waited until she felt completely certain</i>.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 3, 'tentative' is closest in meaning to ____.",o:["not certain","rude","loud","final"],a:"A",e:"The phrase <i>I might be wrong, but…</i> shows the speaker is not sure.",p:[3]},
+ {t:"Detail",q:"According to Duc, being assertive means ____.",o:["speaking more loudly than others","never accepting criticism","expressing a view clearly while respecting others","talking in every part of a meeting"],a:"C",e:"Paragraph 3: <i>expressing a view clearly while respecting other people's views</i>.",p:[3]},
+ {t:"Reference",q:"In paragraph 4, 'it' in 'rather than coming before it' refers to ____.",o:["confidence","action","the plan","the meeting"],a:"B",e:"Confidence follows action rather than coming before <b>action</b>.",p:[4]},
+ {t:"Detail",q:"What change did the team leader make?",o:["He cancelled long meetings.","He asked Thu to lead the meetings.","He stopped people from asking questions.","He gave everyone a short turn to comment at the end."],a:"D",e:"Paragraph 4: <i>give everyone a short turn to comment at the end of each discussion</i>.",p:[4]},
+ {t:"Detail",q:"Which is TRUE about Thu three months later?",o:["She had become the most talkative person in the room.","She stopped asking questions.","She still listened closely and thought carefully.","She had left the mentoring scheme."],a:"C",e:"Paragraph 5: <i>she still listened closely and thought carefully before acting</i>.",p:[5]},
+ {t:"Attitude",q:"What is Thu's view of personality in the last paragraph?",o:["It must be replaced in order to succeed.","People can learn specific skills without becoming someone else.","Talkative people always make better leaders.","It can never be changed in any way."],a:"B",e:"Paragraph 6: <i>the aim is not to become someone else</i>; quiet people can learn particular skills.",p:[6]}]});
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 560 words · 10 questions · 15 minutes",title:"The person behind the profile",
+ paras:[
+"When Quynh, a university student in Da Nang, was looking for a flatmate, she received messages from twelve people in two days. She had no time to meet them all, so she did what many people now do: she looked at their social media profiles. Within an hour she had made a shortlist of three. One applicant posted photos of mountain trips and charity events; another shared mostly jokes; a third had almost no posts at all. Quynh decided that the first person seemed generous and sociable, the second immature, and the third probably unfriendly.",
+"Her choice turned out to be a poor one. The adventurous applicant, Vy, was pleasant but rarely at home, and she often forgot to pay her share of the bills on time. Several months later, Quynh met the applicant with the empty profile at a friend's party. He was warm, funny and, as Quynh later heard from a mutual friend, extremely reliable. He simply did not enjoy posting online.",
+"Quynh's experience reflects a wider problem. A profile is not a random sample of someone's life; it is a selection. People tend to share moments that make them look interesting, successful or kind, and they leave out the ordinary days. Some deliberately build an image, while others post very little for reasons that have nothing to do with personality, such as privacy, work rules or lack of time. As a result, the information that viewers rely on is both incomplete and uneven.",
+"This does not mean that profiles reveal nothing. Some behaviour is difficult to fake over a long period. A person who regularly insults others in comments, for example, is giving a fairly clear signal. The problem lies less in the information itself than in the confidence with which we interpret it. A few photos can lead us to imagine a complete character, and once we have formed that picture, we tend to notice evidence that supports it and ignore evidence that does not.",
+"Employers face a similar temptation. Some recruiters check candidates' public profiles before an interview, and a single old post can influence their opinion more than years of work experience. For this reason, many career advisers recommend that employers who choose to look at profiles should decide in advance exactly what they are looking for, such as evidence of abusive behaviour, rather than forming a general impression of a candidate's personality.",
+"Quynh now uses social media differently. She still looks at profiles, but she treats them as a starting point for questions rather than as answers. When she needed a new flatmate last year, she arranged short video calls with four applicants and asked each of them the same questions about bills, cleaning and noise. \"It took longer,\" she admits, \"but I stopped choosing people for the life they post and started choosing them for the way they live.\""],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How to become popular on social media.","Why online profiles can give a misleading picture of personality.","Why students should live alone.","How employers advertise jobs online."],a:"B",e:"The passage shows how Quynh misjudged people from their profiles and explains why profiles are incomplete.",p:[]},
+ {t:"Detail",q:"Why did Quynh look at the applicants' profiles?",o:["She did not have time to meet them all.","Her friends told her to.","The applicants asked her to.","She wanted to find a new job."],a:"A",e:"Paragraph 1: <i>She had no time to meet them all, so she … looked at their social media profiles.</i>",p:[1]},
+ {t:"Detail",q:"What was the problem with Vy as a flatmate?",o:["She was unfriendly.","She invited too many guests.","She often paid her share of the bills late.","She posted photos of Quynh online."],a:"C",e:"Paragraph 2: <i>she often forgot to pay her share of the bills on time</i>.",p:[2]},
+ {t:"Inference",q:"What can be inferred about the applicant with the empty profile?",o:["He was as unfriendly as Quynh expected.","He did not want to live with anyone.","He worked for a social media company.","He would probably have been a good flatmate."],a:"D",e:"Paragraph 2: he was <i>warm, funny and … extremely reliable</i>, the opposite of Quynh's first judgement.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 3, 'deliberately' is closest in meaning to ____.",o:["on purpose","by accident","very slowly","without thinking"],a:"A",e:"<i>Some deliberately build an image</i>: they do it intentionally, on purpose.",p:[3]},
+ {t:"Detail",q:"Which of these is NOT given as a reason why some people post very little?",o:["Privacy.","Work rules.","Lack of time.","Dislike of other people."],a:"D",e:"Paragraph 3 lists <i>privacy, work rules or lack of time</i>. Disliking people is <b>not</b> mentioned.",p:[3]},
+ {t:"Reference",q:"In paragraph 4, 'it' in 'evidence that supports it' refers to ____.",o:["the information","the picture we have formed","a long period","the comment"],a:"B",e:"<i>once we have formed that picture, we tend to notice evidence that supports it</i>: it = the picture.",p:[4]},
+ {t:"Detail",q:"According to paragraph 4, what is the main problem with judging people from profiles?",o:["Profiles contain no useful information.","Most people fake their behaviour online.","We interpret limited information too confidently.","Photos are usually edited."],a:"C",e:"Paragraph 4: <i>The problem lies less in the information itself than in the confidence with which we interpret it.</i>",p:[4]},
+ {t:"Detail",q:"What do many career advisers recommend to employers?",o:["Never interviewing candidates in person.","Deciding in advance exactly what they are looking for.","Asking candidates to delete old posts.","Hiring only candidates with many followers."],a:"B",e:"Paragraph 5: <i>decide in advance exactly what they are looking for … rather than forming a general impression</i>.",p:[5]},
+ {t:"Inference",q:"How does Quynh choose flatmates now?",o:["She only chooses people she already knows.","She refuses to look at profiles.","She chooses the person with the most interesting life.","She asks every applicant the same practical questions."],a:"D",e:"Paragraph 6: <i>asked each of them the same questions about bills, cleaning and noise</i>.",p:[6]}]});
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions · 15 minutes",title:"Testing for personality",
+ paras:[
+"Many large companies now ask job applicants to complete a personality questionnaire before an interview. Typically, applicants read statements such as \"I enjoy meeting new people\" or \"I like to plan my work carefully\" and indicate how strongly they agree. The results are then compared with a profile that the employer considers suitable for the role. Supporters argue that this approach makes recruitment more objective; critics reply that it simply replaces one kind of guesswork with another.",
+"The case in favour rests on consistency. Interviewers, however experienced, are influenced by factors that have little to do with ability: a firm handshake, a shared hometown or a candidate's confident manner. A questionnaire asks every applicant the same questions in the same way. In theory, at least, a shy candidate who would struggle to make a strong impression in a twenty-minute conversation has an equal chance to show that she is careful, cooperative and calm under pressure.",
+"Critics point to several weaknesses. The most obvious is that applicants can often guess which answers an employer wants. Someone applying for a sales position is unlikely to admit that they dislike talking to strangers. Test designers try to reduce this problem by including similar statements in different forms and by checking whether the answers are consistent, but they cannot eliminate it entirely. A second concern is that the 'ideal' profile may be based on the people who already work in a company. If most current managers are outgoing and competitive, a test designed around them may screen out applicants who would bring a valuable but different style.",
+"There is also the question of how personality relates to performance. Being organised and dependable does seem to matter in many kinds of work. Yet the same trait can be an advantage in one situation and a disadvantage in another. A very cautious employee may prevent costly errors in an accounting department but slow down a team that needs to experiment. A test score describes a tendency; it cannot predict exactly how a person will respond to a particular manager, colleague or crisis.",
+"For these reasons, many human resources specialists recommend treating questionnaires as one source of information among several, never as the only basis for rejecting a candidate. Results can be used to plan interview questions: if an applicant's answers suggest a preference for working alone, the interviewer might ask for an example of successful teamwork. Applicants should also be told how the information will be used and stored, and they should be able to see their own results.",
+"In the end, the debate is less about the tests themselves than about what employers hope they will do. A questionnaire can make some of an interviewer's assumptions visible and encourage more structured conversations. It cannot remove the need for human judgement. Used carefully, it may widen the range of people an organisation is willing to consider; used carelessly, it may simply give old preferences the appearance of science."],
+ qs:[
+ {t:"Main idea",q:"What is the passage mainly about?",o:["How to answer a personality questionnaire.","Why companies should stop interviewing candidates.","The benefits and limits of using personality questionnaires in recruitment.","How to become a human resources specialist."],a:"C",e:"The passage presents the arguments for and against questionnaires and recommends careful use.",p:[]},
+ {t:"Detail",q:"How do applicants usually complete the questionnaires?",o:["By saying how strongly they agree with statements.","By writing a short essay about themselves.","By talking to an interviewer.","By solving maths problems."],a:"A",e:"Paragraph 1: they <i>read statements … and indicate how strongly they agree</i>.",p:[1]},
+ {t:"Detail",q:"What is the main argument in favour of the questionnaires?",o:["They are cheaper than interviews.","Every applicant is assessed in the same way.","They are very short.","Applicants enjoy completing them."],a:"B",e:"Paragraph 2: <i>The case in favour rests on consistency … the same questions in the same way.</i>",p:[2]},
+ {t:"Purpose",q:"Why does the writer mention a shy candidate in paragraph 2?",o:["To show that shy people are poor employees.","To explain why interviews should be longer.","To suggest that shy people should not apply for jobs.","To show that a questionnaire may give a fairer chance to people who do not impress in interviews."],a:"D",e:"Paragraph 2: a shy candidate <i>has an equal chance to show</i> her qualities, even if she would struggle in a short conversation.",p:[2]},
+ {t:"Vocabulary",q:"In paragraph 3, 'eliminate' is closest in meaning to ____.",o:["remove completely","explain clearly","notice","increase"],a:"A",e:"<i>reduce this problem … but they cannot eliminate it entirely</i>: they cannot remove it completely.",p:[3]},
+ {t:"Detail",q:"How do test designers try to stop applicants from giving false answers?",o:["By interviewing them twice.","By asking their previous employers.","By including similar statements in different forms and checking consistency.","By limiting the time for each question."],a:"C",e:"Paragraph 3: <i>including similar statements in different forms and … checking whether the answers are consistent</i>.",p:[3]},
+ {t:"Detail",q:"What risk is described when the 'ideal' profile is based on current managers?",o:["Managers may refuse to take the test.","Applicants with different but valuable styles may be rejected.","The company may hire too many shy people.","The test may become too expensive."],a:"B",e:"Paragraph 3: it <i>may screen out applicants who would bring a valuable but different style</i>.",p:[3]},
+ {t:"Reference",q:"In paragraph 4, 'it' in 'it cannot predict exactly' refers to ____.",o:["a team","a tendency","an accounting department","a test score"],a:"D",e:"<i>A test score describes a tendency; it cannot predict exactly …</i>: it = a test score.",p:[4]},
+ {t:"Detail",q:"What do many human resources specialists recommend?",o:["Using questionnaires as the only way to reject candidates.","Hiding the results from applicants.","Using the results to plan interview questions.","Testing only applicants for sales jobs."],a:"C",e:"Paragraph 5: <i>Results can be used to plan interview questions.</i>",p:[5]},
+ {t:"Attitude",q:"What is the writer's overall attitude towards personality questionnaires?",o:["Cautious: they can help if used carefully, but cannot replace human judgement.","Completely positive: they make recruitment perfectly fair.","Completely negative: they should be banned.","Uninterested: the topic is not important."],a:"A",e:"Paragraph 6: <i>It cannot remove the need for human judgement. Used carefully, it may widen …; used carelessly, …</i>",p:[6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep01-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep01-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep01-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep01-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[
+ /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
+ {q:"The new recruit enjoys meeting people and chatting at events. She is ____.",o:["sociable","stubborn","insensitive","isolated"],a:"A",e:"<b>sociable</b>: enjoys being with and talking to other people."},
+ {q:"Refusing to change an opinion despite clear evidence can be ____.",o:["adaptable","empathetic","generous","stubborn"],a:"D",e:"<b>stubborn</b>: refusing to change your mind even when there are good reasons."},
+ {q:"My colleague always keeps her promises and finishes her work on time. She is very ____.",o:["selfish","reliable","shy","stubborn"],a:"B",e:"<b>reliable</b>: you can trust someone to do what they say."},
+ {q:"He waited calmly for an hour without complaining. He was very ____.",o:["ambitious","sensitive","patient","generous"],a:"C",e:"<b>patient</b>: able to wait or deal with problems calmly."},
+ {q:"Lan feels nervous and goes red when she meets new people. She is quite ____.",o:["confident","sociable","honest","shy"],a:"D",e:"<b>shy</b>: nervous and uncomfortable with new people."},
+ {q:"Which word has the opposite meaning to 'selfish'?",o:["generous","stubborn","sensitive","ambitious"],a:"A",e:"<b>generous</b> people give and share; <i>selfish</i> people think only of themselves."},
+ {q:"I'd like an ____ answer, even if it is not what I want to hear.",o:["honesty","honest","honestly","honour"],a:"B",e:"An adjective is needed before the noun <i>answer</i> → <b>honest</b>."},
+ {q:"My grandmother is always ____ to animals and never hurts them.",o:["kindness","kindly","kind","kinder than"],a:"C",e:"After <i>is</i> we need an adjective: <b>kind</b> to someone."},
+ {q:"Thanks to his ____ attitude, he finished the project two days early.",o:["lazy","hard-working","shy","selfish"],a:"B",e:"<b>hard-working</b>: putting a lot of effort into work."},
+ {q:"____ people only think about what they want and ignore other people's needs.",o:["Generous","Considerate","Patient","Selfish"],a:"D",e:"<b>Selfish</b>: caring only about yourself."},
+ {q:"He is very ____ with his time: he often helps his neighbours for free.",o:["generous","stubborn","shy","sensitive"],a:"A",e:"<b>generous with</b> time or money: happy to give it to others."},
+ {q:"A ____ person feels sure about their own abilities.",o:["shy","sensitive","confident","stubborn"],a:"C",e:"<b>confident</b>: sure of yourself and your abilities."},
+ {q:"An ____ person is willing to listen to new and different ideas.",o:["stubborn","open-minded","selfish","ambitious"],a:"B",e:"<b>open-minded</b>: willing to consider new ideas."},
+ {q:"My roommate is very ____: she always keeps quiet when I am sleeping.",o:["considerate","ambitious","stubborn","confident"],a:"A",e:"<b>considerate</b>: thinking about other people's feelings and needs."},
+ {q:"Hoa is very ____. She wants to run her own company before she is thirty.",o:["shy","patient","sensitive","ambitious"],a:"D",e:"<b>ambitious</b>: having a strong wish to be successful."},
+ {q:"Be careful what you say to Tuan. He is very ____ to criticism.",o:["sensitive","sensible","generous","reliable"],a:"A",e:"<b>sensitive to</b> criticism: easily upset by it. (<i>Sensible</i> means having good judgement.)"},
+ {q:"Our new manager is very ____: she changes her plans quickly when things go wrong.",o:["stubborn","selfish","adaptable","shy"],a:"C",e:"<b>adaptable</b>: able to change to suit new situations."},
+ {q:"Praising children for their effort can help them build their ____.",o:["selfishness","self-esteem","stubbornness","self-service"],a:"B",e:"<b>build self-esteem</b>: increase the feeling of confidence in yourself."},
+ {q:"I wore a suit to the interview because I wanted to ____ a good impression.",o:["do","take","have","make"],a:"D",e:"The collocation is <b>make a good impression</b>."},
+ {q:"Which word is closest in meaning to 'considerate'?",o:["thoughtful","careless","talkative","lazy"],a:"A",e:"<b>thoughtful</b> and <i>considerate</i> both mean thinking about others."},
+ {q:"Which word describes the opposite of an open-minded person?",o:["generous","narrow-minded","hard-working","reliable"],a:"B",e:"<b>narrow-minded</b>: unwilling to accept new or different ideas."},
+ {q:"Her ____ helped the team stay calm during the crisis.",o:["patient","patiently","patience","impatient"],a:"C",e:"After <i>her</i> we need a noun: <b>patience</b>."},
+ {q:"I admire his ____: he always tells the truth.",o:["honest","honestly","dishonest","honesty"],a:"D",e:"After <i>his</i> we need a noun: <b>honesty</b>."},
+ {q:"The ____ of the volunteers surprised everyone: they gave all their free time to the project.",o:["generosity","generous","generously","generate"],a:"A",e:"After <i>the</i> we need a noun: <b>generosity</b>."},
+ {q:"Thu showed great ____ when she gave a speech to five hundred people.",o:["confident","confidently","confidence","confide"],a:"C",e:"After <i>great</i> we need a noun: <b>confidence</b>."},
+ /* ---- Part B · Grammar ---- */
+ {q:"Nam normally ____ the team with its weekly report.",o:["helping","helps","is help","help"],a:"B",e:"<b>helps</b>: <i>normally</i> + a habit → present simple, third person."},
+ {q:"Listen! Our normally quiet colleague ____ a joke.",o:["is telling","tell","has tell","tells"],a:"A",e:"<b>is telling</b>: <i>Listen!</i> marks an action happening now."},
+ {q:"Why ____ she always arrive early?",o:["do","does","has","is"],a:"B",e:"<b>does</b>: a present simple question with <i>she</i> uses does + V."},
+ {q:"His ____ makes people trust him.",o:["dishonest","honesty","honestly","honest"],a:"B",e:"<b>honesty</b>: after <i>his</i> we need a noun for a quality."},
+ {q:"Today he ____ unusually rude; this is not typical of him.",o:["does being","be","has being","is being"],a:"D",e:"<b>is being</b>: it stresses temporary behaviour."},
+ {q:"She tends ____ before judging a person.",o:["listened","listen","to listen","listening"],a:"C",e:"<b>to listen</b>: tend to + V."},
+ {q:"My brother usually ____ in an office, but this month he ____ from home.",o:["works / is working","is working / works","works / works","is working / is working"],a:"A",e:"<i>usually</i> → present simple <b>works</b>; <i>this month</i> (temporary) → <b>is working</b>."},
+ {q:"I ____ what you mean.",o:["am understanding","understanding","understands","understand"],a:"D",e:"<i>Understand</i> is a state verb → present simple <b>understand</b>."},
+ {q:"Look! The children ____ their toys with the new boy.",o:["share","are sharing","shares","is sharing"],a:"B",e:"<i>Look!</i> → an action happening now; plural subject → <b>are sharing</b>."},
+ {q:"She ____ late for meetings; she is very reliable.",o:["never arrives","is never arriving","never arrive","doesn't never arrive"],a:"A",e:"A habit with <i>never</i> → <b>never arrives</b> (she → -s; no double negative)."},
+ {q:"____ your sister often help you with your homework?",o:["Is","Do","Does","Are"],a:"C",e:"Present simple question, singular subject → <b>Does</b> + S + V."},
+ {q:"At the moment, we ____ for a new team leader.",o:["look","looks","are looking","have look"],a:"C",e:"<i>At the moment</i> → present continuous <b>are looking</b>."},
+ {q:"He ____ to be shy when he meets new people.",o:["tend","tends","is tend","tending"],a:"B",e:"Singular subject + general truth → <b>tends</b> (tend to + V)."},
+ {q:"This soup ____ delicious.",o:["is tasting","taste","tasting","tastes"],a:"D",e:"<i>Taste</i> meaning 'have a flavour' is a state verb → <b>tastes</b>."},
+ {q:"I ____ a very interesting book about personality these days.",o:["am reading","read","reads","am read"],a:"A",e:"<i>these days</i> → a temporary activity in progress → <b>am reading</b>."},
+ {q:"Why ____ you ____ so impatient today? You are usually very calm.",o:["do / be","are / being","are / be","do / being"],a:"B",e:"Temporary behaviour → <b>are you being</b> + adjective."},
+ {q:"Kind people ____ about other people's feelings.",o:["thinks","are thinking","think","thinking"],a:"C",e:"A general truth with a plural subject → <b>think</b>."},
+ {q:"\"____ he like working in a team?\" – \"Yes, he does.\"",o:["Is","Does","Do","Has"],a:"B",e:"The short answer <i>Yes, he does</i> shows a present simple question → <b>Does</b>."},
+ {q:"The Earth ____ around the Sun.",o:["is going","go","going","goes"],a:"D",e:"A scientific fact → present simple <b>goes</b>."},
+ {q:"Please be quiet. The baby ____.",o:["is sleeping","sleeps","sleep","slept"],a:"A",e:"An action happening now → <b>is sleeping</b>."},
+ {q:"She ____ a lot of friends because she is very sociable.",o:["is having","have","has","having"],a:"C",e:"<i>Have</i> meaning possess is a state verb → <b>has</b>."},
+ {q:"My parents ____ in Da Nang, but they ____ with us in Saigon this week.",o:["are living / stay","live / are staying","live / stay","are living / are staying"],a:"B",e:"Permanent situation → <b>live</b>; temporary situation this week → <b>are staying</b>."},
+ {q:"I ____ him because he often tells lies.",o:["am not believing","not believe","doesn't believe","don't believe"],a:"D",e:"<i>Believe</i> is a state verb → present simple negative <b>don't believe</b>."},
+ {q:"She answered the interviewer's questions ____.",o:["confident","confidently","confidence","more confident"],a:"B",e:"An adverb describes how she answered → <b>confidently</b>."},
+ {q:"Our teacher ____ us to be patient with each other.",o:["always tells","is always tell","always tell","always telling"],a:"A",e:"A habit → present simple with <i>always</i>: <b>always tells</b>."}
+];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep01-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
