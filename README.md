@@ -5,41 +5,34 @@ Khóa luyện thi VSTEP dạng web tĩnh (HTML thuần, không cần build).
 ## Cấu trúc
 
 ```
-index.html                  Trang chủ khóa học (danh sách bài, đề cương)
-syllabus.html               Đề cương 21 unit (đọc dữ liệu từ data/syllabus.js)
-data/syllabus.js            Dữ liệu đề cương, sinh tự động từ file Excel
-tools/build_syllabus.py     Script chuyển file Excel syllabus → data/syllabus.js
-units/
-  unit-01-personality.html
-  unit-02-appearance.html
-  unit-03-actions.html
-  unit-04-relationships.html
-  unit-05-homes-and-buildings.html
+index.html                  Trang chủ: đủ 21 unit theo 3 giai đoạn (unit có bài thì vào học được)
+syllabus.html               Đề cương 21 unit: mục tiêu, ngữ pháp, 24 từ vựng, số buổi
+data/syllabus.js            Dữ liệu 21 unit, sinh tự động từ sheet "Syllabus 21 unit"
+data/lessons.js             Danh sách unit đã có bài học (sửa tay)
+tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
+units/                      Các bài học (Unit 1–5)
 ```
 
 Mỗi bài gồm 7 phần: Vocabulary · Grammar · Listening · Speaking · Reading · Writing · Unit Test.
 
-## Thêm bài mới
+## Thêm bài học mới (ví dụ Unit 6)
 
-1. Đặt file vào `units/` (ví dụ `units/unit-06-....html`).
-2. Thêm một dòng vào mảng `UNITS` trong `index.html`.
+1. Đặt file vào `units/` (ví dụ `units/unit-06-describing-things.html`).
+2. Thêm một dòng vào `data/lessons.js`: `6:"units/unit-06-describing-things.html",`
 
-## Cập nhật đề cương (Syllabus)
+Thẻ Unit 6 trên trang chủ và trang đề cương sẽ tự chuyển từ "Sắp có" sang "Vào học".
 
-Khi sửa file Excel syllabus, chạy lại:
+## Cập nhật đề cương
+
+Khi sửa file Excel, chạy lại:
 
 ```bash
 pip install openpyxl
 python3 tools/build_syllabus.py đường/dẫn/Syllabus_VSTEP_21_unit.xlsx
 ```
 
-Script chỉ đưa lên web nội dung dành cho học viên:
-- mục ✔ (có sẵn) được hiển thị; dòng ✎ (cần soạn) bị bỏ qua;
-- dạng bài viết ◆ (đề xuất chờ duyệt) hiển thị kèm nhãn "dự kiến"; đề bài ◆ bị bỏ qua;
-- không đưa lên: học phí, sheet "Tiến độ soạn bài", sheet "Nguồn", cột "Đã dạy".
-
-File Excel gốc không nằm trong repo (repo công khai).
-Khi thêm file bài học mới, khai báo trong `LESSONS` của script và `UNITS` của `index.html`.
+Script chỉ đọc sheet "Syllabus 21 unit" và lấy: giai đoạn, chủ đề, mục tiêu, ngữ pháp (kèm ôn nối tiếp),
+từ vựng 3 set, số buổi. Ký hiệu ✔ ✎ ◆ được bỏ đi. File Excel gốc không nằm trong repo.
 
 ## Xem trực tuyến
 

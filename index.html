@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VSTEP Preparation · Khóa học</title>
-<meta name="claude:search" content="Course hub for a VSTEP English exam preparation course with five topic units. Each unit card links to a lesson with vocabulary, grammar, listening, speaking, reading, writing and a unit test. A syllabus card links to the full 21-unit course outline. Teal and yellow design.">
+<meta name="claude:search" content="Course hub for a 21-unit VSTEP English exam preparation course in three stages. Units with a lesson link to it with vocabulary, grammar, listening, speaking, reading, writing and a unit test. A syllabus card links to the full 21-unit course outline. Teal and yellow design.">
 <meta name="description" content="Khóa luyện thi VSTEP – Teacher Hà Chí Thanh. Mỗi bài gồm Vocabulary, Grammar, Listening, Speaking, Reading, Writing và Unit Test.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,31 +60,35 @@ section{padding-block:48px}
 .skill b{display:block;font-family:var(--f-head);font-weight:600;font-size:15px}
 .skill span{display:block;color:var(--muted);font-size:13px}
 
-/* unit cards */
-.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,79,84,.14);border-color:var(--accent)}
-.card .top{display:flex;align-items:center;gap:14px;padding:20px 20px 16px;background:var(--tint)}
-.card .num{font-family:var(--f-head);font-weight:800;font-size:42px;line-height:1;color:var(--ink);opacity:.18;margin-left:auto}
+/* unit cards: all 21 units, grouped by stage */
+.stage{margin-bottom:32px}
+.stage-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 18px;border-radius:14px;background:var(--tint);margin-bottom:14px}
+.stage-h h3{font-size:20px;font-weight:700}
+.stage-h span{color:var(--muted);font-size:15px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit}
+a.card{transition:transform .18s,box-shadow .18s,border-color .18s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,79,84,.14);border-color:var(--accent)}
+.card .top{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 14px;background:var(--tint)}
+.card .num{font-family:var(--f-head);font-weight:800;font-size:38px;line-height:1;color:var(--ink);opacity:.2;margin-left:auto}
 @media (prefers-color-scheme:dark){.card .num{color:#fff;opacity:.16}}
-.card .tic{width:52px;height:52px;border-radius:14px;background:var(--surface);display:grid;place-items:center;color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card .tic svg{width:28px;height:28px}
-.card .badge{font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
-.card h3{font-size:24px;font-weight:700;line-height:1.15}
-.card .vi{font-family:var(--f-head);font-weight:500;color:var(--muted);font-size:15px}
-.card .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .badge{font-family:var(--f-head);font-weight:700;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.card h3{font-size:20px;font-weight:700;line-height:1.15}
+.card .vi{font-family:var(--f-head);font-weight:500;color:var(--muted);font-size:14px}
+.card .body{padding:12px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .row{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .row svg{color:var(--accent);margin-top:2px}
 .row b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-.chip svg{width:14px;height:14px}
-.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .resume{font-size:14px;color:var(--muted)}
 .resume strong{color:var(--fg)}
 .go{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-head);font-weight:700;color:var(--accent);font-size:15px}
 .go svg{transition:transform .15s}
-.card:hover .go svg{transform:translateX(4px)}
+a.card:hover .go svg{transform:translateX(4px)}
+.card.later .top{background:var(--bg)}
+.card.later h3,.card.later .body{opacity:.75}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.lock svg{width:14px;height:14px}
 
 /* syllabus placeholder */
 .syl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;display:flex;gap:18px;align-items:center;text-decoration:none;transition:border-color .18s,box-shadow .18s}
@@ -96,8 +100,7 @@ section{padding-block:48px}
 .syl .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--t3);color:var(--ink);flex:none}
 .syl h3{font-size:20px;margin-bottom:4px}
 .syl p{color:var(--muted)}
-.soon{display:inline-block;margin-left:8px;font-family:var(--f-body);font-size:12px;font-weight:700;background:var(--t2);color:var(--ink);padding:2px 9px;border-radius:999px;vertical-align:middle}
-@media (prefers-color-scheme:dark){.soon,.syl .ic{color:var(--fg)}}
+@media (prefers-color-scheme:dark){.syl .ic{color:var(--fg)}}
 
 /* how to */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
@@ -136,9 +139,9 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
     <div class="wrap">
       <div class="sec-h">
         <h2>Các bài học</h2>
-        <p>Chọn một bài để vào học. Trang sẽ nhớ phần bạn đang học dở.</p>
+        <p>21 unit theo 3 giai đoạn. Unit có bài học thì bấm để vào học; trang nhớ phần bạn đang học dở.</p>
       </div>
-      <div class="units" id="unitGrid"></div>
+      <div id="unitGrid"></div>
     </div>
   </section>
 
@@ -149,7 +152,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
         <div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div>
         <div style="flex:1">
           <h3>Syllabus · 21 unit</h3>
-          <p id="sylSum">Lộ trình 3 giai đoạn từ B1 hướng B2: mục tiêu, ngữ pháp, 24 từ vựng và bài kỹ năng của từng unit, kế hoạch 3 buổi mỗi unit và lịch theo tuần.</p>
+          <p id="sylSum">Lộ trình 21 unit, 3 giai đoạn từ B1 hướng B2: mục tiêu, ngữ pháp và 24 từ vựng của từng unit.</p>
           <div class="stages" id="stageList"></div>
         </div>
         <span class="go">Xem đề cương <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -173,6 +176,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   <div class="wrap">VSTEP Preparation · Teacher Hà Chí Thanh</div>
 </footer>
 
+<script src="data/syllabus.js"></script>
+<script src="data/lessons.js"></script>
 <script>
 const I={
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
@@ -195,53 +200,47 @@ const ic=(k,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${
 /* The seven sections every unit page has (same ids the unit pages store as "vstepNN-tab") */
 const TABS=[["vocab","Vocabulary","Từ vựng","book"],["grammar","Grammar","Ngữ pháp","grammar"],["listen","Listening","Nghe","headphones"],["speak","Speaking","Nói","mic"],["reading","Reading","Đọc","read"],["write","Writing","Viết","mail"],["test","Unit Test","Kiểm tra","list"]];
 
-/* Unit data taken from each unit file's banner and section headings. Add a new unit by appending a row. */
-const UNITS=[
-  {n:1,key:"vstep01",file:"units/unit-01-personality.html",en:"Personality",vi:"Tính cách",icon:"smile",tint:"var(--t1)",
-   grammar:"Present simple vs present continuous",writing:["Letter","Essay"]},
-  {n:2,key:"vstep02",file:"units/unit-02-appearance.html",en:"Appearance",vi:"Ngoại hình",icon:"eye",tint:"var(--t2)",
-   grammar:"Linking verbs, adjective order and comparisons",writing:["Letter","Essay"]},
-  {n:3,key:"vstep03",file:"units/unit-03-actions.html",en:"Actions",vi:"Hành động của con người",icon:"run",tint:"var(--t3)",
-   grammar:"Past simple, past continuous and past perfect",writing:["Email","Essay"]},
-  {n:4,key:"vstep04",file:"units/unit-04-relationships.html",en:"Relationships",vi:"Các mối quan hệ",icon:"users",tint:"var(--t4)",
-   grammar:"Present perfect, since / for and used to",writing:["Letter","Essay"]},
-  {n:5,key:"vstep05",file:"units/unit-05-homes-and-buildings.html",en:"Homes and Buildings",vi:"Nhà ở và công trình",icon:"home",tint:"var(--t1)",
-   grammar:"Articles, there is / there are and prepositions of place",writing:["Email","Essay"]}
-];
+/* Units come from data/syllabus.js (sheet "Syllabus 21 unit"); lesson pages from data/lessons.js */
+const D=window.SYLLABUS,L=window.LESSONS||{};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TINT={"GĐ1":"var(--t1)","GĐ2":"var(--t3)","GĐ3":"var(--t4)"};
+const UNITS=D.units.map(u=>({...u,file:L[u.n]||null,key:"vstep"+String(u.n).padStart(2,"0")}));
+const ready=UNITS.filter(u=>u.file).length;
 
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const tabName=id=>{const t=TABS.find(t=>t[0]===id);return t?t[1]:null};
 
 document.getElementById("heroMeta").innerHTML=
-  `<span class="pill">${ic("layers")}21 unit · ${UNITS.length} bài đã có</span>`+
+  `<span class="pill">${ic("layers")}${UNITS.length} unit · ${D.stages.length} giai đoạn</span>`+
+  `<span class="pill">${ic("book")}${ready} bài đã có</span>`+
   `<span class="pill">${ic("list")}${TABS.length} phần mỗi bài</span>`;
 
 document.getElementById("skills").innerHTML=TABS.map(t=>
   `<div class="skill"><div class="ic">${ic(t[3])}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join("");
 
 let resumeUnit=null;
-document.getElementById("unitGrid").innerHTML=UNITS.map(u=>{
-  const last=tabName(get(u.key+"-tab"));
+const lockIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const card=u=>{
+  const last=u.file?tabName(get(u.key+"-tab")):null;
   if(last&&!resumeUnit)resumeUnit=u;
-  return `<a class="card" href="${u.file}" style="--tint:${u.tint}">
-    <div class="top">
-      <div class="tic">${ic(u.icon)}</div>
-      <div><div class="badge">Unit ${u.n}</div><h3>${u.en}</h3><div class="vi">${u.vi}</div></div>
+  const inner=`<div class="top">
+      <div><div class="badge">Unit ${u.n}</div><h3>${esc(u.en)}</h3><div class="vi">${esc(u.vi)}</div></div>
       <div class="num" aria-hidden="true">${String(u.n).padStart(2,"0")}</div>
     </div>
     <div class="body">
-      <div class="row">${ic("grammar")}<div><b>Grammar</b>${u.grammar}</div></div>
-      <div class="row">${ic("mail")}<div><b>Writing</b>${u.writing.join(" · ")}</div></div>
-      <div class="chips">${TABS.map(t=>`<span class="chip">${ic(t[3])}${t[1]}</span>`).join("")}</div>
-      <div class="foot">
-        <span class="resume">${last?`Đang học: <strong>${last}</strong>`:"Chưa bắt đầu"}</span>
-        <span class="go">${last?"Học tiếp":"Vào học"} ${ic("arrow")}</span>
-      </div>
-    </div>
-  </a>`}).join("");
+      <div class="row">${ic("grammar")}<div><b>Grammar</b>${esc(u.grammar)}</div></div>
+      <div class="foot">${u.file
+        ?`<span class="resume">${last?`Đang học: <strong>${esc(last)}</strong>`:"Chưa bắt đầu"}</span><span class="go">${last?"Học tiếp":"Vào học"} ${ic("arrow")}</span>`
+        :`<span class="resume">Buổi ${esc(u.sessions)}</span><span class="lock">${lockIc}Sắp có</span>`}</div>
+    </div>`;
+  return u.file?`<a class="card" href="${esc(u.file)}" style="--tint:${TINT[u.stage]}">${inner}</a>`
+               :`<div class="card later" aria-disabled="true">${inner}</div>`;
+};
+document.getElementById("unitGrid").innerHTML=D.stages.map(st=>`<div class="stage" style="--tint:${TINT[st.code]}">
+  <div class="stage-h"><h3>${esc(st.name)}</h3><span>${esc(st.units)} · ${esc(st.about)}</span></div>
+  <div class="units">${UNITS.filter(u=>u.stage===st.code).map(card).join("")}</div></div>`).join("");
 
-const ST=[["GĐ1 · Nền tảng B1 · Unit 1–7","var(--t1)"],["GĐ2 · Phát triển B1 · Unit 8–14","var(--t3)"],["GĐ3 · Nâng cao B1+ hướng B2 · Unit 15–21","var(--t4)"]];
-document.getElementById("stageList").innerHTML=ST.map(([t,c])=>`<span style="background:${c}">${t}</span>`).join("");
+document.getElementById("stageList").innerHTML=D.stages.map(st=>`<span style="background:${TINT[st.code]}">${esc(st.name)} · ${esc(st.units)}</span>`).join("");
 
 if(resumeUnit){const b=document.getElementById("ctaBtn");b.href=resumeUnit.file;b.firstChild.textContent=`Học tiếp Unit ${resumeUnit.n} `;}
 </script>

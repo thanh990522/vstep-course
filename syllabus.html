@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đề cương · VSTEP Preparation</title>
-<meta name="claude:search" content="Syllabus page for a 21-unit VSTEP English preparation course. It shows course length and hours, the seven sections of every unit, a three-lesson plan per unit, three learning stages and an expandable entry per unit with goals, grammar, 24 vocabulary items and skills tasks. Teal and yellow design with search across topics and words.">
+<meta name="claude:search" content="Syllabus page for a 21-unit VSTEP English preparation course in three stages. Every unit is listed with its topic, goal, grammar focus, 24 vocabulary items in three levels and lesson numbers, with a link when the lesson is online. Teal and yellow design with search across topics and words.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -27,10 +27,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:clip}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-h1,h2,h3,h4{font-family:var(--f-head);margin:0;text-wrap:balance}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 p{margin:0}
-ul{margin:0;padding-left:20px}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -40,110 +39,50 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hero h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:18px 0 6px}
 .hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 6px}
 .hero .sub{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:clamp(17px,2vw,20px)}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
-.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px}
-.stat b{display:block;font-family:var(--f-head);font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;color:var(--sun)}
-.stat span{font-size:14px;opacity:.92}
+.stagebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.stagebar a{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;color:#fff;text-decoration:none}
+.stagebar a:hover{background:rgba(255,255,255,.16)}
+.stagebar b{display:block;font-family:var(--f-head);color:var(--sun)}
+.stagebar span{font-size:14px;opacity:.92}
 
-nav.jump{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-nav.jump .wrap{display:flex;gap:4px;overflow-x:auto}
-nav.jump a{flex:none;padding:12px 12px;color:var(--muted);font-weight:600;text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
-nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-
-section{padding-block:40px 8px}
-.sec-h{margin-bottom:18px}
-.sec-h h2{font-size:clamp(24px,3vw,30px);font-weight:700}
-.sec-h p{color:var(--muted);margin-top:4px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
-
-/* unit frame */
-.frame{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.fr{padding:16px;display:flex;gap:12px}
-.fr .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
-.fr h3{font-size:17px}
-.fr .n{display:inline-block;font-size:13px;font-weight:700;background:var(--t3);color:var(--ink);padding:1px 8px;border-radius:999px;margin:3px 0 6px}
-@media (prefers-color-scheme:dark){.fr .n{color:var(--fg)}}
-.fr p{color:var(--muted);font-size:15px}
-
-/* sessions */
-.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ss{padding:18px;display:flex;flex-direction:column;gap:12px}
-.ss .h{display:flex;align-items:center;gap:10px}
-.ss .h b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--f-head)}
-@media (prefers-color-scheme:dark){.ss .h b{color:var(--ink)}}
-.ss h3{font-size:17px}
-.ss .tabs{color:var(--muted);font-size:14px}
-.flow{list-style:none;padding:0;margin:0;border-left:2px solid var(--line);margin-left:6px}
-.flow li{position:relative;padding:2px 0 8px 16px;font-size:15px}
-.flow li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
-.hw{background:var(--t3);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink)}
-@media (prefers-color-scheme:dark){.hw{color:var(--fg)}}
-.hw b{font-family:var(--f-head)}
-.hw ul{margin-top:4px}
-
-/* stages + units */
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px}
-.search input{flex:1;border:0;background:none;color:var(--fg);font:inherit;font-size:16px;padding:11px 0;outline:none}
-.btn{background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;border:0;background:none;color:var(--fg);font:inherit;font-size:16px;padding:10px 0;outline:none}
 .count{color:var(--muted);font-size:14px}
-.stage{margin-bottom:26px}
-.stage-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 16px;border-radius:14px;background:var(--tint);margin-bottom:10px}
-.stage-h h3{font-size:19px}
+
+main{padding-block:28px 8px}
+.stage{margin-bottom:34px}
+.stage-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 18px;border-radius:14px;background:var(--tint);margin-bottom:12px}
+.stage-h h2{font-size:clamp(19px,2.4vw,24px);font-weight:700}
 .stage-h span{color:var(--muted);font-size:15px}
-details.u{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
-details.u[open]{border-color:var(--accent)}
-details.u summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px}
-details.u summary::-webkit-details-marker{display:none}
-.num{width:52px;height:52px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:20px;color:var(--ink)}
-@media (prefers-color-scheme:dark){.num{color:var(--fg)}}
-.ut h3{font-size:18px;line-height:1.2}
-.ut .vi{color:var(--muted);font-family:var(--f-head);font-weight:500;font-size:14px}
-.ut .g{font-size:14px;color:var(--muted);margin-top:2px}
-.side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.tag.ok{background:var(--accent-soft);color:var(--accent)}
-.tag.soon{background:var(--t2);color:var(--ink)}
-.tag.plan{background:var(--t4);color:var(--ink);font-weight:600}
-@media (prefers-color-scheme:dark){.tag.soon,.tag.plan{color:var(--fg)}}
-.side small{color:var(--muted);font-size:13px;white-space:nowrap}
-.chev{transition:transform .2s;color:var(--muted)}
-details.u[open] .chev{transform:rotate(180deg)}
-.ub{padding:4px 16px 18px;border-top:1px dashed var(--line);display:grid;gap:16px}
-.goal{font-size:17px;padding-top:12px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.blk h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px;display:flex;gap:6px;align-items:center}
-.blk h4 svg{width:16px;height:16px;color:var(--accent)}
-.blk li{margin-bottom:4px}
-.blk .en{color:var(--muted);font-size:14px}
-.vsets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.vset{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.vset h5{font-family:var(--f-head);font-size:14px;margin:0 0 6px;color:var(--accent)}
-.vset ul{list-style:none;padding:0}
-.vset li{font-size:14px;padding:3px 0;border-bottom:1px dotted var(--line)}
-.vset li:last-child{border-bottom:0}
-.vset b{font-weight:600}
-.vset i{color:var(--muted);font-style:normal;font-size:12px;margin-left:4px}
-.vset .m{display:block;color:var(--muted);font-size:13px}
-mark{background:#ffe680;color:#17292b;border-radius:3px;padding:0 1px}
-.go{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--f-head);font-weight:700;padding:10px 16px;border-radius:10px;justify-self:start;min-height:44px}
+.u{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden}
+.u .head{background:var(--tint);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.u .num{font-family:var(--f-head);font-weight:800;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.u h3{font-size:21px;line-height:1.15}
+.u .vi{font-family:var(--f-head);font-weight:500;color:var(--muted);font-size:14px}
+.u .ses{margin-top:auto;padding-top:10px;font-size:14px;color:var(--muted)}
+.u .body{padding:16px 18px;display:grid;gap:12px}
+.goal{font-size:16px}
+.gram{display:flex;gap:10px;font-size:15px}
+.gram svg{color:var(--accent);margin-top:2px}
+.gram .en{color:var(--muted);font-size:14px}
+.gram .rv{color:var(--muted);font-size:14px}
+.vrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start}
+.lv{font-family:var(--f-head);font-weight:600;font-size:13px;color:var(--accent);padding-top:3px}
+.words{display:flex;flex-wrap:wrap;gap:5px}
+.w{font-size:14px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--fg)}
+.w.hit{background:#ffe680;color:#17292b}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px}
+.go{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--f-head);font-weight:700;padding:9px 16px;border-radius:10px;min-height:44px}
 @media (prefers-color-scheme:dark){.go{color:var(--ink)}}
-.note{color:var(--muted);font-size:14px}
+.soon{font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
 .empty{padding:20px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-block:24px;color:var(--muted);font-size:14px}
 
-/* schedule */
-.sched{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.wk{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font-size:14px}
-.wk b{font-family:var(--f-head);display:block}
-.wk span{color:var(--muted)}
-
-footer{border-top:1px solid var(--line);margin-top:40px;padding-block:24px;color:var(--muted);font-size:14px}
-
-@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.sess{grid-template-columns:1fr}.vsets{grid-template-columns:1fr}}
-@media (max-width:600px){.wrap{padding-inline:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}
-  details.u summary{grid-template-columns:44px minmax(0,1fr) 20px;gap:10px}.num{width:44px;height:44px;font-size:17px}.side .tag,.side small{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:760px){.u{grid-template-columns:1fr}.u .ses{padding-top:4px}}
+@media (max-width:600px){.wrap{padding-inline:16px}.stagebar{grid-template-columns:1fr}.vrow{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -152,162 +91,64 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-block:24px;color
   <div class="wrap">
     <a class="back" href="index.html"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Khóa học</a>
     <h1>Đề cương <span class="hl">VSTEP</span></h1>
-    <p class="sub">21 unit · lộ trình từ B1 hướng B2 · Teacher Hà Chí Thanh</p>
-    <div class="stats" id="stats"></div>
+    <p class="sub" id="sub">Teacher Hà Chí Thanh</p>
+    <div class="stagebar" id="stagebar"></div>
   </div>
 </header>
 
-<nav class="jump" aria-label="Mục lục">
+<div class="bar">
   <div class="wrap">
-    <a href="#frame">Khung một unit</a>
-    <a href="#lessons">3 buổi / unit</a>
-    <a href="#units">21 unit</a>
-    <a href="#schedule">Lịch theo tuần</a>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm chủ đề, ngữ pháp hoặc từ vựng…" aria-label="Tìm trong đề cương" autocomplete="off"></label>
+    <span class="count" id="count" aria-live="polite"></span>
   </div>
-</nav>
+</div>
 
-<main>
-  <section id="frame"><div class="wrap">
-    <div class="sec-h"><h2>Khung một unit</h2><p>Mỗi unit có đủ 7 phần, theo định dạng đề VSTEP.3-5.</p></div>
-    <div class="frame" id="frameGrid"></div>
-  </div></section>
-
-  <section id="lessons"><div class="wrap">
-    <div class="sec-h"><h2>Mỗi unit học trong 3 buổi</h2><p id="lessonsSub"></p></div>
-    <div class="sess" id="sessGrid"></div>
-  </div></section>
-
-  <section id="units"><div class="wrap">
-    <div class="sec-h"><h2>21 unit · 3 giai đoạn</h2><p>Bấm vào một unit để xem mục tiêu, ngữ pháp, 24 từ vựng và các bài kỹ năng.</p></div>
-    <div class="tools">
-      <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Tìm chủ đề, ngữ pháp hoặc từ vựng…" aria-label="Tìm trong đề cương" autocomplete="off"></label>
-      <button class="btn" id="openAll" type="button">Mở tất cả</button>
-      <span class="count" id="count" aria-live="polite"></span>
-    </div>
-    <div id="stages"></div>
-  </div></section>
-
-  <section id="schedule"><div class="wrap">
-    <div class="sec-h"><h2>Lịch theo tuần</h2><p id="schedSub"></p></div>
-    <div class="sched" id="schedGrid"></div>
-  </div></section>
-</main>
+<main><div class="wrap" id="list"></div></main>
 
 <footer><div class="wrap">VSTEP Preparation · Teacher Hà Chí Thanh · <a href="index.html">Về trang khóa học</a></div></footer>
 
 <script src="data/syllabus.js"></script>
+<script src="data/lessons.js"></script>
 <script>
 {
-const D=window.SYLLABUS;
+const D=window.SYLLABUS,L=window.LESSONS||{};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const I={
-  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
-  grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
-  headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
-  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
-  read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-  list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
-  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
-  chev:'<path d="M6 9l6 6 6-6"/>',
-  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
-};
-const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
-const TABIC={Vocabulary:"book",Grammar:"grammar",Listening:"headphones",Speaking:"mic",Reading:"read",Writing:"mail","Unit Test":"list"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TINT={"GĐ1":"var(--t1)","GĐ2":"var(--t3)","GĐ3":"var(--t4)"};
-const O=D.overview;
+const LEVEL={B1:"Set 1 · B1",B2:"Set 2 · B2",C1:"Set 3 · C1"};
+const gIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/></svg>';
+const aIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-$("#stats").innerHTML=[
-  [O["Số unit"],"unit"],[O["Tổng số buổi"],"buổi học"],[O["Số tuần"],"tuần · "+O["Số buổi / tuần"]+" buổi/tuần"],
-  [O["Giờ trên lớp"],"giờ trên lớp · "+O["Số phút / buổi"]+"′/buổi"],[O["Giờ tự học"],"giờ tự học · "+O["Giờ tự học sau mỗi buổi"]+" giờ/buổi"]
-].map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+const ready=D.units.filter(u=>L[u.n]).length;
+$("#sub").textContent=`${D.units.length} unit · ${D.stages.length} giai đoạn từ B1 hướng B2 · ${ready} bài đã có trên web · Teacher Hà Chí Thanh`;
+$("#stagebar").innerHTML=D.stages.map(s=>`<a href="#${s.code}"><b>${esc(s.name)}</b><span>${esc(s.units)} · ${esc(s.about)}</span></a>`).join("");
 
-$("#frameGrid").innerHTML=D.frame.map(f=>`<div class="card fr"><div class="ic">${ic(TABIC[f.tab]||"list")}</div>
-  <div><h3>${esc(f.tab)}</h3><span class="n">${esc(f.count)}</span><p>${esc(f.desc)}</p></div></div>`).join("");
-
-$("#lessonsSub").textContent=`${O["Số phút / buổi"]} phút trên lớp mỗi buổi, kèm khoảng ${O["Giờ tự học sau mỗi buổi"]} giờ bài tập về nhà. Unit Test 50 câu làm ở nhà trên bài học.`;
-$("#sessGrid").innerHTML=D.sessions.map((s,i)=>`<div class="card ss">
-  <div class="h"><b>${i+1}</b><div><h3>${esc(s.name)}</h3><div class="tabs">${esc(s.tabs)}</div></div></div>
-  <ul class="flow">${s.flow.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <div class="hw"><b>Bài tập về nhà</b><ul>${s.homework.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
-
-/* units */
-const list=(title,icon,items)=>items&&items.length?`<div class="blk"><h4>${ic(icon)}${title}</h4><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
-const SETNAME={"Set 1":"Set 1 · nền B1","Set 2":"Set 2 · mở rộng B2","Set 3":"Set 3 · đào sâu C1"};
-function unitBody(u){
-  const vs=Object.entries(u.vocab).map(([k,ws])=>`<div class="vset"><h5>${esc(SETNAME[k]||k)}</h5><ul>${
-    ws.map(w=>`<li data-w><b>${esc(w.w)}</b><i>${esc(w.pos)}</i><span class="m">${esc(w.vi)} · <em>${esc(w.ex)}</em></span></li>`).join("")}</ul></div>`).join("");
-  const wtypes=`<li>Task 1 · ${esc(u.task1)}${u.t1Planned?' <span class="tag plan">dự kiến</span>':""}</li><li>Task 2 · ${esc(u.task2)}${u.t2Planned?' <span class="tag plan">dự kiến</span>':""}</li>`;
-  const wDetail=(u.writing||[]).filter(x=>!(u.ready===false&&!x.startsWith("Task 1")));
-  return `<div class="ub">
+const unit=u=>`<article class="u" id="unit-${u.n}" style="--tint:${TINT[u.stage]}">
+  <div class="head"><span class="num">Unit ${u.n}</span><h3>${esc(u.en)}</h3><span class="vi">${esc(u.vi)}</span><span class="ses">Buổi ${esc(u.sessions)}</span></div>
+  <div class="body">
     <p class="goal">${esc(u.goal)}</p>
-    <div class="grid2">
-      <div class="blk"><h4>${ic("grammar")}Grammar</h4><ul><li><b>${esc(u.grammar)}</b>${u.grammarEn?`<div class="en">${esc(u.grammarEn)}</div>`:""}</li><li>Ôn nối tiếp: ${esc(u.review)}</li></ul></div>
-      <div class="blk"><h4>${ic("mail")}Writing</h4><ul>${u.ready?wDetail.map(x=>`<li>${esc(x)}</li>`).join(""):wtypes+wDetail.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    </div>
-    <div class="blk"><h4>${ic("book")}Vocabulary · 24 từ</h4><div class="vsets">${vs}</div></div>
-    <div class="grid2">
-      ${list("Listening","headphones",u.listening)}
-      ${list("Speaking","mic",u.speaking)}
-      ${list("Reading","read",u.reading)}
-    </div>
-    ${u.lesson?`<a class="go" href="${esc(u.lesson)}">Vào bài học Unit ${u.n} ${ic("arrow")}</a>`
-      :`<p class="note">${u.ready?"Bài học đã soạn xong, sẽ được đưa lên web.":"Bài học đang được soạn; các phần chưa hoàn thiện sẽ được bổ sung."}</p>`}
-  </div>`;
-}
-const status=u=>u.lesson?'<span class="tag ok">Đã có bài học</span>':u.ready?'<span class="tag soon">Sắp lên web</span>':'<span class="tag soon">Đang soạn</span>';
-$("#stages").innerHTML=D.stages.map(st=>{
-  const code=st.name.split(" ")[0];
-  const us=D.units.filter(u=>u.stage===code);
-  return `<div class="stage" data-stage style="--tint:${TINT[code]||"var(--t1)"}">
-    <div class="stage-h"><h3>${esc(st.name)}</h3><span>${esc(st.units)}</span></div>
-    ${us.map(u=>`<details class="u" id="unit-${u.n}" style="--tint:${TINT[code]}">
-      <summary><div class="num">${u.n}</div>
-        <div class="ut"><h3>${esc(u.en)}</h3><div class="vi">${esc(u.vi)}</div><div class="g">${esc(u.grammar)}</div></div>
-        <div class="side">${status(u)}<small>Buổi ${esc(u.sessions)}</small><span class="chev">${ic("chev")}</span></div>
-      </summary><div data-body></div></details>`).join("")}
-  </div>`}).join("")+`<p class="empty" id="none" hidden>Không tìm thấy unit nào khớp.</p>`;
+    <div class="gram">${gIc}<div><b>${esc(u.grammar)}</b>${u.grammarEn?`<div class="en">${esc(u.grammarEn)}</div>`:""}${u.review?`<div class="rv">Ôn nối tiếp: ${esc(u.review)}</div>`:""}</div></div>
+    ${u.vocab.map(v=>`<div class="vrow"><span class="lv">${esc(LEVEL[v.level]||v.set)}</span><div class="words">${v.words.map(w=>`<span class="w">${esc(w)}</span>`).join("")}</div></div>`).join("")}
+    <div class="foot">${L[u.n]?`<a class="go" href="${esc(L[u.n])}">Vào bài học Unit ${u.n} ${aIc}</a>`:`<span class="soon">Bài học sắp có</span>`}</div>
+  </div></article>`;
+$("#list").innerHTML=D.stages.map(s=>`<section class="stage" id="${s.code}" style="--tint:${TINT[s.code]}">
+  <div class="stage-h"><h2>${esc(s.name)}</h2><span>${esc(s.units)} · ${esc(s.about)}</span></div>
+  ${D.units.filter(u=>u.stage===s.code).map(unit).join("")}</section>`).join("")+`<p class="empty" id="none" hidden>Không tìm thấy unit nào khớp.</p>`;
 
-/* bodies render on first open (504 words stay out of the DOM until needed) */
-const byN=Object.fromEntries(D.units.map(u=>[u.n,u]));
-const fill=d=>{const b=d.querySelector("[data-body]");if(!b.firstChild)b.innerHTML=unitBody(byN[d.id.slice(5)]);};
-document.querySelectorAll("details.u").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)fill(d)}));
-
-/* search: topic, grammar, goal and vocabulary (English or Vietnamese) */
+/* search, accent-insensitive: topic, goal, grammar, words */
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
-const hay=Object.fromEntries(D.units.map(u=>[u.n,norm([u.en,u.vi,u.grammar,u.grammarEn,u.review,u.goal,u.task1,u.task2,
-  ...Object.values(u.vocab).flat().flatMap(w=>[w.w,w.vi])].join(" | "))]));
-const q=$("#q"),count=$("#count");
+const hay=Object.fromEntries(D.units.map(u=>[u.n,norm([u.en,u.vi,u.goal,u.grammar,u.grammarEn,u.review,...u.vocab.flatMap(v=>v.words)].join(" | "))]));
+const q=$("#q");
 function run(){
   const t=norm(q.value.trim());let n=0;
-  document.querySelectorAll("details.u").forEach(d=>{
-    const u=byN[d.id.slice(5)],hit=!t||hay[u.n].includes(t);d.hidden=!hit;if(hit)n++;
-    if(t&&hit){fill(d);
-      const words=[...d.querySelectorAll("[data-w]")];let wordHit=false;
-      words.forEach(li=>{const m=norm(li.textContent).includes(t);li.style.background=m?"var(--t3)":"";if(m)wordHit=true});
-      d.open=wordHit||d.open;
-    }else if(!t){d.querySelectorAll("[data-w]").forEach(li=>li.style.background="")}
-  });
-  document.querySelectorAll("[data-stage]").forEach(s=>s.hidden=![...s.querySelectorAll("details.u")].some(d=>!d.hidden));
+  D.units.forEach(u=>{const el=$("#unit-"+u.n),hit=!t||hay[u.n].includes(t);el.hidden=!hit;if(hit)n++;
+    el.querySelectorAll(".w").forEach(w=>w.classList.toggle("hit",!!t&&norm(w.textContent).includes(t)));});
+  document.querySelectorAll(".stage").forEach(s=>s.hidden=![...s.querySelectorAll(".u")].some(e=>!e.hidden));
   $("#none").hidden=n>0;
-  count.textContent=t?`${n} / ${D.units.length} unit`:`${D.units.length} unit`;
+  $("#count").textContent=t?`${n} / ${D.units.length} unit`:`${D.units.length} unit`;
 }
 q.addEventListener("input",run);run();
-$("#openAll").addEventListener("click",e=>{
-  const all=[...document.querySelectorAll("details.u:not([hidden])")],open=!all.every(d=>d.open);
-  all.forEach(d=>{if(open)fill(d);d.open=open});e.currentTarget.textContent=open?"Thu gọn tất cả":"Mở tất cả";
-});
-if(/^#unit-\d+$/.test(location.hash)){const d=document.querySelector(location.hash);if(d){fill(d);d.open=true}}
-
-/* schedule by week */
-const weeks={};D.schedule.forEach(s=>(weeks[s.w]=weeks[s.w]||[]).push(s));
-$("#schedSub").textContent=`${O["Tổng số buổi"]} buổi trong ${O["Số tuần"]} tuần, ${O["Số buổi / tuần"]} buổi mỗi tuần.`;
-$("#schedGrid").innerHTML=Object.entries(weeks).map(([w,ss])=>{
-  const us=[...new Set(ss.map(s=>s.u))];
-  return `<a class="wk" href="#unit-${us[0]}" style="text-decoration:none;color:inherit"><b>Tuần ${esc(w)}</b><span>Buổi ${ss[0].s}–${ss[ss.length-1].s}</span><br>${us.map(n=>`Unit ${n} · ${esc(byN[n].en)}`).join("<br>")}</a>`}).join("");
-document.querySelectorAll('.wk').forEach(a=>a.addEventListener("click",()=>{const d=document.querySelector(a.getAttribute("href"));if(d){fill(d);d.open=true}}));
 }
 </script>
 </body>
