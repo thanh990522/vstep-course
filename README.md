@@ -6,6 +6,9 @@ Khóa luyện thi VSTEP dạng web tĩnh (HTML thuần, không cần build).
 
 ```
 index.html                  Trang chủ khóa học (danh sách bài, đề cương)
+syllabus.html               Đề cương 21 unit (đọc dữ liệu từ data/syllabus.js)
+data/syllabus.js            Dữ liệu đề cương, sinh tự động từ file Excel
+tools/build_syllabus.py     Script chuyển file Excel syllabus → data/syllabus.js
 units/
   unit-01-personality.html
   unit-02-appearance.html
@@ -21,9 +24,22 @@ Mỗi bài gồm 7 phần: Vocabulary · Grammar · Listening · Speaking · Rea
 1. Đặt file vào `units/` (ví dụ `units/unit-06-....html`).
 2. Thêm một dòng vào mảng `UNITS` trong `index.html`.
 
-## Đề cương (Syllabus)
+## Cập nhật đề cương (Syllabus)
 
-Sẽ được cập nhật sau trong mục "Đề cương khóa học" của `index.html`.
+Khi sửa file Excel syllabus, chạy lại:
+
+```bash
+pip install openpyxl
+python3 tools/build_syllabus.py đường/dẫn/Syllabus_VSTEP_21_unit.xlsx
+```
+
+Script chỉ đưa lên web nội dung dành cho học viên:
+- mục ✔ (có sẵn) được hiển thị; dòng ✎ (cần soạn) bị bỏ qua;
+- dạng bài viết ◆ (đề xuất chờ duyệt) hiển thị kèm nhãn "dự kiến"; đề bài ◆ bị bỏ qua;
+- không đưa lên: học phí, sheet "Tiến độ soạn bài", sheet "Nguồn", cột "Đã dạy".
+
+File Excel gốc không nằm trong repo (repo công khai).
+Khi thêm file bài học mới, khai báo trong `LESSONS` của script và `UNITS` của `index.html`.
 
 ## Xem trực tuyến
 

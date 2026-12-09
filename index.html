@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VSTEP Preparation · Khóa học</title>
-<meta name="claude:search" content="Course hub for a VSTEP English exam preparation course with five topic units. Each unit card links to a lesson with vocabulary, grammar, listening, speaking, reading, writing and a unit test. Teal and yellow design with a syllabus section to be added later.">
+<meta name="claude:search" content="Course hub for a VSTEP English exam preparation course with five topic units. Each unit card links to a lesson with vocabulary, grammar, listening, speaking, reading, writing and a unit test. A syllabus card links to the full 21-unit course outline. Teal and yellow design.">
 <meta name="description" content="Khóa luyện thi VSTEP – Teacher Hà Chí Thanh. Mỗi bài gồm Vocabulary, Grammar, Listening, Speaking, Reading, Writing và Unit Test.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +87,12 @@ section{padding-block:48px}
 .card:hover .go svg{transform:translateX(4px)}
 
 /* syllabus placeholder */
-.syl{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);padding:28px;display:flex;gap:18px;align-items:flex-start}
+.syl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;display:flex;gap:18px;align-items:center;text-decoration:none;transition:border-color .18s,box-shadow .18s}
+.syl:hover{border-color:var(--accent);box-shadow:0 14px 34px rgba(10,79,84,.12)}
+.syl:hover .go svg{transform:translateX(4px)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stages span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;color:var(--ink)}
+@media (prefers-color-scheme:dark){.stages span{color:var(--fg)}}
 .syl .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--t3);color:var(--ink);flex:none}
 .syl h3{font-size:20px;margin-bottom:4px}
 .syl p{color:var(--muted)}
@@ -140,13 +145,15 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   <section id="syllabus" style="padding-top:0">
     <div class="wrap">
       <div class="sec-h"><h2>Đề cương khóa học</h2></div>
-      <div class="syl">
+      <a class="syl" href="syllabus.html">
         <div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div>
-        <div>
-          <h3>Syllabus <span class="soon">Sắp cập nhật</span></h3>
-          <p>Đề cương chi tiết (mục tiêu, lịch học, cách đánh giá) sẽ được bổ sung tại đây.</p>
+        <div style="flex:1">
+          <h3>Syllabus · 21 unit</h3>
+          <p id="sylSum">Lộ trình 3 giai đoạn từ B1 hướng B2: mục tiêu, ngữ pháp, 24 từ vựng và bài kỹ năng của từng unit, kế hoạch 3 buổi mỗi unit và lịch theo tuần.</p>
+          <div class="stages" id="stageList"></div>
         </div>
-      </div>
+        <span class="go">Xem đề cương <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -206,7 +213,7 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const tabName=id=>{const t=TABS.find(t=>t[0]===id);return t?t[1]:null};
 
 document.getElementById("heroMeta").innerHTML=
-  `<span class="pill">${ic("layers")}${UNITS.length} bài học</span>`+
+  `<span class="pill">${ic("layers")}21 unit · ${UNITS.length} bài đã có</span>`+
   `<span class="pill">${ic("list")}${TABS.length} phần mỗi bài</span>`;
 
 document.getElementById("skills").innerHTML=TABS.map(t=>
@@ -232,6 +239,9 @@ document.getElementById("unitGrid").innerHTML=UNITS.map(u=>{
       </div>
     </div>
   </a>`}).join("");
+
+const ST=[["GĐ1 · Nền tảng B1 · Unit 1–7","var(--t1)"],["GĐ2 · Phát triển B1 · Unit 8–14","var(--t3)"],["GĐ3 · Nâng cao B1+ hướng B2 · Unit 15–21","var(--t4)"]];
+document.getElementById("stageList").innerHTML=ST.map(([t,c])=>`<span style="background:${c}">${t}</span>`).join("");
 
 if(resumeUnit){const b=document.getElementById("ctaBtn");b.href=resumeUnit.file;b.firstChild.textContent=`Học tiếp Unit ${resumeUnit.n} `;}
 </script>
