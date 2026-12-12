@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 6 · Describing Things</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 6</span><h1><span class="hl">Describing Things</span></h1><span class="vi-t">Miêu tả đồ vật</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Comparisons, too / enough and so … that / such … that</h2><p class="lead">Judge an object against clear criteria and say <b>how much</b> better or worse it is, and <b>what the result is</b>, instead of only saying <i>good</i> or <i>bad</i>.</p></div>
+
+  <div class="box">
+    <h3>1 · Comparatives and superlatives</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Form</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Comparative</td><td><span class="fml f-pos">short adj-er + than · more + long adj + than</span></td><td><span class="eg">This bag is <b>lighter than</b> my old one.</span><span class="eg">Metal is <b>more durable than</b> plastic.</span></td></tr>
+        <tr><td>Superlative</td><td><span class="fml f-q">the + adj-est · the most + long adj (+ in / of …)</span></td><td><span class="eg">It's <b>the cheapest</b> lamp <b>in</b> the shop.</span><span class="eg">This is <b>the most comfortable</b> chair I have ever sat on.</span></td></tr>
+        <tr><td>How much?</td><td><span class="fml f-pos">much / far / a lot · a bit / slightly + comparative</span></td><td><span class="eg">The new model is <b>much faster</b> than the old one.</span><span class="eg">It's <b>slightly more expensive</b>, but it lasts longer.</span></td></tr>
+        <tr><td>Equal / not equal</td><td><span class="fml f-neg">(not) as + adj + as · the same as · similar to · different from</span></td><td><span class="eg">The plastic box is <b>as strong as</b> the wooden one.</span><span class="eg">This phone is <b>not as heavy as</b> mine.</span><span class="eg">The real colour is <b>different from</b> the one in the photo.</span></td></tr>
+        <tr><td>Two changes together</td><td><span class="fml f-q">the + comparative …, the + comparative …</span></td><td><span class="eg"><b>The more</b> you pay, <b>the better</b> the quality usually is.</span><span class="eg"><b>The lighter</b> the bag, <b>the easier</b> it is to carry.</span></td></tr>
+        <tr><td>Spelling</td><td colspan="2">light → light<b>er</b> · large → larg<b>er</b> · thin → thin<b>ner</b> · heavy → heav<b>ier</b> · good → <b>better / the best</b> · bad → <b>worse / the worst</b> · far → <b>further / the furthest</b></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">more cheaper</span> → <b>cheaper</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">the most cheapest</span> → <b>the cheapest</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">very lighter</span> → <b>much lighter</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">as cheap than</span> → <b>as cheap as</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · too and enough</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>too (more than is acceptable)</th><th>enough (the right amount)</th></tr></thead>
+      <tbody>
+        <tr><td>With adjectives</td>
+          <td><span class="fml f-neg">too + adj (+ for somebody) (+ to V)</span><span class="eg">The box is <b>too heavy for me to lift</b>.</span><span class="eg">The bag is <b>too small to hold</b> a laptop.</span></td>
+          <td><span class="fml f-pos">adj + enough (+ for somebody) (+ to V)</span><span class="eg">The lamp is <b>bright enough to read</b> by.</span><span class="eg">The table isn't <b>big enough for</b> six people.</span></td></tr>
+        <tr><td>With nouns</td>
+          <td><span class="fml f-neg">too much + uncountable · too many + plural</span><span class="eg">The phone has <b>too many</b> features I never use.</span></td>
+          <td><span class="fml f-pos">enough + noun</span><span class="eg">There isn't <b>enough space</b> in the drawer.</span><span class="eg">Do you have <b>enough cables</b>?</span></td></tr>
+        <tr><td>Meaning</td><td colspan="2"><b>too</b> has a negative result: <span class="eg" style="display:inline">The coffee is <b>too hot</b> to drink (= I can't drink it).</span> · <b>very</b> is only strong: <span class="eg" style="display:inline">The coffee is <b>very hot</b>, but I can drink it.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">enough big</span> → <b>big enough</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">money enough</span> → <b>enough money</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">too heavy to lift it</span> → <b>too heavy to lift</b> (no object after the verb)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · so … that and such … that</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>so … that</th><th>such … that</th></tr></thead>
+      <tbody>
+        <tr><td>Use</td><td colspan="2">Describe a quality that is very strong and then give its <b>result</b> in the that-clause</td></tr>
+        <tr><td>Form</td>
+          <td><span class="fml f-pos">so + adj / adv + that …</span><span class="fml f-pos">so many / much / few / little + noun + that …</span></td>
+          <td><span class="fml f-pos">such a / an + (adj) + singular noun + that …</span><span class="fml f-pos">such + (adj) + plural / uncountable noun + that …</span></td></tr>
+        <tr><td>Examples</td>
+          <td><span class="eg">The chair is <b>so comfortable that</b> I fall asleep in it.</span><span class="eg">There were <b>so many</b> options <b>that</b> I couldn't decide.</span></td>
+          <td><span class="eg">It's <b>such a comfortable chair that</b> I fall asleep in it.</span><span class="eg">It's <b>such an old phone that</b> it can't install new apps.</span><span class="eg">It was <b>such useful advice that</b> I wrote it down.</span></td></tr>
+        <tr><td>Articles (Unit 5)</td><td colspan="2"><b>such a</b> + consonant sound · <b>such an</b> + vowel sound · <b>such</b> + plural / uncountable noun (no article): <span class="eg" style="display:inline">such <b>Ø</b> tough material · such <b>Ø</b> good speakers</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">so a good lamp</span> → <b>such a good lamp</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">such good that</span> → <b>so good that</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">such a useful advice</span> → <b>such useful advice</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review of Unit 2 · adjective order:</b> opinion → size → age → shape → colour → origin → material → purpose + noun: <span class="eg" style="display:inline">a <b>lovely small round wooden</b> table · a <b>useful compact black</b> laptop bag</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Write the correct form</h3>
+    <p class="lead">Complete the product review. Write the correct form using the hint in brackets (comparative, superlative, too / enough, so / such). Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Things you own</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Shopping for things</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A student travels to university by crowded bus every day. He carries a laptop, books and lunch, and he needs a new bag. There are three options. Compare comfort, space and durability, decide which bag is the best choice, and explain why the other bags are less suitable.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 3h6M9 14h6v4H9z"/></svg>a large backpack with a laptop pocket</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M6 10L12 3l6 7M4 14h16"/></svg>a lightweight shoulder bag</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="15" rx="2"/><path d="M10 3V1h4v2"/><circle cx="9" cy="21" r="1.5"/><circle cx="15" cy="21" r="1.5"/></svg>a small bag on wheels</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">cost and price</div>
+        <div class="center">Products today are not made to last as long as in the past.</div>
+        <div class="br">technology changes</div>
+        <div class="br">repair and spare parts</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Why the best chair depends on the room</button>
+      <button data-r="2" aria-pressed="false">Part 2 · The repair café</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Choosing a laptop</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Built to last?</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Product review</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Two-part question essay</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Product review · 120–150 words</span>
+      <div class="taskq">You recently bought a desk lamp, the BrightDesk L2, for studying at home. Write a 120–150 word review for an online shop. Describe the lamp, explain what you like and dislike about it, and say whether you would recommend it.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your review</h3>
+          <textarea id="w1Txt" placeholder="BrightDesk L2 – …" aria-label="Your review"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>A short title and a clear overall opinion at the start.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>I described the lamp: size, material, design.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Strengths: at least two features with results.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>One weakness, explained politely.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>A comparison (much brighter than / not as … as).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>too / enough or so / such … that used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>A recommendation in the last sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample review</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · product review · about 150 words</div>
+            <div class="letter">
+              <p><b>BrightDesk L2 – a smart choice for students</b> ★★★★☆</p>
+              <p>I bought the BrightDesk L2 three months ago for studying, and I am very pleased with it.</p>
+              <p>The lamp has a simple, modern design. It is made of grey metal with a <b>smooth</b> plastic head, and it is <b>compact enough</b> to fit on a small desk. Its best <b>feature</b> is the <b>adjustable</b> arm, which lets you move the light where you need it. It also has three brightness levels.</p>
+              <p>Compared with my old lamp, it is <b>much brighter</b>, but it uses <b>far less</b> electricity. It is <b>so comfortable</b> to work under <b>that</b> my eyes no longer feel tired after studying.</p>
+              <p>My only complaint is that the base is <b>a bit too light</b>, so the lamp falls over if the arm is pushed too far.</p>
+              <p>At 450,000 dong, it is excellent <b>value for money</b>, and I would recommend it to other students.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Two-part question essay · 250+ words</span>
+      <div class="taskq">Many people now replace their phones, laptops and other devices every one or two years, even when the old ones still work. Why do people do this? Is this a positive or negative development? Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="Nowadays, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and answers both questions briefly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1 answers 'Why?' with two or three reasons.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2 gives my opinion: positive or negative, with reasons.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Each reason has an example or a result.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion repeats both answers, with no new idea.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: one reason is, another reason, as a result, however, overall.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Comparatives and so / such … that used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question · about 280 words</div>
+            <div class="letter">
+              <p>Nowadays, it is common for people to buy a new phone or laptop every year or two, even when their old device still works. This essay will explain why this happens and argue that, overall, it is a negative development.</p>
+              <p><b>There are several reasons for this trend.</b> <b>The main reason is</b> that technology changes very quickly. Each new model is <b>slightly faster</b>, has a better camera or a <b>more compact</b> design, and advertising makes these small improvements seem very important. <b>Another reason is</b> that older devices often stop receiving software updates. <b>As a result</b>, some apps no longer work, and users feel they have no choice but to upgrade. <b>In addition</b>, for many young people, a new phone is a fashion item that shows their status to friends.</p>
+              <p><b>In my opinion, this habit does more harm than good.</b> <b>Firstly</b>, it is <b>such a waste of money that</b> many people buy devices on credit and struggle to pay for them. A two-year-old phone is usually still <b>good enough</b> for calls, messages and online classes. <b>Secondly</b>, it is harmful to the environment. Producing a new device uses metals and energy, and millions of old phones end up as electronic waste. <b>However</b>, it is fair to say that newer devices are often <b>more energy-efficient</b> and safer, so replacing a very old or broken device can be sensible.</p>
+              <p><b>In conclusion</b>, people replace their devices frequently because of fast technological change, software updates and social pressure. Although new models have some benefits, I believe this trend is mostly negative, and people should keep their devices for as long as they <b>function</b> well.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep06-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"shapes": "<circle cx=\"7\" cy=\"7\" r=\"4\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"8\" rx=\"1\"/><path d=\"M7 13l5 8H2z\"/><path d=\"M17 13v8M13 17h8\"/>", "ruler": "<path d=\"M3 17L17 3l4 4L7 21z\"/><path d=\"M7 13l2 2M10 10l2 2M13 7l2 2\"/>", "weight": "<path d=\"M7 8h10l3 13H4z\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/>", "plank": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"1\"/><path d=\"M6 10c3 1 6-1 9 0s3 1 4 0M6 14c3-1 6 1 9 0\"/>", "bottle": "<path d=\"M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z\"/><path d=\"M8 13h8\"/>", "smooth": "<path d=\"M3 12c3-4 6-4 9 0s6 4 9 0\"/><path d=\"M3 18h18\"/>", "rough": "<path d=\"M3 15l2-4 2 5 2-6 2 6 2-5 2 6 2-6 2 5 2-4\"/><path d=\"M3 20h18\"/>", "feather": "<path d=\"M20 4C12 4 6 10 6 18l-2 2\"/><path d=\"M20 4c0 8-6 14-14 14M10 14h5M13 10h5\"/>", "tool": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "chair": "<path d=\"M7 3h10v9H7zM5 12h14v3H5zM7 15v6M17 15v6\"/>", "bag": "<path d=\"M5 8h14l-1 13H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "sliders": "<path d=\"M4 6h16M4 12h16M4 18h16\"/><circle cx=\"9\" cy=\"6\" r=\"2\"/><circle cx=\"15\" cy=\"12\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>", "compress": "<path d=\"M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5\"/>", "keyboard": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><path d=\"M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10\"/>", "pattern": "<path d=\"M12 2l3 5-3 5-3-5zM12 12l3 5-3 5-3-5zM2 12l5-3 5 3-5 3zM12 12l5-3 5 3-5 3z\"/>", "cube": "<path d=\"M12 2l9 5v10l-9 5-9-5V7z\"/><path d=\"M3 7l9 5 9-5M12 12v10\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "lamp": "<path d=\"M9 21h6M12 21v-6M8 3h8l3 7H5z\"/><path d=\"M10 10v2a2 2 0 0 0 4 0v-2\"/>", "wheels": "<rect x=\"6\" y=\"3\" width=\"12\" height=\"15\" rx=\"2\"/><path d=\"M10 3V1h4v2\"/><circle cx=\"9\" cy=\"21\" r=\"1.5\"/><circle cx=\"15\" cy=\"21\" r=\"1.5\"/>", "shoulder": "<path d=\"M4 10h16v10H4z\"/><path d=\"M6 10L12 3l6 7M4 14h16\"/>", "backpack": "<path d=\"M6 8a6 6 0 0 1 12 0v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z\"/><path d=\"M9 3h6M9 14h6v4H9z\"/>", "repair": "<path d=\"M14 6l4 4M3 21l9-9M12 12l2 2M10 4l4-1 7 7-3 3-3-3-1 1-3-3 1-1z\"/>", "price": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.5\"/>", "phone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>"});
+const SETS=[{"words": [["shape", "n", "hình dạng", "a round shape", "shapes"], ["size", "n", "kích thước", "the right size", "ruler"], ["weight", "n", "trọng lượng", "reduce the weight", "weight"], ["wooden", "adj", "bằng gỗ", "a wooden shelf", "plank"], ["plastic", "adj, n", "bằng nhựa hoặc nhựa", "a plastic container", "bottle"], ["smooth", "adj", "nhẵn", "a smooth surface", "smooth"], ["rough", "adj", "thô ráp", "a rough texture", "rough"], ["lightweight", "adj", "nhẹ", "a lightweight bag", "feather"], ["useful", "adj", "hữu ích", "a useful tool", "tool"], ["comfortable", "adj", "thoải mái", "a comfortable chair", "chair"]], "gaps": [{"s": "The table has a round ___, so nobody has to sit at a corner.", "a": ["shape"]}, {"s": "Before you buy a T-shirt online, check the chart to make sure you order the right ___.", "a": ["size"]}, {"s": "The new bike is made of aluminium, which helps to reduce its ___ by almost three kilos.", "a": ["weight"]}, {"s": "My grandfather made a ___ shelf for my books from an old piece of oak.", "a": ["wooden"]}, {"s": "Please put the leftover rice in a ___ container and keep it in the fridge.", "a": ["plastic"]}, {"s": "The glass desk has a ___ surface, so it is very easy to clean.", "a": ["smooth"]}, {"s": "Be careful: the stone wall has a ___ texture and you might scratch your hand.", "a": ["rough"]}, {"s": "I chose a ___ bag for my trip because I have to carry it all day.", "a": ["lightweight"]}, {"s": "A pocket knife is a ___ tool to have when you go camping.", "a": ["useful"]}, {"s": "This sofa is so ___ that I often fall asleep on it after lunch.", "a": ["comfortable"]}]}, {"words": [["durable", "adj", "bền", "durable materials", "shield"], ["portable", "adj", "dễ mang theo", "a portable speaker", "bag"], ["adjustable", "adj", "điều chỉnh được", "an adjustable seat", "sliders"], ["compact", "adj", "gọn", "a compact design", "compress"], ["versatile", "adj", "đa dụng", "a versatile tool", "sparkles"], ["feature", "n", "đặc điểm chức năng", "a safety feature", "star"], ["function", "n, v", "chức năng hoặc hoạt động", "a basic function", "gear"], ["value for money", "n phr", "giá trị xứng với chi phí", "offer value for money", "coin"]], "gaps": [{"s": "Children's shoes should be made of ___ materials, because children run and climb all day.", "a": ["durable"]}, {"s": "We took a small ___ speaker to the beach so that we could play music.", "a": ["portable"]}, {"s": "The office chair has an ___ seat, so both tall and short people can use it comfortably.", "a": ["adjustable"]}, {"s": "My flat is tiny, so I bought a washing machine with a ___ design that fits under the sink.", "a": ["compact"]}, {"s": "A good scarf is very ___: you can wear it, sit on it or use it as a small blanket.", "a": ["versatile"]}, {"s": "The most important safety ___ of this heater is that it switches off automatically if it falls over.", "a": ["feature"]}, {"s": "My old phone still works, but only its basic ___: calls and messages.", "a": ["function", "functions"]}, {"s": "The jacket was not cheap, but it has lasted ten years, so I think it offers good ___.", "a": ["value for money"], "wide": true}]}, {"words": [["ergonomic", "adj", "phù hợp tư thế sử dụng", "an ergonomic keyboard", "keyboard"], ["intricate", "adj", "phức tạp tinh xảo", "an intricate pattern", "pattern"], ["robust", "adj", "chắc chắn chịu được tác động", "a robust structure", "cube"], ["susceptible", "adj", "dễ bị tác động", "susceptible to damage", "alert"], ["obsolescence", "n", "sự lỗi thời", "planned obsolescence", "hourglass"], ["trade-off", "n", "sự đánh đổi", "a trade-off between cost and durability", "scales"]], "gaps": [{"s": "After months of wrist pain, she bought an ___ keyboard that keeps her hands in a natural position.", "a": ["ergonomic"]}, {"s": "The old ceramic vase is decorated with an ___ pattern of tiny flowers and birds.", "a": ["intricate"]}, {"s": "The phone has a ___ metal frame that survived a fall from the second floor.", "a": ["robust"]}, {"s": "Cheap wooden furniture is often ___ to damage from water and heat.", "a": ["susceptible"]}, {"s": "Some critics accuse manufacturers of planned ___: designing products to stop working after a few years.", "a": ["obsolescence"]}, {"s": "When you choose a laptop, there is usually a ___ between a light weight and a long battery life.", "a": ["trade-off"]}]}];
+const IPA={"shape": "/ʃeɪp/", "size": "/saɪz/", "weight": "/weɪt/", "wooden": "/ˈwʊdn/", "plastic": "/ˈplæstɪk/", "smooth": "/smuːð/", "rough": "/rʌf/", "lightweight": "/ˈlaɪtweɪt/", "useful": "/ˈjuːsfl/", "comfortable": "/ˈkʌmftəbl/", "durable": "/ˈdjʊərəbl/", "portable": "/ˈpɔːtəbl/", "adjustable": "/əˈdʒʌstəbl/", "compact": "/ˈkɒmpækt/", "versatile": "/ˈvɜːsətaɪl/", "feature": "/ˈfiːtʃə(r)/", "function": "/ˈfʌŋkʃn/", "value for money": "/ˌvæljuː fə ˈmʌni/", "ergonomic": "/ˌɜːɡəˈnɒmɪk/", "intricate": "/ˈɪntrɪkət/", "robust": "/rəʊˈbʌst/", "susceptible": "/səˈseptəbl/", "obsolescence": "/ˌɒbsəˈlesns/", "trade-off": "/ˈtreɪd ɒf/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "This laptop is ____ than my old one, so it is easier to carry around.", "o": ["more light", "lighter", "lightest", "the lighter"], "a": "B", "e": "Short adjective + <b>-er than</b>: light → <b>lighter</b>."}, {"q": "The wooden chair is not as ____ as the plastic one, but it looks nicer.", "o": ["cheaper", "cheaply", "cheapest", "cheap"], "a": "D", "e": "<b>not as + adjective + as</b>: the adjective stays in its basic form."}, {"q": "This is ____ useful app I have ever downloaded.", "o": ["more", "most", "the most", "the more"], "a": "C", "e": "Long adjective, superlative: <b>the most</b> useful … I have ever …"}, {"q": "The bag is ____ small to hold a 15-inch laptop.", "o": ["too", "enough", "so", "such"], "a": "A", "e": "<b>too + adjective + to-infinitive</b> = more than acceptable, so the action is impossible."}, {"q": "Is the table big ____ for six people?", "o": ["too", "so", "enough", "very"], "a": "C", "e": "<b>adjective + enough</b>: <i>big enough</i>. <i>Enough</i> comes after the adjective."}, {"q": "It was ____ comfortable chair that I fell asleep in it.", "o": ["so a", "so", "such", "such a"], "a": "D", "e": "<b>such a/an + adjective + singular countable noun + that</b>."}, {"q": "The instructions were ____ confusing that nobody could put the shelf together.", "o": ["so", "such", "too", "enough"], "a": "A", "e": "<b>so + adjective + that</b> (no noun after the adjective)."}, {"q": "There isn't ____ space in this drawer for all my cables.", "o": ["too", "enough", "such", "so"], "a": "B", "e": "<b>enough + noun</b>: <i>enough space</i>. Before a noun, <i>enough</i> comes first."}, {"q": "The new model is ____ more expensive than the old one, but it lasts twice as long.", "o": ["very", "too", "much", "so"], "a": "C", "e": "Make a comparative stronger with <b>much / far / a lot</b>, not <i>very</i>."}, {"q": "She bought ____ lamp for her desk.", "o": ["a small black metal", "a metal small black", "a black small metal", "a black metal small"], "a": "A", "e": "Review of Unit 2 · adjective order: size → colour → material: <b>a small black metal</b> lamp."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Last month I replaced my old school bag with the Trekka 20 backpack, and it is far", "good → comparative", "better", ["better"], "Irregular adjective: good → <b>better</b>. <i>Far</i> makes the difference bigger."], ["than my old one. At 650 grams, it is also one of", "light → superlative", "the lightest", ["the lightest"], "<b>one of + the + superlative + plural noun</b>: one of <b>the lightest</b> bags."], ["bags in its price range. However, it is not", "large → not as … as", "as large as", ["as large as", "as big as"], "<b>not as + adjective + as</b> = less large than."], ["my old bag, so on sports days my laptop and my trainers do not fit together. The main pocket is simply", "small → too", "too small", ["too small"], "<b>too + adjective</b>: more than is acceptable, with a negative result."], ["for both. On the positive side, the straps are", "comfortable → so", "so comfortable", ["so comfortable"], "<b>so + adjective + that</b>: the result follows in the that-clause."], ["that I can carry the bag for an hour without any pain. The bag is made of", "tough material → such", "such tough material", ["such tough material"], "<b>such + adjective + uncountable noun</b>: no <i>a / an</i> before <i>material</i> (review of Unit 5)."], ["that it kept my books dry in a heavy storm. The frame is also", "strong → enough", "strong enough", ["strong enough"], "<b>adjective + enough + to-infinitive</b>."], ["to protect a laptop if the bag is dropped. The more I use it,", "happy → the + comparative", "the happier", ["the happier"], "<b>The + comparative …, the + comparative …</b>: happy → <b>the happier</b> (y → i + -er)."], ["I am with my choice. My only complaint is the price: at 1.2 million dong, it was", "expensive → a bit + comparative", "a bit more expensive", ["a bit more expensive", "slightly more expensive", "a little more expensive"], "Small difference: <b>a bit / slightly + comparative</b>. Long adjective → <b>more expensive</b>."], ["than similar bags. Still, it was", "a good buy → such", "such a good buy", ["such a good buy"], "<b>such a + adjective + singular noun + that</b>."]];
+$("#gConj").innerHTML="<p><i>Customer review · Trekka 20 backpack · ★★★★☆</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" that I have already recommended it to two friends.</p><p style='margin-top:6px'><i>Reviewed by Minh Chau, Ha Noi</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Shop announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good afternoon, shoppers. This weekend only, all wooden furniture on the second floor is twenty per cent off. That includes tables, shelves and children's beds. Plastic garden chairs are not part of the offer. Please note that large items can be delivered free of charge if you live within ten kilometres of the store."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Which items are on special offer this weekend?",
+    "o": [
+     "All furniture in the store.",
+     "Plastic garden chairs.",
+     "Wooden furniture on the second floor.",
+     "Delivery to any address."
+    ],
+    "a": "C",
+    "e": "<i>all wooden furniture on the second floor is twenty per cent off … Plastic garden chairs are not part of the offer.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from a repair shop",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Long from Quick Fix calling for Ms Thao. We've looked at your laptop. The screen is fine, but the battery is too old to hold a charge, so it needs replacing. A new battery costs six hundred thousand dong, and the work will take about two days. Please call us back to tell us whether you'd like us to go ahead."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is wrong with Ms Thao's laptop?",
+    "o": [
+     "The screen is broken.",
+     "The keyboard needs cleaning.",
+     "The battery no longer holds a charge.",
+     "It needs a new charger."
+    ],
+    "a": "C",
+    "e": "<i>the battery is too old to hold a charge, so it needs replacing.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Product instructions",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thank you for buying the Breeze desk fan. Before you use it, make sure the fan is on a flat, dry surface. To change the height, hold the base with one hand and gently pull the stand upwards. Do not try to adjust the height while the fan is switched on. To clean the fan, unplug it and wipe it with a dry cloth."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should users NOT do?",
+    "o": [
+     "Clean the fan with a dry cloth.",
+     "Put the fan on a flat surface.",
+     "Change the height while the fan is running.",
+     "Hold the base when adjusting the stand."
+    ],
+    "a": "C",
+    "e": "<i>Do not try to adjust the height while the fan is switched on.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Tired of heavy suitcases? The new AirGo case weighs just two kilos, which makes it one of the lightest cases on the market. But it isn't only light. Its hard shell is strong enough to protect your things on the roughest journeys, and it comes with a five-year guarantee. AirGo: travel light, travel safe."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is the main point of the advertisement?",
+    "o": [
+     "The suitcase is only for short journeys.",
+     "The suitcase is the cheapest on the market.",
+     "The suitcase is light but still strong.",
+     "The suitcase can be repaired for free forever."
+    ],
+    "a": "C",
+    "e": "<i>one of the lightest cases … But it isn't only light. Its hard shell is strong enough to protect your things.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Lost property message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This is a message from the lost property office at Central Bus Station. Someone has handed in a small black backpack with a laptop inside. It was found on the number twelve bus this morning. If it belongs to you, please come to the office next to platform three and bring some form of identification."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What must the owner of the backpack bring?",
+    "o": [
+     "The laptop charger.",
+     "A bus ticket.",
+     "A description of the laptop.",
+     "Some identification."
+    ],
+    "a": "D",
+    "e": "<i>please come to the office … and bring some form of identification.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Message from a friend",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Lan, it's Huong. I'm at the shop now, looking at the two kettles you sent me. The steel one is more expensive, but it's much more durable than the plastic one, and it boils water faster. The plastic one is lighter, though. I think the steel one is better value for money in the long run. Call me if you disagree."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why does Huong prefer the steel kettle?",
+    "o": [
+     "It is cheaper and lighter.",
+     "It is the only one in stock.",
+     "It is made of plastic.",
+     "It lasts longer and boils water faster."
+    ],
+    "a": "D",
+    "e": "<i>it's much more durable than the plastic one, and it boils water faster.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Library notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, please. The study room on the third floor now has twenty new adjustable desks. You can raise them to work standing up or lower them for sitting. Please return each desk to sitting height when you leave, so that the next person can use it. The desks can be booked for up to two hours at the front counter."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What are students asked to do when they leave?",
+    "o": [
+     "Book the desk for the next person.",
+     "Leave the desk at standing height.",
+     "Take the desk to the front counter.",
+     "Return the desk to sitting height."
+    ],
+    "a": "D",
+    "e": "<i>Please return each desk to sitting height when you leave.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Online shopping help line",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thank you for calling Smart Buy. If you want to return an item, you can do so within thirty days, as long as it is unused and in its original box. Items that have been opened can only be exchanged if they are faulty. To start a return, press one. To speak to an assistant about a faulty product, press two."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When can an opened item be exchanged?",
+    "o": [
+     "At any time within thirty days.",
+     "Only if it is faulty.",
+     "Only if it is still in its box.",
+     "Never."
+    ],
+    "a": "B",
+    "e": "<i>Items that have been opened can only be exchanged if they are faulty.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Minh and Hoa",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Minh",
+      "Hoa, you're good with computers. Can I ask your advice? My laptop is six years old, and it's getting so slow that I can't use it for my online classes."
+     ],
+     [
+      "Hoa",
+      "Sure. What do you mainly use it for? Just classes and writing essays?"
+     ],
+     [
+      "Minh",
+      "Mostly, yes. And sometimes I watch films. I'm thinking about buying a new one, but they're so expensive."
+     ],
+     [
+      "Hoa",
+      "Before you buy anything, have you thought about upgrading the old one? Often the problem isn't the whole laptop. If you replace the hard drive with a modern one and add more memory, it can be almost as fast as a new machine."
+     ],
+     [
+      "Minh",
+      "Really? How much would that cost?"
+     ],
+     [
+      "Hoa",
+      "Probably around one and a half million dong. A new laptop that's good enough for your classes would cost at least ten million."
+     ],
+     [
+      "Minh",
+      "That's a big difference. But is the old laptop strong enough to last a few more years? The keyboard is quite worn."
+     ],
+     [
+      "Hoa",
+      "Keyboards can be replaced too, and yours has a metal case, so it's quite robust. The only weak point is the battery. It only lasts about an hour now."
+     ],
+     [
+      "Minh",
+      "That's fine. I usually work at my desk, so it's always plugged in."
+     ],
+     [
+      "Hoa",
+      "Then upgrading makes sense. Bring it round on Saturday and I'll help you choose the parts."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why is Minh asking for advice?",
+     "o": [
+      "His laptop has stopped working completely.",
+      "His laptop has become too slow for his classes.",
+      "He wants a laptop for playing games.",
+      "He has lost his laptop."
+     ],
+     "a": "B",
+     "e": "<i>it's getting so slow that I can't use it for my online classes.</i>"
+    },
+    {
+     "q": "What does Hoa suggest first?",
+     "o": [
+      "Buying a cheap second-hand laptop.",
+      "Using a phone for classes.",
+      "Upgrading parts of the old laptop.",
+      "Waiting for a sale."
+     ],
+     "a": "C",
+     "e": "<i>have you thought about upgrading the old one? … replace the hard drive … and add more memory.</i>"
+    },
+    {
+     "q": "How does the cost of upgrading compare with a new laptop?",
+     "o": [
+      "It is about the same.",
+      "It is slightly cheaper.",
+      "It is more expensive.",
+      "It is much cheaper."
+     ],
+     "a": "D",
+     "e": "About 1.5 million dong for the upgrade compared with <i>at least ten million</i> for a new laptop."
+    },
+    {
+     "q": "Why is the short battery life not a problem for Minh?",
+     "o": [
+      "He will buy a new battery.",
+      "He only uses the laptop for an hour a day.",
+      "He usually works with the laptop plugged in.",
+      "Hoa will repair it for free."
+     ],
+     "a": "C",
+     "e": "<i>I usually work at my desk, so it's always plugged in.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A customer and a shop assistant",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Assistant",
+      "Good morning. Can I help you?"
+     ],
+     [
+      "Customer",
+      "Yes, I'm looking for an office chair. I work from home, and my back hurts after a few hours at my desk."
+     ],
+     [
+      "Assistant",
+      "I see. Then you need something with good support. This model here is very popular. The seat and the arms are adjustable, and the back supports the lower part of your spine."
+     ],
+     [
+      "Customer",
+      "It looks comfortable. How much is it?"
+     ],
+     [
+      "Assistant",
+      "It's three million two hundred thousand. The cheaper one next to it is one million eight hundred, but the seat height is the only thing you can adjust."
+     ],
+     [
+      "Customer",
+      "Hmm. The cheaper one is a bit small for me, I think. I'm quite tall."
+     ],
+     [
+      "Assistant",
+      "Why don't you sit in both? It's the best way to decide. Take your time."
+     ],
+     [
+      "Customer",
+      "OK… Yes, the expensive one is much better. My feet are flat on the floor, and my back feels supported. Is there a guarantee?"
+     ],
+     [
+      "Assistant",
+      "Yes, five years on the frame and two years on the fabric. And if you buy it today, we can deliver it tomorrow at no extra cost."
+     ],
+     [
+      "Customer",
+      "Great. I'll take it. Can I pay by card?"
+     ],
+     [
+      "Assistant",
+      "Of course."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the customer want a new chair?",
+     "o": [
+      "Her old chair is broken.",
+      "She has back pain after working for a few hours.",
+      "She is opening a new office.",
+      "She wants a chair for her children."
+     ],
+     "a": "B",
+     "e": "<i>my back hurts after a few hours at my desk.</i>"
+    },
+    {
+     "q": "What is the main difference between the two chairs?",
+     "o": [
+      "Only the cheaper chair has a guarantee.",
+      "Only the more expensive chair has several adjustable parts.",
+      "The cheaper chair is bigger.",
+      "The expensive chair cannot be delivered."
+     ],
+     "a": "B",
+     "e": "The expensive chair has an adjustable seat and arms; on the cheaper one <i>the seat height is the only thing you can adjust.</i>"
+    },
+    {
+     "q": "What does the assistant advise the customer to do?",
+     "o": [
+      "Buy the cheaper chair.",
+      "Try sitting in both chairs.",
+      "Come back another day.",
+      "Read the reviews online."
+     ],
+     "a": "B",
+     "e": "<i>Why don't you sit in both? It's the best way to decide.</i>"
+    },
+    {
+     "q": "What does the customer get if she buys the chair today?",
+     "o": [
+      "Free delivery the next day.",
+      "A discount on the fabric.",
+      "A longer guarantee.",
+      "A free cushion."
+     ],
+     "a": "A",
+     "e": "<i>if you buy it today, we can deliver it tomorrow at no extra cost.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Two flatmates",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Nga",
+      "Tuan, we really need a new table for the kitchen. The old one is so small that we can't both eat at it."
+     ],
+     [
+      "Tuan",
+      "I agree. I saw two in the furniture shop near the station. One is a round wooden table, and the other is a folding plastic one."
+     ],
+     [
+      "Nga",
+      "The wooden one sounds nicer. Is it big enough for four people? My parents might visit next month."
+     ],
+     [
+      "Tuan",
+      "Yes, it seats four comfortably. But it's quite heavy, and our kitchen is narrow. The folding table is lighter, and we could put it against the wall when we don't need it."
+     ],
+     [
+      "Nga",
+      "That's a good point. What about the price?"
+     ],
+     [
+      "Tuan",
+      "The wooden one is one million five hundred. The folding one is only six hundred thousand."
+     ],
+     [
+      "Nga",
+      "Hmm, plastic tables don't usually last very long, though. And they're easy to scratch."
+     ],
+     [
+      "Tuan",
+      "This one has a metal frame, so it's quite strong. The top is plastic, but it's thick."
+     ],
+     [
+      "Nga",
+      "OK. Since the kitchen is so small, the folding table makes more sense. Let's go and look at it together this evening before we decide."
+     ],
+     [
+      "Tuan",
+      "Fine. The shop closes at eight, so let's leave at seven."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the problem with the old kitchen table?",
+     "o": [
+      "It is broken.",
+      "It does not match the chairs.",
+      "It is too heavy to move.",
+      "It is too small for two people to eat at."
+     ],
+     "a": "D",
+     "e": "<i>The old one is so small that we can't both eat at it.</i>"
+    },
+    {
+     "q": "What is the main advantage of the folding table?",
+     "o": [
+      "It seats more people.",
+      "It saves space in the narrow kitchen.",
+      "It is made of wood.",
+      "It has a longer guarantee."
+     ],
+     "a": "B",
+     "e": "<i>we could put it against the wall when we don't need it.</i>"
+    },
+    {
+     "q": "What is Nga worried about at first?",
+     "o": [
+      "That the shop will close.",
+      "That plastic tables are not durable.",
+      "That her parents will not like it.",
+      "That the wooden table is too small."
+     ],
+     "a": "B",
+     "e": "<i>plastic tables don't usually last very long, though. And they're easy to scratch.</i>"
+    },
+    {
+     "q": "What do they decide to do?",
+     "o": [
+      "Buy the wooden table online.",
+      "Look at the folding table together before deciding.",
+      "Keep the old table.",
+      "Ask Nga's parents for advice."
+     ],
+     "a": "B",
+     "e": "<i>Let's go and look at it together this evening before we decide.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · How we test backpacks",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, everyone. I work in the testing team of an outdoor equipment company, and today I'd like to explain how we test a new backpack before it goes on sale."
+     ],
+     [
+      "",
+      "The first test is about strength. We fill the backpack with twenty kilos of sand and hang it from a machine that lifts it up and drops it again and again, around ten thousand times. This shows us whether the straps and the seams are strong enough for years of use. Most problems appear where the straps join the main bag, so we check that area very carefully."
+     ],
+     [
+      "",
+      "The second test is about water. We put the backpack in a special room where artificial rain falls for two hours. Afterwards, we open it and check whether the paper inside is still dry. A bag doesn't have to be completely waterproof, but it should protect a laptop in a normal shower of rain."
+     ],
+     [
+      "",
+      "The third test is the one people find surprising: we ask real users to wear the bags. A group of students carries each bag every day for a month, and they write down anything that feels uncomfortable. Machines can measure strength, but they can't tell us whether a strap rubs against your neck. In fact, many of our design changes come from these students' notes."
+     ],
+     [
+      "",
+      "Only when a backpack passes all three tests do we start making it in large numbers. It takes time, but it means fewer bags come back to us broken."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the purpose of the talk?",
+     "o": [
+      "To advertise a new backpack.",
+      "To compare different brands of backpack.",
+      "To explain how backpacks are tested before sale.",
+      "To teach people how to repair backpacks."
+     ],
+     "a": "C",
+     "e": "<i>today I'd like to explain how we test a new backpack before it goes on sale.</i>"
+    },
+    {
+     "q": "In the strength test, where do most problems appear?",
+     "o": [
+      "Where the straps join the bag.",
+      "In the zips.",
+      "At the bottom of the bag.",
+      "In the laptop pocket."
+     ],
+     "a": "A",
+     "e": "<i>Most problems appear where the straps join the main bag.</i>"
+    },
+    {
+     "q": "What should a backpack do in the water test?",
+     "o": [
+      "Keep the contents dry in normal rain.",
+      "Stay completely waterproof for a day.",
+      "Float on water.",
+      "Dry quickly after washing."
+     ],
+     "a": "A",
+     "e": "<i>it should protect a laptop in a normal shower of rain.</i>"
+    },
+    {
+     "q": "Why do students wear the bags for a month?",
+     "o": [
+      "The machines were broken.",
+      "Students are cheaper than machines.",
+      "The company wants to sell bags to students.",
+      "Machines cannot tell whether a bag feels uncomfortable."
+     ],
+     "a": "D",
+     "e": "<i>Machines can measure strength, but they can't tell us whether a strap rubs against your neck.</i>"
+    },
+    {
+     "q": "What is the result of this testing process, according to the speaker?",
+     "o": [
+      "Bags become cheaper.",
+      "Bags are produced faster.",
+      "Fewer bags are returned broken.",
+      "Every bag is waterproof."
+     ],
+     "a": "C",
+     "e": "<i>it means fewer bags come back to us broken.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Design for everyone",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning. Today's topic is something called inclusive design, or design for everyone. The idea is simple: when you design an object, you think about people with different bodies, ages and abilities from the very beginning, not at the end."
+     ],
+     [
+      "",
+      "Let me give you an example. Many kitchen tools have thin handles. For most people, that's fine. But for an older person with weak hands, a thin handle is too difficult to hold. Some designers started making potato peelers with thick, soft handles for people with arthritis. Surprisingly, these peelers became popular with everyone, because they are more comfortable for all users."
+     ],
+     [
+      "",
+      "This happens again and again. Ramps were built for wheelchair users, but they also help parents with prams and travellers with heavy suitcases. Text messages on phones were partly developed with deaf users in mind, and now billions of people use them every day."
+     ],
+     [
+      "",
+      "Of course, inclusive design is not always easy. Sometimes there is a trade-off. A button that is large enough for people with poor eyesight takes more space, so the product may become bigger. Designers have to balance these needs carefully."
+     ],
+     [
+      "",
+      "My main message today is this: when we design for people at the edges, we usually end up with products that are better for the middle as well. So next time you design something, ask yourself: who might find this hard to use?"
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is inclusive design, according to the speaker?",
+     "o": [
+      "Designing products only for older people.",
+      "Thinking about different users from the beginning of the design process.",
+      "Adding extra features at the end of the design process.",
+      "Making products as cheap as possible."
+     ],
+     "a": "B",
+     "e": "<i>you think about people with different bodies, ages and abilities from the very beginning, not at the end.</i>"
+    },
+    {
+     "q": "Why did the peelers with thick handles become popular with everyone?",
+     "o": [
+      "They were more comfortable for all users.",
+      "They were cheaper.",
+      "They were advertised on television.",
+      "They were lighter than other peelers."
+     ],
+     "a": "A",
+     "e": "<i>these peelers became popular with everyone, because they are more comfortable for all users.</i>"
+    },
+    {
+     "q": "Who else do ramps help, besides wheelchair users?",
+     "o": [
+      "Parents with prams and travellers with suitcases.",
+      "Only shop workers.",
+      "Cyclists and drivers.",
+      "Nobody else."
+     ],
+     "a": "A",
+     "e": "<i>they also help parents with prams and travellers with heavy suitcases.</i>"
+    },
+    {
+     "q": "What 'trade-off' does the speaker mention?",
+     "o": [
+      "Ramps take longer to build.",
+      "Thick handles are more expensive.",
+      "Text messages are harder to read.",
+      "Large buttons may make a product bigger."
+     ],
+     "a": "D",
+     "e": "<i>A button that is large enough for people with poor eyesight takes more space, so the product may become bigger.</i>"
+    },
+    {
+     "q": "What is the speaker's main message?",
+     "o": [
+      "Designers should focus on average users.",
+      "Inclusive design is too expensive.",
+      "Designing for people with special needs often improves products for everyone.",
+      "Only experts should design kitchen tools."
+     ],
+     "a": "C",
+     "e": "<i>when we design for people at the edges, we usually end up with products that are better for the middle as well.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Making things last",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hi, everyone. I run a small repair shop, and people often ask me the same question: why don't things last as long as they used to? My grandmother's sewing machine still works after fifty years, but many people today replace their phone every two years. So, are modern products really worse?"
+     ],
+     [
+      "",
+      "The answer is: not always. In some ways, modern products are much better. They are lighter, safer and use less energy. A fridge today uses far less electricity than one from the nineteen-eighties. But they are also more complicated. An old radio had a few simple parts that anyone could replace. A modern phone has its battery glued inside, so even a simple repair needs special tools."
+     ],
+     [
+      "",
+      "Price is another reason. Because many products are so cheap now, people feel that repairing them isn't worth it. If a repair costs half the price of a new kettle, most people just buy a new one."
+     ],
+     [
+      "",
+      "So what can you do? First, before you buy, check whether spare parts are available. Some companies now sell batteries and screens for their products for years. Second, look after your things: clean them and don't overload them. And third, when something breaks, ask a repair shop before you throw it away. You may be surprised at how often it can be fixed."
+     ],
+     [
+      "",
+      "Making things last saves money, and it also means less waste going to the rubbish dump."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the speaker mention her grandmother's sewing machine?",
+     "o": [
+      "To show that old products sometimes lasted a very long time.",
+      "To advertise her repair shop.",
+      "To explain how to use a sewing machine.",
+      "To show that old products were cheap."
+     ],
+     "a": "A",
+     "e": "It still works after fifty years, while many people replace phones every two years."
+    },
+    {
+     "q": "In what way are modern products better, according to the speaker?",
+     "o": [
+      "They are easier to repair.",
+      "They have fewer parts.",
+      "They always last longer.",
+      "They are lighter, safer and use less energy."
+     ],
+     "a": "D",
+     "e": "<i>They are lighter, safer and use less energy.</i>"
+    },
+    {
+     "q": "Why is a modern phone harder to repair than an old radio?",
+     "o": [
+      "It is more expensive.",
+      "It has no spare parts at all.",
+      "Nobody knows how it works.",
+      "Its battery is glued inside, so special tools are needed."
+     ],
+     "a": "D",
+     "e": "<i>A modern phone has its battery glued inside, so even a simple repair needs special tools.</i>"
+    },
+    {
+     "q": "Why do many people not repair cheap products?",
+     "o": [
+      "They feel the repair is not worth the cost.",
+      "There are no repair shops.",
+      "Repairs are not allowed.",
+      "New products are always better."
+     ],
+     "a": "A",
+     "e": "<i>people feel that repairing them isn't worth it.</i>"
+    },
+    {
+     "q": "What does the speaker advise people to do before buying a product?",
+     "o": [
+      "Check whether spare parts are available.",
+      "Read online reviews.",
+      "Buy the cheapest model.",
+      "Buy two of the same product."
+     ],
+     "a": "A",
+     "e": "<i>before you buy, check whether spare parts are available.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What is the most useful thing you own? Why?",["the most useful", "I use it every day", "portable", "lightweight", "it helps me to", "without it"],[["Answer", "The most useful thing I own is probably my …"], ["Describe", "It's quite … and …, so I can …"], ["Reason", "The main reason it's so useful is that …"], ["Without it", "Without it, I would …"]],"<p>The most <b>useful</b> thing I own is probably my small <b>portable</b> charger. It's quite <b>lightweight</b> and about the <b>size</b> of a credit card, so I can keep it in my pocket all day. The main reason it's so useful is that my phone battery doesn't last long, and I use my phone for maps, bus tickets and online classes. Without it, I would be <b>so worried</b> about my battery that I couldn't concentrate on anything else.</p>")+
+ sq("Q2","Describe an object that is special to you.",["it was given to me by", "made of", "wooden", "smooth", "intricate", "it reminds me of", "so … that"],[["Answer", "One object that is very special to me is …"], ["Describe", "It's a … made of …, with …"], ["Story", "It was given to me by … when …"], ["Feeling", "It's so … to me that …"]],"<p>One object that is very special to me is a small <b>wooden</b> box. It's made of dark wood, and the lid has an <b>intricate</b> pattern of flowers on it. The surface is very <b>smooth</b> because people have touched it for many years. It was given to me by my grandmother when I started university, and she told me it had belonged to her mother. It's <b>so</b> important to me <b>that</b> I always keep it on my desk, and I put my most precious letters inside it.</p>")+
+ sq("Q3","Do you prefer things that are cheap or things that last a long time? Why?",["I'd rather", "durable", "in the long run", "value for money", "replace", "cheaper", "on the other hand"],[["Answer", "I'd rather buy things that …"], ["Reason", "Although they are more expensive at first, …"], ["Example", "For example, …"], ["Other side", "On the other hand, for things like …, cheap ones are fine."]],"<p>I'd rather buy things that are <b>durable</b>, even if they cost more. Although they are more expensive at first, they are usually better <b>value for money</b> in the long run, because I don't have to replace them. For example, two years ago I bought a pair of leather shoes that cost <b>twice as much as</b> my usual shoes, but they still look almost new. On the other hand, for things that I only use once or twice, like a costume for a party, cheaper ones are fine.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Do you prefer shopping online or in shops? Why?",["I prefer", "more convenient", "try something on", "compare prices", "the size", "faster", "it depends on"],[["Answer", "It depends on what I'm buying, but generally I prefer …"], ["Reason 1", "Shopping online is … than …, because …"], ["Reason 2", "However, for things like … I prefer shops, because …"], ["Conclude", "So, in short, …"]],"<p>It depends on what I'm buying, but generally I prefer shopping online. It's <b>much more convenient</b> than going to a shop, because I can <b>compare prices</b> from different sellers in a few minutes. However, for clothes and shoes I prefer real shops, because I need to check the <b>size</b> and feel the material. Once I bought a jacket online, and it was <b>too small</b> to wear, so I had to send it back. So, in short, I buy electronics online but clothes in shops.</p>")+
+ sq("Q5","What do you usually check before you buy something new?",["first of all", "the price", "reviews", "the quality", "the guarantee", "durable", "features"],[["Answer", "Before I buy something new, I usually check a few things."], ["First", "First of all, I check …"], ["Second", "Then I read … to see whether …"], ["Finally", "Finally, I look at …, because …"]],"<p>Before I buy something new, I usually check a few things. First of all, I check the price and compare it with similar products. Then I read online reviews to see whether the product is really <b>durable</b>, because the photos on websites can be misleading. Finally, I look at the guarantee. If a company gives a two-year guarantee, I think it is <b>confident enough</b> in its product, so I feel safer buying it.</p>")+
+ sq("Q6","Describe something you bought recently that you were happy with.",["I recently bought", "compact", "adjustable", "feature", "better than", "so … that", "I'm really pleased"],[["Answer", "Something I bought recently that I'm really pleased with is …"], ["Describe", "It's … and …, and the best feature is …"], ["Compare", "It's much … than my old one, because …"], ["Result", "It's so … that …"]],"<p>Something I bought recently that I'm really pleased with is a desk lamp. It's <b>compact</b> and <b>adjustable</b>, so I can move the light exactly where I need it, and the best <b>feature</b> is that I can change the colour of the light from white to warm yellow. It's <b>much brighter than</b> my old lamp, and it uses less electricity. It's <b>so</b> comfortable to read under <b>that</b> I now study for longer without getting tired eyes.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which bag would you choose for the student?",["the best choice", "comfortable", "both shoulders", "laptop pocket", "durable", "crowded bus", "too … to", "not as … as", "taking everything into account"],[["Choose", "In this situation, I think the best choice is …"], ["Reason 1 + result", "The main reason is that … As a result, …"], ["Reason 2 + example", "Another advantage is that … For example, …"], ["Accept a weakness", "It's true that it is … than …, but …"], ["Reject option 2", "Although a lightweight shoulder bag is …, it is not … enough to …"], ["Reject option 3", "A bag on wheels would be too … to … on a crowded bus."], ["Conclude", "Taking everything into account, …"]],"<p>In this situation, I think the best choice is <b>the large backpack with a laptop pocket</b>. The main reason is that a backpack spreads the weight across <b>both shoulders</b>. As a result, the student can carry a laptop, books and lunch every day without getting back pain. Another advantage is the special <b>laptop pocket</b>. For example, if the bus stops suddenly and the bag hits something, the padded pocket protects the computer.</p><p>It's true that the backpack is <b>heavier than</b> the shoulder bag, but it is <b>much more comfortable</b> to carry for a long time. Although a lightweight shoulder bag is <b>easier to</b> put on and take off, it is <b>not big enough</b> to hold everything, and carrying all the weight on one shoulder can hurt. A bag on wheels would be <b>too difficult to</b> pull on a crowded bus and up the stairs at university, and the wheels are often the first part to break.</p><p>Taking everything into account, the backpack offers the best balance of comfort, space and durability.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["durable", "replace", "repair", "spare parts", "technology", "cheaper", "obsolescence", "trade-off", "in my opinion", "overall"],[["Opening", "Today I'd like to talk about whether products today are made to last as long as in the past. In my opinion, …"], ["Point 1", "First of all, many products are much cheaper than before, so …"], ["Example 1", "For example, …"], ["Point 2", "Second, technology changes so quickly that …"], ["Example 2", "My own experience is that …"], ["Other side", "However, it is not true that all modern products are worse. …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about whether products today are made to last as long as in the past. In my opinion, many everyday products do not last as long as older ones, but the reasons are more complicated than people think.</p><p>First of all, many products are <b>much cheaper</b> than before, so companies use thinner plastic and fewer metal parts. For example, a fan from my grandparents' time was heavy and made of metal, and it worked for thirty years. The fan I bought three years ago is lighter and cheaper, but one of the blades has already broken.</p><p>Second, technology changes <b>so quickly that</b> people replace devices even when they still work. My own experience is that my old phone was still fine, but it was <b>too slow to</b> run new apps, so I had to buy a new one. Some people call this planned <b>obsolescence</b>.</p><p>However, it is not true that all modern products are worse. Modern fridges and washing machines use far less energy, and they are much safer. There is a <b>trade-off</b> between being light, cheap and modern, and being heavy but long-lasting.</p><p>Overall, I believe that products could last longer if companies sold <b>spare parts</b> and made repair easier, and if we, as customers, were willing to pay a little more for <b>durable</b> goods.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Do you prefer to repair things or to buy new ones? Why?",["it depends on", "repair", "cheaper", "the cost of", "replace", "waste", "in my case"],[["Answer", "It depends on …"], ["Repair", "If the repair is cheaper than …, I …"], ["Buy new", "However, if …, I would rather …"], ["Personal", "In my case, …"]],"<p>It depends on the product and the cost. If the repair is <b>much cheaper than</b> buying a new one, I always repair it, because it saves money and creates less waste. For example, I have changed the screen of my phone twice. However, if a repair costs almost as much as a new product, I would rather replace it, especially if the new model uses less electricity. In my case, I repair about half of the things that break.</p>")+
+ sq("F2","Should companies be required to make products easier to repair?",["I strongly believe", "spare parts", "repair manuals", "for years", "customers", "the environment", "although"],[["Answer", "Yes, I strongly believe that …"], ["Reason 1", "First, if companies sell spare parts for …, customers can …"], ["Reason 2", "Second, it would be better for the environment, because …"], ["Other side", "Although this might make products slightly more expensive, …"]],"<p>Yes, I strongly believe that companies should be required to make their products easier to repair. First, if companies sell <b>spare parts</b> and publish repair guides for several years, customers can keep using their products for longer and save money. Second, it would be better for the environment, because fewer old devices would end up in rubbish dumps. Although this might make products <b>slightly more expensive</b>, I think most people would accept a small increase in price.</p>")+
+ sq("F3","Are expensive products always better than cheap ones?",["not necessarily", "brand name", "quality", "value for money", "features", "sometimes", "it is worth"],[["Answer", "Not necessarily."], ["Point 1", "Sometimes you pay more for the brand name rather than …"], ["Point 2", "On the other hand, for some products, such as …, it is worth paying more, because …"], ["Conclude", "So the best approach is to …"]],"<p>Not necessarily. Sometimes you pay more for the brand name rather than the quality. For example, a cheap T-shirt from a local shop can be <b>as comfortable as</b> an expensive designer one. On the other hand, for some products, such as shoes or office chairs, it is worth paying more, because a well-made product protects your health and lasts longer. So the best approach is to read reviews and decide which <b>features</b> really matter before you buy.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Title + opening", "Name the product + overall opinion", ["a short title with the product name", "when and why you bought it", "overall: pleased / disappointed"], ["… – a smart choice for …", "I bought … for …, and overall I am …"]], ["Paragraph 1", "Describe the lamp", ["size, material, design", "best feature + what it lets you do", "other features"], ["It is made of …", "compact enough to …", "Its best feature is …, which lets you …"]], ["Paragraph 2", "Strengths with results", ["compare with your old lamp", "the result for you"], ["Compared with …, it is much …", "It is so … that …"]], ["Paragraph 3", "One weakness", ["what the problem is", "when it happens"], ["My only complaint is that …", "a bit too …, so …"]], ["Closing", "Price + recommendation", ["value for money?", "who would you recommend it to?"], ["At … dong, it is …", "I would (not) recommend it to …"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + answer both questions", ["people buy new devices every 1–2 years, even when old ones work", "this essay: reasons + my view (negative overall)"], ["Nowadays, it is common for …", "This essay will explain … and argue that …"]], ["Body 1", "Why? (2–3 reasons)", ["fast technological change + advertising", "no more software updates → apps stop working", "fashion / status"], ["The main reason is that …", "Another reason is that …", "As a result,", "In addition,"]], ["Body 2", "Positive or negative? (your view)", ["waste of money; old phones are still good enough", "harmful to the environment: metals, energy, e-waste", "but: newer devices are safer / use less energy"], ["In my opinion, …", "Firstly,", "Secondly,", "However, it is fair to say that …"]], ["Conclusion", "Repeat both answers", ["reasons: technology, updates, social pressure", "view: mostly negative; keep devices longer"], ["In conclusion,", "Although …, I believe …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "456 words · 10 questions · 15 minutes", "title": "Why the best chair depends on the room", "paras": ["People often ask furniture designers to name the best chair they have ever made. Most designers refuse to answer, not because they are modest, but because the question has no simple answer. A chair is not good or bad on its own. It is good or bad for a particular room, a particular group of people and a particular length of time. A chair that is perfect in one place can be a poor choice only a few metres away.", "Consider an office where people sit for eight hours a day. Here, comfort over a long period matters more than anything else. Office chairs are usually adjustable, so that tall and short workers can change the height of the seat and the position of the back. Many are described as ergonomic, meaning they are designed to support the body in a healthy position. These chairs are excellent for their purpose, but they are heavy, expensive and take up a lot of space.", "Now think about a school classroom. Thirty or forty students use the room, and the furniture is moved several times a day for group work, tests and cleaning. An office chair would be far too heavy and too expensive for this situation. Classroom chairs are usually simple, lightweight and stackable, which means they can be piled on top of each other at the end of the day. They are less comfortable than office chairs, but students rarely sit on them for more than an hour at a time.", "Cafés present a different problem again. A café owner wants customers to feel relaxed, but not so relaxed that they stay for the whole afternoon with one cup of coffee. Many café chairs are therefore designed to be comfortable for about half an hour. Their seats are often wooden or metal rather than soft, and they have a shape that encourages people to sit upright. They also need to be robust and easy to clean, because hundreds of people use them every week.", "At home, the priorities change once more. A family may want a chair that is comfortable for reading, attractive enough to match the other furniture and small enough to fit in a crowded living room. Durability is still important, but the chair may be used by only a few people, so it does not need to survive the same treatment as a café chair.", "For this reason, designers say that the first question should never be 'Which chair is best?' Instead, buyers should ask how the room is used, who will sit in the chair and for how long. Every chair involves a trade-off between comfort, cost, weight, space and durability. The best chair is simply the one whose trade-offs suit the room."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Office chairs are the most comfortable chairs.", "Designers should make only one type of chair.", "The best chair depends on how and where it will be used.", "Café chairs are badly designed."], "a": "C", "e": "The passage compares offices, classrooms, cafés and homes and concludes that the best chair is the one whose trade-offs suit the room.", "p": [1, 6]}, {"t": "Detail", "q": "Why do most designers refuse to name their best chair?", "o": ["They are too modest.", "A chair can only be judged for a particular situation.", "They have made too many chairs to remember.", "They do not want to criticise other designers."], "a": "B", "e": "Paragraph 1: <i>A chair is not good or bad on its own. It is good or bad for a particular room …</i>", "p": [1]}, {"t": "Vocabulary", "q": "In paragraph 2, 'ergonomic' is closest in meaning to ____.", "o": ["easy to move around", "very cheap to produce", "designed to support the body in a healthy position", "made from natural materials"], "a": "C", "e": "Paragraph 2: <i>ergonomic, meaning they are designed to support the body in a healthy position.</i>", "p": [2]}, {"t": "Detail", "q": "What is a disadvantage of office chairs, according to paragraph 2?", "o": ["They are heavy, expensive and large.", "They are uncomfortable after an hour.", "They cannot be adjusted.", "They are difficult to clean."], "a": "A", "e": "Paragraph 2: <i>they are heavy, expensive and take up a lot of space.</i>", "p": [2]}, {"t": "Detail", "q": "Why are classroom chairs usually stackable?", "o": ["Students prefer to sit on them.", "They are more comfortable that way.", "They can be piled up when the room is cleaned or rearranged.", "They are designed for offices."], "a": "C", "e": "Paragraph 3: the furniture is moved several times a day, and stackable chairs <i>can be piled on top of each other at the end of the day.</i>", "p": [3]}, {"t": "Inference", "q": "What can be inferred about café owners?", "o": ["They want customers to stay as long as possible.", "They do not care about cleaning.", "They prefer soft armchairs.", "They do not want customers to stay too long after buying one drink."], "a": "D", "e": "Paragraph 4: <i>not so relaxed that they stay for the whole afternoon with one cup of coffee.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'They' in 'They also need to be robust' refers to ____.", "o": ["café chairs", "café owners", "customers", "cups of coffee"], "a": "A", "e": "The paragraph is describing café chairs: their seats, their shape, and that <i>They also need to be robust and easy to clean.</i>", "p": [4]}, {"t": "Detail", "q": "Why does a chair at home NOT need to be as durable as a café chair?", "o": ["It is usually more expensive.", "It is never moved.", "It is made of metal.", "It is used by fewer people."], "a": "D", "e": "Paragraph 5: <i>the chair may be used by only a few people, so it does not need to survive the same treatment as a café chair.</i>", "p": [5]}, {"t": "Detail", "q": "According to designers, what should buyers ask first?", "o": ["Which chair is the cheapest?", "Which chair is the most fashionable?", "How the room is used, who will sit there and for how long.", "Which chair is the best?"], "a": "C", "e": "Paragraph 6: <i>buyers should ask how the room is used, who will sit in the chair and for how long.</i>", "p": [6]}, {"t": "Purpose", "q": "Why does the writer describe four different rooms?", "o": ["To advertise four types of chair.", "To show that each situation requires different qualities in a chair.", "To explain the history of chair design.", "To prove that office chairs are best everywhere."], "a": "B", "e": "Each room shows a different set of priorities, which supports the conclusion in paragraph 6.", "p": [2, 3, 4, 5]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "412 words · 10 questions · 15 minutes", "title": "The repair café", "paras": ["On the second Sunday of every month, a community hall in a quiet street of Da Nang becomes a busy workshop. People arrive carrying broken fans, kettles, radios, torn jackets and bicycles with flat tyres. They are not customers in the usual sense. At this repair café, volunteers with practical skills fix broken items for free, while the owners sit beside them, drink tea and watch how the repair is done.", "The idea of the repair café began in the Netherlands more than fifteen years ago and has since spread to many countries. The organiser of the Da Nang group, a retired electrician named Mr Quang, read about it online. 'I was shocked by how many useful things people throw away,' he says. 'Often the problem is something very small, like a loose wire or a broken switch. It takes ten minutes to fix, but people do not know how, so they buy a new one.'", "The volunteers include electricians, tailors, students who study engineering and a woman who has repaired bicycles for forty years. Not every repair is successful. Some items have parts that are glued together so tightly that they cannot be opened without damage. Others need spare parts that are no longer available. On a typical Sunday, however, the volunteers manage to repair about two thirds of the objects that people bring.", "For many visitors, the most valuable part of the day is not the repair itself but what they learn. The volunteers explain each step and encourage owners to help. Ms Linh, a teacher, brought a desk fan that had stopped turning. 'The volunteer showed me that it was just full of dust,' she says. 'Now I clean it myself every few months. I feel more confident about looking after my things.'", "The café also has an environmental purpose. Every repaired object is one less item in the rubbish dump, and one less new product that has to be manufactured and transported. The group keeps a simple record of the weight of everything it repairs. In its first year, the volunteers fixed more than 600 kilos of household items, from rice cookers to school bags.", "Mr Quang admits that a monthly event cannot change the habits of a whole city. But he believes the café sends an important message. 'We have been taught to see broken things as rubbish,' he says. 'Here, people discover that a broken object is often just an object waiting for a little attention.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["A community event where volunteers repair broken items for free.", "How to become an electrician.", "The history of the Netherlands.", "Why new products are better than old ones."], "a": "A", "e": "The passage describes the Da Nang repair café, its volunteers, its results and its purpose.", "p": [1]}, {"t": "Detail", "q": "What do owners do while their items are being repaired?", "o": ["They wait outside.", "They pay the volunteers.", "They sit beside the volunteers and watch.", "They go shopping."], "a": "C", "e": "Paragraph 1: <i>the owners sit beside them, drink tea and watch how the repair is done.</i>", "p": [1]}, {"t": "Detail", "q": "What surprised Mr Quang?", "o": ["How expensive repairs are.", "How difficult it is to fix a switch.", "How popular the idea was in the Netherlands.", "How many useful things people throw away."], "a": "D", "e": "Paragraph 2: <i>I was shocked by how many useful things people throw away.</i>", "p": [2]}, {"t": "Detail", "q": "Why are some items impossible to repair?", "o": ["Their parts are glued together or spare parts are not available.", "The volunteers do not have enough time.", "The owners do not want them repaired.", "They are too valuable."], "a": "A", "e": "Paragraph 3: parts are <i>glued together so tightly …</i> and others <i>need spare parts that are no longer available.</i>", "p": [3]}, {"t": "Detail", "q": "On a typical Sunday, what proportion of items are repaired?", "o": ["About one third.", "About half.", "Almost all of them.", "About two thirds."], "a": "D", "e": "Paragraph 3: <i>the volunteers manage to repair about two thirds of the objects.</i>", "p": [3]}, {"t": "Inference", "q": "What does Ms Linh's story show?", "o": ["The volunteers charge for cleaning.", "Desk fans cannot be repaired.", "Teachers are good at repairs.", "Visitors can learn to look after their own things."], "a": "D", "e": "Paragraph 4: she learned the fan was full of dust and now cleans it herself, feeling <i>more confident about looking after my things.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 4, 'confident' is closest in meaning to ____.", "o": ["worried", "tired", "sure of her ability", "surprised"], "a": "C", "e": "Feeling <i>confident</i> about looking after her things means feeling sure she is able to do it.", "p": [4]}, {"t": "Detail", "q": "Why does the group record the weight of repaired items?", "o": ["To decide how much to charge.", "To show how much waste the café has prevented.", "To sell the items later.", "Because the hall has a weight limit."], "a": "B", "e": "Paragraph 5 links repairs to less rubbish and records the weight: <i>more than 600 kilos of household items</i>.", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'its' in 'In its first year' refers to ____.", "o": ["the rubbish dump", "the group", "the record", "the city"], "a": "B", "e": "<i>The group keeps a simple record … In its first year</i> — the group's first year.", "p": [5]}, {"t": "Attitude", "q": "How does Mr Quang feel about the café's influence?", "o": ["He is realistic about its size but believes its message matters.", "He thinks it is useless.", "He thinks it will change the habits of the whole city quickly.", "He wants to close it."], "a": "A", "e": "Paragraph 6: a monthly event <i>cannot change the habits of a whole city. But he believes the café sends an important message.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "448 words · 10 questions · 15 minutes", "title": "Choosing a laptop", "paras": ["Buying a laptop can be confusing. Shops and websites are full of numbers and technical words, and it is easy to spend too much on features you will never use, or too little on a machine that will soon feel slow. The best way to avoid both mistakes is to start not with the laptops but with yourself: what exactly will you use it for, and where?", "The first decision is usually about size and weight. A laptop with a large screen is more comfortable for watching films or working with spreadsheets, but it is also heavier and harder to carry. If you will take your laptop to classes every day on a crowded bus, a lightweight model with a 13- or 14-inch screen is probably the better choice. If it will stay on your desk most of the time, a bigger screen may be worth the extra weight.", "Battery life is closely connected to weight. A bigger battery lasts longer, but it is heavier, so manufacturers have to find a balance. Be careful with the figures in advertisements. A laptop that is advertised as lasting 'up to 15 hours' may last only seven or eight hours with a bright screen and several programs open. Reading independent reviews is the best way to find out how long the battery really lasts.", "Next, think about speed. For writing essays, browsing the internet and online classes, you do not need the most powerful processor on the market. Memory and storage are often more important. A laptop with enough memory will stay fast when you have many tabs open, and a modern solid-state drive will start up in seconds. Paying extra for gaming or video-editing power only makes sense if you really need it.", "Do not forget the parts you touch every day. A keyboard that feels uncomfortable in the shop will feel worse after a three-hour assignment. Try typing on it if you can, and check that the touchpad works smoothly. Look at the ports, too: some very thin laptops have only one or two, so you may need to buy adapters to connect a mouse, a printer or a memory stick.", "Finally, consider how long you want the laptop to last. A model with a metal case is usually more robust than a cheaper plastic one, and a longer guarantee shows that the company expects its product to be durable. Some laptops also allow you to replace the battery or add more memory later, which can add years to their life. A laptop that costs a little more but lasts five years is often better value for money than a cheap one that you have to replace after two."], "qs": [{"t": "Main idea", "q": "What is the main purpose of the passage?", "o": ["To give practical advice on choosing a laptop that suits your needs.", "To advertise one particular laptop.", "To explain how laptops are made.", "To compare laptops with desktop computers."], "a": "A", "e": "The passage gives step-by-step advice: start with your needs, then size, battery, speed, keyboard and durability.", "p": [1]}, {"t": "Detail", "q": "According to the writer, what should buyers think about first?", "o": ["The price of the cheapest model.", "The colour of the laptop.", "What they will use the laptop for and where.", "The brand name."], "a": "C", "e": "Paragraph 1: <i>start not with the laptops but with yourself: what exactly will you use it for, and where?</i>", "p": [1]}, {"t": "Detail", "q": "Who is a lightweight 13- or 14-inch laptop best for?", "o": ["People who carry their laptop to classes every day.", "People who watch many films.", "People who never leave their desk.", "People who edit videos."], "a": "A", "e": "Paragraph 2: <i>If you will take your laptop to classes every day on a crowded bus, a lightweight model … is probably the better choice.</i>", "p": [2]}, {"t": "Detail", "q": "Why should buyers be careful with battery figures in advertisements?", "o": ["They are always too low.", "The figures are given in minutes.", "Batteries cannot be replaced.", "Real battery life is often shorter in normal use."], "a": "D", "e": "Paragraph 3: <i>'up to 15 hours' may last only seven or eight hours with a bright screen and several programs open.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 3, 'independent' reviews are reviews ____.", "o": ["not controlled by the company that sells the product", "written by the manufacturer", "that are very short", "written only by experts"], "a": "A", "e": "Independent reviews are written by people who are not connected to the manufacturer, so they are more reliable.", "p": [3]}, {"t": "Detail", "q": "For essays and online classes, what does the writer say is often more important than a powerful processor?", "o": ["A large screen.", "Memory and storage.", "A gaming keyboard.", "A metal case."], "a": "B", "e": "Paragraph 4: <i>Memory and storage are often more important.</i>", "p": [4]}, {"t": "Inference", "q": "What can be inferred from paragraph 5?", "o": ["A very thin laptop may require extra purchases.", "All laptops have many ports.", "Touchpads are no longer necessary.", "Keyboards are all the same."], "a": "A", "e": "Paragraph 5: some thin laptops have only one or two ports, <i>so you may need to buy adapters.</i>", "p": [5]}, {"t": "Reference", "q": "In paragraph 6, 'its product' refers to the product of ____.", "o": ["the buyer", "the company that gives the guarantee", "the shop assistant", "the reviewer"], "a": "B", "e": "<i>a longer guarantee shows that the company expects its product to be durable.</i>", "p": [6]}, {"t": "Detail", "q": "What can add years to a laptop's life, according to paragraph 6?", "o": ["Buying a plastic case.", "Turning the screen brightness up.", "Being able to replace the battery or add memory later.", "Buying the cheapest model."], "a": "C", "e": "Paragraph 6: <i>Some laptops also allow you to replace the battery or add more memory later, which can add years to their life.</i>", "p": [6]}, {"t": "Attitude", "q": "What is the writer's opinion about cheap laptops?", "o": ["They are always the best choice for students.", "They may cost more in the long run if they must be replaced quickly.", "They are as durable as expensive ones.", "They should be avoided by everyone."], "a": "B", "e": "Paragraph 6: <i>A laptop that costs a little more but lasts five years is often better value for money than a cheap one that you have to replace after two.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "436 words · 10 questions · 15 minutes", "title": "Built to last?", "paras": ["Almost everyone has a story about a product that stopped working just after its guarantee ended: a phone whose battery died, a printer that suddenly refused to print, or a washing machine that broke in its third year. These experiences have made many people believe in 'planned obsolescence', the idea that manufacturers deliberately design products to fail so that customers will have to buy new ones.", "There is at least one well-documented historical example. In the 1920s, several of the world's largest light-bulb manufacturers agreed to limit the life of their bulbs to about 1,000 hours, even though longer-lasting bulbs were technically possible. Companies that sold bulbs which lasted longer could be fined by the group. Critics often point to this case as proof that companies are willing to shorten the life of their products when it benefits them.", "However, many engineers argue that most modern products fail for less dramatic reasons. The first is cost. When customers choose the cheapest option, manufacturers must save money somewhere, and they often do so by using thinner materials or cheaper components. The product may not be designed to break, but it is not designed to survive many years of heavy use either.", "The second reason is what customers themselves demand. People want phones and laptops that are thinner, lighter and more attractive every year. To achieve this, designers often glue batteries and screens in place instead of using screws, because glue takes up less space. The result is an elegant device that is far more difficult to open and repair. In other words, durability is frequently sacrificed for appearance and convenience, not hidden in a secret plan.", "A third factor is the speed of technological change. A five-year-old phone may still work perfectly, but it may be unable to install the latest software, which makes some apps unusable. Whether this is deliberate or simply the cost of progress is hotly debated. Companies say that supporting old devices for ever is expensive and limits innovation; critics reply that it pushes customers towards unnecessary purchases.", "Whatever the causes, pressure for change is growing. Some governments have begun to introduce 'right to repair' rules that require manufacturers to supply spare parts and repair information for a number of years. Some companies now publish repairability scores or sell replacement batteries directly to customers. These measures will not make every product last for decades, but they may shift the balance back towards objects that can be fixed rather than thrown away. The final decision, however, also lies with consumers, who must decide whether they value a slimmer design more than a longer life."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Planned obsolescence explains every broken product.", "Products fail for several reasons, and pressure is growing to make them more repairable.", "Light bulbs are the least durable modern product.", "Governments should ban new technology."], "a": "B", "e": "The passage gives a historical example, then other causes (cost, design demands, technology) and ends with right-to-repair measures.", "p": [3, 6]}, {"t": "Detail", "q": "What is 'planned obsolescence', according to paragraph 1?", "o": ["Designing products to fail so that customers buy new ones.", "Repairing products before they break.", "Selling products without a guarantee.", "Recycling old products."], "a": "A", "e": "Paragraph 1: <i>manufacturers deliberately design products to fail so that customers will have to buy new ones.</i>", "p": [1]}, {"t": "Detail", "q": "What did the light-bulb manufacturers agree to do in the 1920s?", "o": ["Make bulbs that lasted for ever.", "Limit bulb life to about 1,000 hours.", "Stop selling bulbs.", "Lower their prices."], "a": "B", "e": "Paragraph 2: <i>agreed to limit the life of their bulbs to about 1,000 hours.</i>", "p": [2]}, {"t": "Purpose", "q": "Why does the writer mention the light-bulb example?", "o": ["To recommend a type of bulb.", "To explain how light bulbs work.", "To prove that all modern companies are dishonest.", "To show that planned obsolescence has really happened at least once."], "a": "D", "e": "Paragraph 2 presents it as <i>one well-documented historical example</i> that critics use as proof.", "p": [2]}, {"t": "Detail", "q": "According to engineers, how does customer demand for low prices affect products?", "o": ["Products become more durable.", "Prices rise quickly.", "Products get bigger guarantees.", "Manufacturers use thinner materials or cheaper parts."], "a": "D", "e": "Paragraph 3: <i>they often do so by using thinner materials or cheaper components.</i>", "p": [3]}, {"t": "Detail", "q": "Why do designers often glue batteries in place?", "o": ["Glue is stronger than screws.", "Customers ask for glue.", "Glue takes up less space, allowing thinner devices.", "It makes repair easier."], "a": "C", "e": "Paragraph 4: <i>designers often glue batteries and screens in place instead of using screws, because glue takes up less space.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 4, 'sacrificed' is closest in meaning to ____.", "o": ["improved", "given up", "measured", "explained"], "a": "B", "e": "Durability is <i>sacrificed for appearance</i>: it is given up in order to get something else.", "p": [4]}, {"t": "Inference", "q": "What can be inferred about the writer's view in paragraph 4?", "o": ["Short product lives are often a side effect of design choices, not a secret plan.", "All companies plan for products to break.", "Customers do not care about appearance.", "Glue should be banned."], "a": "A", "e": "Paragraph 4: <i>durability is frequently sacrificed for appearance and convenience, not hidden in a secret plan.</i>", "p": [4]}, {"t": "Detail", "q": "What do companies say about supporting old devices with new software?", "o": ["It is cheap and easy.", "It makes customers buy more.", "It is required by law everywhere.", "It is expensive and limits innovation."], "a": "D", "e": "Paragraph 5: <i>Companies say that supporting old devices for ever is expensive and limits innovation.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's attitude towards right-to-repair measures?", "o": ["Uninterested.", "Completely negative.", "Cautiously positive: they may help but will not solve everything.", "Certain that they will make every product last for decades."], "a": "C", "e": "Paragraph 6: <i>These measures will not make every product last for decades, but they may shift the balance back …</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep06-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep06-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep06-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep06-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "A football and an orange have the same round ____.", "o": ["weight", "size", "shape", "texture"], "a": "C", "e": "<b>shape</b>: the form of something, e.g. round or square."}, {"q": "These shoes are too big. Do you have them in a smaller ____?", "o": ["weight", "shape", "size", "feature"], "a": "C", "e": "<b>size</b>: how big or small something is."}, {"q": "The airline allows a maximum ____ of 7 kilos for hand luggage.", "o": ["size", "function", "shape", "weight"], "a": "D", "e": "<b>weight</b>: how heavy something is."}, {"q": "My father made a ____ box for my toys from an old oak table.", "o": ["plastic", "portable", "smooth", "wooden"], "a": "D", "e": "<b>wooden</b>: made of wood."}, {"q": "Many cafés no longer give customers ____ straws because they pollute the sea.", "o": ["plastic", "rough", "wooden", "durable"], "a": "A", "e": "<b>plastic</b>: made of plastic."}, {"q": "Sand the wood until the surface feels completely ____.", "o": ["rough", "compact", "smooth", "lightweight"], "a": "C", "e": "<b>smooth</b>: flat and even, with no rough parts."}, {"q": "The old towel feels ____ on my skin, so I want a softer one.", "o": ["smooth", "rough", "comfortable", "useful"], "a": "B", "e": "<b>rough</b>: not smooth; uneven to touch."}, {"q": "Cyclists prefer ____ helmets because heavy ones hurt their necks.", "o": ["rough", "wooden", "lightweight", "intricate"], "a": "C", "e": "<b>lightweight</b>: not heavy."}, {"q": "A torch is a ____ thing to keep at home in case the electricity goes off.", "o": ["rough", "portable", "useful", "plastic"], "a": "C", "e": "<b>useful</b>: helpful for doing something."}, {"q": "I can't wear these shoes for long. They aren't very ____.", "o": ["durable", "compact", "useful", "comfortable"], "a": "D", "e": "<b>comfortable</b>: pleasant to wear, sit on or use."}, {"q": "Boots for mountain walking must be made of ____ materials that last for years.", "o": ["smooth", "durable", "portable", "plastic"], "a": "B", "e": "<b>durable</b>: able to last a long time without breaking."}, {"q": "A ____ charger is small enough to keep in your pocket.", "o": ["wooden", "portable", "rough", "comfortable"], "a": "B", "e": "<b>portable</b>: easy to carry."}, {"q": "The desk is ____, so you can raise it and work standing up.", "o": ["compact", "adjustable", "versatile", "durable"], "a": "B", "e": "<b>adjustable</b>: can be changed to suit you."}, {"q": "This camera has a ____ design, so it fits easily into a handbag.", "o": ["compact", "useful", "rough", "heavy"], "a": "A", "e": "<b>compact</b>: small and neatly designed."}, {"q": "A ____ coat can be worn in the city, in the office and on a mountain.", "o": ["rough", "versatile", "wooden", "plastic"], "a": "B", "e": "<b>versatile</b>: useful in many different situations."}, {"q": "The camera's best ____ is that it works under water.", "o": ["weight", "feature", "shape", "size"], "a": "B", "e": "<b>feature</b>: an important part or characteristic of a product."}, {"q": "The main ____ of a fridge is to keep food cold.", "o": ["feature", "weight", "function", "value"], "a": "C", "e": "<b>function</b>: the purpose of something; what it does."}, {"q": "The shoes were cheap and lasted five years. They were excellent ____.", "o": ["value for money", "trade-off", "function", "size"], "a": "A", "e": "<b>value for money</b>: worth the price you paid."}, {"q": "My phone still ____ well after four years.", "o": ["functions", "features", "shapes", "weighs"], "a": "A", "e": "<b>function</b> (verb): to work or operate."}, {"q": "The sofa is ____ and practical, so we use it every day.", "o": ["comfortable", "rough", "susceptible", "obsolete"], "a": "A", "e": "<b>comfortable</b> fits a sofa we sit on every day."}, {"q": "Most supermarkets now sell ____ bags that can be used hundreds of times.", "o": ["lightweight", "rough", "durable", "intricate"], "a": "C", "e": "Bags used hundreds of times are <b>durable</b>."}, {"q": "The tent is very ____: it weighs only one kilo.", "o": ["lightweight", "versatile", "useful", "smooth"], "a": "A", "e": "<b>lightweight</b>: one kilo is very light for a tent."}, {"q": "Check the ____ of the box before you post it; large parcels cost more.", "o": ["shape", "function", "feature", "size"], "a": "D", "e": "<b>size</b> affects the price of large parcels."}, {"q": "The seat height is ____, so both my son and I can ride the bike.", "o": ["adjustable", "rough", "compact", "plastic"], "a": "A", "e": "<b>adjustable</b>: you can change the seat height."}, {"q": "The most useful ____ of this kettle is that it switches off automatically.", "o": ["shape", "weight", "size", "feature"], "a": "D", "e": "<b>feature</b>: a useful characteristic of a product."}, {"q": "My new phone is ____ than my old one.", "o": ["thinner", "more thin", "thiner", "the thinnest"], "a": "A", "e": "thin → <b>thinner</b> (double the final consonant)."}, {"q": "This bag is ____ expensive than that one.", "o": ["more", "most", "the more", "much"], "a": "A", "e": "Long adjective → <b>more</b> expensive than."}, {"q": "It's the ____ chair in the shop.", "o": ["comfortablest", "most comfortable", "more comfortable", "much comfortable"], "a": "B", "e": "<b>the most</b> + long adjective."}, {"q": "This is the ____ film I have seen this year.", "o": ["worse", "baddest", "worst", "most bad"], "a": "C", "e": "Irregular: bad → worse → <b>the worst</b>."}, {"q": "The plastic box is ____ heavier than the wooden one.", "o": ["more", "very", "far", "too"], "a": "C", "e": "<b>far / much / a lot</b> + comparative."}, {"q": "The red kettle is ____ the blue one: they both cost 300,000 dong.", "o": ["as cheap than", "as cheap as", "cheaper as", "so cheap as"], "a": "B", "e": "Equal: <b>as + adjective + as</b>."}, {"q": "Laptops today are not ____ heavy as they were twenty years ago.", "o": ["so much", "more", "than", "as"], "a": "D", "e": "<b>not as + adjective + as</b>."}, {"q": "This bag is ____ from the one in the photo.", "o": ["differently", "different", "same", "similar"], "a": "B", "e": "<b>different from</b> (similar <b>to</b>, the same <b>as</b>)."}, {"q": "The ____ you pay, the better the quality usually is.", "o": ["more", "most", "much", "many"], "a": "A", "e": "<b>The more …, the better …</b>"}, {"q": "The box is too heavy ____.", "o": ["for me lifting", "for me to lift", "that I lift it", "to me lift"], "a": "B", "e": "<b>too + adjective + for somebody + to-infinitive</b>."}, {"q": "The room isn't ____ for a double bed.", "o": ["enough big", "too big", "big enough", "so big"], "a": "C", "e": "<b>adjective + enough</b>."}, {"q": "We don't have ____ to buy a new sofa this year.", "o": ["money enough", "too money", "enough money", "so money"], "a": "C", "e": "<b>enough + noun</b>."}, {"q": "The shelf was ____ to reach without a ladder.", "o": ["enough high", "so high", "such high", "too high"], "a": "D", "e": "<b>too + adjective + to-infinitive</b>: the action is not possible."}, {"q": "This coffee is too hot ____.", "o": ["for drink", "to drink it", "to drink", "drinking"], "a": "C", "e": "After <i>too + adjective + to</i>, do not repeat the object: <b>too hot to drink</b>."}, {"q": "The lamp was ____ bright that it hurt my eyes.", "o": ["such", "so", "too", "enough"], "a": "B", "e": "<b>so + adjective + that</b>."}, {"q": "It was ____ useful advice that I wrote it down.", "o": ["such a", "so", "so a", "such"], "a": "D", "e": "<i>advice</i> is uncountable → <b>such</b> (no <i>a</i>)."}, {"q": "They are ____ good speakers that you can hear them in the next room.", "o": ["so", "such", "too", "such a"], "a": "B", "e": "Plural noun → <b>such</b> + adjective + plural noun."}, {"q": "There were ____ many people in the shop that we left.", "o": ["such", "so", "too", "very"], "a": "B", "e": "<b>so many / so much / so few / so little + noun + that</b>."}, {"q": "It's ____ old phone that it can't install new apps.", "o": ["such a", "so an", "so", "such an"], "a": "D", "e": "<i>old</i> starts with a vowel sound → <b>such an</b> old phone."}, {"q": "The camera is ____ that I can carry it in my shirt pocket.", "o": ["such small", "too small", "so small", "small enough"], "a": "C", "e": "<b>so + adjective + that + result</b>."}, {"q": "Choose the correct order: She has ____.", "o": ["a lovely round wooden table", "a round lovely wooden table", "a wooden lovely round table", "a wooden round lovely table"], "a": "A", "e": "Review of Unit 2 · opinion → shape → material + noun."}, {"q": "I bought ____ umbrella yesterday. ____ umbrella is already broken.", "o": ["an / The", "a / The", "the / An", "an / A"], "a": "A", "e": "Review of Unit 5 · first mention <b>an</b> (vowel sound); second mention <b>the</b>."}, {"q": "Of the three laptops, the silver one is ____.", "o": ["the lightest", "lighter", "lightest of", "more light"], "a": "A", "e": "Comparing three or more → superlative <b>the lightest</b>."}, {"q": "Your bag is ____ mine.", "o": ["the same like", "the same than", "the same as", "same as"], "a": "C", "e": "<b>the same as</b>."}, {"q": "The instructions are ____ simple ____ a child can follow them.", "o": ["such / that", "too / to", "enough / that", "so / that"], "a": "D", "e": "<b>so + adjective + that</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep06-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

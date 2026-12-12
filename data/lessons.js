@@ -4,5 +4,6 @@ window.LESSONS={
   2:"units/unit-02-appearance.html",
   3:"units/unit-03-actions.html",
   4:"units/unit-04-relationships.html",
-  5:"units/unit-05-homes-and-buildings.html"
+  5:"units/unit-05-homes-and-buildings.html",
+  6:"units/unit-06-describing-things.html"
 };
