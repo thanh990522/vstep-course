@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Writing Task 2 B1 — Theory Handbook</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5eaf1;--brand:#7c3aed;--brand2:#2563eb;--green:#047857;--amber:#b45309;--red:#b42318;--shadow:0 18px 50px rgba(30,41,59,.08);--reading:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.68}
+body.dark{--bg:#0f172a;--card:#111c31;--ink:#e6edf7;--muted:#9aa8bd;--line:#293650;--shadow:none}
+.top{position:sticky;top:50px;z-index:40;background:color-mix(in srgb,var(--card) 91%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{max-width:1480px;margin:auto;display:flex;gap:12px;align-items:center;padding:11px 20px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900}.brand b{display:block;line-height:1.2}.brand small{color:var(--muted)}.search{flex:1;max-width:650px;margin-left:18px}.search input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:10px 13px;outline:none}.actions{display:flex;gap:8px;margin-left:auto}button,select{font:inherit}.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:750}.progress{height:3px;background:var(--line)}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.hero{max-width:1480px;margin:20px auto 0;padding:0 20px}.hero-card{padding:34px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 88% 20%,rgba(124,58,237,.16),transparent 30%),radial-gradient(circle at 70% 85%,rgba(37,99,235,.11),transparent 28%),var(--card);box-shadow:var(--shadow)}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.13em;color:var(--brand)}h1{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.045em;margin:9px 0 12px;max-width:950px}h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;color:transparent}.hero p{font-size:17px;color:var(--muted);max-width:900px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:920px;margin-top:22px}.stat{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,#f5f3ff);border-radius:15px;padding:13px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}
+.shell{max-width:1480px;margin:18px auto 55px;padding:0 20px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.sidebar{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px;box-shadow:var(--shadow)}.side-title{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.11em;padding:5px 8px 9px}.nav-item{display:grid;grid-template-columns:28px 1fr;gap:7px;text-decoration:none;color:var(--muted);font-size:13px;line-height:1.32;padding:8px 9px;border-radius:10px}.nav-item:hover,.nav-item.active{background:#f5f3ff;color:#6d28d9;font-weight:800}.dark .nav-item:hover,.dark .nav-item.active{background:#2c2750;color:#ddd6fe}
+.main{display:grid;gap:16px;min-width:0}.chapter{scroll-margin-top:82px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.chapter.search-hidden{display:none}.chapter-head{display:grid;grid-template-columns:49px 1fr 36px;gap:12px;align-items:center;padding:19px 21px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--card) 82%,#f5f3ff))}.chapter-icon{width:45px;height:45px;border-radius:14px;background:#f5f3ff;display:grid;place-items:center;font-size:22px}.dark .chapter-icon{background:#2c2750}.chapter-index{font-size:10px;color:var(--brand);font-weight:900;letter-spacing:.12em}.chapter h2{font-size:22px;line-height:1.2;margin:2px 0}.collapse-btn{cursor:pointer;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}.chapter-body{padding:22px;font-size:calc(1rem * var(--reading))}h3{font-size:18px;margin:27px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}p{margin:10px 0}ul{padding-left:23px}li{margin:5px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini{border:1px solid var(--line);border-radius:15px;padding:13px;background:color-mix(in srgb,var(--card) 88%,#f8fafc)}.mini b{display:block;color:var(--brand)}.mini span{font-size:12px;color:var(--muted)}.mini p{font-size:13px;margin-bottom:0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px;line-height:1.48}th{background:color-mix(in srgb,var(--card) 80%,#f5f3ff);text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px}td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.callout{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:13px 15px;margin:14px 0;background:color-mix(in srgb,var(--card) 82%,#f5f3ff)}.callout p{margin:4px 0}.callout.tip{border-left-color:var(--green);background:color-mix(in srgb,var(--card) 83%,#ecfdf5)}.callout.warning{border-left-color:var(--amber);background:color-mix(in srgb,var(--card) 84%,#fff7ed)}.callout.info{border-left-color:#2563eb;background:color-mix(in srgb,var(--card) 84%,#eff6ff)}
+.steps{display:grid;gap:8px;margin:12px 0}.steps>div{display:grid;grid-template-columns:115px 1fr;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.steps b{color:var(--brand)}.example{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:14px;margin:14px 0;background:color-mix(in srgb,var(--card) 84%,#ecfdf5)}.formula{font-size:18px;font-weight:900;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#f5f3ff,#eff6ff);color:#6d28d9;margin:12px 0}.dark .formula{background:#2c2750;color:#e9d5ff}
+.structure-card{display:grid;gap:8px}.structure-card>div{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.structure-card>div>span{width:27px;height:27px;border-radius:50%;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-weight:900;font-size:12px}.structure-card p{margin:0;font-size:13px;color:var(--muted)}
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.type-grid>div{border:1px solid var(--line);border-radius:14px;padding:13px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.type-grid b{display:block;color:var(--brand)}.type-grid span{font-size:12px;color:var(--muted)}.type-grid p{font-size:13px;margin-bottom:0}
+.phrase-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.phrase-grid span{border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;border-radius:999px;padding:6px 10px;font-size:13px}.dark .phrase-grid span{background:#2c2750;color:#ddd6fe}
+.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.idea-grid>div{border:1px solid var(--line);border-radius:13px;padding:11px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.idea-grid b{display:block;color:var(--brand)}.idea-grid span{font-size:12px;color:var(--muted)}
+.swap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.swap-grid>div{border:1px solid var(--line);border-radius:12px;padding:11px}.swap-grid b{display:block;color:var(--red)}.swap-grid span{font-size:13px;color:var(--green)}
+.checklist{display:grid;gap:8px}.checklist label{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:color-mix(in srgb,var(--card) 92%,#f8fafc)}.checklist input{margin-right:8px}.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.timeline>div{border:1px solid var(--line);border-radius:13px;padding:11px}.timeline b{display:block;color:var(--brand);font-size:18px}.timeline span{font-size:12px;color:var(--muted)}
+.model-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.model-tab{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:800}.model-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}.model-panel{display:none}.model-panel.active{display:block}.model-meta{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:900;margin-bottom:7px}.essay{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:15px;padding:15px 17px;background:color-mix(in srgb,var(--card) 88%,#f8fafc)}.essay p{margin:11px 0}
+.builder{border:1px solid var(--line);border-radius:15px;padding:14px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.builder label{font-weight:800}.builder select{margin-left:8px;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--card);color:var(--ink)}.copy-btn{float:right;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--card);color:var(--ink);font-weight:750}pre{white-space:pre-wrap;font-family:inherit;line-height:1.65;margin:15px 0 0;padding:13px;border-radius:12px;background:var(--card);border:1px dashed #c4b5fd}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick-grid>div{border:1px solid var(--line);border-radius:13px;padding:11px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.quick-grid b{display:block;color:var(--brand)}.quick-grid span{font-size:12px;color:var(--muted)}.source-links{display:grid;gap:8px;margin-top:12px}.source-links a{color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}
+.search-empty{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:35px;text-align:center;color:var(--muted)}footer{max-width:1480px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.topin{flex-wrap:wrap}.search{order:3;flex-basis:100%;margin:0;max-width:none}.brand small{display:none}.hero,.shell{padding-left:11px;padding-right:11px}.hero-card{padding:23px 17px}.chapter-body{padding:15px}.chapter-head{padding:14px;grid-template-columns:43px 1fr 32px}.grid3,.type-grid,.swap-grid,.quick-grid{grid-template-columns:1fr}.idea-grid{grid-template-columns:1fr 1fr}.structure-card>div{grid-template-columns:32px 1fr}.structure-card>div p{grid-column:2}.timeline{grid-template-columns:1fr 1fr}.copy-btn{float:none;margin-top:10px;display:block}}
+@media print{.top,.sidebar,.collapse-btn,.model-tabs,.copy-btn{display:none!important}.shell{display:block}.chapter{box-shadow:none;break-inside:avoid}body{background:#fff}.model-panel{display:block!important;margin-bottom:18px}}
+</style>
+
+<style id="writing-suite-nav-style">
+.writing-suite-nav{position:sticky;top:0;z-index:1000;background:rgba(17,24,39,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.writing-suite-nav .wsn-inner{max-width:1500px;margin:auto;padding:8px 18px;display:flex;align-items:center;gap:8px;overflow:auto}
+.writing-suite-nav a{white-space:nowrap;text-decoration:none;color:#dbeafe;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.writing-suite-nav a:hover,.writing-suite-nav a.active{background:#fff;color:#4338ca}
+.writing-suite-nav .suite-brand{color:#fff;font-weight:900;margin-right:auto;font-size:12px;white-space:nowrap}
+.writing-suite-nav .practice-link{background:linear-gradient(90deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+</style>
+
+</head>
+<body>
+
+<style id="writing-suite-nav-style">
+.writing-suite-nav{position:sticky;top:0;z-index:1000;background:rgba(17,24,39,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.writing-suite-nav .wsn-inner{max-width:1500px;margin:auto;padding:8px 18px;display:flex;align-items:center;gap:8px;overflow:auto}
+.writing-suite-nav a{white-space:nowrap;text-decoration:none;color:#dbeafe;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.writing-suite-nav a:hover,.writing-suite-nav a.active{background:#fff;color:#4338ca}
+.writing-suite-nav .suite-brand{color:#fff;font-weight:900;margin-right:auto;font-size:12px;white-space:nowrap}
+.writing-suite-nav .practice-link{background:linear-gradient(90deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+</style>
+
+<nav class="writing-suite-nav"><div class="wsn-inner">
+<a class="course-back" href="../../index.html#practice">← Khóa học</a>
+<span class="suite-brand">✍️ VSTEP B1 Writing Suite</span>
+<a href="index.html">🏠 Dashboard</a>
+<a href="task1-theory.html" class="">📨 Task 1 Theory</a>
+<a href="task2-theory.html" class="active">📝 Task 2 Theory</a>
+<a href="practice.html" class="practice-link">🚀 Practice & Auto-score</a>
+</div></nav>
+<header class="top">
+<div class="topin">
+<div class="logo">W2</div>
+<div class="brand"><b>VSTEP Writing Task 2</b><small>B1 • Essay Theory Handbook</small></div>
+<div class="search"><input id="search" placeholder="Tìm: opinion, thesis, body paragraph, grammar..."></div>
+<div class="actions"><button class="btn" id="fontBtn">A±</button><button class="btn" id="themeBtn">☾ Dark</button><button class="btn" onclick="window.print()">🖨 Print</button></div>
+</div>
+<div class="progress"><i id="progressBar"></i></div>
+</header>
+
+<div class="hero"><div class="hero-card">
+<div class="eyebrow">VSTEP WRITING • TASK 2 • B1 ONLY</div>
+<h1>Viết essay <span>đúng câu hỏi – rõ lập luận – phát triển đủ ý</span></h1>
+<p>Handbook trực quan dành riêng cho B1: cách phân tích đề, lập outline, viết introduction/body/conclusion, xử lý các nhóm dạng essay, idea bank, grammar, vocabulary, model answers và checklist tự chấm.</p>
+<div class="stats">
+<div class="stat"><b>250+ words</b><span>Yêu cầu tối thiểu</span></div>
+<div class="stat"><b>2/3</b><span>Điểm Writing</span></div>
+<div class="stat"><b>4 paragraphs</b><span>Khung B1 dễ kiểm soát</span></div>
+<div class="stat"><b>B1 only</b><span>Clear • Relevant • Developed</span></div>
+</div>
+</div></div>
+
+<div class="shell">
+<aside class="sidebar"><div class="side-title">NỘI DUNG — 26 CHƯƠNG</div><a class="nav-item" href="#c1"><span>🎯</span><span>Tổng quan VSTEP Writing Task 2</span></a><a class="nav-item" href="#c2"><span>📊</span><span>B1 cần thể hiện gì ở 4 tiêu chí?</span></a><a class="nav-item" href="#c3"><span>🧭</span><span>Bước 1 — Phân tích đề trước khi viết</span></a><a class="nav-item" href="#c4"><span>🧱</span><span>Khung essay 4 đoạn cho B1</span></a><a class="nav-item" href="#c5"><span>🚪</span><span>Cách viết Introduction B1</span></a><a class="nav-item" href="#c6"><span>🧩</span><span>Cách viết Body Paragraph B1</span></a><a class="nav-item" href="#c7"><span>🏁</span><span>Cách viết Conclusion B1</span></a><a class="nav-item" href="#c8"><span>🗂️</span><span>Các nhóm dạng đề thường dùng để luyện Task 2</span></a><a class="nav-item" href="#c9"><span>👍</span><span>Dạng Opinion — Agree / Disagree</span></a><a class="nav-item" href="#c10"><span>⚖️</span><span>Dạng Discussion — Two Views</span></a><a class="nav-item" href="#c11"><span>➕</span><span>Dạng Advantages / Disadvantages</span></a><a class="nav-item" href="#c12"><span>🛠️</span><span>Dạng Problems / Solutions</span></a><a class="nav-item" href="#c13"><span>🔍</span><span>Dạng Causes / Effects</span></a><a class="nav-item" href="#c14"><span>🔀</span><span>Dạng Two-part Question</span></a><a class="nav-item" href="#c15"><span>📌</span><span>Topic Sentence — viết câu chủ đề rõ</span></a><a class="nav-item" href="#c16"><span>💡</span><span>Cách phát triển ý khi bí</span></a><a class="nav-item" href="#c17"><span>🧩</span><span>Grammar cốt lõi cho Essay B1</span></a><a class="nav-item" href="#c18"><span>🧠</span><span>Vocabulary B1 cho Essay</span></a><a class="nav-item" href="#c19"><span>🔗</span><span>Linking Words — vừa đủ cho B1</span></a><a class="nav-item" href="#c20"><span>🔄</span><span>Paraphrasing B1 không cần quá khó</span></a><a class="nav-item" href="#c21"><span>🛠️</span><span>25 lỗi Task 2 B1 thường gặp</span></a><a class="nav-item" href="#c22"><span>✅</span><span>Checklist tự chấm B1</span></a><a class="nav-item" href="#c23"><span>📝</span><span>3 bài mẫu B1 hoàn chỉnh</span></a><a class="nav-item" href="#c24"><span>🧰</span><span>Interactive Essay Outline Builder</span></a><a class="nav-item" href="#c25"><span>⚡</span><span>Quick Reference trước khi thi</span></a><a class="nav-item" href="#c26"><span>📚</span><span>Nguồn & lưu ý sử dụng</span></a></aside>
+<main class="main"><div class="search-empty" id="empty">Không tìm thấy nội dung phù hợp.</div><section class="chapter" id="c1" data-title="Tổng quan VSTEP Writing Task 2">
+<div class="chapter-head">
+<div class="chapter-icon">🎯</div>
+<div><div class="chapter-index">CHAPTER 01</div><h2>Tổng quan VSTEP Writing Task 2</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p><b>Task 2</b> là phần <b>Essay Writing</b>. Theo định dạng VSTEP.3–5 công bố bởi ULIS–VNU, thí sinh cần viết <b>ít nhất 250 từ</b>; Task 2 chiếm <b>2/3 điểm Writing</b>. Toàn bộ kỹ năng Writing có 60 phút cho cả Task 1 và Task 2.</p>
+<div class="grid3">
+  <div class="mini"><b>Loại bài</b><span>Essay</span><p>Trình bày quan điểm, phân tích vấn đề hoặc phát triển một chủ đề theo yêu cầu đề.</p></div>
+  <div class="mini"><b>Độ dài</b><span>At least 250 words</span><p>Viết đủ ý và đủ phát triển; không kéo dài bằng câu lặp lại.</p></div>
+  <div class="mini"><b>Trọng số</b><span>2/3 Writing score</span><p>Task 2 quan trọng hơn Task 1 về trọng số điểm.</p></div>
+</div>
+<div class="callout info"><b>Gợi ý quản lý thời gian</b><p>Khi luyện, có thể dành khoảng <b>35–40 phút</b> cho Task 2 và phần còn lại cho Task 1 + kiểm tra. Đây là chiến lược luyện tập, không phải thời lượng bắt buộc riêng của đề thi.</p></div>
+</div>
+</section><section class="chapter" id="c2" data-title="B1 cần thể hiện gì ở 4 tiêu chí?">
+<div class="chapter-head">
+<div class="chapter-icon">📊</div>
+<div><div class="chapter-index">CHAPTER 02</div><h2>B1 cần thể hiện gì ở 4 tiêu chí?</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Tiêu chí</th><th>Mục tiêu B1</th><th>Tự hỏi trước khi nộp</th></tr></thead><tbody>
+<tr><td><b>Task Fulfillment</b></td><td>Trả lời đúng câu hỏi, có quan điểm rõ khi đề yêu cầu, phát triển các ý chính bằng lý do hoặc ví dụ.</td><td>Tôi đã trả lời đúng tất cả phần của đề chưa?</td></tr>
+<tr><td><b>Organization</b></td><td>Essay có introduction, body, conclusion; mỗi paragraph có chức năng rõ và ý đi theo trình tự hợp lý.</td><td>Mỗi body có một main idea rõ không?</td></tr>
+<tr><td><b>Vocabulary</b></td><td>Dùng đủ từ để nói về chủ đề quen thuộc/xã hội; có một số collocations phù hợp và tránh lặp quá nhiều.</td><td>Tôi có dùng từ đúng nghĩa và đúng ngữ cảnh không?</td></tr>
+<tr><td><b>Grammar</b></td><td>Dùng được câu đơn, câu ghép và một số câu phức cơ bản; lỗi vẫn có thể xảy ra nhưng không làm người đọc khó hiểu.</td><td>Tôi có kiểm tra tense, subject-verb agreement và sentence structure chưa?</td></tr>
+</tbody></table></div>
+<div class="callout tip"><b>Nguyên tắc B1</b><p><b>Clear argument &gt; difficult language.</b> Một ý đơn giản nhưng được giải thích rõ sẽ tốt hơn một ý rất phức tạp nhưng diễn đạt không chính xác.</p></div>
+</div>
+</section><section class="chapter" id="c3" data-title="Bước 1 — Phân tích đề trước khi viết">
+<div class="chapter-head">
+<div class="chapter-icon">🧭</div>
+<div><div class="chapter-index">CHAPTER 03</div><h2>Bước 1 — Phân tích đề trước khi viết</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Đừng viết ngay. Hãy dành 2–4 phút xác định:</p>
+<div class="steps">
+<div><b>1. Topic</b><span>Chủ đề chính là gì?</span></div>
+<div><b>2. Task words</b><span>Đề yêu cầu opinion, discuss, advantages, problems hay solutions?</span></div>
+<div><b>3. Position</b><span>Nếu cần quan điểm: bạn đồng ý, không đồng ý hay chọn một phía nào?</span></div>
+<div><b>4. Main ideas</b><span>Chọn 2 ý dễ giải thích nhất.</span></div>
+<div><b>5. Examples</b><span>Mỗi main idea nghĩ sẵn 1 giải thích hoặc ví dụ đơn giản.</span></div>
+</div>
+<div class="callout warning"><b>Lỗi lớn nhất</b><p>Viết một bài rất hay nhưng <b>không trả lời đúng task words</b>. Hãy xác định yêu cầu của đề trước khi tìm vocabulary.</p></div>
+</div>
+</section><section class="chapter" id="c4" data-title="Khung essay 4 đoạn cho B1">
+<div class="chapter-head">
+<div class="chapter-icon">🧱</div>
+<div><div class="chapter-index">CHAPTER 04</div><h2>Khung essay 4 đoạn cho B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="formula">Introduction → Body 1 → Body 2 → Conclusion</div>
+<div class="structure-card">
+  <div><span>1</span><b>Introduction</b><p>Paraphrase topic + trả lời trực tiếp câu hỏi / nêu thesis.</p></div>
+  <div><span>2</span><b>Body 1</b><p>Main idea 1 → Explain → Example.</p></div>
+  <div><span>3</span><b>Body 2</b><p>Main idea 2 → Explain → Example.</p></div>
+  <div><span>4</span><b>Conclusion</b><p>Nhắc lại quan điểm hoặc tóm tắt hai ý chính. Không thêm ý mới.</p></div>
+</div>
+<div class="callout tip"><b>Vì sao 4 đoạn phù hợp B1?</b><p>Cấu trúc này dễ kiểm soát, giúp người viết tập trung vào 2 main ideas thay vì liệt kê quá nhiều ý chưa phát triển.</p></div>
+</div>
+</section><section class="chapter" id="c5" data-title="Cách viết Introduction B1">
+<div class="chapter-head">
+<div class="chapter-icon">🚪</div>
+<div><div class="chapter-index">CHAPTER 05</div><h2>Cách viết Introduction B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức 2 câu</h3>
+<div class="formula">Sentence 1: Paraphrase topic → Sentence 2: Answer / Thesis</div>
+<div class="example"><b>Topic:</b> Some people think students should do part-time jobs while studying. Do you agree or disagree?<br><br>
+<b>B1 introduction:</b> Many people believe that students can benefit from having a part-time job while they are studying. <b>I agree with this idea because part-time work can help students earn money and learn useful life skills.</b></div>
+<h3>4 cách paraphrase đơn giản</h3>
+<div class="table-wrap"><table><thead><tr><th>Cách</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Thay từ đồng nghĩa quen thuộc</td><td>important → useful / necessary</td></tr>
+<tr><td>Đổi cấu trúc</td><td>People use cars more today → Cars are used more often today.</td></tr>
+<tr><td>Đổi chủ ngữ</td><td>Many parents think… → It is common for parents to believe…</td></tr>
+<tr><td>Giữ keyword chuyên môn</td><td>Không cần đổi những từ như online learning, public transport nếu đổi sẽ thiếu tự nhiên.</td></tr>
+</tbody></table></div>
+</div>
+</section><section class="chapter" id="c6" data-title="Cách viết Body Paragraph B1">
+<div class="chapter-head">
+<div class="chapter-icon">🧩</div>
+<div><div class="chapter-index">CHAPTER 06</div><h2>Cách viết Body Paragraph B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức R-E-E</h3>
+<div class="formula">Reason / Main idea → Explain → Example</div>
+<div class="example"><b>Topic sentence:</b> One important benefit of part-time work is that students can become more independent.<br>
+<b>Explain:</b> When students earn their own money, they learn how to manage their spending and do not need to depend completely on their parents.<br>
+<b>Example:</b> For example, they can use their salary to pay for books, transport or some personal expenses.</div>
+<div class="callout info"><b>Một body tốt ở B1</b><p>Không cần 5–6 câu dài. Chỉ cần một main idea rõ, 2–3 câu giải thích và một ví dụ phù hợp.</p></div>
+</div>
+</section><section class="chapter" id="c7" data-title="Cách viết Conclusion B1">
+<div class="chapter-head">
+<div class="chapter-icon">🏁</div>
+<div><div class="chapter-index">CHAPTER 07</div><h2>Cách viết Conclusion B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức</h3>
+<div class="formula">Restate position / summarize main ideas — 1–2 sentences</div>
+<div class="example"><b>Opinion essay:</b> In conclusion, I believe part-time jobs can be useful for students because they provide both financial support and practical experience.</div>
+<div class="example"><b>Problem–solution essay:</b> In conclusion, traffic congestion is a serious problem, but better public transport and stricter rules can help reduce it.</div>
+<div class="callout warning"><b>Không làm</b><p>Không đưa một main idea hoàn toàn mới vào conclusion.</p></div>
+</div>
+</section><section class="chapter" id="c8" data-title="Các nhóm dạng đề thường dùng để luyện Task 2">
+<div class="chapter-head">
+<div class="chapter-icon">🗂️</div>
+<div><div class="chapter-index">CHAPTER 08</div><h2>Các nhóm dạng đề thường dùng để luyện Task 2</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Đây là các <b>nhóm dạng ôn luyện phổ biến</b> để học viên xây kỹ năng; không nên xem là danh sách chính thức cố định hoặc giới hạn của đề thi VSTEP.</p>
+<div class="type-grid">
+<div><b>👍 Opinion</b><span>Agree / Disagree / Give your opinion</span><p>Chọn quan điểm rõ và bảo vệ bằng 2 lý do.</p></div>
+<div><b>⚖️ Discussion</b><span>Discuss two views + opinion</span><p>Trình bày hai phía và nêu quan điểm nếu đề yêu cầu.</p></div>
+<div><b>➕➖ Advantages / Disadvantages</b><span>Benefits & drawbacks</span><p>Phân tích mặt tích cực và tiêu cực.</p></div>
+<div><b>🛠️ Problems / Solutions</b><span>Problems + ways to solve them</span><p>Body 1: vấn đề; Body 2: giải pháp.</p></div>
+<div><b>🔍 Causes / Effects</b><span>Why it happens + results</span><p>Phân tích nguyên nhân và hậu quả.</p></div>
+<div><b>🔀 Two-part Question</b><span>Answer question 1 + question 2</span><p>Mỗi body trả lời một phần của đề.</p></div>
+</div>
+</div>
+</section><section class="chapter" id="c9" data-title="Dạng Opinion — Agree / Disagree">
+<div class="chapter-head">
+<div class="chapter-icon">👍</div>
+<div><div class="chapter-index">CHAPTER 09</div><h2>Dạng Opinion — Agree / Disagree</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức B1</h3>
+<div class="formula">Intro: clear opinion → Body 1: reason 1 → Body 2: reason 2 → Conclusion</div>
+<div class="phrase-grid">
+<span>I agree with this idea because…</span><span>I do not agree that…</span><span>In my opinion,…</span><span>One main reason is that…</span><span>Another reason is…</span><span>For these reasons, I believe…</span>
+</div>
+<div class="example"><b>Outline:</b> “University students should live away from their families.”<br><br>
+Position: Agree.<br>
+Body 1: Students become more independent → cooking, budgeting, managing time.<br>
+Body 2: They can focus on university life and make new friends.<br>
+Conclusion: Living away from home can help students grow personally and socially.</div>
+</div>
+</section><section class="chapter" id="c10" data-title="Dạng Discussion — Two Views">
+<div class="chapter-head">
+<div class="chapter-icon">⚖️</div>
+<div><div class="chapter-index">CHAPTER 10</div><h2>Dạng Discussion — Two Views</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Cấu trúc dễ dùng</h3>
+<div class="formula">Intro → View A → View B + your opinion → Conclusion</div>
+<p>Nếu đề yêu cầu <b>Discuss both views and give your opinion</b>, phải làm cả hai việc.</p>
+<div class="phrase-grid">
+<span>Some people believe that…</span><span>There are several reasons for this view.</span><span>However, others think that…</span><span>I personally believe that…</span><span>Both views have advantages, but…</span>
+</div>
+<div class="callout tip"><b>Ở B1</b><p>Không cần “cân” hai phía hoàn toàn bằng nhau. Chỉ cần giải thích hợp lý từng phía và làm quan điểm cá nhân rõ ràng.</p></div>
+</div>
+</section><section class="chapter" id="c11" data-title="Dạng Advantages / Disadvantages">
+<div class="chapter-head">
+<div class="chapter-icon">➕</div>
+<div><div class="chapter-index">CHAPTER 11</div><h2>Dạng Advantages / Disadvantages</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức</h3>
+<div class="formula">Intro → Advantages → Disadvantages → Conclusion</div>
+<div class="phrase-grid">
+<span>One major advantage is…</span><span>Another benefit is…</span><span>However, there are also some disadvantages.</span><span>One possible drawback is…</span><span>Overall,…</span>
+</div>
+<div class="example"><b>Topic:</b> Working from home.<br><br>
+Advantages: save commuting time; flexible schedule.<br>
+Disadvantages: less face-to-face communication; difficult to separate work and personal life.</div>
+</div>
+</section><section class="chapter" id="c12" data-title="Dạng Problems / Solutions">
+<div class="chapter-head">
+<div class="chapter-icon">🛠️</div>
+<div><div class="chapter-index">CHAPTER 12</div><h2>Dạng Problems / Solutions</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức P-S</h3>
+<div class="formula">Intro → Problems / effects → Solutions → Conclusion</div>
+<div class="phrase-grid">
+<span>One serious problem is…</span><span>This can lead to…</span><span>To solve this problem,…</span><span>One possible solution is…</span><span>The government / schools / individuals should…</span>
+</div>
+<div class="example"><b>Topic:</b> Traffic congestion in big cities.<br>
+Body 1: too many private vehicles → long travel time + pollution.<br>
+Body 2: improve public transport + encourage people to use buses/metro.</div>
+</div>
+</section><section class="chapter" id="c13" data-title="Dạng Causes / Effects">
+<div class="chapter-head">
+<div class="chapter-icon">🔍</div>
+<div><div class="chapter-index">CHAPTER 13</div><h2>Dạng Causes / Effects</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức</h3>
+<div class="formula">Intro → Main causes → Main effects → Conclusion</div>
+<div class="phrase-grid">
+<span>There are several reasons why…</span><span>One main cause is…</span><span>Another reason is…</span><span>This can cause…</span><span>As a result,…</span><span>This may have a negative effect on…</span>
+</div>
+<div class="callout info"><b>Giữ logic rõ</b><p>Cause phải trả lời “Why does this happen?”; Effect phải trả lời “What happens because of it?”</p></div>
+</div>
+</section><section class="chapter" id="c14" data-title="Dạng Two-part Question">
+<div class="chapter-head">
+<div class="chapter-icon">🔀</div>
+<div><div class="chapter-index">CHAPTER 14</div><h2>Dạng Two-part Question</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Đề có hai câu hỏi riêng. Cách an toàn nhất ở B1 là để <b>mỗi body paragraph trả lời một câu hỏi</b>.</p>
+<div class="formula">Introduction → Answer Q1 → Answer Q2 → Conclusion</div>
+<div class="example"><b>Example:</b> Why do many young people spend a lot of time on social media? Is this a positive or negative development?<br><br>
+Body 1: Why? → entertainment, communication, easy access.<br>
+Body 2: Positive/negative? → mostly negative because of time loss and reduced face-to-face interaction.</div>
+</div>
+</section><section class="chapter" id="c15" data-title="Topic Sentence — viết câu chủ đề rõ">
+<div class="chapter-head">
+<div class="chapter-icon">📌</div>
+<div><div class="chapter-index">CHAPTER 15</div><h2>Topic Sentence — viết câu chủ đề rõ</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Topic sentence nên cho người đọc biết <b>đoạn này sẽ nói về điều gì</b>.</p>
+<div class="table-wrap"><table><thead><tr><th>Yếu</th><th>Tốt hơn ở B1</th></tr></thead><tbody>
+<tr><td>There are many things.</td><td>One important benefit of online learning is its flexibility.</td></tr>
+<tr><td>This is very bad.</td><td>One serious problem with heavy traffic is air pollution.</td></tr>
+<tr><td>There are reasons.</td><td>One main reason why young people use social media is entertainment.</td></tr>
+<tr><td>I think it is good.</td><td>I believe public transport should be improved because it can reduce traffic.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><b>Template an toàn</b><p><b>One important benefit/problem/reason is + noun phrase.</b></p></div>
+</div>
+</section><section class="chapter" id="c16" data-title="Cách phát triển ý khi bí">
+<div class="chapter-head">
+<div class="chapter-icon">💡</div>
+<div><div class="chapter-index">CHAPTER 16</div><h2>Cách phát triển ý khi bí</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Khi không nghĩ ra ý, dùng <b>Idea Bank</b> sau. Với một topic, chọn 2 góc dễ nói nhất.</p>
+<div class="idea-grid">
+<div><b>Health</b><span>physical health • stress • exercise • sleep</span></div>
+<div><b>Money</b><span>cost • save money • income • expensive</span></div>
+<div><b>Time</b><span>save time • waste time • busy schedule</span></div>
+<div><b>Education</b><span>skills • knowledge • study results</span></div>
+<div><b>Work</b><span>jobs • experience • productivity</span></div>
+<div><b>Family</b><span>support • time together • responsibility</span></div>
+<div><b>Social life</b><span>friends • communication • teamwork</span></div>
+<div><b>Environment</b><span>pollution • waste • public transport</span></div>
+<div><b>Technology</b><span>access • convenience • screen time</span></div>
+<div><b>Safety</b><span>accidents • crime • rules</span></div>
+<div><b>Convenience</b><span>easy • flexible • available</span></div>
+<div><b>Future</b><span>long-term benefit • opportunities • development</span></div>
+</div>
+<h3>Question ladder để kéo dài ý</h3>
+<div class="formula">Why? → How? → Example? → Result?</div>
+<div class="example">Online learning is flexible. <b>Why?</b> Students can study at different times. <b>How?</b> They can watch lessons at home. <b>Example?</b> A working student can study in the evening. <b>Result?</b> This makes education easier to access.</div>
+</div>
+</section><section class="chapter" id="c17" data-title="Grammar cốt lõi cho Essay B1">
+<div class="chapter-head">
+<div class="chapter-icon">🧩</div>
+<div><div class="chapter-index">CHAPTER 17</div><h2>Grammar cốt lõi cho Essay B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Chức năng</th><th>Cấu trúc</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Nêu thực tế</td><td>Present Simple</td><td>Many people use smartphones every day.</td></tr>
+<tr><td>Lý do</td><td>because / since</td><td>Public transport is useful because it is cheaper.</td></tr>
+<tr><td>Kết quả</td><td>so / therefore / as a result</td><td>Cars produce pollution. As a result, air quality becomes worse.</td></tr>
+<tr><td>Tương phản</td><td>but / however / although</td><td>Online courses are convenient, but they may reduce interaction.</td></tr>
+<tr><td>Điều kiện</td><td>If + present, can/will</td><td>If cities improve buses, more people may use them.</td></tr>
+<tr><td>Khả năng</td><td>can / may / might</td><td>Too much screen time can affect sleep.</td></tr>
+<tr><td>Lời khuyên</td><td>should</td><td>Schools should provide more sports activities.</td></tr>
+<tr><td>So sánh</td><td>comparative</td><td>Public transport is cheaper than travelling by car.</td></tr>
+<tr><td>Relative clause cơ bản</td><td>who / which / that</td><td>Students who work part-time can gain experience.</td></tr>
+</tbody></table></div>
+<div class="callout warning"><b>Đừng viết câu quá dài</b><p>Nếu một câu có 3–4 ý và quá nhiều dấu phẩy, hãy tách thành hai câu. B1 cần độ rõ hơn độ phức tạp.</p></div>
+</div>
+</section><section class="chapter" id="c18" data-title="Vocabulary B1 cho Essay">
+<div class="chapter-head">
+<div class="chapter-icon">🧠</div>
+<div><div class="chapter-index">CHAPTER 18</div><h2>Vocabulary B1 cho Essay</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Academic enough — nhưng vẫn B1</h3>
+<div class="table-wrap"><table><thead><tr><th>Chức năng</th><th>Cụm dùng được</th></tr></thead><tbody>
+<tr><td>Nêu lợi ích</td><td>have several benefits • be useful for • help people to • improve</td></tr>
+<tr><td>Nêu vấn đề</td><td>cause problems • have a negative effect on • lead to • be harmful to</td></tr>
+<tr><td>Nêu quan điểm</td><td>I believe that • In my opinion • I agree that</td></tr>
+<tr><td>Nêu nguyên nhân</td><td>one main reason is • because of • due to</td></tr>
+<tr><td>Giải pháp</td><td>one possible solution is • should • can help reduce</td></tr>
+<tr><td>Ví dụ</td><td>for example • for instance • such as</td></tr>
+<tr><td>Kết luận</td><td>in conclusion • overall • for these reasons</td></tr>
+</tbody></table></div>
+<h3>Thay từ quá đơn giản</h3>
+<div class="swap-grid">
+<div><b>good</b><span>useful • helpful • beneficial</span></div>
+<div><b>bad</b><span>harmful • negative • serious</span></div>
+<div><b>big problem</b><span>serious problem • major problem</span></div>
+<div><b>a lot of</b><span>many • much • a large number of</span></div>
+<div><b>make better</b><span>improve</span></div>
+<div><b>make worse</b><span>cause problems • have a negative effect</span></div>
+</div>
+</div>
+</section><section class="chapter" id="c19" data-title="Linking Words — vừa đủ cho B1">
+<div class="chapter-head">
+<div class="chapter-icon">🔗</div>
+<div><div class="chapter-index">CHAPTER 19</div><h2>Linking Words — vừa đủ cho B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Chức năng</th><th>Từ nối</th></tr></thead><tbody>
+<tr><td>Thêm ý</td><td>also • in addition • another reason is</td></tr>
+<tr><td>Lý do</td><td>because • since</td></tr>
+<tr><td>Kết quả</td><td>so • therefore • as a result</td></tr>
+<tr><td>Tương phản</td><td>but • however • although</td></tr>
+<tr><td>Ví dụ</td><td>for example • for instance</td></tr>
+<tr><td>Thứ tự</td><td>first • second • finally</td></tr>
+<tr><td>Kết luận</td><td>in conclusion • overall</td></tr>
+</tbody></table></div>
+<div class="callout tip"><b>Không cần linking word ở mọi câu</b><p>Liên kết tốt đến từ <b>logic giữa các ý</b>, không phải số lượng từ nối.</p></div>
+</div>
+</section><section class="chapter" id="c20" data-title="Paraphrasing B1 không cần quá khó">
+<div class="chapter-head">
+<div class="chapter-icon">🔄</div>
+<div><div class="chapter-index">CHAPTER 20</div><h2>Paraphrasing B1 không cần quá khó</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Paraphrase ở B1 là <b>viết lại ý bằng cách đơn giản và tự nhiên</b>, không phải thay mọi từ bằng synonym khó.</p>
+<div class="table-wrap"><table><thead><tr><th>Đề</th><th>Paraphrase B1</th></tr></thead><tbody>
+<tr><td>More people are choosing to work from home.</td><td>Working from home is becoming more common.</td></tr>
+<tr><td>Children spend too much time using electronic devices.</td><td>Many children now use phones, tablets and computers for long periods.</td></tr>
+<tr><td>Public transport should be free.</td><td>Some people believe people should not have to pay for buses and trains.</td></tr>
+<tr><td>University students should do part-time jobs.</td><td>Some people think working part-time is useful for university students.</td></tr>
+</tbody></table></div>
+<div class="callout warning"><b>Không đổi keyword nếu dễ sai nghĩa</b><p>Các từ như <i>public transport, online learning, social media</i> có thể giữ nguyên.</p></div>
+</div>
+</section><section class="chapter" id="c21" data-title="25 lỗi Task 2 B1 thường gặp">
+<div class="chapter-head">
+<div class="chapter-icon">🛠️</div>
+<div><div class="chapter-index">CHAPTER 21</div><h2>25 lỗi Task 2 B1 thường gặp</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Lỗi</th><th>Cách sửa</th></tr></thead><tbody>
+<tr><td>Không trả lời đúng task words.</td><td>Gạch chân agree/discuss/advantages/problems trước khi viết.</td></tr>
+<tr><td>Không có thesis rõ.</td><td>Introduction phải cho biết hướng trả lời.</td></tr>
+<tr><td>Liệt kê 4–5 ý.</td><td>Chỉ chọn 2 ý và phát triển.</td></tr>
+<tr><td>Body không có topic sentence.</td><td>Câu đầu nêu main idea của đoạn.</td></tr>
+<tr><td>Ý không có giải thích.</td><td>Hỏi Why? How? Example? Result?</td></tr>
+<tr><td>Ví dụ không liên quan.</td><td>Ví dụ phải trực tiếp minh họa main idea.</td></tr>
+<tr><td>Conclusion thêm ý mới.</td><td>Chỉ restate/summarize.</td></tr>
+<tr><td>Dưới 250 từ.</td><td>Đảm bảo mỗi body được phát triển đủ.</td></tr>
+<tr><td>Viết quá dài nhưng lặp ý.</td><td>Mỗi câu phải có chức năng.</td></tr>
+<tr><td>Introduction quá dài.</td><td>2–3 câu là đủ ở B1.</td></tr>
+<tr><td>Dùng “In this essay, I will discuss…” mọi đề.</td><td>Nêu thesis trực tiếp.</td></tr>
+<tr><td>Lặp “I think” quá nhiều.</td><td>Chỉ cần position rõ ở intro/conclusion.</td></tr>
+<tr><td>Dùng “Firstly/Secondly” cứng nhắc quá nhiều.</td><td>Dùng topic sentence tự nhiên.</td></tr>
+<tr><td>Dùng từ rất khó nhưng sai.</td><td>Dùng từ đơn giản, đúng nghĩa.</td></tr>
+<tr><td>Lặp “good/bad”.</td><td>Dùng useful, beneficial, harmful, serious.</td></tr>
+<tr><td>Sentence fragment.</td><td>Kiểm tra mỗi câu có subject + finite verb.</td></tr>
+<tr><td>Run-on sentence.</td><td>Tách câu quá dài bằng dấu chấm.</td></tr>
+<tr><td>People is…</td><td>People are…</td></tr>
+<tr><td>It can helps…</td><td>It can help…</td></tr>
+<tr><td>Students should to…</td><td>Students should…</td></tr>
+<tr><td>Although…but…</td><td>Dùng although hoặc but, không dùng cả hai theo cấu trúc đó.</td></tr>
+<tr><td>Because…so… trong cùng cấu trúc sai.</td><td>Dùng because hoặc so để nối đúng quan hệ.</td></tr>
+<tr><td>Sai countable/uncountable.</td><td>many people / much information.</td></tr>
+<tr><td>Không proofread.</td><td>Dành 3–5 phút cuối.</td></tr>
+<tr><td>Học thuộc một essay mẫu.</td><td>Học framework + language chunks + idea development.</td></tr>
+</tbody></table></div>
+</div>
+</section><section class="chapter" id="c22" data-title="Checklist tự chấm B1">
+<div class="chapter-head">
+<div class="chapter-icon">✅</div>
+<div><div class="chapter-index">CHAPTER 22</div><h2>Checklist tự chấm B1</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="checklist">
+<label><input type="checkbox"> Bài có ít nhất 250 từ.</label>
+<label><input type="checkbox"> Tôi đã trả lời đúng tất cả phần của đề.</label>
+<label><input type="checkbox"> Introduction có thesis/position rõ.</label>
+<label><input type="checkbox"> Tôi có 2 body paragraphs với 2 main ideas rõ.</label>
+<label><input type="checkbox"> Mỗi body có explanation hoặc example.</label>
+<label><input type="checkbox"> Conclusion không thêm ý mới.</label>
+<label><input type="checkbox"> Các đoạn được nối logic và dễ theo dõi.</label>
+<label><input type="checkbox"> Tôi không lặp quá nhiều từ đơn giản.</label>
+<label><input type="checkbox"> Tôi dùng câu đơn + một số câu phức cơ bản.</label>
+<label><input type="checkbox"> Tôi đã kiểm tra verb forms, agreement, spelling và punctuation.</label>
+</div>
+<h3>Quy trình luyện 40 phút</h3>
+<div class="timeline">
+<div><b>0–4'</b><span>Phân tích đề + chọn position.</span></div>
+<div><b>4–8'</b><span>Lập outline: 2 main ideas + examples.</span></div>
+<div><b>8–32'</b><span>Viết essay.</span></div>
+<div><b>32–36'</b><span>Kiểm Task Fulfillment + Organization.</span></div>
+<div><b>36–40'</b><span>Kiểm Vocabulary + Grammar + word count.</span></div>
+</div>
+</div>
+</section><section class="chapter" id="c23" data-title="3 bài mẫu B1 hoàn chỉnh">
+<div class="chapter-head">
+<div class="chapter-icon">📝</div>
+<div><div class="chapter-index">CHAPTER 23</div><h2>3 bài mẫu B1 hoàn chỉnh</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="model-tabs">
+<button class="model-tab active" data-model="opinion">Opinion</button>
+<button class="model-tab" data-model="problems">Problem–Solution</button>
+<button class="model-tab" data-model="advantages">Advantages–Disadvantages</button>
+</div>
+
+<div id="model-opinion" class="model-panel active">
+<div class="model-meta">B1 MODEL • OPINION • 250+ WORDS</div>
+<div class="essay">
+<p><b>Topic:</b> Some people think university students should have part-time jobs while studying. Do you agree or disagree?</p>
+<p>Many people believe that university students can benefit from working part-time while they are studying. I agree with this idea because part-time jobs can help students become more independent and gain useful work experience.</p>
+<p>One important benefit is that students can learn how to manage their own money. University life can be expensive because students need to pay for transport, books, food and other daily costs. If they have a part-time job, they can earn some money and depend less on their families. For example, a student who works at a café at weekends may be able to pay for books or personal expenses. This can also teach young people to plan their spending carefully.</p>
+<p>Another advantage is that part-time work gives students practical experience. At university, students mainly learn academic knowledge, but a job can teach them how to communicate with customers, work in a team and manage their time. These skills may be useful when they look for a full-time job after graduation. In addition, students can understand more about the working world before they finish university.</p>
+<p>In conclusion, I believe part-time jobs are useful for university students because they help them become more responsible and develop practical skills. However, students should choose suitable working hours so that their jobs do not negatively affect their studies.</p>
+</div></div>
+
+<div id="model-problems" class="model-panel">
+<div class="model-meta">B1 MODEL • PROBLEM–SOLUTION • 250+ WORDS</div>
+<div class="essay">
+<p><b>Topic:</b> Traffic congestion is a serious problem in many large cities. What problems does it cause, and what solutions can be used?</p>
+<p>Traffic congestion has become a common problem in many big cities around the world. It causes difficulties for both individuals and the environment. However, there are several ways that governments and citizens can help reduce this problem.</p>
+<p>One major problem caused by heavy traffic is that people waste a lot of time travelling. During busy hours, workers and students may spend a long time sitting in cars or buses. As a result, they can arrive late and feel tired before they even begin work or study. Traffic also increases air pollution because large numbers of cars and motorbikes produce harmful gases. This can make the air less healthy, especially for children and older people.</p>
+<p>One possible solution is to improve public transport. If buses, trains and metro systems are comfortable, affordable and reliable, more people may choose them instead of using private vehicles. Cities can also create better walking and cycling areas so that people have more choices for short journeys. In addition, governments can encourage people to share cars or avoid travelling during the busiest times when possible.</p>
+<p>In conclusion, traffic congestion wastes time and contributes to pollution. Better public transport and more alternatives to private cars can help cities reduce these problems and make daily travel easier.</p>
+</div></div>
+
+<div id="model-advantages" class="model-panel">
+<div class="model-meta">B1 MODEL • ADVANTAGES/DISADVANTAGES • 250+ WORDS</div>
+<div class="essay">
+<p><b>Topic:</b> More people are choosing to work from home. What are the advantages and disadvantages of this development?</p>
+<p>Working from home has become more common because technology allows people to communicate and complete many tasks online. This way of working has several important advantages, but it can also create some difficulties.</p>
+<p>One major advantage is that people can save time and money. Workers do not need to travel to an office every day, so they can avoid traffic and spend less money on transport. They may also have more time for their families or personal activities. Another benefit is flexibility. Some people can organize their working day more easily at home, especially if their job allows them to choose when to complete certain tasks.</p>
+<p>However, working from home also has disadvantages. First, workers may have less direct communication with their colleagues. Online meetings are useful, but they may not provide the same social contact as working together in an office. Some people can therefore feel lonely. Another problem is that it may be difficult to separate work from personal life. For example, a person may continue checking emails in the evening because their computer is always nearby.</p>
+<p>In conclusion, working from home can save time and provide greater flexibility, but it may also reduce social interaction and make work-life balance more difficult. People and companies should try to find a suitable balance.</p>
+</div></div>
+</div>
+</section><section class="chapter" id="c24" data-title="Interactive Essay Outline Builder">
+<div class="chapter-head">
+<div class="chapter-icon">🧰</div>
+<div><div class="chapter-index">CHAPTER 24</div><h2>Interactive Essay Outline Builder</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Chọn dạng essay để xem skeleton B1. Skeleton chỉ giúp tổ chức bài; bạn vẫn phải thay <b>[main idea]</b>, <b>[explanation]</b> và <b>[example]</b> theo đúng đề.</p>
+<div class="builder">
+<label>Essay type
+<select id="essayType">
+<option value="opinion">Opinion</option>
+<option value="discussion">Discussion</option>
+<option value="advantages">Advantages / Disadvantages</option>
+<option value="problems">Problems / Solutions</option>
+<option value="causes">Causes / Effects</option>
+<option value="twopart">Two-part Question</option>
+</select>
+</label>
+<button class="copy-btn" id="copyBuilder">📋 Copy outline</button>
+<pre id="builderOutput"></pre>
+</div>
+</div>
+</section><section class="chapter" id="c25" data-title="Quick Reference trước khi thi">
+<div class="chapter-head">
+<div class="chapter-icon">⚡</div>
+<div><div class="chapter-index">CHAPTER 25</div><h2>Quick Reference trước khi thi</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<div class="quick-grid">
+<div><b>1. READ</b><span>Topic + task words.</span></div>
+<div><b>2. POSITION</b><span>Quan điểm rõ nếu đề yêu cầu.</span></div>
+<div><b>3. PLAN</b><span>2 main ideas + explanations/examples.</span></div>
+<div><b>4. INTRO</b><span>Paraphrase + thesis.</span></div>
+<div><b>5. BODY 1</b><span>Main idea → Explain → Example.</span></div>
+<div><b>6. BODY 2</b><span>Main idea → Explain → Example.</span></div>
+<div><b>7. CONCLUSION</b><span>Restate / summarize. No new idea.</span></div>
+<div><b>8. CHECK</b><span>250+ words • Task • Organization • Vocabulary • Grammar.</span></div>
+</div>
+<div class="formula">B1 Task 2 = Answer the exact question + 2 clear ideas + explain them well + use accurate, understandable English.</div>
+</div>
+</section><section class="chapter" id="c26" data-title="Nguồn & lưu ý sử dụng">
+<div class="chapter-head">
+<div class="chapter-icon">📚</div>
+<div><div class="chapter-index">CHAPTER 26</div><h2>Nguồn & lưu ý sử dụng</h2></div>
+<button class="collapse-btn">−</button>
+</div>
+<div class="chapter-body">
+<p>Định dạng được đối chiếu với trang VSTEP.3–5 của Trung tâm Khảo thí ULIS–VNU: Writing có 60 phút, 2 tasks; Task 2 là essay tối thiểu 250 từ và chiếm 2/3 điểm Writing.</p>
+<p>Phần tự đánh giá của handbook được tổ chức quanh bốn nhóm tiêu chí được sử dụng trong các nghiên cứu áp dụng VSTEP Writing rubric: <b>Task Fulfillment, Organization, Vocabulary và Grammar</b>. Mô tả B1 trong handbook được diễn giải đơn giản cho mục đích học tập, không thay thế rubric chấm thi đầy đủ hoặc đánh giá của giám khảo.</p>
+<p>Các nhóm essay type trong tài liệu là <b>cách tổ chức nội dung ôn tập</b> để luyện kỹ năng xử lý nhiều kiểu yêu cầu khác nhau, không phải tuyên bố rằng VSTEP chỉ có hoặc chính thức quy định đúng các nhóm này.</p>
+<div class="source-links">
+<a href="https://vstep.vnu.edu.vn/test-format/" target="_blank" rel="noopener">Official VSTEP Test Format — ULIS-VNU</a>
+<a href="https://jfs.ulis.vnu.edu.vn/index.php/fs/article/download/5565/4683" target="_blank" rel="noopener">VNU Journal of Foreign Studies — VSTEP Writing rubric criteria</a>
+</div>
+</div>
+</section></main>
+</div>
+<footer>VSTEP Writing Task 2 B1 Handbook • Tài liệu luyện tập • Không thay thế rubric/điểm chấm chính thức.</footer>
+
+<script>
+const chapters=[...document.querySelectorAll('.chapter')], nav=[...document.querySelectorAll('.nav-item')];
+window.addEventListener('scroll',()=>{const h=document.documentElement;const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;document.getElementById('progressBar').style.width=Math.max(0,Math.min(100,pct))+'%'},{passive:true});
+const obs=new IntersectionObserver(es=>{const x=es.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(x)nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+x.target.id))},{rootMargin:'-20% 0px -65% 0px',threshold:[0,.2,.5]});chapters.forEach(c=>obs.observe(c));
+document.querySelectorAll('.collapse-btn').forEach(b=>b.onclick=()=>{const body=b.closest('.chapter').querySelector('.chapter-body');const hide=body.style.display!=='none';body.style.display=hide?'none':'';b.textContent=hide?'+':'−'});
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light':'☾ Dark'};
+let fs=1;document.getElementById('fontBtn').onclick=()=>{fs=fs>=1.15?.92:fs+.075;document.documentElement.style.setProperty('--reading',fs)};
+document.getElementById('search').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;chapters.forEach(c=>{const hit=!q||c.textContent.toLowerCase().includes(q);c.classList.toggle('search-hidden',!hit);if(hit)n++});document.getElementById('empty').style.display=n?'none':'block'};
+
+document.querySelectorAll('.model-tab').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('.model-tab').forEach(x=>x.classList.toggle('active',x===btn));
+ document.querySelectorAll('.model-panel').forEach(p=>p.classList.toggle('active',p.id==='model-'+btn.dataset.model));
+});
+
+const outlines={
+opinion:`INTRODUCTION
+- Paraphrase the topic.
+- Thesis: I agree/disagree because [reason 1] and [reason 2].
+
+BODY 1
+- Topic sentence: One main reason is [main idea 1].
+- Explain: [why/how].
+- Example: [simple example].
+- Result: [optional].
+
+BODY 2
+- Topic sentence: Another reason is [main idea 2].
+- Explain.
+- Example.
+
+CONCLUSION
+- Restate your opinion and the two main reasons.`,
+
+discussion:`INTRODUCTION
+- Paraphrase the issue.
+- Mention that there are two views.
+- Give your opinion if required.
+
+BODY 1 — VIEW A
+- Explain why some people support View A.
+- Give a reason/example.
+
+BODY 2 — VIEW B + YOUR VIEW
+- Explain View B.
+- Give a reason/example.
+- State why you prefer this view (if required).
+
+CONCLUSION
+- Summarize both sides.
+- Restate your opinion.`,
+
+advantages:`INTRODUCTION
+- Paraphrase the development/topic.
+- State that it has both advantages and disadvantages.
+
+BODY 1 — ADVANTAGES
+- Advantage 1 → explain/example.
+- Advantage 2 → explain/example.
+
+BODY 2 — DISADVANTAGES
+- Disadvantage 1 → explain/example.
+- Disadvantage 2 → explain/example.
+
+CONCLUSION
+- Summarize the main benefits and drawbacks.
+- Give an overall view only if the question asks for it.`,
+
+problems:`INTRODUCTION
+- Paraphrase the problem.
+- State that it causes problems but solutions are possible.
+
+BODY 1 — PROBLEMS
+- Problem 1 → explain/result.
+- Problem 2 → explain/result.
+
+BODY 2 — SOLUTIONS
+- Solution 1 → explain how it helps.
+- Solution 2 → explain how it helps.
+
+CONCLUSION
+- Summarize the main problem and solutions.`,
+
+causes:`INTRODUCTION
+- Paraphrase the situation.
+- State that there are several causes/effects.
+
+BODY 1 — CAUSES
+- Cause 1 → explain.
+- Cause 2 → explain.
+
+BODY 2 — EFFECTS
+- Effect 1 → explain/example.
+- Effect 2 → explain/example.
+
+CONCLUSION
+- Summarize the main causes and effects.`,
+
+twopart:`INTRODUCTION
+- Paraphrase the topic.
+- Briefly answer both questions.
+
+BODY 1 — QUESTION 1
+- Direct answer.
+- Explain.
+- Example.
+
+BODY 2 — QUESTION 2
+- Direct answer.
+- Explain.
+- Example.
+
+CONCLUSION
+- Summarize your answers to both questions.`
+};
+const sel=document.getElementById('essayType'), output=document.getElementById('builderOutput');
+function updateBuilder(){output.textContent=outlines[sel.value]} sel.onchange=updateBuilder;updateBuilder();
+document.getElementById('copyBuilder').onclick=async()=>{await navigator.clipboard.writeText(output.textContent);const b=document.getElementById('copyBuilder');b.textContent='✓ Copied';setTimeout(()=>b.textContent='📋 Copy outline',900)};
+</script>
+</body>
+</html>

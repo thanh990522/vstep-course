@@ -90,7 +90,10 @@ a.card:hover .go svg{transform:translateX(4px)}
 .lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 .lock svg{width:14px;height:14px}
 
-/* syllabus placeholder */
+/* Practice and syllabus */
+#practice{padding-bottom:0}
+.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.practice-grid{grid-template-columns:1fr}}
 .syl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;display:flex;gap:18px;align-items:center;text-decoration:none;transition:border-color .18s,box-shadow .18s}
 .syl:hover{border-color:var(--accent);box-shadow:0 14px 34px rgba(10,79,84,.12)}
 .syl:hover .go svg{transform:translateX(4px)}
@@ -114,6 +117,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 
 @media (max-width:900px){.skills{grid-template-columns:repeat(4,1fr)}.steps{grid-template-columns:1fr}}
 @media (max-width:560px){.wrap{padding-inline:16px}.skills{grid-template-columns:repeat(2,1fr)}.units{grid-template-columns:1fr}.hero{padding-block:40px 56px}.syl{flex-direction:column}}
+.practice-grid .syl{flex-direction:row;padding:20px;gap:14px}
+.practice-grid .ic{background:var(--t1);color:var(--accent)}
+.practice-grid .writing .ic{background:var(--t4);color:var(--fg)}
+.practice-grid .go{margin-left:auto}
+@media(max-width:480px){.practice-grid .syl{align-items:start;padding:16px}.practice-grid .ic{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -134,6 +142,30 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   <div class="wrap">
     <div class="skills" id="skills" aria-label="Các phần trong mỗi bài"></div>
   </div>
+
+  <section id="practice" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="practice-title">Practice · Luyện kỹ năng B1</h2></div>
+      <div class="practice-grid">
+        <a class="syl speaking" href="practice/speaking/index.html">
+          <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <div>
+            <h3>Speaking</h3>
+            <p>Luyện 45 câu hỏi chủ đề Hobbies ở cả 3 phần thi. Ghi âm và nghe lại câu trả lời.</p>
+          </div>
+          <span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="syl writing" href="practice/writing/index.html">
+          <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/></svg></div>
+          <div>
+            <h3>Writing</h3>
+            <p>Ôn lý thuyết Task 1 và Task 2. Luyện 34 đề viết thư và bài luận có chấm điểm tự động.</p>
+          </div>
+          <span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section id="units">
     <div class="wrap">

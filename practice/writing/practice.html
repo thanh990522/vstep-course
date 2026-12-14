@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP B1 Writing Lab — Practice & Auto-score</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e9f0;--blue:#2563eb;--purple:#7c3aed;--green:#047857;--amber:#b45309;--red:#b42318;--soft:#eff6ff;--shadow:0 16px 44px rgba(30,41,59,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body.dark{--bg:#0f172a;--card:#111c31;--ink:#e8eef7;--muted:#9ba8bc;--line:#293650;--soft:#172642;--shadow:none}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{max-width:1500px;margin:auto;padding:11px 18px;display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;display:grid;place-items:center;font-weight:900}.brand b{display:block}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px;margin-left:auto}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 11px;font-weight:750}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.purple{background:var(--purple);border-color:var(--purple);color:#fff}.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.progress{height:3px;background:var(--line)}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple))}
+.hero{max-width:1500px;margin:18px auto 0;padding:0 18px}.hero-card{border:1px solid var(--line);border-radius:25px;background:radial-gradient(circle at 85% 20%,rgba(124,58,237,.13),transparent 31%),radial-gradient(circle at 70% 85%,rgba(37,99,235,.10),transparent 27%),var(--card);padding:25px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:900;color:var(--blue)}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.08;margin:7px 0}.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:930px;margin:8px 0}.hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 9px}
+.shell{max-width:1500px;margin:16px auto 50px;padding:0 18px;display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:16px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sidebar{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding:13px}.task-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.task-tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px;font-weight:850}.task-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}.filter{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:9px;margin:9px 0}.side-title{font-size:11px;letter-spacing:.09em;color:var(--muted);font-weight:900;margin:7px 2px}.q-list{display:grid;gap:5px}.q-item{border:0;background:transparent;color:var(--muted);text-align:left;border-radius:10px;padding:8px 9px;font-size:12.5px;display:grid;grid-template-columns:26px 1fr;gap:7px}.q-item:hover{background:var(--soft);color:var(--ink)}.q-item.active{background:#eff6ff;color:#1d4ed8;font-weight:800}.dark .q-item.active{background:#1d3155;color:#bfdbfe}.qnum{font-size:10px;background:color-mix(in srgb,var(--card) 80%,#e5e7eb);border-radius:6px;height:21px;display:grid;place-items:center}
+.main{display:grid;gap:13px;min-width:0}.prompt-card{padding:19px}.badges{display:flex;gap:7px;flex-wrap:wrap}.badge{font-size:11px;font-weight:900;padding:5px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8}.badge.purple{background:#f5f3ff;color:#6d28d9}.badge.green{background:#ecfdf5;color:#047857}.prompt-card h2{font-size:22px;line-height:1.3;margin:11px 0 7px}.prompt{font-size:15px}.bullets{margin:10px 0 0;padding-left:20px}.bullets li{margin:5px 0}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.stepper{padding:0}.step-nav{display:flex;overflow:auto;border-bottom:1px solid var(--line);padding:10px}.step-btn{white-space:nowrap;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:800}.step-btn.active{background:var(--soft);color:var(--blue)}.step-panel{display:none;padding:18px}.step-panel.active{display:block}.step-panel h3{margin:0 0 8px;font-size:17px}.step-panel .intro{color:var(--muted);font-size:13px;margin-bottom:12px}.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mini-box{border:1px solid var(--line);border-radius:12px;padding:10px;background:color-mix(in srgb,var(--card) 92%,#f8fafc)}.mini-box b{display:block;color:var(--blue);font-size:12px}.mini-box span{font-size:13px}
+.wordbank{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:6px 9px;font-size:12px}.dark .chip{background:#1d3155;color:#bfdbfe}.formula{font-size:15px;font-weight:900;padding:12px 14px;border-radius:12px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);color:#1d4ed8;margin:9px 0}.dark .formula{background:#263158;color:#dbeafe}.hint{border-left:4px solid var(--green);padding:9px 11px;background:color-mix(in srgb,var(--card) 84%,#ecfdf5);border-radius:0 11px 11px 0;font-size:13px;margin:9px 0}
+label.field{display:block;margin:9px 0}.field b{font-size:12px;display:block;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:10px;outline:none}.field textarea{min-height:105px;resize:vertical;line-height:1.55}.field textarea.long{min-height:180px}.field textarea.final{min-height:330px}.field input:focus,.field textarea:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #eff6ff}.count{font-size:11px;color:var(--muted);text-align:right;margin-top:3px}
+.checks{display:grid;gap:7px}.checks label{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;background:color-mix(in srgb,var(--card) 92%,#f8fafc)}.checks input{margin-right:7px}
+.model-lock{padding:15px;border:1px dashed #c4b5fd;background:color-mix(in srgb,var(--card) 86%,#f5f3ff);border-radius:13px;text-align:center;color:var(--muted)}.model{display:none}.model.unlocked{display:block}.model-text{white-space:pre-wrap;border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:13px;padding:13px;background:color-mix(in srgb,var(--card) 90%,#f8fafc);font-size:13.5px;line-height:1.65}.model-meta{font-size:11px;color:var(--muted);font-weight:800;margin-bottom:7px}
+.right{position:sticky;top:76px;display:grid;gap:12px}.progress-card,.review-card{padding:15px}.right h3{font-size:15px;margin:0 0 9px}.meter{height:9px;background:var(--line);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green))}.progress-text{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}.word-stat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.stat{border:1px solid var(--line);border-radius:10px;padding:9px}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted)}
+.review-result{font-size:12.5px;line-height:1.55}.review-result .ok{color:var(--green)}.review-result .warn{color:var(--amber)}.review-result ul{padding-left:18px}.submit-note{font-size:11px;color:var(--muted);margin-top:7px}
+.footer{max-width:1500px;margin:0 auto 35px;padding:0 18px;font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:1150px){.shell{grid-template-columns:260px minmax(0,1fr)}.right{grid-column:2;position:static;grid-template-columns:1fr 1fr}.review-card,.progress-card{min-height:0}}
+@media(max-width:780px){.topin{flex-wrap:wrap}.brand small{display:none}.shell{display:block;padding:0 10px}.sidebar,.right{position:static;max-height:none}.sidebar{margin-bottom:12px}.right{display:grid;grid-template-columns:1fr;margin-top:12px}.hero{padding:0 10px}.hero-card{padding:20px 15px}.mini-grid{grid-template-columns:1fr}.q-list{max-height:250px;overflow:auto}.top-actions .btn:nth-child(2){display:none}.prompt-card h2{font-size:19px}.step-panel{padding:14px}}
+@media print{.top,.sidebar,.right,.toolbar,.step-nav{display:none!important}.shell{display:block}.hero-card,.card{box-shadow:none}.step-panel{display:block!important}.model{display:block!important}}
+
+/* ===== WRITING SUITE + AUTO-SCORING ===== */
+.writing-suite-nav{background:#111827;color:#fff;border-bottom:1px solid rgba(255,255,255,.09)}
+.wsn-inner{max-width:1500px;margin:auto;padding:8px 18px;display:flex;align-items:center;gap:8px;overflow:auto}
+.wsn-inner a{white-space:nowrap;text-decoration:none;color:#dbeafe;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.wsn-inner a:hover,.wsn-inner a.active{background:#fff;color:#4338ca}.suite-brand{font-weight:900;margin-right:auto;font-size:12px;white-space:nowrap}.wsn-inner .active{background:linear-gradient(90deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+.student-strip{max-width:1500px;margin:13px auto 0;padding:0 18px}.student-card{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.student-card label{font-size:10px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.06em}.student-card input{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:9px 10px}.student-card .status-pill{font-size:11px;border-radius:999px;background:#ecfdf5;color:#047857;font-weight:900;padding:8px 10px}
+.score-card{display:none;padding:16px}.score-card.visible{display:block}.score-hero{display:grid;grid-template-columns:110px 1fr;gap:15px;align-items:center;padding:15px;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#f5f3ff)}
+.score-circle{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7c3aed calc(var(--p,0)*1%),#e5e7eb 0);position:relative}.score-circle:after{content:"";position:absolute;inset:9px;background:var(--card);border-radius:50%}.score-circle b,.score-circle small{position:relative;z-index:2}.score-circle b{font-size:25px;line-height:1}.score-circle small{font-size:9px;color:var(--muted)}.score-circle>div{display:grid;text-align:center;z-index:3}
+.score-hero h3{font-size:19px;margin:0 0 4px}.score-hero p{font-size:12px;color:var(--muted);margin:0}.criteria-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.criterion-box{border:1px solid var(--line);border-radius:13px;padding:10px;background:color-mix(in srgb,var(--card) 94%,#f8fafc)}.criterion-box .ctop{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:900}.criterion-box .cbar{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin:7px 0}.criterion-box .cbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed)}.criterion-box p{font-size:10.5px;color:var(--muted);margin:0;line-height:1.45}
+.correction-panel{display:none;margin-top:12px}.correction-panel.visible{display:block}.correction-section{border:1px solid var(--line);border-radius:15px;margin-top:9px;overflow:hidden}.correction-head{padding:10px 12px;background:color-mix(in srgb,var(--card) 86%,#eff6ff);font-size:12px;font-weight:900}.issue-list{display:grid;gap:7px;padding:10px}.issue{border:1px solid var(--line);border-radius:11px;padding:9px}.issue .bad{color:#b42318;font-weight:800}.issue .fix{color:#047857;font-weight:800}.issue p{font-size:11.5px;margin:5px 0}.issue small{font-size:10.5px;color:var(--muted)}
+.revised{white-space:pre-wrap;border:1px solid #bbf7d0;background:#f0fdf4;color:#14532d;border-radius:13px;padding:13px;line-height:1.65;font-size:13px;max-height:420px;overflow:auto}.dark .revised{background:#10271f;color:#d1fae5;border-color:#166534}
+.report-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.submit-loading{opacity:.65;pointer-events:none}.submission-meta{font-size:10.5px;color:var(--muted);margin-top:5px}
+#submitBtn{font-size:13px;padding:11px 12px;background:linear-gradient(90deg,#047857,#059669);border:0;color:#fff}.review-card h3{display:flex;align-items:center;gap:5px}
+.review-card .submit-note{line-height:1.4}
+.history{display:grid;gap:6px;margin-top:9px}.history-item{border:1px solid var(--line);border-radius:10px;padding:7px;font-size:10.5px;display:flex;justify-content:space-between;gap:7px}.history-item b{color:var(--blue)}
+@media(max-width:780px){.student-card{grid-template-columns:1fr}.criteria-grid{grid-template-columns:1fr}.score-hero{grid-template-columns:90px 1fr}.score-circle{width:82px;height:82px}}
+
+</style>
+<link rel="stylesheet" href="practice-simple.css"></head>
+<body>
+<nav class="writing-suite-nav"><div class="wsn-inner">
+<a class="course-back" href="../../index.html#practice">← Khóa học</a>
+<span class="suite-brand">✍️ VSTEP B1 Writing Suite</span>
+<a href="index.html">🏠 Dashboard</a>
+<a href="task1-theory.html">📨 Task 1 Theory</a>
+<a href="task2-theory.html">📝 Task 2 Theory</a>
+<a href="practice.html" class="active">🚀 Practice & Auto-score</a>
+</div></nav>
+<header class="top"><div class="topin">
+<div class="logo">HW</div>
+<div class="brand"><b>VSTEP B1 Writing Lab — Hobbies</b><small>Task 1 + Task 2 • Step-by-step practice</small></div>
+<div class="top-actions"><button class="btn" id="randomBtn">🎲 Random</button><button class="btn" id="themeBtn">☾ Dark</button></div>
+</div><div class="progress"><i id="pageProgress"></i></div></header>
+
+<div class="student-strip"><div class="student-card">
+<label>Student name<input id="studentName" placeholder="Nhập họ tên học sinh"></label>
+<label>Class / Group<input id="studentClass" placeholder="Ví dụ: VSTEP B1 - T2/4/6"></label>
+<div class="status-pill">✓ Auto-save locally</div>
+</div></div>
+<div class="hero"><div class="hero-card">
+<div class="eyebrow">VSTEP WRITING • B1 • HOBBIES PRACTICE BANK</div>
+<h1>Phân tích → lập ý → viết từng phần → <span>hoàn thành bài</span></h1>
+<p>Học theory → luyện từng bước → viết final draft → Submit. Hệ thống tự chấm theo 4 tiêu chí B1, giải thích điểm bằng tiếng Việt, chỉ ra lỗi và tạo Revised Draft; model B1 chỉ mở sau khi nộp.</p>
+<div class="hero-stats"><span class="pill">Task 1: 120+ words</span><span class="pill">Task 2: 250+ words</span><span class="pill" id="bankStat"></span><span class="pill">B1 only</span></div>
+</div></div>
+
+<div class="shell">
+<aside class="card sidebar">
+<div class="task-tabs"><button class="task-tab active" data-task="task1">Task 1</button><button class="task-tab" data-task="task2">Task 2</button></div>
+<select class="filter" id="typeFilter"></select>
+<input class="filter" id="search" placeholder="Search prompts...">
+<div class="side-title" id="listTitle"></div>
+<div class="q-list" id="qList"></div>
+</aside>
+
+<main class="main">
+<section class="card prompt-card">
+<div class="badges"><span class="badge" id="taskBadge"></span><span class="badge purple" id="typeBadge"></span><span class="badge green" id="toneBadge"></span></div>
+<h2 id="title"></h2>
+<div class="prompt" id="prompt"></div>
+<ul class="bullets" id="bullets"></ul>
+<div class="toolbar"><button class="btn" id="copyPrompt">📋 Copy prompt</button><button class="btn" id="resetBtn">↻ Reset this exercise</button></div>
+</section>
+
+<section class="card stepper">
+<div class="step-nav" id="stepNav"></div>
+<div id="steps"></div>
+</section>
+</main>
+
+<aside class="right">
+<section class="card progress-card">
+<h3>📈 Writing progress</h3>
+<div class="meter"><i id="exerciseMeter"></i></div><div class="progress-text"><span id="stepLabel">Step 1</span><span id="percentLabel">0%</span></div>
+<div class="word-stat"><div class="stat"><b id="wordCount">0</b><span>final draft words</span></div><div class="stat"><b id="targetCount">120+</b><span>target</span></div></div>
+</section>
+<section class="card review-card">
+<h3>🧠 Smart B1 Auto-review</h3>
+<div class="review-result" id="reviewResult">Hoàn thành final draft. Khi bấm Submit, hệ thống sẽ chấm Task Fulfillment, Organization, Vocabulary và Grammar.</div>
+<button class="btn green" id="submitBtn" style="width:100%;margin-top:10px">📤 Submit & Auto-score</button>
+<div class="submit-note">Điểm /10 là diagnostic score cho luyện tập B1, không phải điểm chính thức của giám khảo VSTEP.</div>
+<div class="history" id="history"></div>
+</section>
+<section class="card score-card" id="scoreCard">
+<div class="score-hero">
+ <div class="score-circle" id="scoreCircle"><div><b id="overallScore">—</b><small>/10</small></div></div>
+ <div><h3 id="scoreLevel">Chưa chấm</h3><p id="scoreSummary">Submit bài viết để xem phân tích chi tiết.</p><div class="submission-meta" id="submissionMeta"></div></div>
+</div>
+<div class="criteria-grid" id="criteriaGrid"></div>
+<div class="report-actions">
+ <button class="btn" id="copyReportBtn">📋 Copy report</button>
+ <button class="btn" id="printReportBtn">🖨 Print</button>
+</div>
+</section>
+</aside>
+</div>
+<div class="hero correction-panel" id="correctionPanel"><div class="card" style="padding:16px">
+<div class="eyebrow">DETAILED CORRECTION • AFTER SUBMISSION</div>
+<h2 style="margin:5px 0 4px">Bài sửa chi tiết</h2>
+<p style="color:var(--muted);font-size:12px;margin-top:0">Các lỗi có độ tin cậy cao được sửa trực tiếp; các vấn đề về nội dung/tổ chức được ghi thành gợi ý riêng để tránh “sửa quá tay” ý của học sinh.</p>
+<div id="correctionSections"></div>
+<div class="correction-section">
+ <div class="correction-head">✨ Revised Draft — bản đã sửa các lỗi có thể xác định tự động</div>
+ <div style="padding:10px"><div class="revised" id="revisedDraft"></div>
+ <div class="report-actions"><button class="btn primary" id="copyRevisedBtn">📋 Copy revised draft</button></div></div>
+</div>
+</div></div>
+<div class="footer">VSTEP B1 Writing Suite • Auto-scoring is diagnostic practice support. The four criteria follow the handbook structure: Task Fulfillment, Organization, Vocabulary, Grammar.</div>
+
+<script src="questions.js"></script>
+<script>
+let task='task1';
+let currentId=DATA.task1[0].id;
+let activeStep=0;
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const current=()=>DATA[task].find(x=>x.id===currentId);
+const words=t=>(t.trim().match(/\b[\w’'-]+\b/g)||[]).length;
+const key=(suffix)=>`vstep_hobby_${currentId}_${suffix}`;
+
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function save(id,val){localStorage.setItem(key(id),val)}
+function load(id){return localStorage.getItem(key(id))||''}
+
+function types(){
+ const vals=[...new Set(DATA[task].map(x=>x.type))];
+ $('#typeFilter').innerHTML='<option value="">All types</option>'+vals.map(x=>`<option>${esc(x)}</option>`).join('');
+}
+function renderList(){
+ const filter=$('#typeFilter').value, q=$('#search').value.toLowerCase().trim();
+ const arr=DATA[task].filter(x=>(!filter||x.type===filter)&&(!q||(x.title+' '+x.prompt).toLowerCase().includes(q)));
+ $('#listTitle').textContent=`QUESTION BANK · ${arr.length}`;
+ $('#qList').innerHTML=arr.map((x,i)=>`<button class="q-item ${x.id===currentId?'active':''}" data-id="${x.id}"><span class="qnum">${i+1}</span><span><b>${esc(x.type)}</b><br>${esc(x.title)}</span></button>`).join('');
+ $$('.q-item').forEach(b=>b.onclick=()=>{currentId=b.dataset.id;activeStep=0;renderAll()});
+}
+function renderPrompt(){
+ const q=current();
+ $('#taskBadge').textContent=task==='task1'?'TASK 1 · LETTER/EMAIL':'TASK 2 · ESSAY';
+ $('#typeBadge').textContent=q.type;
+ $('#toneBadge').textContent=task==='task1'?q.tone:'B1 ESSAY';
+ $('#title').textContent=q.title;
+ $('#prompt').textContent=q.prompt;
+ if(task==='task1'){
+   $('#bullets').innerHTML=q.bullets.map(b=>`<li>${esc(b)}</li>`).join('');
+   $('#targetCount').textContent='120+';
+ }else{
+   $('#bullets').innerHTML='';
+   $('#targetCount').textContent='250+';
+ }
+}
+function t1Steps(q){
+ return [
+ {name:'1 · Analyze',html:`<h3>Step 1 — Analyze the task</h3><div class="intro">Xác định WHO – WHY – WHAT – TONE trước khi viết.</div>
+ <div class="mini-grid"><div class="mini-box"><b>WHO?</b><span>${esc(q.tone.includes('Informal')?'A friend / familiar person':'A named person, organization or service')}</span></div><div class="mini-box"><b>TONE</b><span>${esc(q.tone)}</span></div><div class="mini-box"><b>WHY?</b><span>${esc(q.type)}</span></div><div class="mini-box"><b>WHAT?</b><span>${q.bullets.length} required content points</span></div></div>
+ <div class="hint">✍️ Exercise: Rewrite the purpose of the email in your own words.</div>
+ <label class="field"><b>My purpose sentence</b><input id="purposeInput" value="${esc(load('purpose'))}" placeholder="I am writing to... / I'm writing because..."></label>`},
+ {name:'2 · Wordbank',html:`<h3>Step 2 — Choose useful B1 vocabulary</h3><div class="intro">Chọn 4–6 cụm bạn thật sự có thể dùng đúng.</div><div class="wordbank">${q.wordbank.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div>
+ <label class="field"><b>My selected words / extra vocabulary</b><textarea id="vocabInput" placeholder="Write useful words here...">${esc(load('vocab'))}</textarea></label>`},
+ {name:'3 · Plan',html:`<h3>Step 3 — Plan each required point</h3><div class="intro">Mỗi bullet: answer directly + add one detail.</div>
+ ${q.bullets.map((b,i)=>`<label class="field"><b>${i+1}. ${esc(b)}</b><textarea class="planInput" data-i="${i}" placeholder="Main message + one supporting detail...">${esc(load('plan'+i))}</textarea></label>`).join('')}
+ <div class="hint">Suggested direction: ${q.plan.map(x=>esc(x)).join(' → ')}</div>`},
+ {name:'4 · Opening',html:`<h3>Step 4 — Write the greeting + opening</h3><div class="formula">Greeting → Purpose</div><div class="hint">Example starter: ${esc(q.opening)}</div>
+ <label class="field"><b>My opening</b><textarea id="openingInput">${esc(load('opening'))}</textarea></label>`},
+ {name:'5 · Main body',html:`<h3>Step 5 — Develop the main body</h3><div class="intro">Xử lý đủ bullet points. Tránh viết một đoạn quá dài.</div>
+ <label class="field"><b>My main body</b><textarea class="long" id="bodyInput" placeholder="Write 2–3 short paragraphs or one well-organized main section...">${esc(load('body'))}</textarea></label>`},
+ {name:'6 · Closing',html:`<h3>Step 6 — Close appropriately</h3><div class="formula">Closing sentence → Sign-off → Name</div>
+ <label class="field"><b>My closing</b><textarea id="closingInput" placeholder="I look forward to... / Hope to hear from you...">${esc(load('closing'))}</textarea></label>`},
+ {name:'7 · Final draft',html:`<h3>Step 7 — Build and edit the final email</h3><div class="toolbar"><button class="btn primary" id="buildDraft">Build from my parts</button></div>
+ <label class="field"><b>Final answer</b><textarea class="final" id="finalDraft" placeholder="Write or build your complete answer here...">${esc(load('final'))}</textarea><div class="count" id="inlineCount"></div></label>
+ <div class="checks"><label><input type="checkbox">At least 120 words</label><label><input type="checkbox">Correct tone</label><label><input type="checkbox">All bullet points answered</label><label><input type="checkbox">Clear paragraphs</label><label><input type="checkbox">Checked basic grammar and spelling</label></div>`},
+ {name:'8 · Model',html:`<h3>Step 8 — Compare after submission</h3><div class="model-lock" id="modelLock">🔒 Model B1 is locked. Submit your final draft first.</div><div class="model" id="model"><div class="model-meta">B1 MODEL ANSWER</div><div class="model-text">${esc(q.model)}</div></div>`}
+ ];
+}
+function t2Steps(q){
+ return [
+ {name:'1 · Analyze',html:`<h3>Step 1 — Identify the essay task</h3><div class="mini-grid"><div class="mini-box"><b>TYPE</b><span>${esc(q.type)}</span></div><div class="mini-box"><b>TARGET</b><span>250+ words</span></div></div>
+ <div class="hint">✍️ Exercise: Rewrite what the question is asking you to do.</div><label class="field"><b>What exactly must I answer?</b><textarea id="purposeInput">${esc(load('purpose'))}</textarea></label>`},
+ {name:'2 · Ideas',html:`<h3>Step 2 — Brainstorm before writing</h3><div class="intro">Chỉ chọn 2 main ideas dễ giải thích nhất.</div>
+ <div class="mini-grid"><div class="mini-box"><b>Idea direction 1</b><span>${esc(q.ideas[0])}</span></div><div class="mini-box"><b>Idea direction 2</b><span>${esc(q.ideas[1])}</span></div></div>
+ <label class="field"><b>My idea 1 + example</b><textarea id="idea1">${esc(load('idea1'))}</textarea></label><label class="field"><b>My idea 2 + example</b><textarea id="idea2">${esc(load('idea2'))}</textarea></label>`},
+ {name:'3 · Wordbank',html:`<h3>Step 3 — Build a B1 wordbank</h3><div class="wordbank">${q.wordbank.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div>
+ <label class="field"><b>My selected words / paraphrases</b><textarea id="vocabInput">${esc(load('vocab'))}</textarea></label>`},
+ {name:'4 · Outline',html:`<h3>Step 4 — Make a 4-paragraph outline</h3><div class="formula">Introduction → Body 1 → Body 2 → Conclusion</div>
+ <label class="field"><b>Thesis / position</b><textarea id="thesisInput" placeholder="${esc(q.thesis)}">${esc(load('thesis'))}</textarea></label>
+ <label class="field"><b>Body 1 plan</b><textarea id="b1plan">${esc(load('b1plan'))}</textarea></label><label class="field"><b>Body 2 plan</b><textarea id="b2plan">${esc(load('b2plan'))}</textarea></label>`},
+ {name:'5 · Introduction',html:`<h3>Step 5 — Write the introduction</h3><div class="formula">Paraphrase topic → Thesis / direct answer</div><div class="hint">Suggested thesis direction: ${esc(q.thesis)}</div>
+ <label class="field"><b>My introduction</b><textarea id="introInput">${esc(load('intro'))}</textarea></label>`},
+ {name:'6 · Body 1',html:`<h3>Step 6 — Develop Body Paragraph 1</h3><div class="formula">Main idea → Explain → Example → Result (optional)</div>
+ <label class="field"><b>Body 1</b><textarea class="long" id="body1Input">${esc(load('body1'))}</textarea></label>`},
+ {name:'7 · Body 2',html:`<h3>Step 7 — Develop Body Paragraph 2</h3><div class="formula">Main idea → Explain → Example → Result (optional)</div>
+ <label class="field"><b>Body 2</b><textarea class="long" id="body2Input">${esc(load('body2'))}</textarea></label>`},
+ {name:'8 · Conclusion',html:`<h3>Step 8 — Write the conclusion</h3><div class="formula">Restate / summarize → No new idea</div>
+ <label class="field"><b>My conclusion</b><textarea id="conclusionInput">${esc(load('conclusion'))}</textarea></label>`},
+ {name:'9 · Final essay',html:`<h3>Step 9 — Build and edit the final essay</h3><div class="toolbar"><button class="btn purple" id="buildDraft">Build from my paragraphs</button></div>
+ <label class="field"><b>Final answer</b><textarea class="final" id="finalDraft">${esc(load('final'))}</textarea><div class="count" id="inlineCount"></div></label>
+ <div class="checks"><label><input type="checkbox">At least 250 words</label><label><input type="checkbox">Answered the exact task</label><label><input type="checkbox">Clear thesis / position where needed</label><label><input type="checkbox">2 developed body paragraphs</label><label><input type="checkbox">No new idea in conclusion</label><label><input type="checkbox">Checked grammar and spelling</label></div>`},
+ {name:'10 · Model',html:`<h3>Step 10 — Compare after submission</h3><div class="model-lock" id="modelLock">🔒 Model B1 is locked. Submit your final essay first.</div><div class="model" id="model"><div class="model-meta">B1 MODEL ANSWER • 250+ WORDS</div><div class="model-text">${esc(q.model)}</div></div>`}
+ ];
+}
+function stepsFor(q){return task==='task1'?t1Steps(q):t2Steps(q)}
+function renderSteps(){
+ const steps=stepsFor(current());
+ $('#stepNav').innerHTML=steps.map((s,i)=>`<button class="step-btn ${i===activeStep?'active':''}" data-i="${i}">${s.name}</button>`).join('');
+ $('#steps').innerHTML=steps.map((s,i)=>`<div class="step-panel ${i===activeStep?'active':''}" data-step="${i}">${s.html}<div class="toolbar" style="margin-top:14px">${i>0?'<button class="btn prevStep">← Previous</button>':''}${i<steps.length-1?'<button class="btn primary nextStep">Next →</button>':''}</div></div>`).join('');
+ bindInputs();
+ $$('.step-btn').forEach(b=>b.onclick=()=>{activeStep=+b.dataset.i;renderSteps();updateProgress()});
+ $$('.prevStep').forEach(b=>b.onclick=()=>{activeStep=Math.max(0,activeStep-1);renderSteps();updateProgress()});
+ $$('.nextStep').forEach(b=>b.onclick=()=>{activeStep=Math.min(steps.length-1,activeStep+1);renderSteps();updateProgress()});
+ if(localStorage.getItem(key('submitted'))==='1') unlockModel();
+}
+function bindInputs(){
+ const map=[['purposeInput','purpose'],['vocabInput','vocab'],['openingInput','opening'],['bodyInput','body'],['closingInput','closing'],['finalDraft','final'],['idea1','idea1'],['idea2','idea2'],['thesisInput','thesis'],['b1plan','b1plan'],['b2plan','b2plan'],['introInput','intro'],['body1Input','body1'],['body2Input','body2'],['conclusionInput','conclusion']];
+ map.forEach(([id,k])=>{const el=$('#'+id);if(el)el.addEventListener('input',()=>{save(k,el.value);if(k==='final'){updateWords();review(false)}})});
+ $$('.planInput').forEach(el=>el.addEventListener('input',()=>save('plan'+el.dataset.i,el.value)));
+ const build=$('#buildDraft');if(build)build.onclick=buildFinal;
+ updateWords();
+}
+function buildFinal(){
+ if(task==='task1'){
+   const q=current(), opening=load('opening'), body=load('body'), closing=load('closing');
+   const greeting=q.tone.includes('Informal')?'Hi [Name],':q.tone==='Formal'?'Dear Sir or Madam,':'Dear [Name],';
+   const txt=[greeting,opening,body,closing,q.tone.includes('Informal')?'Best wishes,\\n[Your name]':q.tone==='Formal'?'Yours faithfully,\\n[Your name]':'Kind regards,\\n[Your name]'].filter(Boolean).join('\\n\\n');
+   $('#finalDraft').value=txt;save('final',txt);
+ }else{
+   const txt=[load('intro'),load('body1'),load('body2'),load('conclusion')].filter(Boolean).join('\\n\\n');
+   $('#finalDraft').value=txt;save('final',txt);
+ }
+ updateWords();review(false);
+}
+function updateWords(){
+ const n=words(load('final')), target=task==='task1'?120:250;
+ $('#wordCount').textContent=n;
+ const ic=$('#inlineCount');if(ic)ic.textContent=`${n} words · target ${target}+`;
+}
+function updateProgress(){
+ const total=stepsFor(current()).length;
+ const pct=Math.round((activeStep/(total-1))*100);
+ $('#exerciseMeter').style.width=pct+'%';$('#stepLabel').textContent=`Step ${activeStep+1} of ${total}`;$('#percentLabel').textContent=pct+'%';
+}
+function review(show=true){
+ const q=current(), txt=load('final'), n=words(txt), target=task==='task1'?120:250, low=txt.toLowerCase();
+ let good=[], improve=[];
+ if(n>=target)good.push(`Word count meets the ${target}+ target.`);else improve.push(`Write at least ${target} words; current count: ${n}.`);
+ const pars=txt.split(/\n\s*\n/).filter(x=>x.trim()).length;
+ if(task==='task1'){
+   if(pars>=3)good.push('The draft has visible paragraph organization.');else improve.push('Use clear opening, main details and closing paragraphs.');
+   const hits=q.wordbank.filter(w=>low.includes(w.split(' ')[0].toLowerCase())).length;
+   if(hits>=2)good.push('Some topic vocabulary is present.');else improve.push('Use 2–3 hobby/topic phrases from the wordbank naturally.');
+   if(q.type==='Request' && !/(could you|would like to know|ask)/i.test(txt)) improve.push('For a request, include clear and polite questions.');
+   if(q.type==='Apology' && !/(sorry|apolog)/i.test(txt)) improve.push('Make the apology explicit.');
+   if(q.type==='Complaint' && !/(complain|problem|unfortunately|refund|replacement)/i.test(txt)) improve.push('State the problem and requested solution clearly.');
+ }else{
+   if(pars>=4)good.push('The essay has a clear 4-paragraph shape.');else improve.push('Aim for Introduction + Body 1 + Body 2 + Conclusion.');
+   if(/for example|for instance|such as/i.test(txt))good.push('The essay includes an example signal.');else improve.push('Add at least one concrete example.');
+   if(/because|as a result|therefore|so /i.test(txt))good.push('There is some explanation/cause-result language.');else improve.push('Explain ideas with because / as a result / therefore.');
+   if(q.type==='Opinion' && !/(i agree|i disagree|i believe|in my opinion)/i.test(txt)) improve.push('Make your opinion clear in the introduction.');
+ }
+ const fillers=(low.match(/\b(good|bad|very)\b/g)||[]).length;
+ if(fillers>8)improve.push('Reduce repetition of very/good/bad; choose more precise B1 words.');
+ const result=`${good.length?'<div class="ok"><b>Điểm đang làm tốt</b><ul>'+good.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''}${improve.length?'<div class="warn"><b>Cần cải thiện trước khi nộp</b><ul>'+improve.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'<div class="ok"><b>Sẵn sàng để chấm diagnostic B1.</b></div>'}`;
+ if(show||txt)$('#reviewResult').innerHTML=result;
+ return {good,improve};
+}
+function unlockModel(){
+ const lock=$('#modelLock'), model=$('#model');if(lock)lock.style.display='none';if(model)model.classList.add('unlocked');
+}
+
+// ==========================================================
+// SMART B1 WRITING DIAGNOSTIC ENGINE
+// Four criteria: Task Fulfillment, Organization, Vocabulary, Grammar
+// ==========================================================
+const STOPWORDS=new Set(`a an the and or but so because to of in on at for from with by as is are was were be been being have has had do does did can could should would may might will i you he she it we they my your his her our their this that these those there here very really also about into than then when where what why how who which if not no yes people person thing things make makes made get gets got use uses used`.split(/\s+/));
+const LINKERS=['first','firstly','second','secondly','third','thirdly','however','therefore','moreover','in addition','for example','for instance','such as','because','as a result','on the other hand','in conclusion','to sum up','overall','finally','also','but','so'];
+const VAGUE=['good','bad','very','thing','things','nice','a lot'];
+const ISSUE_RULES=[
+ {re:/\bi am agree\b/gi,rep:'I agree',why:'Sau “agree” không dùng “am”.'},
+ {re:/\bi very like\b/gi,rep:'I really like',why:'“Very” không đứng trực tiếp trước động từ like.'},
+ {re:/\bpeople is\b/gi,rep:'people are',why:'“People” là danh từ số nhiều.'},
+ {re:/\bpeople has\b/gi,rep:'people have',why:'“People” đi với “have”.'},
+ {re:/\bthere have\b/gi,rep:'there are',why:'Khi nói “có…”, dùng “there is/are”, không dùng “there have”.'},
+ {re:/\bhe have\b/gi,rep:'he has',why:'Ngôi he ở hiện tại đơn dùng “has”.'},
+ {re:/\bshe have\b/gi,rep:'she has',why:'Ngôi she ở hiện tại đơn dùng “has”.'},
+ {re:/\bit have\b/gi,rep:'it has',why:'Ngôi it ở hiện tại đơn dùng “has”.'},
+ {re:/\bit help me\b/gi,rep:'it helps me',why:'Hiện tại đơn với “it” cần -s.'},
+ {re:/\bit make me\b/gi,rep:'it makes me',why:'Hiện tại đơn với “it” cần -s.'},
+ {re:/\bcan helps\b/gi,rep:'can help',why:'Sau modal verb “can” dùng động từ nguyên mẫu.'},
+ {re:/\bcan helped\b/gi,rep:'can help',why:'Sau modal verb “can” dùng động từ nguyên mẫu.'},
+ {re:/\bshould to ([a-z]+)\b/gi,rep:'should $1',why:'Sau “should” dùng động từ nguyên mẫu, không có “to”.'},
+ {re:/\bmust to ([a-z]+)\b/gi,rep:'must $1',why:'Sau “must” dùng động từ nguyên mẫu.'},
+ {re:/\bmore easier\b/gi,rep:'easier',why:'Không dùng double comparative “more easier”.'},
+ {re:/\bmore better\b/gi,rep:'better',why:'Không dùng “more better”.'},
+ {re:/\bdiscuss about\b/gi,rep:'discuss',why:'“Discuss” là ngoại động từ, không cần “about”.'},
+ {re:/\badvices\b/gi,rep:'advice',why:'“Advice” là danh từ không đếm được.'},
+ {re:/\binformations\b/gi,rep:'information',why:'“Information” là danh từ không đếm được.'},
+ {re:/\bequipments\b/gi,rep:'equipment',why:'“Equipment” thường là danh từ không đếm được.'},
+ {re:/\bhomeworks\b/gi,rep:'homework',why:'“Homework” là danh từ không đếm được.'},
+ {re:/\beach people\b/gi,rep:'each person',why:'Sau “each” dùng danh từ số ít.'},
+ {re:/\bevery people\b/gi,rep:'every person',why:'Sau “every” dùng danh từ số ít.'},
+ {re:/\balthough([^.!?]{0,90})\bbut\b/gi,rep:'Although$1',why:'Không dùng “although … but …” trong cùng cấu trúc.'},
+ {re:/\bbecause([^.!?]{0,90})\bso\b/gi,rep:'Because$1',why:'Tránh “because … so …” trong cùng cấu trúc.'},
+ {re:/\bdepend of\b/gi,rep:'depend on',why:'Collocation đúng là “depend on”.'},
+ {re:/\binterested on\b/gi,rep:'interested in',why:'Collocation đúng là “interested in”.'},
+ {re:/\bprefer ([a-z]+ing) than\b/gi,rep:'prefer $1 to',why:'Cấu trúc “prefer A to B”.'},
+ {re:/\blook forward to hear\b/gi,rep:'look forward to hearing',why:'Sau “look forward to” dùng V-ing.'}
+];
+
+function tokenize(t){return (t.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[])}
+function sentenceSplit(t){return (t.replace(/\n+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean)}
+function paragraphs(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)}
+function clampScore(v){return Math.max(2.5,Math.min(9.0,v))}
+function countPhrase(low,arr){return arr.reduce((n,x)=>n+(low.includes(x)?1:0),0)}
+function promptKeywords(s){
+ const toks=tokenize(s).filter(x=>x.length>3&&!STOPWORDS.has(x));
+ return [...new Set(toks)];
+}
+function stemMatch(low,kw){
+ const stem=kw.replace(/(ing|ed|es|s)$/,'');
+ return low.includes(kw)|| (stem.length>=4&&low.includes(stem));
+}
+function bulletCoverage(q,low){
+ if(!q.bullets)return {hit:0,total:0,details:[]};
+ const details=q.bullets.map(b=>{
+   const kws=promptKeywords(b).slice(0,7);
+   const hit=kws.filter(k=>stemMatch(low,k)).length;
+   return {bullet:b,kws,hit,covered: hit>=Math.max(1,Math.ceil(kws.length*.18))};
+ });
+ return {hit:details.filter(x=>x.covered).length,total:details.length,details};
+}
+function detectIssues(text){
+ let revised=text,issues=[];
+ for(const r of ISSUE_RULES){
+   r.re.lastIndex=0;
+   const matches=[...revised.matchAll(r.re)];
+   if(matches.length){
+     for(const m of matches.slice(0,4)){
+       let suggestion=m[0].replace(r.re,r.rep);
+       issues.push({type:'Grammar',original:m[0],suggestion,why:r.why});
+     }
+     r.re.lastIndex=0; revised=revised.replace(r.re,r.rep);
+   }
+ }
+ // lowercase standalone I
+ const iMatches=[...revised.matchAll(/(^|[\s(])i(?=[\s,.!?;:'")]|$)/g)];
+ if(iMatches.length){
+   issues.push({type:'Grammar',original:'i',suggestion:'I',why:'Đại từ “I” luôn viết hoa.'});
+   revised=revised.replace(/(^|[\s(])i(?=[\s,.!?;:'")]|$)/g,'$1I');
+ }
+ // spaces before punctuation / multiple spaces
+ if(/\s+[,.!?;]/.test(revised)){
+   issues.push({type:'Mechanics',original:'space + punctuation',suggestion:'remove the space before punctuation',why:'Không để khoảng trắng trước dấu câu.'});
+   revised=revised.replace(/\s+([,.!?;])/g,'$1');
+ }
+ if(/[ \t]{2,}/.test(revised)){
+   issues.push({type:'Mechanics',original:'multiple spaces',suggestion:'single space',why:'Dùng một khoảng trắng giữa các từ.'});
+   revised=revised.replace(/[ \t]{2,}/g,' ');
+ }
+ // capitalize sentence starts conservatively
+ revised=revised.replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+ return {issues,revised};
+}
+function toneSignals(q,low){
+ if(task!=='task1')return {score:1,notes:[]};
+ let s=0,notes=[];
+ const informal=q.tone.includes('Informal');
+ if(informal){
+   if(/\b(hi|hello|dear)\b/i.test(low))s+=.35;else notes.push('Nên có greeting phù hợp với email informal.');
+   if(/\b(best wishes|see you|take care|love,|bye)\b/i.test(low))s+=.35;else notes.push('Nên có closing/sign-off phù hợp.');
+   if(/\b(i'm|i'd|you'll|can't|don't|we're)\b/i.test(low))s+=.3;
+ }else{
+   if(/\bdear\b/i.test(low))s+=.3;else notes.push('Nên có “Dear …” ở đầu thư/email.');
+   if(/\b(i am writing|could you|would you|would like|please|i look forward)\b/i.test(low))s+=.4;
+   if(/\b(kind regards|yours faithfully|yours sincerely|best regards)\b/i.test(low))s+=.3;else notes.push('Nên có sign-off formal/neutral.');
+ }
+ return {score:Math.min(1,s),notes};
+}
+function typeSignals(q,low){
+ let score=0,notes=[];
+ const type=q.type;
+ if(task==='task1'){
+   const tests={
+    'Request':[/\b(could you|would like to know|please tell|ask for|information)\b/i,'Cần câu request rõ và lịch sự.'],
+    'Apology':[/\b(sorry|apolog)\b/i,'Cần nói lời xin lỗi rõ ràng.'],
+    'Complaint':[/\b(complain|problem|unfortunately|refund|replacement|disappointed)\b/i,'Cần nêu problem và mong muốn xử lý.'],
+    'Invitation':[/\b(invite|would you like|come with|join me|hope you can)\b/i,'Cần thể hiện lời mời rõ.'],
+    'Thank-you':[/\b(thank|appreciate|grateful)\b/i,'Cần thể hiện lời cảm ơn rõ.'],
+    'Advice':[/\b(should|could|recommend|suggest|why don't)\b/i,'Cần đưa lời khuyên rõ.'],
+    'Arrangement':[/\b(meet|schedule|time|date|plan|arrange|change)\b/i,'Cần nêu arrangement/thời gian/kế hoạch.'],
+    'Giving information':[/\b(let you know|information|will|take place|there will be)\b/i,'Cần cung cấp thông tin chính rõ.']
+   };
+   const [re,msg]=tests[type]||[/./,''];
+   if(re.test(low))score=1;else notes.push(msg);
+ }else{
+   if(type==='Opinion'){
+     if(/\b(i agree|i disagree|i believe|in my opinion|i think|my view)\b/i.test(low))score=1;else notes.push('Opinion essay cần thesis/quan điểm rõ.');
+   }else if(type==='Discussion'){
+     let a=/\b(on the one hand|some people|one view|supporters)\b/i.test(low),b=/\b(on the other hand|others|another view|however)\b/i.test(low);
+     score=(a?0.5:0)+(b?0.5:0); if(score<1)notes.push('Discussion nên thể hiện cả hai phía/quan điểm.');
+   }else if(type.includes('Advantages')){
+     let a=/\b(advantage|benefit|positive)\b/i.test(low),b=/\b(disadvantage|drawback|negative)\b/i.test(low);
+     score=(a?0.5:0)+(b?0.5:0); if(score<1)notes.push('Cần xử lý cả advantages và disadvantages.');
+   }else if(type.includes('Problems')){
+     let a=/\b(problem|issue|difficulty|challenge)\b/i.test(low),b=/\b(solution|solve|should|can be done|way to)\b/i.test(low);
+     score=(a?0.5:0)+(b?0.5:0); if(score<1)notes.push('Cần có cả problems và solutions.');
+   }else if(type.includes('Causes')){
+     let a=/\b(cause|reason|because|due to)\b/i.test(low),b=/\b(effect|result|lead to|as a result|therefore)\b/i.test(low);
+     score=(a?0.5:0)+(b?0.5:0); if(score<1)notes.push('Cần phát triển cả causes và effects.');
+   }else if(type==='Two-part Question'){
+     score=(paragraphs(low).length>=4?0.6:0)+(countPhrase(low,['because','for example','another','also','in addition'])>=2?0.4:0);
+     if(score<1)notes.push('Two-part Question cần trả lời rõ cả hai phần trong đề.');
+   }else score=.7;
+ }
+ return {score,notes};
+}
+function scoreWriting(q,text){
+ const low=text.toLowerCase(), wc=words(text), ps=paragraphs(text), sents=sentenceSplit(text), toks=tokenize(text);
+ const target=task==='task1'?120:250;
+ const content=toks.filter(x=>x.length>2&&!STOPWORDS.has(x));
+ const unique=new Set(content);
+ const lexical=content.length?unique.size/content.length:0;
+ const promptKws=promptKeywords(q.prompt+' '+(q.bullets||[]).join(' '));
+ const relevance=promptKws.length?promptKws.filter(k=>stemMatch(low,k)).length/promptKws.length:0;
+ const wbHits=(q.wordbank||[]).filter(x=>low.includes(x.toLowerCase())||stemMatch(low,x.toLowerCase().split(' ')[0])).length;
+ const linkHits=countPhrase(low,LINKERS);
+ const vagueHits=VAGUE.reduce((n,x)=>n+(low.match(new RegExp('\\b'+x.replace(' ','\\s+')+'\\b','g'))||[]).length,0);
+ const {issues,revised}=detectIssues(text);
+
+ // Task Fulfillment
+ let tf=3.2;
+ tf += wc>=target ? 1.6 : Math.max(-1.0,(wc/target-1)*2);
+ tf += Math.min(1.2,relevance*3.2);
+ if(task==='task1'){
+   const bc=bulletCoverage(q,low);
+   tf += bc.total?1.6*(bc.hit/bc.total):0;
+   const ts=toneSignals(q,low); tf+=ts.score*.7;
+   const tys=typeSignals(q,low); tf+=tys.score*.7;
+ }else{
+   const tys=typeSignals(q,low);tf+=tys.score*1.1;
+   if(/\b(for example|for instance|such as)\b/i.test(low))tf+=.45;
+   if(/\b(because|therefore|as a result|this means)\b/i.test(low))tf+=.45;
+ }
+ tf=clampScore(tf);
+
+ // Organization
+ let org=3.4;
+ const expected=task==='task1'?3:4;
+ if(ps.length>=expected)org+=1.5;else org-=Math.max(0,(expected-ps.length)*.45);
+ org+=Math.min(1.3,linkHits*.18);
+ if(sents.length>= (task==='task1'?7:12))org+=.5;
+ const avgSent=wc/Math.max(1,sents.length);
+ if(avgSent>=8&&avgSent<=24)org+=.6;else if(avgSent>32)org-=.5;
+ if(task==='task2'){
+   if(/\b(in conclusion|to conclude|overall|to sum up)\b/i.test(low))org+=.55;
+   if(ps.length>=4){
+      const lens=ps.map(words), mx=Math.max(...lens), mn=Math.min(...lens);
+      if(mx<target*.55)org+=.35;
+   }
+ } else {
+   if(/\b(dear|hi|hello)\b/i.test(low))org+=.25;
+   if(/\b(regards|wishes|faithfully|sincerely)\b/i.test(low))org+=.25;
+ }
+ org=clampScore(org);
+
+ // Vocabulary
+ let vocab=3.8;
+ vocab += lexical>.68?1.5:lexical>.55?1.05:lexical>.43?.6:.25;
+ vocab += Math.min(1.5,wbHits*.32);
+ vocab += Math.min(.65,relevance*1.4);
+ vocab -= Math.min(1.0,Math.max(0,vagueHits-4)*.12);
+ const freq={}; content.forEach(x=>freq[x]=(freq[x]||0)+1);
+ const repeatPenalty=Object.entries(freq).filter(([k,v])=>v>=6&&k.length>3).length;
+ vocab-=Math.min(.8,repeatPenalty*.25);
+ vocab=clampScore(vocab);
+
+ // Grammar
+ let gram=5.7;
+ gram += Math.min(1.0,countPhrase(low,['because','although','if','when','while','which','who','that'])*.12);
+ gram += (avgSent>=8&&avgSent<=24)?.4:0;
+ gram -= Math.min(2.8,issues.filter(x=>x.type==='Grammar').length*.45);
+ gram -= Math.min(.7,issues.filter(x=>x.type==='Mechanics').length*.2);
+ // fragments proxy
+ const verb=/\b(am|is|are|was|were|be|have|has|had|do|does|did|can|could|should|would|will|may|might|must|like|love|enjoy|prefer|think|believe|help|make|go|play|read|write|watch|learn|spend|feel|work|study|use|need|want|start|take|give|join|become|improve|reduce|develop|provide|allow|choose|recommend|organize|meet|ask|tell)\b/i;
+ const fragments=sents.filter(s=>tokenize(s).length>=4&&!verb.test(s)).length;
+ gram-=Math.min(1.0,fragments*.2);
+ gram=clampScore(gram);
+
+ const scores={Task_Fulfillment:tf,Organization:org,Vocabulary:vocab,Grammar:gram};
+ const overall=(tf+org+vocab+gram)/4;
+ return {scores,overall,wc,ps,sents,avgSent,lexical,relevance,wbHits,linkHits,vagueHits,issues,revised,fragments};
+}
+function scoreLabel(x){
+ if(x<4)return ['Cần củng cố','Bài còn thiếu nhiều tín hiệu B1 cơ bản.'];
+ if(x<5.5)return ['Đang phát triển B1','Đã có nền tảng nhưng cần rõ ý và chính xác hơn.'];
+ if(x<7)return ['B1 mục tiêu','Bài nhìn chung đáp ứng mục tiêu luyện tập B1.'];
+ return ['B1 khá vững','Bài có nội dung, tổ chức và ngôn ngữ tương đối ổn định.'];
+}
+function criterionExplanation(name,score,r,q,text){
+ const low=text.toLowerCase();
+ if(name==='Task Fulfillment'){
+   let notes=[`Word count: ${r.wc}/${task==='task1'?120:250}+.`];
+   if(task==='task1'){
+     const bc=bulletCoverage(q,low); notes.push(`Coverage ước tính: ${bc.hit}/${bc.total} bullet points.`);
+     notes.push(...toneSignals(q,low).notes,...typeSignals(q,low).notes);
+   }else{
+     notes.push(`Topic relevance ước tính: ${Math.round(r.relevance*100)}%.`);
+     notes.push(...typeSignals(q,low).notes);
+   }
+   return notes.filter(Boolean).join(' ');
+ }
+ if(name==='Organization')return `${r.ps.length} paragraph(s), ${r.sents.length} sentence(s), ${r.linkHits} linking signals; average sentence length ${r.avgSent.toFixed(1)} words.`;
+ if(name==='Vocabulary')return `Lexical variety khoảng ${Math.round(r.lexical*100)}%; dùng ${r.wbHits}/${(q.wordbank||[]).length} wordbank items; vague-word hits: ${r.vagueHits}.`;
+ return `Phát hiện ${r.issues.filter(x=>x.type==='Grammar').length} lỗi grammar có độ tin cậy cao, ${r.issues.filter(x=>x.type==='Mechanics').length} lỗi mechanics và ${r.fragments} câu/cụm có dấu hiệu fragment.`;
+}
+function buildDetailedIssues(r,q,text){
+ let groups=[];
+ // Task/organization recommendations
+ let taskTips=[],orgTips=[],vocabTips=[];
+ const low=text.toLowerCase(), target=task==='task1'?120:250;
+ if(r.wc<target)taskTips.push(`Bài đang có ${r.wc} từ; cần đạt ít nhất ${target} từ.`);
+ if(task==='task1'){
+   const bc=bulletCoverage(q,low);
+   bc.details.filter(x=>!x.covered).forEach(x=>taskTips.push(`Bullet chưa được thể hiện rõ: “${x.bullet}”`));
+   taskTips.push(...toneSignals(q,low).notes,...typeSignals(q,low).notes);
+ } else taskTips.push(...typeSignals(q,low).notes);
+ if(r.ps.length<(task==='task1'?3:4))orgTips.push(`Tách bài thành ít nhất ${task==='task1'?3:4} đoạn rõ ràng.`);
+ if(r.linkHits<2)orgTips.push('Dùng thêm linking words đơn giản như because, however, for example, in addition.');
+ if(task==='task2'&&!/\b(in conclusion|to conclude|overall|to sum up)\b/i.test(low))orgTips.push('Thêm conclusion marker và tóm tắt lại lập trường/ý chính.');
+ if(r.wbHits<2)vocabTips.push('Dùng tự nhiên 2–3 cụm trong wordbank của đúng đề.');
+ if(r.vagueHits>6)vocabTips.push('Giảm good/bad/very/thing; thay bằng từ cụ thể hơn.');
+ if(taskTips.length)groups.push({title:'🎯 Task Fulfillment — nội dung cần bổ sung',items:taskTips.map(x=>({why:x}))});
+ if(orgTips.length)groups.push({title:'🧭 Organization — cách tổ chức lại',items:orgTips.map(x=>({why:x}))});
+ if(vocabTips.length)groups.push({title:'🧠 Vocabulary — cách nâng từ',items:vocabTips.map(x=>({why:x}))});
+ if(r.issues.length)groups.push({title:'🛠 Grammar & Mechanics — lỗi có thể sửa trực tiếp',items:r.issues});
+ return groups;
+}
+function renderScore(r,q,text){
+ const [lab,summary]=scoreLabel(r.overall);
+ $('#scoreCard').classList.add('visible');
+ $('#correctionPanel').classList.add('visible');
+ $('#overallScore').textContent=r.overall.toFixed(1);
+ $('#scoreCircle').style.setProperty('--p',(r.overall*10).toFixed(0));
+ $('#scoreLevel').textContent=lab;
+ $('#scoreSummary').textContent=summary;
+ const student=($('#studentName').value||'Student').trim();
+ const cls=($('#studentClass').value||'—').trim();
+ $('#submissionMeta').textContent=`${student} · ${cls} · ${new Date().toLocaleString('vi-VN')}`;
+ const names=[['Task Fulfillment','Task_Fulfillment'],['Organization','Organization'],['Vocabulary','Vocabulary'],['Grammar','Grammar']];
+ $('#criteriaGrid').innerHTML=names.map(([label,key])=>{
+   const sc=r.scores[key];
+   return `<div class="criterion-box"><div class="ctop"><span>${label}</span><b>${sc.toFixed(1)}/10</b></div><div class="cbar"><i style="width:${sc*10}%"></i></div><p>${esc(criterionExplanation(label,sc,r,q,text))}</p></div>`
+ }).join('');
+ const groups=buildDetailedIssues(r,q,text);
+ $('#correctionSections').innerHTML=groups.length?groups.map(g=>`<div class="correction-section"><div class="correction-head">${g.title}</div><div class="issue-list">${g.items.map(it=>{
+   if(it.original)return `<div class="issue"><div class="bad">✗ ${esc(it.original)}</div><div class="fix">✓ ${esc(it.suggestion)}</div><p>${esc(it.why)}</p></div>`;
+   return `<div class="issue"><p>${esc(it.why)}</p></div>`;
+ }).join('')}</div></div>`).join(''):`<div class="correction-section"><div class="correction-head">✅ Không phát hiện lỗi có độ tin cậy cao trong bộ rule hiện tại</div></div>`;
+ $('#revisedDraft').textContent=r.revised;
+ const report={student,cls,task,question:q.title,score:r.overall.toFixed(1),scores:r.scores,date:new Date().toISOString(),wordCount:r.wc};
+ localStorage.setItem(key('last_report'),JSON.stringify(report));
+ addHistory(report);
+}
+function addHistory(report){
+ const hkey='vstep_writing_submission_history';
+ let arr=[];try{arr=JSON.parse(localStorage.getItem(hkey)||'[]')}catch(e){}
+ arr.unshift(report);arr=arr.slice(0,8);localStorage.setItem(hkey,JSON.stringify(arr));renderHistory();
+}
+function renderHistory(){
+ let arr=[];try{arr=JSON.parse(localStorage.getItem('vstep_writing_submission_history')||'[]')}catch(e){}
+ $('#history').innerHTML=arr.slice(0,3).map(x=>`<div class="history-item"><span>${esc(x.task==='task1'?'T1':'T2')} · ${esc(x.question)}</span><b>${esc(x.score)}/10</b></div>`).join('');
+}
+function buildTextReport(){
+ const q=current(),txt=load('final');if(!txt)return '';
+ const r=scoreWriting(q,txt);
+ return `VSTEP B1 WRITING DIAGNOSTIC REPORT
+Student: ${$('#studentName').value||'—'}
+Class: ${$('#studentClass').value||'—'}
+Task: ${task==='task1'?'Task 1 Letter/Email':'Task 2 Essay'}
+Question: ${q.title}
+Word count: ${r.wc}
+
+OVERALL: ${r.overall.toFixed(1)}/10
+Task Fulfillment: ${r.scores.Task_Fulfillment.toFixed(1)}/10
+Organization: ${r.scores.Organization.toFixed(1)}/10
+Vocabulary: ${r.scores.Vocabulary.toFixed(1)}/10
+Grammar: ${r.scores.Grammar.toFixed(1)}/10
+
+DETAILED ISSUES
+${buildDetailedIssues(r,q,txt).flatMap(g=>[g.title,...g.items.map(it=>it.original?`- ${it.original} -> ${it.suggestion}: ${it.why}`:`- ${it.why}`)]).join('\n')}
+
+REVISED DRAFT
+${r.revised}
+
+Note: Diagnostic practice score, not an official VSTEP examiner score.`;
+}
+
+function submit(){
+ const txt=load('final');
+ if(!txt.trim()){alert('Hãy hoàn thành Final Draft trước khi nộp.');return}
+ const min=task==='task1'?50:100;
+ if(words(txt)<min){alert(`Bài quá ngắn để chấm có ý nghĩa. Hãy viết ít nhất ${min} từ trước.`);return}
+ const btn=$('#submitBtn');btn.classList.add('submit-loading');btn.textContent='⏳ Đang phân tích...';
+ setTimeout(()=>{
+   const q=current(),result=scoreWriting(q,txt);
+   localStorage.setItem(key('submitted'),'1');
+   localStorage.setItem(key('score'),result.overall.toFixed(1));
+   review(true);unlockModel();renderScore(result,q,txt);
+   const last=stepsFor(q).length-1;activeStep=last;renderSteps();unlockModel();updateProgress();
+   btn.classList.remove('submit-loading');btn.textContent='✅ Submitted · Chấm lại';
+   $('#scoreCard').scrollIntoView({behavior:'smooth',block:'start'});
+ },250);
+}
+function renderAll(){
+ renderPrompt();renderList();renderSteps();updateProgress();review(false);
+}
+function resetExercise(){
+ if(!confirm('Reset all saved work for this exercise?'))return;
+ const prefix=`vstep_hobby_${currentId}_`;
+ Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));
+ activeStep=0;renderAll();
+}
+$$('.task-tab').forEach(b=>b.onclick=()=>{task=b.dataset.task;currentId=DATA[task][0].id;activeStep=0;$$('.task-tab').forEach(x=>x.classList.toggle('active',x===b));types();$('#search').value='';renderAll()});
+$('#typeFilter').onchange=renderList;$('#search').oninput=renderList;
+$('#copyPrompt').onclick=async()=>{const q=current();await navigator.clipboard.writeText(q.prompt+(q.bullets?'\\n'+q.bullets.map(x=>'- '+x).join('\\n'):''));$('#copyPrompt').textContent='✓ Copied';setTimeout(()=>$('#copyPrompt').textContent='📋 Copy prompt',800)};
+$('#resetBtn').onclick=resetExercise;$('#submitBtn').onclick=submit;
+$('#randomBtn').onclick=()=>{const arr=DATA[task];currentId=arr[Math.floor(Math.random()*arr.length)].id;activeStep=0;renderAll()};
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('#themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light':'☾ Dark'};
+window.addEventListener('scroll',()=>{const h=document.documentElement;$('#pageProgress').style.width=((h.scrollTop/(h.scrollHeight-h.clientHeight))*100)+'%'},{passive:true});
+$('#bankStat').textContent=`${DATA.task1.length} Task 1 + ${DATA.task2.length} Task 2 prompts`;
+
+// Writing suite student/report bindings
+$('#studentName').value=localStorage.getItem('vstep_student_name')||'';
+$('#studentClass').value=localStorage.getItem('vstep_student_class')||'';
+$('#studentName').addEventListener('input',e=>localStorage.setItem('vstep_student_name',e.target.value));
+$('#studentClass').addEventListener('input',e=>localStorage.setItem('vstep_student_class',e.target.value));
+$('#copyReportBtn').onclick=async()=>{const t=buildTextReport();if(!t)return;await navigator.clipboard.writeText(t);$('#copyReportBtn').textContent='✓ Copied';setTimeout(()=>$('#copyReportBtn').textContent='📋 Copy report',900)};
+$('#printReportBtn').onclick=()=>window.print();
+$('#copyRevisedBtn').onclick=async()=>{await navigator.clipboard.writeText($('#revisedDraft').textContent);$('#copyRevisedBtn').textContent='✓ Copied';setTimeout(()=>$('#copyRevisedBtn').textContent='📋 Copy revised draft',900)};
+renderHistory();
+
+types();renderAll();
+</script>
+<script src="practice-simple.js"></script></body></html>
