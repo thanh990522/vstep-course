@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 7 · Food and Drink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 7</span><h1><span class="hl">Food and Drink</span></h1><span class="vi-t">Đồ ăn và thức uống</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Countable and uncountable nouns, quantifiers and subject–verb agreement</h2><p class="lead">Say <b>how much</b> or <b>how many</b> precisely when you talk about food, needs and waste, and make the verb agree with the real subject.</p></div>
+
+  <div class="box">
+    <h3>1 · Countable and uncountable nouns</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Countable</th><th>Uncountable</th></tr></thead>
+      <tbody>
+        <tr><td>Meaning</td><td>things we can count one by one</td><td>masses, liquids, materials, ideas</td></tr>
+        <tr><td>Examples</td><td><span class="eg">an egg · two eggs · a meal · three portions · an ingredient · a recipe</span></td><td><span class="eg">rice · bread · water · milk · meat · sugar · food · information · advice · news</span></td></tr>
+        <tr><td>Form</td><td><span class="fml f-pos">a / an + singular · plural -s</span></td><td><span class="fml f-neg">no a / an · no plural -s</span></td></tr>
+        <tr><td>Counting an uncountable noun</td><td colspan="2"><span class="fml f-q">a + unit + of + noun</span> <span class="eg" style="display:inline">a <b>loaf of</b> bread · a <b>bottle of</b> water · a <b>bowl of</b> rice · a <b>slice of</b> cake · a <b>kilo of</b> meat · a <b>piece of</b> advice</span></td></tr>
+        <tr><td>Both</td><td colspan="2">Some nouns change meaning: <span class="eg" style="display:inline"><b>a chicken</b> (the bird) / <b>chicken</b> (the meat) · <b>a coffee</b> (a cup of) / <b>coffee</b> (the drink in general)</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">an advice</span> → <b>some advice / a piece of advice</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">foods waste</span> → <b>food waste</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">many informations</span> → <b>a lot of information</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Quantifiers</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>+ plural countable</th><th>+ uncountable</th></tr></thead>
+      <tbody>
+        <tr><td>Questions and negatives</td><td><span class="fml f-q">How many …? · not many · any</span><span class="eg"><b>How many</b> eggs do we need?</span></td><td><span class="fml f-q">How much …? · not much · any</span><span class="eg">There isn't <b>much</b> milk left.</span></td></tr>
+        <tr><td>Large amount</td><td colspan="2"><span class="fml f-pos">a lot of · lots of · plenty of</span> + both <span class="eg" style="display:inline">· <b>plenty of</b> vegetables · <b>a lot of</b> rice</span> · formal: <b>a large number of</b> + countable · <b>a great deal of</b> + uncountable</td></tr>
+        <tr><td>Small amount (positive)</td><td><span class="fml f-pos">a few</span><span class="eg">I have <b>a few</b> snacks in my bag.</span></td><td><span class="fml f-pos">a little</span><span class="eg">Add <b>a little</b> salt.</span></td></tr>
+        <tr><td>Small amount (negative)</td><td><span class="fml f-neg">few = not many</span><span class="eg"><b>Few</b> students eat breakfast.</span></td><td><span class="fml f-neg">little = not much</span><span class="eg">There is <b>little</b> fresh food in the shop.</span></td></tr>
+        <tr><td>some / any</td><td colspan="2"><b>some</b> in positive sentences and offers (<span class="eg" style="display:inline">Would you like <b>some</b> tea?</span>) · <b>any</b> in negatives and questions (<span class="eg" style="display:inline">Is there <b>any</b> bread?</span>)</td></tr>
+        <tr><td>Review of Unit 6</td><td colspan="2"><b>too many</b> + plural · <b>too much</b> + uncountable · <b>enough</b> + noun: <span class="eg" style="display:inline">We cooked <b>too much</b> rice, but there weren't <b>enough</b> plates.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">much people</span> → <b>many people</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">a few water</span> → <b>a little water</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">less calories</span> → <b>fewer calories</b> (formal)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · Subject–verb agreement</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Subject</th><th>Verb</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Uncountable noun</td><td><span class="fml f-pos">singular</span></td><td><span class="eg">The food <b>is</b> ready. · Rice <b>is</b> cheap. · The news <b>is</b> good.</span></td></tr>
+        <tr><td>each / every / everyone / one of + plural</td><td><span class="fml f-pos">singular</span></td><td><span class="eg">Every dish <b>has</b> a label.</span><span class="eg"><b>One of</b> the dishes <b>is</b> vegetarian.</span></td></tr>
+        <tr><td>The number of … / A number of …</td><td><span class="fml f-q">singular / plural</span></td><td><span class="eg"><b>The number of</b> cafés <b>is</b> rising. (= the total)</span><span class="eg"><b>A number of</b> cafés <b>are</b> closing. (= several)</span></td></tr>
+        <tr><td>The amount of + uncountable</td><td><span class="fml f-pos">singular</span></td><td><span class="eg"><b>The amount of</b> food waste <b>has</b> fallen.</span></td></tr>
+        <tr><td>Most of / Some of / All of + noun</td><td><span class="fml f-q">follows the noun</span></td><td><span class="eg">Most of the food <b>was</b> eaten. · Most of the students <b>were</b> hungry.</span></td></tr>
+        <tr><td>Long subject</td><td><span class="fml f-neg">agrees with the head noun</span></td><td><span class="eg">The <b>vegetables</b> in this market <b>are</b> fresh. (not <i>market</i>)</span></td></tr>
+        <tr><td>Amounts</td><td><span class="fml f-pos">singular</span></td><td><span class="eg">Twenty kilos of rice <b>is</b> enough. · Fifty thousand dong <b>is</b> a fair price.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">The informations are</span> → <b>The information is</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">Everyone have</span> → <b>Everyone has</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">The number of students are</span> → <b>The number of students is</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review of Unit 5 · articles:</b> <b>a / an</b> only with singular countable nouns · no article for uncountable or plural nouns used in general: <span class="eg" style="display:inline"><b>Ø</b> Milk is good for you. · I bought <b>a</b> bottle of milk. <b>The</b> milk was fresh.</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Write the correct form</h3>
+    <p class="lead">Complete the café newsletter. Write the correct form of the verb in the tense shown in brackets. Make the verb agree with its subject. Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Eating habits</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Cooking</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your class is planning a lunch for twenty people after the final exam. Some students are vegetarian, some cannot eat spicy food, and the class does not want to waste food. There are three options. Decide which option is best, and explain how it deals with portions, a vegetarian option and food waste. Use at least six quantity expressions.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 9V7M10 7h4"/></svg>a buffet from a catering company</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M7 8V5h10v3"/></svg>twenty set lunch boxes</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 3-6 6-6 2 0 4 1 4 3"/></svg>everyone cooks one dish at home and brings it</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">at home: planning and storing</div>
+        <div class="center">How can we reduce food waste?</div>
+        <div class="br">shops and restaurants</div>
+        <div class="br">schools and education</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Why good food ends up in the bin</button>
+      <button data-r="2" aria-pressed="false">Part 2 · The school lunch experiment</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Best before or use by?</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Feeding the future</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Formal letter · suggestion</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Opinion essay</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Formal letter · making suggestions · 120–150 words</span>
+      <div class="taskq">You are a regular customer at a café near your university. You have noticed that a lot of food is thrown away there. Write 120–150 words to the café manager suggesting two ways to reduce food waste. Explain the causes and the likely benefits, without claiming that one diet suits everybody.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and sign-off (Dear … / Yours faithfully).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first two sentences.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>At least one cause of the waste is explained.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Two suggestions, each with a likely benefit.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Polite suggestion language (I would suggest that … / It might be a good idea to …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>No claim that one diet suits everybody.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Quantifiers used correctly (much / many, a few / a little).</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Subject–verb agreement checked.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter · about 145 words</div>
+            <div class="letter">
+              <p>Dear Sir or Madam,</p>
+              <p>I am a regular customer at your café, and I am writing to suggest two ways to reduce <b>food waste</b>.</p>
+              <p>I have noticed that <b>a lot of</b> food, especially rice and salad, <b>is</b> left on plates. I believe the main cause is that the <b>portions</b> are the same for everybody, although customers' appetites and <b>dietary requirements</b> are very different.</p>
+              <p>Firstly, I would suggest offering small and regular <b>portion</b> sizes, so that customers can order the amount they can eat. This would mean <b>less</b> food in the bin and perhaps lower costs for the café.</p>
+              <p>Secondly, it might be a good idea to sell <b>surplus</b> sandwiches and cakes at half price in the last hour. <b>A number of</b> students would be happy to buy them, and <b>fewer</b> <b>perishable</b> items would be thrown away.</p>
+              <p>I hope you will consider these ideas.</p>
+              <p>Yours faithfully,<br>Nguyen Minh Anh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Opinion essay · 250+ words</span>
+      <div class="taskq">Some people believe that all secondary schools should teach students how to cook simple, healthy meals. To what extent do you agree or disagree? Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="These days, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and states my opinion clearly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1: my first reason with an example.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2: my second reason with an example.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>One paragraph or sentence deals with the opposite view.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion repeats my opinion, with no new idea.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: firstly, in addition, for example, admittedly, however, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Quantifiers and subject–verb agreement checked.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion essay · about 290 words</div>
+            <div class="letter">
+              <p>These days, <b>a large number of</b> teenagers eat fast food or <b>processed</b> snacks every day, and <b>few</b> of them know how to prepare a simple meal. For this reason, some people argue that cooking should be taught in every secondary school. I completely agree with this view.</p>
+              <p><b>Firstly</b>, cooking lessons would help young people to eat more healthily. When students learn to <b>boil</b> vegetables, cook rice and follow a basic <b>recipe</b>, they understand what a <b>balanced diet</b> looks like. <b>For example</b>, a student who can make a quick <b>nutritious</b> soup is less likely to buy instant noodles for dinner. Over time, this could reduce their <b>intake</b> of salt, sugar and fat.</p>
+              <p><b>In addition</b>, cooking is a practical life skill that saves money and reduces waste. <b>Many</b> young people leave home to study or work, and the amount of money they spend on take-away food <b>is</b> often surprisingly high. If they know how to plan <b>portions</b> and use <b>leftovers</b>, they can eat well on a small budget. They also learn that <b>perishable</b> food should be bought in small quantities, so <b>less</b> food ends up in the bin.</p>
+              <p><b>Admittedly</b>, schools already have <b>a great deal of</b> pressure to cover academic subjects, and not every school has a kitchen. <b>However</b>, cooking lessons do not need to be long or expensive. One lesson every two weeks with simple equipment would be <b>enough</b> to teach the basics, and maths and science could even be practised through measuring <b>ingredients</b>.</p>
+              <p><b>In conclusion</b>, I strongly believe that secondary schools should teach students how to cook simple, healthy meals, because this skill improves their health, saves money and reduces <b>food waste</b>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep07-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"carrot": "<path d=\"M14 10L4 20M14 10c-2-2-6-1-8 4l-2 6 6-2c5-2 6-6 4-8z\"/><path d=\"M14 10l2-6M14 10l6-2M14 10l4-4\"/>", "recipe": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 7h6M9 11h6M9 15h4\"/>", "plate": "<circle cx=\"12\" cy=\"13\" r=\"7\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/><path d=\"M3 3v6M5 3v6M3 9h2M4 9v12M20 3c-2 0-2 3-2 5s1 2 2 2v11\"/>", "pie": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v9l7 5\"/>", "cookie": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9h.01M14 8h.01M15 13h.01M9 15h.01M12 12h.01\"/>", "leaf": "<path d=\"M5 19C5 10 11 4 20 4c0 9-6 15-15 15z\"/><path d=\"M5 19l8-8\"/>", "chili": "<path d=\"M18 6c-1 6-5 13-13 14 4-4 6-9 8-12\"/><path d=\"M13 8c1-2 3-3 5-2M18 6c0-2 1-3 2-3\"/>", "pot": "<path d=\"M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z\"/><path d=\"M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2\"/>", "pan": "<circle cx=\"9\" cy=\"13\" r=\"6\"/><path d=\"M15 13h7\"/><circle cx=\"9\" cy=\"13\" r=\"2\"/>", "spoon": "<ellipse cx=\"12\" cy=\"6\" rx=\"3.5\" ry=\"4\"/><path d=\"M12 10v11\"/>", "apple": "<path d=\"M12 7c-3-2-8-1-8 5s4 9 6 9c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 6-3 6-9s-5-7-8-5z\"/><path d=\"M12 7c0-2 1-4 3-4\"/>", "can": "<ellipse cx=\"12\" cy=\"5\" rx=\"6\" ry=\"2\"/><path d=\"M6 5v14c0 1 3 2 6 2s6-1 6-2V5M6 10h12M6 15h12\"/>", "cup": "<path d=\"M5 4h12l-1 16H6z\"/><path d=\"M5.5 10h11\"/>", "bin": "<path d=\"M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15\"/><path d=\"M10 10v7M14 10v7\"/>", "box": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 12h18M7 8V5h10v3\"/>", "cloche": "<path d=\"M3 18h18M5 18a7 7 0 0 1 14 0M12 9V7M10 7h4\"/>", "barcode": "<path d=\"M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14\"/>", "chart": "<path d=\"M4 20V4M4 20h16\"/><path d=\"M8 16v-4M12 16V8M16 16v-6\"/>", "stack": "<rect x=\"5\" y=\"15\" width=\"14\" height=\"5\" rx=\"1\"/><rect x=\"6\" y=\"9\" width=\"12\" height=\"5\" rx=\"1\"/><path d=\"M12 7V2M9 5l3-3 3 3\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9h.01M15 9h.01\"/>", "group": "<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"16\" cy=\"8\" r=\"3\"/><path d=\"M2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 3-6 6-6 2 0 4 1 4 3\"/>"});
+const SETS=[{"words": [["ingredient", "n", "nguyên liệu", "fresh ingredients", "carrot"], ["recipe", "n", "công thức nấu ăn", "follow a recipe", "recipe"], ["meal", "n", "bữa ăn", "prepare a meal", "plate"], ["portion", "n", "khẩu phần", "a smaller portion", "pie"], ["snack", "n", "đồ ăn nhẹ", "have a snack", "cookie"], ["fresh", "adj", "tươi", "fresh vegetables", "leaf"], ["spicy", "adj", "cay", "spicy food", "chili"], ["boil", "v", "luộc hoặc đun sôi", "boil water", "pot"], ["fry", "v", "chiên", "fry an egg", "pan"], ["taste", "n v", "vị hoặc nếm", "taste the soup", "spoon"]], "gaps": [{"s": "Rice, fish sauce and fresh herbs are the main ___ of this dish.", "a": ["ingredients"]}, {"s": "My grandmother never uses a ___; she cooks everything from memory.", "a": ["recipe"]}, {"s": "Breakfast is the most important ___ of the day for many students.", "a": ["meal"]}, {"s": "The restaurant now offers a smaller ___ of noodles for children at a lower price.", "a": ["portion"]}, {"s": "If you get hungry before dinner, have a healthy ___ such as a banana or some nuts.", "a": ["snack"]}, {"s": "The market sells ___ vegetables that were picked early this morning.", "a": ["fresh"]}, {"s": "This curry is too ___ for me; my mouth is on fire!", "a": ["spicy"]}, {"s": "___ the eggs for eight minutes if you want them hard.", "a": ["boil", "Boil"]}, {"s": "Heat a little oil in the pan and ___ the onions until they are golden.", "a": ["fry"]}, {"s": "Always ___ the soup before you add more salt.", "a": ["taste"]}]}, {"words": [["balanced diet", "n phr", "chế độ ăn cân đối", "a balanced diet", "scales"], ["nutritious", "adj", "giàu dinh dưỡng", "a nutritious meal", "apple"], ["processed", "adj", "đã qua chế biến", "processed food", "can"], ["intake", "n", "lượng hấp thụ", "daily intake", "cup"], ["food waste", "n phr", "thực phẩm bị lãng phí", "reduce food waste", "bin"], ["leftovers", "n pl", "thức ăn còn lại", "store leftovers", "box"], ["catering", "n", "dịch vụ cung cấp suất ăn", "school catering", "cloche"], ["dietary requirement", "n phr", "yêu cầu về chế độ ăn", "meet dietary requirements", "clipboard"]], "gaps": [{"s": "A ___ includes vegetables, fruit, protein and grains in sensible amounts.", "a": ["balanced diet"], "wide": true}, {"s": "Soup made with beans and vegetables is cheap but very ___.", "a": ["nutritious"]}, {"s": "Sausages, instant noodles and crisps are examples of ___ food.", "a": ["processed"]}, {"s": "Doctors advise people to reduce their daily salt ___.", "a": ["intake"]}, {"s": "Planning meals for the week is one of the easiest ways to reduce ___ at home.", "a": ["food waste"], "wide": true}, {"s": "Put the ___ in a box and keep them in the fridge for tomorrow's lunch.", "a": ["leftovers"]}, {"s": "The school changed its ___ company because students complained about the lunches.", "a": ["catering"]}, {"s": "When you invite guests, ask whether anyone has a special ___, such as no meat or no nuts.", "a": ["dietary requirement"], "wide": true}]}, {"words": [["perishable", "adj", "dễ hỏng", "perishable goods", "hourglass"], ["traceability", "n", "khả năng truy xuất nguồn gốc", "food traceability", "barcode"], ["consumption", "n", "sự tiêu thụ", "patterns of consumption", "chart"], ["surplus", "n adj", "phần dư thừa", "surplus produce", "stack"], ["palatable", "adj", "dễ ăn hoặc hợp khẩu vị", "a palatable dish", "smile"], ["food security", "n phr", "an ninh lương thực", "improve food security", "shield"]], "gaps": [{"s": "Milk, fish and fresh meat are ___ goods, so they must be kept cold.", "a": ["perishable"]}, {"s": "A code on the package gives full ___: you can see which farm the eggs came from.", "a": ["traceability"]}, {"s": "Sugar ___ among teenagers has risen as sweet drinks have become cheaper.", "a": ["consumption"]}, {"s": "The farm sells its ___ vegetables to a local school at a low price.", "a": ["surplus"]}, {"s": "Adding herbs and lemon made the plain hospital food much more ___.", "a": ["palatable"]}, {"s": "Storms and floods that destroy crops are a serious threat to ___ in the region.", "a": ["food security"], "wide": true}]}];
+const IPA={"ingredient": "/ɪnˈɡriːdiənt/", "recipe": "/ˈresəpi/", "meal": "/miːl/", "portion": "/ˈpɔːʃn/", "snack": "/snæk/", "fresh": "/freʃ/", "spicy": "/ˈspaɪsi/", "boil": "/bɔɪl/", "fry": "/fraɪ/", "taste": "/teɪst/", "balanced diet": "/ˌbælənst ˈdaɪət/", "nutritious": "/njuˈtrɪʃəs/", "processed": "/ˈprəʊsest/", "intake": "/ˈɪnteɪk/", "food waste": "/ˈfuːd weɪst/", "leftovers": "/ˈleftəʊvəz/", "catering": "/ˈkeɪtərɪŋ/", "dietary requirement": "/ˈdaɪətəri rɪˈkwaɪəmənt/", "perishable": "/ˈperɪʃəbl/", "traceability": "/ˌtreɪsəˈbɪləti/", "consumption": "/kənˈsʌmpʃn/", "surplus": "/ˈsɜːpləs/", "palatable": "/ˈpælətəbl/", "food security": "/ˈfuːd sɪˌkjʊərəti/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Could you buy ____ bread on your way home?", "o": ["a", "some", "many", "a few"], "a": "B", "e": "<i>bread</i> is uncountable: use <b>some</b>, not <i>a</i> or <i>many</i>."}, {"q": "How ____ eggs do we need for the cake?", "o": ["much", "any", "little", "many"], "a": "D", "e": "<i>eggs</i> is a plural countable noun → <b>How many</b>."}, {"q": "There isn't ____ milk left in the fridge.", "o": ["many", "a few", "any", "few"], "a": "C", "e": "Negative sentence + uncountable noun → <b>any</b>."}, {"q": "I only need ____ sugar in my coffee: half a spoon is fine.", "o": ["a little", "a few", "few", "many"], "a": "A", "e": "<b>a little</b> + uncountable noun = a small amount (positive meaning)."}, {"q": "Very ____ students eat breakfast at home, so the canteen is busy at 7 a.m.", "o": ["little", "much", "few", "a little"], "a": "C", "e": "<b>few</b> + plural noun = not many (negative meaning)."}, {"q": "The information on food labels ____ often difficult to understand.", "o": ["are", "have been", "were", "is"], "a": "D", "e": "<i>information</i> is uncountable → singular verb <b>is</b>."}, {"q": "The number of people who eat out every day ____ rising.", "o": ["is", "have been", "were", "are"], "a": "A", "e": "<b>The number of</b> + plural noun → singular verb (<i>is</i>). Compare: <i>A number of people <b>are</b> …</i>"}, {"q": "Each of the dishes ____ cooked with fresh ingredients.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "<b>Each of</b> + plural noun → singular verb."}, {"q": "I'd like ____ of cake, please.", "o": ["a cake", "a loaf", "a piece", "a bar"], "a": "C", "e": "Use a unit to count part of an uncountable mass: <b>a piece of</b> cake (a loaf of bread, a bar of chocolate)."}, {"q": "We've cooked ____ food that we can't eat it all.", "o": ["so much", "such many", "too many", "enough"], "a": "A", "e": "Review of Unit 6 · <b>so much</b> + uncountable noun + <b>that</b>."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Good news! The amount of food that we throw away every day", "fall · present continuous", "is falling", ["is falling", "'s falling"], "<b>The amount of</b> + uncountable noun → singular verb: <b>is falling</b>."], ["Last month, three bags of leftovers", "go · past simple", "went", ["went"], "Past simple of <i>go</i> is <b>went</b>; the time is <i>last month</i>."], ["to the community kitchen every evening. Our new menu", "have · present simple", "has", ["has"], "<i>Our new menu</i> is singular → <b>has</b>."], ["smaller portions of rice, and the number of complaints", "be · present simple", "is", ["is"], "<b>The number of</b> + plural noun → singular verb: <b>is</b>."], ["very low. However, a number of customers", "ask · present continuous", "are asking", ["are asking", "'re asking"], "<b>A number of</b> + plural noun (= several) → plural verb: <b>are asking</b>."], ["for vegetarian dishes, so the kitchen", "test · present continuous", "is testing", ["is testing", "'s testing"], "<i>the kitchen</i> is singular → <b>is testing</b>."], ["two new recipes. Fresh fruit", "be · present simple", "is", ["is"], "<i>fruit</i> is usually uncountable → singular verb <b>is</b>."], ["still our biggest problem, because it is so perishable. Every box of fruit", "need · present simple", "needs", ["needs"], "<b>Every</b> + singular noun → singular verb: <b>needs</b>."], ["to be checked each morning. Our advice to customers", "be · present simple", "is", ["is"], "<i>advice</i> is uncountable → singular verb <b>is</b>."], ["simple: order what you can eat. Thank you to everyone who", "help · present perfect", "has helped", ["has helped"], "<b>everyone</b> takes a singular verb: <b>has helped</b>."]];
+$("#gConj").innerHTML="<p><i>Green Leaf Café · Staff newsletter · March</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" this month!</p><p style='margin-top:6px'><i>The Green Leaf team</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Supermarket announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good evening, shoppers. The store will close in thirty minutes. All fresh bread, cakes and sandwiches from today's bakery counter are now half price. Fresh fish and meat are not included in this offer. Please bring your shopping to the checkouts at the front of the store. Thank you for shopping with us."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is half price?",
+    "o": [
+     "Fresh fish and meat.",
+     "Everything in the store.",
+     "Today's bakery products.",
+     "Food at the checkouts."
+    ],
+    "a": "C",
+    "e": "<i>All fresh bread, cakes and sandwiches from today's bakery counter are now half price. Fresh fish and meat are not included.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from a restaurant",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Thu from Lotus Restaurant, calling about your booking for Saturday evening. You booked a table for eight people at seven o'clock. You mentioned that two of your guests don't eat meat and one can't eat nuts. Our chef will prepare a vegetarian menu for them, but could you tell us whether the guest with the nut allergy can eat food cooked in the same kitchen? Please call us back before Thursday."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why is Thu calling?",
+    "o": [
+     "To cancel the booking.",
+     "To change the time of the booking.",
+     "To ask a question about a guest's dietary requirement.",
+     "To offer a cheaper menu."
+    ],
+    "a": "C",
+    "e": "<i>could you tell us whether the guest with the nut allergy can eat food cooked in the same kitchen?</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Cooking programme",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "To make this soup, you need only a few ingredients: two potatoes, an onion, a little butter and a litre of vegetable stock. First, fry the onion in the butter for five minutes. Then add the potatoes and the stock and boil everything for about twenty minutes. Don't add salt until the end. Taste the soup first, because the stock is already quite salty."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why should you taste the soup before adding salt?",
+    "o": [
+     "The potatoes are salty.",
+     "The butter contains salt.",
+     "The stock already contains a lot of salt.",
+     "Salt makes the soup too thick."
+    ],
+    "a": "C",
+    "e": "<i>Taste the soup first, because the stock is already quite salty.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · School notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This is a message for all parents. From next Monday, the school canteen will change its catering company. Lunches will cost the same as before, but there will be a vegetarian option every day and fresh fruit instead of cake on Fridays. If your child has any dietary requirements, please fill in the form on the school website by this Friday."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will change from next Monday?",
+    "o": [
+     "The price of school lunches.",
+     "The time of the lunch break.",
+     "The company that provides school lunches.",
+     "The place where students eat."
+    ],
+    "a": "C",
+    "e": "<i>the school canteen will change its catering company. Lunches will cost the same as before.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Radio health tip",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Here's today's health tip. Many of us drink sweet drinks without thinking about it. A single can of soft drink can contain around seven or eight teaspoons of sugar. If you want to cut down your sugar intake, try replacing one sweet drink a day with water or unsweetened tea. It's a small change, but over a month it makes a real difference."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the speaker suggest?",
+    "o": [
+     "Stop drinking tea.",
+     "Drink a can of soft drink every day.",
+     "Eat less fruit.",
+     "Replace one sweet drink a day with water or unsweetened tea."
+    ],
+    "a": "D",
+    "e": "<i>try replacing one sweet drink a day with water or unsweetened tea.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Message from a flatmate",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Nam, it's Duc. I'm at the market. I've bought some rice and a few eggs, but there weren't any good tomatoes, so I didn't get them. Can you check whether we have any onions left? If not, I'll buy some on the way home. And please don't throw away last night's leftovers; I'll have them for lunch tomorrow."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What did Duc NOT buy?",
+    "o": [
+     "Rice.",
+     "Eggs.",
+     "Onions.",
+     "Tomatoes."
+    ],
+    "a": "D",
+    "e": "<i>there weren't any good tomatoes, so I didn't get them.</i> He has not bought onions yet either, but he may buy them on the way home."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Café advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Feeling hungry between classes? Come to Bamboo Café, opposite the main library. Our new student menu offers a nutritious lunch of rice, vegetables and soup for just thirty-five thousand dong. Choose a regular or a small portion, and if you bring your own lunch box, you'll get a free drink."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How can students get a free drink?",
+    "o": [
+     "By ordering a small portion.",
+     "By ordering before twelve o'clock.",
+     "By studying in the library.",
+     "By bringing their own lunch box."
+    ],
+    "a": "D",
+    "e": "<i>if you bring your own lunch box, you'll get a free drink.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Food delivery service",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thank you for calling QuickMeal. We're sorry, but because of heavy rain, all deliveries this evening may be up to forty-five minutes late. You can still collect your order from our restaurant at the normal time. If you would like to cancel your order, press one now, and you will receive a full refund."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What problem does the message describe?",
+    "o": [
+     "The restaurant is closed.",
+     "Deliveries may be late because of the weather.",
+     "Some dishes are not available.",
+     "Customers cannot get a refund."
+    ],
+    "a": "B",
+    "e": "<i>because of heavy rain, all deliveries this evening may be up to forty-five minutes late.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Planning a picnic",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Linh",
+      "Quang, we need to plan the food for Sunday's picnic. How many people are coming in the end?"
+     ],
+     [
+      "Quang",
+      "Twelve, including us. But Mai and Tuan are vegetarian, so we need some dishes without meat."
+     ],
+     [
+      "Linh",
+      "That's easy. I can make vegetable spring rolls. Everyone likes them, not just vegetarians."
+     ],
+     [
+      "Quang",
+      "Great. I'll bring sticky rice and some grilled chicken. How much rice do you think we need?"
+     ],
+     [
+      "Linh",
+      "Last time we cooked far too much and half of it went in the bin. Let's say two kilos this time. People also bring snacks."
+     ],
+     [
+      "Quang",
+      "OK. What about drinks? Should we buy bottled water?"
+     ],
+     [
+      "Linh",
+      "I'd rather not. There'll be too much plastic. Let's ask everyone to bring their own bottle, and we'll take a big container of water from home."
+     ],
+     [
+      "Quang",
+      "Good idea. And fruit? There's a market near the park."
+     ],
+     [
+      "Linh",
+      "Let's buy it on Sunday morning. Fruit goes off quickly in this heat, so it's better to buy it fresh on the day."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How many people are coming to the picnic?",
+     "o": [
+      "Ten.",
+      "Twelve.",
+      "Fourteen.",
+      "Twenty."
+     ],
+     "a": "B",
+     "e": "<i>Twelve, including us.</i>"
+    },
+    {
+     "q": "Why does Linh suggest cooking only two kilos of rice?",
+     "o": [
+      "Rice is expensive.",
+      "Some people do not eat rice.",
+      "They cooked too much last time and wasted it.",
+      "The pot is too small."
+     ],
+     "a": "C",
+     "e": "<i>Last time we cooked far too much and half of it went in the bin.</i>"
+    },
+    {
+     "q": "What do they decide about drinks?",
+     "o": [
+      "They will buy bottled water.",
+      "They will buy soft drinks at the park.",
+      "They will not take any drinks.",
+      "Everyone will bring a bottle, and they will take water from home."
+     ],
+     "a": "D",
+     "e": "<i>Let's ask everyone to bring their own bottle, and we'll take a big container of water from home.</i>"
+    },
+    {
+     "q": "Why will they buy fruit on Sunday morning?",
+     "o": [
+      "The market is closed on Saturday.",
+      "Fruit is cheaper on Sundays.",
+      "Fruit spoils quickly in hot weather.",
+      "Quang will be busy on Saturday."
+     ],
+     "a": "C",
+     "e": "<i>Fruit goes off quickly in this heat, so it's better to buy it fresh on the day.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A customer and a waiter",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Waiter",
+      "Good evening. Are you ready to order?"
+     ],
+     [
+      "Customer",
+      "Almost. Could you tell me how big the portions are? Last time I came, I couldn't finish my noodles."
+     ],
+     [
+      "Waiter",
+      "Yes, a lot of customers said that, so we now have two sizes. The small portion is about two thirds of the regular one, and it's fifteen thousand dong cheaper."
+     ],
+     [
+      "Customer",
+      "That's good to hear. I'll have the small beef noodles, then. Is the soup spicy?"
+     ],
+     [
+      "Waiter",
+      "Not at all. We put the chilli on the side, so you can add as much or as little as you like."
+     ],
+     [
+      "Customer",
+      "Perfect. And what vegetables are there today?"
+     ],
+     [
+      "Waiter",
+      "Morning glory and some fresh green beans from a farm near Da Lat. We buy them every two days, so they're always fresh."
+     ],
+     [
+      "Customer",
+      "I'll have the green beans, please. And a glass of iced tea."
+     ],
+     [
+      "Waiter",
+      "Of course. Your food will be ready in about ten minutes."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the customer ask about portion sizes?",
+     "o": [
+      "She is very hungry.",
+      "She could not finish her meal last time.",
+      "She wants to share a dish.",
+      "She is on a diet."
+     ],
+     "a": "B",
+     "e": "<i>Last time I came, I couldn't finish my noodles.</i>"
+    },
+    {
+     "q": "What is true about the small portion?",
+     "o": [
+      "It is the same price as the regular one.",
+      "It is about two thirds of the regular portion and cheaper.",
+      "It is half the size of the regular one.",
+      "It is only for children."
+     ],
+     "a": "B",
+     "e": "<i>The small portion is about two thirds of the regular one, and it's fifteen thousand dong cheaper.</i>"
+    },
+    {
+     "q": "How does the restaurant serve chilli?",
+     "o": [
+      "It is cooked into every dish.",
+      "It is served separately.",
+      "It is only served with soup.",
+      "It is not available."
+     ],
+     "a": "B",
+     "e": "<i>We put the chilli on the side, so you can add as much or as little as you like.</i>"
+    },
+    {
+     "q": "Why are the vegetables always fresh?",
+     "o": [
+      "The restaurant buys them every two days.",
+      "They are frozen immediately.",
+      "The restaurant grows them itself.",
+      "They are delivered every hour."
+     ],
+     "a": "A",
+     "e": "<i>We buy them every two days, so they're always fresh.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · A student and the canteen manager",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Student",
+      "Excuse me, Mrs Hanh. I'm from the student council. Could I ask you a few questions about food waste in the canteen?"
+     ],
+     [
+      "Manager",
+      "Of course. It's a big problem for us. On a normal day we throw away about fifteen kilos of food."
+     ],
+     [
+      "Student",
+      "That's a lot. What's thrown away most?"
+     ],
+     [
+      "Manager",
+      "Mainly rice and vegetables that students leave on their plates. We serve the same portion to everyone, but some students simply don't eat that much."
+     ],
+     [
+      "Student",
+      "Have you thought about letting students choose their portion size?"
+     ],
+     [
+      "Manager",
+      "We tried it last year, but the queue became too slow. Now I'm thinking about putting the rice in a self-service area, so students can take what they need."
+     ],
+     [
+      "Student",
+      "That sounds good. What happens to the food that isn't served?"
+     ],
+     [
+      "Manager",
+      "Cooked food can't be kept until the next day, for safety reasons. But a pig farmer collects the plate waste twice a week for animal feed."
+     ],
+     [
+      "Student",
+      "Could the student council help in any way?"
+     ],
+     [
+      "Manager",
+      "Yes. A poster campaign would help. If students understood how much is wasted, I'm sure they'd take less."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How much food does the canteen throw away on a normal day?",
+     "o": [
+      "About five kilos.",
+      "About ten kilos.",
+      "About fifty kilos.",
+      "About fifteen kilos."
+     ],
+     "a": "D",
+     "e": "<i>On a normal day we throw away about fifteen kilos of food.</i>"
+    },
+    {
+     "q": "Why did the canteen stop letting students choose portion sizes?",
+     "o": [
+      "Students did not like it.",
+      "It made the queue too slow.",
+      "It was too expensive.",
+      "The food became cold."
+     ],
+     "a": "B",
+     "e": "<i>We tried it last year, but the queue became too slow.</i>"
+    },
+    {
+     "q": "What happens to the food left on plates?",
+     "o": [
+      "It is served again the next day.",
+      "A farmer collects it to feed animals.",
+      "It is given to students to take home.",
+      "It is sold at a lower price."
+     ],
+     "a": "B",
+     "e": "<i>a pig farmer collects the plate waste twice a week for animal feed.</i>"
+    },
+    {
+     "q": "How does the manager think the student council can help?",
+     "o": [
+      "By collecting money.",
+      "By running a poster campaign.",
+      "By cooking in the canteen.",
+      "By reducing the price of meals."
+     ],
+     "a": "B",
+     "e": "<i>A poster campaign would help. If students understood how much is wasted, I'm sure they'd take less.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Reading food labels",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone. Today I want to show you how to read the label on a packet of food in less than a minute. First, look at the serving size at the top. Many people skip this, but it is the most important number. All the other figures on the label are for one serving, and a small packet of biscuits might contain three servings, not one. So if you eat the whole packet, you must multiply everything by three. Second, look at sugar, salt and fat. Some labels use colours: green means low, orange means medium and red means high. A product with two or more red colours is not something you should eat every day. Third, read the list of ingredients. Ingredients are listed in order of weight, so the first ingredient is the one there is most of. If sugar is first or second on the list, the product contains a lot of it. Be careful, because sugar has many names, such as glucose, syrup or fructose. Finally, don't believe every word on the front of the packet. Words like 'natural' or 'light' sound healthy, but they don't always mean much. The real information is always on the back."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "According to the speaker, which number on the label is the most important?",
+     "o": [
+      "The price.",
+      "The amount of sugar.",
+      "The serving size.",
+      "The weight of the packet."
+     ],
+     "a": "C",
+     "e": "<i>look at the serving size at the top … it is the most important number.</i>"
+    },
+    {
+     "q": "If a packet contains three servings and you eat all of it, you should ____.",
+     "o": [
+      "multiply the figures by three",
+      "divide the figures by three",
+      "ignore the figures",
+      "eat only one biscuit"
+     ],
+     "a": "A",
+     "e": "<i>if you eat the whole packet, you must multiply everything by three.</i>"
+    },
+    {
+     "q": "What does a red colour on a label mean?",
+     "o": [
+      "The amount is high.",
+      "The amount is low.",
+      "The product is fresh.",
+      "The product is natural."
+     ],
+     "a": "A",
+     "e": "<i>green means low, orange means medium and red means high.</i>"
+    },
+    {
+     "q": "Why does the order of the ingredients matter?",
+     "o": [
+      "It shows which ingredients are natural.",
+      "It shows where the ingredients come from.",
+      "It shows the price of each ingredient.",
+      "It shows which ingredient there is most of."
+     ],
+     "a": "D",
+     "e": "<i>Ingredients are listed in order of weight, so the first ingredient is the one there is most of.</i>"
+    },
+    {
+     "q": "What is the speaker's attitude to words like 'natural' on the front of packets?",
+     "o": [
+      "They are always true.",
+      "They are required by law.",
+      "They should be treated with caution.",
+      "They are more important than the label."
+     ],
+     "a": "C",
+     "e": "<i>don't believe every word on the front of the packet … they don't always mean much.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Where restaurant leftovers go",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello. I run a small project that collects surplus food from restaurants in our district, and I'd like to explain how it works. Every evening at nine, two volunteers on motorbikes visit six restaurants. They don't collect food from customers' plates, of course. They only collect food that was cooked but never served, such as extra rice, soup and vegetables. Because cooked food is so perishable, speed is everything. The food has to be in a fridge within an hour, and it must be eaten by the next lunchtime. We check the temperature of every box, and we write the time and the name of the restaurant on it, so we always know where each dish came from. The next morning, the food is given to a shelter for elderly people and to a group of construction workers who live far from their families. At first, restaurant owners were worried. They thought that if someone became ill, they would be blamed. So we now ask every restaurant to sign an agreement that explains our safety rules. Since then, the number of restaurants that want to join has doubled. Our biggest problem now is not food, but volunteers. We need at least four more people who can help two evenings a month."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What kind of food does the project collect?",
+     "o": [
+      "Food left on customers' plates.",
+      "Food that was cooked but not served.",
+      "Raw meat and fish.",
+      "Food from supermarkets."
+     ],
+     "a": "B",
+     "e": "<i>They only collect food that was cooked but never served.</i>"
+    },
+    {
+     "q": "Why does the speaker say 'speed is everything'?",
+     "o": [
+      "Cooked food goes off quickly.",
+      "Restaurants close early.",
+      "Volunteers have little time.",
+      "The shelter opens early."
+     ],
+     "a": "A",
+     "e": "<i>Because cooked food is so perishable, speed is everything.</i>"
+    },
+    {
+     "q": "Why does the project write information on every box?",
+     "o": [
+      "To know where each dish came from.",
+      "To advertise the restaurants.",
+      "To calculate the price.",
+      "To follow the restaurant's menu."
+     ],
+     "a": "A",
+     "e": "<i>we write the time and the name of the restaurant on it, so we always know where each dish came from</i> (traceability)."
+    },
+    {
+     "q": "What were restaurant owners worried about at first?",
+     "o": [
+      "Losing money.",
+      "Customers seeing the volunteers.",
+      "Volunteers arriving late.",
+      "Being blamed if someone became ill."
+     ],
+     "a": "D",
+     "e": "<i>They thought that if someone became ill, they would be blamed.</i>"
+    },
+    {
+     "q": "What does the project need most now?",
+     "o": [
+      "More restaurants.",
+      "More fridges.",
+      "More volunteers.",
+      "More money."
+     ],
+     "a": "C",
+     "e": "<i>Our biggest problem now is not food, but volunteers.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Feeding a growing city",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good afternoon. When we talk about food security, many people imagine farms in the countryside. But today most people in the world live in cities, and cities produce very little of the food they eat. A large city depends on thousands of trucks arriving every day. If floods close the main roads for a week, shops can run out of fresh food in only a few days. So how can a city become more secure? The first answer is to produce some food inside the city. Rooftop gardens and small urban farms cannot feed everyone, but they can supply fresh vegetables to local schools and markets, and they teach people where food comes from. The second answer is better storage. A lot of fruit and vegetables are lost before they ever reach a shop, because they are not kept cool during transport. Cold storage near the city's main markets could reduce these losses considerably. The third answer is information. When the city knows which farms supply which markets, it can react quickly if one route is blocked. None of these solutions is perfect on its own. But together, they make the food supply less fragile. In my opinion, the most important step is the cheapest one: keeping good records, so that a problem in one place doesn't become a crisis everywhere."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why are cities at risk, according to the speaker?",
+     "o": [
+      "They depend on food transported from outside.",
+      "They produce most of their own food.",
+      "They have too many farms.",
+      "Their shops are too small."
+     ],
+     "a": "A",
+     "e": "<i>cities produce very little of the food they eat. A large city depends on thousands of trucks arriving every day.</i>"
+    },
+    {
+     "q": "What can happen if floods close the main roads?",
+     "o": [
+      "Prices fall.",
+      "Urban farms close.",
+      "Farmers move to the city.",
+      "Shops can run out of fresh food within days."
+     ],
+     "a": "D",
+     "e": "<i>shops can run out of fresh food in only a few days.</i>"
+    },
+    {
+     "q": "What does the speaker say about rooftop gardens?",
+     "o": [
+      "They can feed the whole city.",
+      "They are too expensive.",
+      "They are only for schools.",
+      "They cannot feed everyone but are still useful."
+     ],
+     "a": "D",
+     "e": "<i>Rooftop gardens and small urban farms cannot feed everyone, but they can supply fresh vegetables …</i>"
+    },
+    {
+     "q": "Why is a lot of fruit and vegetables lost before reaching shops?",
+     "o": [
+      "They are not kept cool during transport.",
+      "Farmers sell them abroad.",
+      "They are eaten by animals.",
+      "They are too expensive to buy."
+     ],
+     "a": "A",
+     "e": "<i>they are not kept cool during transport.</i>"
+    },
+    {
+     "q": "Which step does the speaker think is most important?",
+     "o": [
+      "Keeping good records of food supply.",
+      "Building cold storage.",
+      "Building rooftop gardens.",
+      "Building more roads."
+     ],
+     "a": "A",
+     "e": "<i>the most important step is the cheapest one: keeping good records.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What do you usually eat for breakfast?",["usually", "a bowl of", "a cup of", "quick", "filling", "at the weekend"],[["Answer", "On weekdays, I usually have …"], ["Reason", "I choose it because it's … and …"], ["Contrast", "At the weekend, however, I …"]],"<p>On weekdays, I usually have <b>a bowl of</b> sticky rice or a bread roll from a stall near my house, and <b>a cup of</b> coffee. I choose it because it's quick and quite filling, so I don't feel hungry until lunchtime. At the weekend, however, I have more time, so I sometimes have <b>a bowl of</b> pho with my family at a restaurant.</p>")+
+ sq("Q2","Do you eat a lot of snacks? Why or why not?",["not many", "a few", "between meals", "fruit", "processed", "too much sugar"],[["Answer", "Not really. I only eat …"], ["Reason", "I try not to eat …, because …"], ["Example", "When I'm hungry between meals, I …"]],"<p>Not really. I only eat <b>a few</b> <b>snacks</b> a week. I try not to eat <b>processed</b> snacks like crisps and biscuits, because they contain <b>too much</b> sugar and salt. When I'm hungry between meals, I usually have <b>a piece of</b> fruit or <b>a handful of</b> nuts instead. They're cheap, and they keep me full for longer.</p>")+
+ sq("Q3","Is there any food you don't like?",["I can't stand", "the taste", "too spicy", "texture", "I've tried", "a little"],[["Answer", "Yes, I'm not a big fan of …"], ["Reason", "I don't like the …, because …"], ["Flexibility", "But I can eat a little … if …"]],"<p>Yes, I'm not a big fan of very <b>spicy</b> food. I don't like the <b>taste</b> of strong chilli, because it hides the flavour of the other <b>ingredients</b> and makes my stomach hurt. But I can eat <b>a little</b> chilli if it's mixed into a soup or a sauce. My friends say I'm missing out, but I'm happy with my mild food.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","How often do you cook at home?",["three or four times a week", "simple", "boil", "fry", "follow a recipe", "cheaper"],[["Answer", "I cook about …"], ["What", "I usually make simple dishes, like …"], ["Reason", "Cooking at home is … than eating out, because …"]],"<p>I cook about three or four times a week. I usually make simple dishes, like <b>boiled</b> vegetables, <b>fried</b> eggs with tomatoes, or a quick soup. Sometimes I <b>follow a recipe</b> on YouTube when I want to try something new. Cooking at home is much <b>cheaper</b> than eating out, and I know exactly what goes into my food.</p>")+
+ sq("Q5","Who taught you to cook?",["my mother", "taught me how to", "when I was", "by watching", "a lot of practice", "mistakes"],[["Answer", "Mostly my … taught me."], ["How", "I learned by …"], ["Story", "At first, I …, but …"]],"<p>Mostly my mother taught me. I learned by watching her in the kitchen and helping her prepare <b>ingredients</b> when I was about twelve. At first, I made <b>a lot of</b> mistakes: once I added <b>so much</b> salt to the soup <b>that</b> nobody could eat it. But after <b>plenty of</b> practice, I can now cook <b>a few</b> family dishes on my own.</p>")+
+ sq("Q6","Do you think cooking is an important skill for young people?",["definitely", "save money", "healthier", "a balanced diet", "independent", "take-away food"],[["Answer", "Yes, definitely."], ["Reason 1", "First, young people who can cook can …"], ["Reason 2", "Also, …"], ["Result", "So, …"]],"<p>Yes, definitely. First, young people who can cook can <b>save</b> a lot of money, because take-away food is expensive. Also, when you cook for yourself, it's easier to eat <b>a balanced diet</b> with <b>plenty of</b> vegetables. So I think every teenager should learn to make at least <b>a few</b> simple, <b>nutritious</b> meals before they leave home.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which option would you choose for the class lunch?",["the best option", "portions", "a vegetarian option", "dietary requirements", "leftovers", "food waste", "a lot of / plenty of", "a few / a little", "enough", "too much / too many", "taking everything into account"],[["Choose", "In my opinion, the best option for our class lunch is …"], ["Portions", "First, … lets everyone take … , so …"], ["Vegetarian", "Second, it is easy to include …"], ["Waste", "Third, …, and any leftovers can …"], ["Reject option 2", "Set lunch boxes are …, but …"], ["Reject option 3", "Asking everyone to cook is …, but …"], ["Conclude", "Taking everything into account, …"]],"<p>In my opinion, the best option for our class lunch is <b>a buffet from a catering company</b>. First, a buffet lets everyone take <b>as much or as little</b> as they want, so people with big appetites can have <b>a lot of</b> rice, and others can have <b>a small portion</b>. Second, it is easy to include <b>a vegetarian option</b>: we can ask the company to prepare <b>a few</b> dishes without meat and <b>plenty of</b> dishes that are not spicy. Third, we can order <b>enough</b> food for eighteen people instead of twenty, because not everyone eats a full meal, and any <b>leftovers</b> can be put into boxes and taken home.</p><p>Set lunch boxes are tidy, but every box has the same <b>portion</b>, so some students would leave <b>too much</b> food and others would still be hungry. Asking everyone to cook is cheaper and more fun, but it is hard to organise: we might end up with <b>too many</b> desserts and <b>not enough</b> main dishes.</p><p>Taking everything into account, the buffet is the most flexible option and the best way to avoid <b>food waste</b>.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["food waste", "plan meals", "a shopping list", "leftovers", "perishable", "surplus", "portion sizes", "donate", "consumption", "in my view", "overall"],[["Opening", "Today I'd like to talk about how we can reduce food waste. In my view, …"], ["Point 1", "First of all, families can waste much less food if they …"], ["Example 1", "For example, …"], ["Point 2", "Second, shops and restaurants also have a big role to play. …"], ["Example 2", "In my city, …"], ["Other side", "Of course, … is not easy, because …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about how we can reduce <b>food waste</b>. In my view, everyone in the food chain, from shops to families, can do something.</p><p>First of all, families can waste much <b>less</b> food if they <b>plan meals</b> and write <b>a shopping list</b>. A lot of food is thrown away simply because people buy <b>too much</b>, especially <b>perishable</b> items like vegetables and milk. For example, my family used to throw away <b>a few</b> bags of vegetables every month, but since we started planning meals for the week, we hardly throw anything away. We also keep <b>leftovers</b> in boxes and eat them the next day.</p><p>Second, shops and restaurants also have a big role to play. Restaurants can offer smaller <b>portion sizes</b>, and supermarkets can sell <b>surplus</b> food at lower prices before it goes off, or <b>donate</b> it to charities. In my city, <b>a number of</b> bakeries now sell their bread at half price after eight in the evening, and <b>very little</b> is left at closing time.</p><p>Of course, changing people's habits is not easy, because buying in large amounts often feels cheaper and more convenient.</p><p>Overall, I believe that small changes in planning and selling can make a big difference, and the amount of food we waste <b>is</b> something every one of us can reduce.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Why do you think people buy more food than they need?",["special offers", "buy two, get one free", "not plan", "go off", "it seems cheaper", "in the end"],[["Answer", "I think there are a few reasons."], ["Reason 1", "One reason is that supermarkets …"], ["Reason 2", "Another reason is that people don't …"], ["Result", "In the end, …"]],"<p>I think there are <b>a few</b> reasons. One reason is that supermarkets use special offers, like 'buy two, get one free', so buying more seems cheaper. Another reason is that <b>many</b> people don't plan their meals, so they buy food they never use. In the end, the extra food <b>goes off</b> in the fridge and is thrown away, so the 'cheap' offer actually costs more.</p>")+
+ sq("F2","Should restaurants be required to give unsold food to charities?",["in principle", "surplus", "food safety", "perishable", "rules", "encourage rather than force"],[["Answer", "In principle, I think it's a good idea, but …"], ["For", "On the one hand, …"], ["Against", "On the other hand, …"], ["Opinion", "So I would rather …"]],"<p>In principle, I think it's a good idea, but it should be done carefully. On the one hand, it is wrong to throw away <b>surplus</b> food when some families don't have <b>enough</b> to eat. On the other hand, cooked food is very <b>perishable</b>, so there must be clear rules about food safety. So I would rather the government encouraged restaurants with lower taxes than forced them by law.</p>")+
+ sq("F3","Do you think people today eat more healthily than in the past?",["in some ways", "information", "processed food", "fast food", "sugar intake", "it depends on"],[["Answer", "In some ways yes, but in other ways no."], ["Yes", "People today have much more information about …"], ["No", "However, …"], ["Conclude", "So it really depends on …"]],"<p>In some ways yes, but in other ways no. People today have much more <b>information</b> about nutrition, and there <b>is</b> a wider choice of fresh food in shops. However, we also eat far more <b>processed</b> food and fast food than our grandparents did, and our sugar <b>intake</b> is much higher. So it really depends on the person: those who cook at home probably eat better than in the past.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + who you are + purpose", ["Dear Sir or Madam,", "regular customer", "writing to suggest two ways to reduce food waste"], ["I am a regular customer at …", "I am writing to suggest …"]], ["Paragraph 1", "The problem and its cause", ["what is thrown away", "why: same portions for everybody / different appetites"], ["I have noticed that a lot of …", "I believe the main cause is that …"]], ["Paragraph 2", "Suggestion 1 + benefit", ["small and regular portions", "less food in the bin, lower costs"], ["Firstly, I would suggest …-ing", "This would mean …"]], ["Paragraph 3", "Suggestion 2 + benefit", ["sell surplus food cheaply in the last hour", "students buy it, fewer items thrown away"], ["Secondly, it might be a good idea to …", "A number of … would …"]], ["Closing", "Polite ending", ["hope you will consider", "Yours faithfully, + full name"], ["I hope you will consider these ideas.", "Yours faithfully,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + your opinion", ["many teenagers eat fast food; few can cook", "some people: teach cooking in all schools", "I completely agree"], ["These days, …", "For this reason, some people argue that …", "I completely agree with this view."]], ["Body 1", "Reason 1: healthier eating", ["learn basic recipes → understand a balanced diet", "example: soup instead of instant noodles", "result: less salt, sugar, fat"], ["Firstly, …", "For example, …", "Over time, this could …"]], ["Body 2", "Reason 2: life skill, money, waste", ["leaving home; take-away is expensive", "plan portions, use leftovers", "buy perishable food in small amounts"], ["In addition, …", "If they know how to …, they can …"]], ["Body 3", "The other view + answer", ["schools are busy; no kitchens", "short, cheap lessons are enough; link to maths and science"], ["Admittedly, …", "However, …"]], ["Conclusion", "Repeat your opinion + main reasons", ["strongly agree", "health, money, less food waste"], ["In conclusion, I strongly believe that …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "431 words · 10 questions · 15 minutes", "title": "Why good food ends up in the bin", "paras": ["Ask most people whether they waste food, and they will say no. They finish their plates, they do not throw away bread, and they think of food waste as a problem caused by restaurants and supermarkets. Yet when researchers ask families to weigh everything they put in the bin for a week, the results usually surprise them. In many cities, households turn out to be one of the largest sources of food waste, and a large share of what they throw away was perfectly good to eat when it was bought.", "The first reason is simple: people buy more than they need. Supermarkets encourage this with special offers such as 'buy two, get one free', and large packs often cost less per kilo than small ones. A family that buys a big bag of carrots to save money may use only half of it before the rest goes soft. The money saved at the checkout is then lost in the bin, but because the loss happens slowly, few people notice it.", "The second reason is poor planning. Many people shop when they are hungry or tired and choose food without thinking about what they will actually cook during the week. Plans also change: friends invite them out, or they work late and buy a take-away instead. Meanwhile, the fresh vegetables and meat in the fridge do not wait. Perishable foods have only a few days before they must be eaten or thrown away.", "A third reason is confusion about dates on packets. Some people throw food away as soon as the date has passed, even when the date is only a guide to quality. Yogurt, cheese and bread are often still safe and pleasant to eat a day or two later, yet they end up in the bin because people are not sure what the label means.", "Finally, people are often unsure what to do with leftovers. A small amount of rice or half a portion of soup does not look like a meal, so it is pushed to the back of the fridge and forgotten. Families who regularly plan a 'leftovers night' once a week tend to waste noticeably less, because they have a clear moment to use up what is there.", "None of these habits is a sign of carelessness. They are the result of busy lives, attractive offers and unclear information. That is why experts believe that small, practical changes, such as writing a shopping list, checking the fridge before going out and understanding date labels, are more effective than simply telling people that wasting food is wrong."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Restaurants are the main cause of food waste.", "People should stop shopping in supermarkets.", "Households waste a lot of food for several understandable reasons.", "Most food in bins is unsafe to eat."], "a": "C", "e": "The passage shows that households waste a surprising amount of food and explains four reasons, then says these habits are not a sign of carelessness.", "p": [1, 6]}, {"t": "Detail", "q": "What usually surprises families who weigh their food waste?", "o": ["How little they throw away.", "How much good food they throw away.", "How expensive bins are.", "How much restaurants waste."], "a": "B", "e": "Paragraph 1: <i>the results usually surprise them … a large share of what they throw away was perfectly good to eat.</i>", "p": [1]}, {"t": "Detail", "q": "How do supermarkets encourage people to buy more than they need?", "o": ["By closing early.", "By selling only small packs.", "By offering deals and cheaper large packs.", "By putting dates on packets."], "a": "C", "e": "Paragraph 2: <i>special offers such as 'buy two, get one free', and large packs often cost less per kilo.</i>", "p": [2]}, {"t": "Inference", "q": "Why do few people notice the money they lose through food waste?", "o": ["Because the loss happens gradually.", "Because food is very cheap.", "Because supermarkets give refunds.", "Because they never buy carrots."], "a": "A", "e": "Paragraph 2: <i>because the loss happens slowly, few people notice it.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'perishable' is closest in meaning to ____.", "o": ["expensive", "difficult to cook", "likely to go bad quickly", "imported"], "a": "C", "e": "Paragraph 3: perishable foods <i>have only a few days before they must be eaten or thrown away.</i>", "p": [3]}, {"t": "Detail", "q": "According to paragraph 3, why do plans for meals often change?", "o": ["Shops run out of food.", "Fridges break down.", "Recipes are too difficult.", "People are invited out or work late."], "a": "D", "e": "Paragraph 3: <i>friends invite them out, or they work late and buy a take-away instead.</i>", "p": [3]}, {"t": "Detail", "q": "What mistake do some people make with dates on packets?", "o": ["They throw food away as soon as a quality date has passed.", "They eat food long after the date.", "They never read them.", "They change the dates."], "a": "A", "e": "Paragraph 4: <i>throw food away as soon as the date has passed, even when the date is only a guide to quality.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'it' in 'it is pushed to the back of the fridge' refers to ____.", "o": ["the fridge", "the leftovers night", "a meal at a restaurant", "a small amount of leftover food"], "a": "D", "e": "<i>A small amount of rice or half a portion of soup does not look like a meal, so <b>it</b> is pushed to the back …</i>", "p": [5]}, {"t": "Detail", "q": "What helps families waste less, according to paragraph 5?", "o": ["Buying a bigger fridge.", "Eating out more often.", "Having a regular 'leftovers night'.", "Cooking larger portions."], "a": "C", "e": "Paragraph 5: <i>Families who regularly plan a 'leftovers night' once a week tend to waste noticeably less.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's view in the final paragraph?", "o": ["People who waste food are careless.", "Practical changes work better than blaming people.", "Governments should ban special offers.", "Food waste cannot be reduced."], "a": "B", "e": "Paragraph 6: <i>small, practical changes … are more effective than simply telling people that wasting food is wrong.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "388 words · 10 questions · 15 minutes", "title": "The school lunch experiment", "paras": ["When a secondary school in a medium-sized town decided to change its lunch menu, the head teacher expected complaints. For years, the canteen had served fried chicken, chips and sweet drinks, and the students loved them. The new menu offered rice, fish, tofu, plenty of vegetables and fruit for dessert. Sweet drinks were replaced by water and unsweetened tea.", "The first month was difficult. The number of students buying lunch in the canteen fell by almost a third, and some parents wrote to the school to say that their children were coming home hungry. A number of older students started buying snacks from shops outside the school gate instead. The cook, Mrs Tam, admitted that the new dishes were not always palatable. 'Healthy food is easy to make,' she said, 'but healthy food that teenagers actually want to eat is much harder.'", "Instead of giving up, the school asked the students for help. A group of volunteers from each class met the cook every two weeks to taste new recipes and vote for their favourites. They suggested small changes that made a big difference: crispy baked fish instead of boiled fish, a little chilli sauce on the side, and fruit cut into pieces rather than served whole. Students also designed colourful posters that explained what a balanced diet looks like.", "The school made practical changes too. Lunch had been served in only fifteen minutes, so students chose whatever was quickest. The break was extended to thirty minutes, and a second serving point was opened to reduce queues. Portions were offered in two sizes, so younger students could take less and come back for more if they were still hungry.", "By the end of the year, the number of students eating in the canteen had returned to its old level, and the amount of food left on plates had fallen considerably. Teachers also reported that students seemed less tired in afternoon lessons, although the school admits that this observation was not measured scientifically.", "The head teacher believes the most important lesson is not about food at all. 'We made the mistake of changing everything for the students instead of with them,' he said. 'Once they had a voice, they became our best supporters.' Several other schools in the region are now visiting the canteen to learn from the experiment."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How a school made a healthy lunch menu successful by involving students.", "Why teenagers prefer fried chicken.", "Why school canteens should close.", "How to cook baked fish."], "a": "A", "e": "The passage describes the difficult start and how working with students made the new menu succeed.", "p": [1, 3, 6]}, {"t": "Detail", "q": "What happened during the first month of the new menu?", "o": ["More students bought lunch.", "Parents praised the school.", "Fewer students bought lunch in the canteen.", "The cook left the school."], "a": "C", "e": "Paragraph 2: <i>The number of students buying lunch in the canteen fell by almost a third.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'palatable' is closest in meaning to ____.", "o": ["cheap", "healthy", "quick to cook", "pleasant to eat"], "a": "D", "e": "Mrs Tam contrasts healthy food with healthy food <i>that teenagers actually want to eat</i>, i.e. food that tastes good.", "p": [2]}, {"t": "Detail", "q": "What did the student volunteers do?", "o": ["Tasted new recipes and voted for their favourites.", "Cooked lunch every day.", "Sold snacks outside the school.", "Wrote letters to parents."], "a": "A", "e": "Paragraph 3: <i>met the cook every two weeks to taste new recipes and vote for their favourites.</i>", "p": [3]}, {"t": "Detail", "q": "Which change did the students suggest?", "o": ["Removing vegetables.", "Bringing back sweet drinks.", "Boiling the fish.", "Serving fruit in pieces."], "a": "D", "e": "Paragraph 3: <i>fruit cut into pieces rather than served whole.</i>", "p": [3]}, {"t": "Inference", "q": "Why had students chosen 'whatever was quickest' before?", "o": ["They did not like the cook.", "Teachers told them to.", "Quick food was cheaper.", "The lunch break was very short."], "a": "D", "e": "Paragraph 4: <i>Lunch had been served in only fifteen minutes, so students chose whatever was quickest.</i>", "p": [4]}, {"t": "Purpose", "q": "Why were portions offered in two sizes?", "o": ["To make more money.", "To shorten the queues.", "So younger students could take less and avoid waste.", "Because the cook was busy."], "a": "C", "e": "Paragraph 4: <i>so younger students could take less and come back for more if they were still hungry.</i>", "p": [4]}, {"t": "Detail", "q": "What was the result by the end of the year?", "o": ["Fewer students ate in the canteen.", "Student numbers returned and less food was left on plates.", "The school closed the canteen.", "Students stopped eating vegetables."], "a": "B", "e": "Paragraph 5: <i>had returned to its old level, and the amount of food left on plates had fallen considerably.</i>", "p": [5]}, {"t": "Detail", "q": "What does the school say about students being less tired?", "o": ["It was proved by a scientific study.", "It was not measured scientifically.", "It was caused by sweet drinks.", "Teachers did not notice any change."], "a": "B", "e": "Paragraph 5: <i>the school admits that this observation was not measured scientifically.</i>", "p": [5]}, {"t": "Detail", "q": "What does the head teacher consider the most important lesson?", "o": ["Changes should be made together with students.", "Healthy food is cheap.", "Fried food should be banned.", "Schools need bigger canteens."], "a": "A", "e": "Paragraph 6: <i>We made the mistake of changing everything for the students instead of with them.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "387 words · 10 questions · 15 minutes", "title": "Best before or use by?", "paras": ["Pick up almost any packet of food and you will find a date printed on it. Most shoppers glance at it and assume that the food becomes dangerous the day after. In fact, in many countries there are two quite different kinds of date, and confusing them is one of the reasons why perfectly good food is thrown away.", "The first kind is the 'use by' date. This is about safety. It appears on highly perishable foods such as fresh meat, fish, milk and ready-made salads, which can contain harmful bacteria if they are kept too long. Food should not be eaten after its use-by date, even if it looks and smells fine, because many dangerous bacteria cannot be seen or smelled. Before the date, the food can usually be frozen to make it last longer.", "The second kind is the 'best before' date. This is about quality, not safety. It appears on foods such as rice, pasta, biscuits, tinned food and many snacks. After the best-before date, the food may lose some of its flavour or become a little less crisp, but it is generally still safe to eat if it has been stored correctly and the packet is not damaged. A packet of dry rice that is one month past its best-before date is almost always perfectly good.", "Unfortunately, many shoppers do not know the difference. Surveys in several countries have found that a large proportion of people treat both dates in the same way. As a result, tins, dry goods and snacks are thrown away while they are still good, and households lose money on food they never eat.", "Some supermarkets have begun to respond. A few have removed best-before dates from fresh fruit and vegetables entirely, encouraging customers to use their own judgement. Others sell products that are close to their date at reduced prices, or give them to charities. Some food producers have also changed the design of their labels so that the two kinds of date look clearly different.", "Experts suggest a simple rule for consumers. For 'use by', respect the date and follow the storage instructions. For 'best before', use your senses: look, smell and taste a little before you decide. Combined with sensible shopping, this small piece of knowledge can reduce food waste without putting anyone's health at risk."], "qs": [{"t": "Main idea", "q": "What is the main purpose of the passage?", "o": ["To explain the difference between two types of date label.", "To advertise a supermarket.", "To argue that all dates should be removed.", "To describe how bacteria grow."], "a": "A", "e": "The passage explains 'use by' and 'best before', shows why confusion causes waste and gives a rule.", "p": [1, 6]}, {"t": "Detail", "q": "What do most shoppers assume about the date on a packet?", "o": ["It shows when the food was made.", "It is only for supermarkets.", "The food becomes dangerous after it.", "It shows the price."], "a": "C", "e": "Paragraph 1: <i>assume that the food becomes dangerous the day after.</i>", "p": [1]}, {"t": "Detail", "q": "What is a 'use by' date about?", "o": ["Safety.", "Price.", "Flavour.", "Appearance."], "a": "A", "e": "Paragraph 2: <i>This is about safety.</i>", "p": [2]}, {"t": "Detail", "q": "Why should food not be eaten after its use-by date even if it smells fine?", "o": ["It will taste bad.", "It has lost its vitamins.", "It is against the law.", "Many dangerous bacteria cannot be seen or smelled."], "a": "D", "e": "Paragraph 2: <i>many dangerous bacteria cannot be seen or smelled.</i>", "p": [2]}, {"t": "Detail", "q": "Which food is most likely to have a 'best before' date?", "o": ["Dry pasta.", "Ready-made salad.", "Fresh fish.", "Fresh milk."], "a": "A", "e": "Paragraph 3 lists <i>rice, pasta, biscuits, tinned food and many snacks.</i>", "p": [3]}, {"t": "Inference", "q": "What can be inferred about a biscuit a week after its best-before date?", "o": ["It is dangerous.", "It may be less crisp but is probably safe.", "It must be frozen.", "It must be returned to the shop."], "a": "B", "e": "Paragraph 3: <i>may … become a little less crisp, but it is generally still safe to eat.</i>", "p": [3]}, {"t": "Detail", "q": "What have surveys found?", "o": ["Many people treat both dates in the same way.", "Most people understand both dates.", "People never read dates.", "Supermarkets remove all dates."], "a": "A", "e": "Paragraph 4: <i>a large proportion of people treat both dates in the same way.</i>", "p": [4]}, {"t": "Detail", "q": "Which response by supermarkets is NOT mentioned?", "o": ["Removing best-before dates from fresh produce.", "Paying customers to return old food.", "Giving food to charities.", "Selling food close to its date at lower prices."], "a": "B", "e": "Paragraph 5 mentions the first three; paying customers to return food is not mentioned.", "p": [5]}, {"t": "Vocabulary", "q": "In paragraph 5, 'judgement' is closest in meaning to ____.", "o": ["shopping list", "legal decision", "ability to decide sensibly", "memory"], "a": "C", "e": "Customers are encouraged to decide for themselves whether fruit is still good: <b>judgement</b> = the ability to make sensible decisions.", "p": [5]}, {"t": "Detail", "q": "What does the expert rule say about 'best before' foods?", "o": ["Always throw them away after the date.", "Check them with your senses before deciding.", "Freeze them immediately.", "Never buy them."], "a": "B", "e": "Paragraph 6: <i>For 'best before', use your senses: look, smell and taste a little before you decide.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "391 words · 10 questions · 15 minutes", "title": "Feeding the future", "paras": ["Over the coming decades, the world will need to feed more people than ever before. At the same time, farmers face hotter summers, longer droughts and more frequent floods. For governments, the question of food security, meaning that everyone has reliable access to enough safe and nutritious food, has moved from the agriculture ministry to the centre of national planning.", "The obvious answer seems to be to grow more. New varieties of rice and wheat that resist heat and disease have already helped many farmers. However, experts warn that producing more is only part of the solution. A considerable amount of food is lost between the farm and the shop, especially in hot countries, where fruit and vegetables spoil during long journeys without refrigeration. Reducing these losses can increase the food supply without using a single extra hectare of land.", "A second solution concerns consumption. In wealthier societies, people tend to eat more meat and processed food than they need, and they throw away a significant share of what they buy. Producing meat requires much more land and water than producing the same amount of food from plants. A modest shift in diet, together with less waste at home, would therefore reduce pressure on farmland. Experts are careful to point out, however, that no single diet suits every person or every culture.", "Technology is also changing the way food moves. Traceability systems record where a product was grown, how it was transported and how long it was stored. If a batch of vegetables is found to be contaminated, the system allows it to be removed from every shop within hours instead of days. Such systems also help supermarkets predict demand more accurately, which reduces the surplus that must be thrown away.", "Not everyone is convinced that technology is the answer. Small farmers often cannot afford new equipment, and critics worry that large companies will control the data. They argue that local markets, fair prices for farmers and public storage facilities are just as important as digital tools.", "What most experts agree on is that there is no single solution. Food security depends on farmers, transport companies, shops, governments and consumers. Each link in the chain can be strengthened, and the strongest systems are likely to be those that combine new technology with simple measures such as better storage and less waste."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Growing more food is the only way to achieve food security.", "Food security requires a combination of solutions across the food chain.", "Technology will solve all food problems.", "Meat should be banned."], "a": "B", "e": "Paragraph 6: <i>there is no single solution … the strongest systems … combine new technology with simple measures.</i>", "p": [6]}, {"t": "Vocabulary", "q": "According to paragraph 1, 'food security' means ____.", "o": ["everyone having reliable access to enough safe, nutritious food", "protecting farms from thieves", "keeping food in locked stores", "selling food at high prices"], "a": "A", "e": "Paragraph 1 defines it: <i>meaning that everyone has reliable access to enough safe and nutritious food.</i>", "p": [1]}, {"t": "Detail", "q": "Why is producing more food only part of the solution?", "o": ["Farmers do not want to grow more.", "A lot of food is lost between the farm and the shop.", "There is no more land.", "New rice varieties do not work."], "a": "B", "e": "Paragraph 2: <i>A considerable amount of food is lost between the farm and the shop.</i>", "p": [2]}, {"t": "Inference", "q": "What can be inferred about reducing losses after harvest?", "o": ["It requires more farmland.", "It makes food more expensive.", "It is impossible in hot countries.", "It can increase supply without extra land."], "a": "D", "e": "Paragraph 2: <i>can increase the food supply without using a single extra hectare of land.</i>", "p": [2]}, {"t": "Detail", "q": "Why would eating less meat reduce pressure on farmland?", "o": ["Meat is imported.", "Meat is processed food.", "Plants grow faster in cities.", "Meat production needs more land and water than plant food."], "a": "D", "e": "Paragraph 3: <i>Producing meat requires much more land and water than producing the same amount of food from plants.</i>", "p": [3]}, {"t": "Attitude", "q": "How do the experts in paragraph 3 present dietary change?", "o": ["As the same for everyone.", "As unnecessary.", "As useful but with care, since no single diet suits everybody.", "As the only solution."], "a": "C", "e": "Paragraph 3: <i>Experts are careful to point out, however, that no single diet suits every person or every culture.</i>", "p": [3]}, {"t": "Detail", "q": "What does a traceability system record?", "o": ["The price paid by consumers.", "Where a product was grown, transported and stored.", "The name of the shop assistant.", "The recipe for the product."], "a": "B", "e": "Paragraph 4: <i>record where a product was grown, how it was transported and how long it was stored.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'allows it to be removed' refers to ____.", "o": ["a batch of contaminated vegetables", "the system", "the shop", "the supermarket"], "a": "A", "e": "<i>If a batch of vegetables is found to be contaminated, the system allows <b>it</b> to be removed …</i>", "p": [4]}, {"t": "Detail", "q": "What are critics of technology worried about?", "o": ["That food will become too cheap.", "That traceability is too slow.", "That shops will close.", "That small farmers cannot afford it and big companies will control the data."], "a": "D", "e": "Paragraph 5: <i>Small farmers often cannot afford new equipment, and critics worry that large companies will control the data.</i>", "p": [5]}, {"t": "Purpose", "q": "Why does the writer mention farmers, transport companies, shops, governments and consumers in paragraph 6?", "o": ["To list the people who use technology.", "To blame them for food waste.", "To show that food security depends on every part of the food chain.", "To show who pays for food."], "a": "C", "e": "Paragraph 6: <i>Food security depends on … Each link in the chain can be strengthened.</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep07-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep07-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep07-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep07-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Before you start cooking, make sure you have all the ____.", "o": ["recipes", "portions", "ingredients", "meals"], "a": "C", "e": "<b>ingredients</b>: the foods you need to make a dish."}, {"q": "I found a ____ for fish soup on the internet and followed it step by step.", "o": ["snack", "meal", "recipe", "taste"], "a": "C", "e": "<b>recipe</b>: instructions for cooking a dish."}, {"q": "We usually eat our main ____ of the day in the evening.", "o": ["portion", "snack", "taste", "meal"], "a": "D", "e": "<b>meal</b>: breakfast, lunch or dinner."}, {"q": "The ____ at this restaurant are so big that I can never finish my plate.", "o": ["recipes", "ingredients", "tastes", "portions"], "a": "D", "e": "<b>portion</b>: the amount of food served to one person."}, {"q": "Children often want a ____ when they come home from school.", "o": ["snack", "recipe", "catering", "intake"], "a": "A", "e": "<b>snack</b>: a small amount of food between meals."}, {"q": "These tomatoes aren't ____; they've been in the fridge for two weeks.", "o": ["spicy", "processed", "fresh", "fried"], "a": "C", "e": "<b>fresh</b>: recently picked or made."}, {"q": "Thai food is often ____ because it contains a lot of chilli.", "o": ["fresh", "spicy", "nutritious", "boiled"], "a": "B", "e": "<b>spicy</b>: with a hot, strong flavour."}, {"q": "Please ____ some water for tea.", "o": ["fry", "taste", "boil", "snack"], "a": "C", "e": "<b>boil</b> water: heat it until it bubbles."}, {"q": "Don't ____ the fish in too much oil; it isn't healthy.", "o": ["taste", "boil", "fry", "serve"], "a": "C", "e": "<b>fry</b>: cook in hot oil."}, {"q": "This soup has a strange ____. Did you add too much salt?", "o": ["portion", "recipe", "intake", "taste"], "a": "D", "e": "<b>taste</b> (noun): the flavour of food."}, {"q": "Eating a ____ means eating the right amounts of different kinds of food.", "o": ["processed food", "balanced diet", "food waste", "snack"], "a": "B", "e": "<b>balanced diet</b>: a healthy mix of foods."}, {"q": "Beans, eggs and green vegetables are cheap but very ____.", "o": ["perishable", "nutritious", "processed", "spicy"], "a": "B", "e": "<b>nutritious</b>: full of things the body needs."}, {"q": "____ food often contains a lot of salt, sugar and fat.", "o": ["Fresh", "Processed", "Nutritious", "Balanced"], "a": "B", "e": "<b>processed</b> food: changed in a factory, e.g. sausages, crisps."}, {"q": "Most adults should limit their daily sugar ____.", "o": ["intake", "portion", "recipe", "catering"], "a": "A", "e": "<b>intake</b>: the amount you eat or drink."}, {"q": "Supermarkets are trying to reduce ____ by selling old fruit at lower prices.", "o": ["catering", "food waste", "food security", "intake"], "a": "B", "e": "<b>food waste</b>: food that is thrown away."}, {"q": "We had a lot of ____ after the party, so we ate them for lunch the next day.", "o": ["ingredients", "leftovers", "recipes", "intakes"], "a": "B", "e": "<b>leftovers</b>: food that is not eaten at a meal."}, {"q": "The company that provides the ____ for the wedding cooked for 200 guests.", "o": ["intake", "taste", "catering", "portion"], "a": "C", "e": "<b>catering</b>: providing food for events or organisations."}, {"q": "Guests with special ____ should tell the hotel before they arrive.", "o": ["dietary requirements", "recipes", "snacks", "leftovers"], "a": "A", "e": "<b>dietary requirements</b>: food a person can or cannot eat."}, {"q": "Taste the sauce before you serve it, and add more salt if necessary. Here 'taste' is a ____.", "o": ["verb", "noun", "adjective", "adverb"], "a": "A", "e": "<i>taste the sauce</i>: <b>taste</b> is a verb (= try the flavour)."}, {"q": "Let's buy ____ vegetables from the market instead of frozen ones.", "o": ["fresh", "fried", "processed", "spicy"], "a": "A", "e": "<b>fresh</b> is the opposite of <i>frozen / old</i> here."}, {"q": "Keep the ____ in a closed box in the fridge and eat them within two days.", "o": ["portions", "recipes", "leftovers", "ingredients"], "a": "C", "e": "<b>leftovers</b> are stored and eaten later."}, {"q": "Our school ____ service now offers a vegetarian option every day.", "o": ["catering", "intake", "snack", "recipe"], "a": "A", "e": "<b>school catering</b>: the service that provides school meals."}, {"q": "Nuts are a healthy ____ to take to work.", "o": ["intake", "meal", "catering", "snack"], "a": "D", "e": "<b>snack</b>: a small amount of food between meals."}, {"q": "Instant noodles are cheap and quick, but they are not very ____.", "o": ["nutritious", "spicy", "fresh", "fried"], "a": "A", "e": "<b>nutritious</b>: healthy, full of nutrients."}, {"q": "The chef reduced the ____ of rice, and much less food was thrown away.", "o": ["recipes", "taste", "intake", "portion size"], "a": "D", "e": "Smaller <b>portion size</b> → less food waste."}, {"q": "I'd like ____ information about the menu, please.", "o": ["some", "an", "many", "a few"], "a": "A", "e": "<i>information</i> is uncountable: <b>some</b> information."}, {"q": "There ____ a lot of rice in the cupboard.", "o": ["is", "are", "were", "have"], "a": "A", "e": "<i>rice</i> is uncountable → <b>is</b>."}, {"q": "How ____ water do you drink every day?", "o": ["many", "much", "few", "a few"], "a": "B", "e": "Uncountable noun → <b>How much</b>."}, {"q": "We have ____ apples left. Let's buy some more.", "o": ["a little", "much", "few", "little"], "a": "C", "e": "<b>few</b> + plural noun = not many (so we need more)."}, {"q": "There's ____ coffee left: enough for one cup.", "o": ["few", "a few", "a little", "many"], "a": "C", "e": "<b>a little</b> + uncountable = a small but useful amount."}, {"q": "Can I have two ____ of water, please?", "o": ["glass", "glasses", "pieces", "loaves"], "a": "B", "e": "Count uncountable nouns with units: <b>two glasses of</b> water."}, {"q": "She bought a ____ of bread and a carton of milk.", "o": ["piece", "bar", "slice of", "loaf"], "a": "D", "e": "<b>a loaf of</b> bread."}, {"q": "There aren't ____ vegetables in this soup.", "o": ["much", "any", "little", "a little"], "a": "B", "e": "Negative + plural countable → <b>any</b> (or <i>many</i>)."}, {"q": "____ of the students in my class eat lunch at school.", "o": ["Most", "Much", "Every", "A little"], "a": "A", "e": "<b>Most of the</b> + plural noun."}, {"q": "The news about food prices ____ worrying.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "<i>news</i> looks plural but is uncountable → <b>is</b>."}, {"q": "Fish and chips ____ a popular dish in Britain.", "o": ["are", "were", "is", "have been"], "a": "C", "e": "One dish (a single idea) → singular verb <b>is</b>."}, {"q": "Every student ____ a free bottle of water.", "o": ["get", "are getting", "gets", "have got"], "a": "C", "e": "<b>Every</b> + singular noun → singular verb."}, {"q": "A number of restaurants ____ started to give leftovers to charities.", "o": ["has", "was", "is", "have"], "a": "D", "e": "<b>A number of</b> + plural noun → plural verb <b>have</b>."}, {"q": "The number of fast-food restaurants in the city ____ doubled.", "o": ["have", "are", "has", "were"], "a": "C", "e": "<b>The number of</b> … → singular verb <b>has</b>."}, {"q": "One of my favourite dishes ____ fried rice.", "o": ["are", "is", "were", "be"], "a": "B", "e": "<b>One of</b> + plural noun → singular verb."}, {"q": "Neither the soup nor the salads ____ fresh.", "o": ["was", "is", "has been", "were"], "a": "D", "e": "<b>neither … nor</b>: the verb agrees with the nearer subject (<i>salads</i> → <b>were</b>)."}, {"q": "The vegetables in this market ____ grown locally.", "o": ["is", "are", "was", "has been"], "a": "B", "e": "Subject = <i>The vegetables</i> (plural), not <i>this market</i> → <b>are</b>."}, {"q": "Twenty kilos of rice ____ enough for the whole month.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "An amount of money, weight or time is treated as one quantity → singular <b>is</b>."}, {"q": "Eating too ____ sugar is bad for your teeth.", "o": ["many", "little", "few", "much"], "a": "D", "e": "Review of Unit 6 · <b>too much</b> + uncountable noun."}, {"q": "There are too ____ people in the canteen at noon.", "o": ["much", "little", "many", "few of"], "a": "C", "e": "Review of Unit 6 · <b>too many</b> + plural noun."}, {"q": "We don't have ____ chairs for all the guests.", "o": ["enough", "too", "so", "much"], "a": "A", "e": "Review of Unit 6 · <b>enough</b> + noun."}, {"q": "I had ____ egg and ____ cup of tea for breakfast.", "o": ["an / a", "a / an", "an / an", "some / a"], "a": "A", "e": "Review of Unit 5 · <b>an</b> egg (vowel sound) · <b>a</b> cup."}, {"q": "____ milk is good for children's bones.", "o": ["Ø (no article)", "An", "The", "A"], "a": "A", "e": "Review of Unit 5 · uncountable noun used in general → no article."}, {"q": "There are ____ good restaurants near here, so we have a lot of choice.", "o": ["a little", "much", "plenty of", "a great deal of"], "a": "C", "e": "<b>plenty of</b> + plural or uncountable noun. <i>a great deal of / much</i> go with uncountable nouns."}, {"q": "Choose the correct sentence.", "o": ["I need some advices about my diet.", "I need an advice about my diet.", "I need many advice about my diet.", "I need some advice about my diet."], "a": "D", "e": "<i>advice</i> is uncountable: <b>some advice</b>, <b>a piece of advice</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep07-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

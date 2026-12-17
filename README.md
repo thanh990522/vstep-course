@@ -10,15 +10,15 @@ syllabus.html               Đề cương 21 unit: mục tiêu, ngữ pháp, 24 
 data/syllabus.js            Dữ liệu 21 unit, sinh tự động từ sheet "Syllabus 21 unit"
 data/lessons.js             Danh sách unit đã có bài học (sửa tay)
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
-units/                      Các bài học (Unit 1–6)
+units/                      Các bài học (Unit 1–7)
 ```
 
 Mỗi bài gồm 7 phần: Vocabulary · Grammar · Listening · Speaking · Reading · Writing · Unit Test.
 
-## Thêm bài học mới (ví dụ Unit 7)
+## Thêm bài học mới (ví dụ Unit 8)
 
-1. Đặt file vào `units/` (ví dụ `units/unit-07-....html`).
-2. Thêm một dòng vào `data/lessons.js`: `7:"units/unit-07-....html",`
+1. Đặt file vào `units/` (ví dụ `units/unit-08-....html`).
+2. Thêm một dòng vào `data/lessons.js`: `8:"units/unit-08-....html",`
 
 Thẻ unit đó trên trang chủ và trang đề cương sẽ tự chuyển từ "Sắp có" sang "Vào học".
 
