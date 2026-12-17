@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 8 · Clothes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 8</span><h1><span class="hl">Clothes</span></h1><span class="vi-t">Trang phục</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>The passive (present and past) · made of and made from</h2><p class="lead">Describe how clothes are produced, repaired and used. Choose the <b>active</b> or the <b>passive</b> depending on what you want to put first: the person who acts, or the thing that the action is done to.</p></div>
+
+  <div class="box">
+    <h3>1 · Present simple passive and past simple passive</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Present simple passive</th><th>Past simple passive</th></tr></thead>
+      <tbody>
+        <tr><td>Positive</td><td><span class="fml f-pos">am / is / are + past participle</span><span class="eg">Cotton <b>is grown</b> in warm countries.</span><span class="eg">The buttons <b>are sewn</b> on by hand.</span></td>
+          <td><span class="fml f-pos">was / were + past participle</span><span class="eg">This jacket <b>was made</b> in 1975.</span><span class="eg">The T-shirts <b>were designed</b> in Ha Noi.</span></td></tr>
+        <tr><td>Negative</td><td><span class="fml f-neg">am / is / are + not + past participle</span><span class="eg">These shirts <b>aren't sold</b> in shops.</span></td>
+          <td><span class="fml f-neg">was / were + not + past participle</span><span class="eg">The zip <b>wasn't replaced</b>.</span></td></tr>
+        <tr><td>Question</td><td><span class="fml f-q">Am / Is / Are + subject + past participle?</span><span class="eg">Where <b>are</b> these shoes <b>made</b>?</span></td>
+          <td><span class="fml f-q">Was / Were + subject + past participle?</span><span class="eg">When <b>was</b> the dress <b>delivered</b>?</span></td></tr>
+        <tr><td>Irregular past participles</td><td colspan="2">make → <b>made</b> · wear → <b>worn</b> · sew → <b>sewn</b> · steal → <b>stolen</b> · sell → <b>sold</b> · buy → <b>bought</b> · weave → <b>woven</b> · tear → <b>torn</b> · cut → <b>cut</b></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">The jacket was make in Italy.</span> → <b>was made</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">The shirts is washed.</span> → <b>are washed</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">My bag stole.</span> → <b>My bag was stolen.</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Active or passive?</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Use the passive when …</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>the doer is unknown</td><td><span class="eg">My coat <b>was stolen</b> at the party.</span></td></tr>
+        <tr><td>the doer is obvious or not important</td><td><span class="eg">Millions of T-shirts <b>are sold</b> every year.</span></td></tr>
+        <tr><td>you describe a process (formal, factual)</td><td><span class="eg">The fabric <b>is cut</b>, and the pieces <b>are sewn</b> together.</span></td></tr>
+        <tr><td>you want to say who did it at the end, with <b>by</b></td><td><span class="eg">The uniforms <b>were designed by</b> a local artist.</span></td></tr>
+        <tr><td>Use the <b>active</b> when the doer is important</td><td><span class="eg"><b>My grandmother</b> knitted this jumper. (better than <i>This jumper was knitted by my grandmother</i> in conversation)</span></td></tr>
+        <tr><td>Watch out</td><td>Verbs with no object have no passive: <span class="eg" style="display:inline">The shop <b>closes</b> at 9. · <span style="display:inline;text-decoration:line-through;color:var(--muted)">The shop is closed by …</span></span> · Do not add <i>by somebody / by people</i>: <span class="eg" style="display:inline"><span style="display:inline;text-decoration:line-through;color:var(--muted)">The shirt was washed by someone.</span></span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · made of · made from · made by · made in</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Meaning</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>made of</td><td><span class="fml f-pos">the material does not change</span></td><td><span class="eg">The shirt is <b>made of</b> cotton.</span><span class="eg">This table is <b>made of</b> wood.</span></td></tr>
+        <tr><td>made from</td><td><span class="fml f-q">the material is changed completely</span></td><td><span class="eg">Polyester fabric can be <b>made from</b> plastic bottles.</span><span class="eg">Paper is <b>made from</b> wood.</span></td></tr>
+        <tr><td>made by</td><td><span class="fml f-pos">the person or company</span></td><td><span class="eg">The dress was <b>made by</b> my aunt.</span></td></tr>
+        <tr><td>made in</td><td><span class="fml f-pos">the place</span></td><td><span class="eg">These shoes were <b>made in</b> Vietnam.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">made by cotton</span> → <b>made of cotton</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">made from Italy</span> → <b>made in Italy</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review · articles and describing materials:</b> material nouns in general take no article: <span class="eg" style="display:inline"><b>Ø</b> Wool is warm.</span> · material adjectives: <b>cotton</b> shirt · <b>woollen</b> scarf · <b>leather</b> shoes · <b>silk</b> dress · order: <span class="eg" style="display:inline">a <b>long red silk</b> dress (size → colour → material + noun)</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Active or passive? Write the correct form</h3>
+    <p class="lead">Complete the text about how a T-shirt is made. Use the verb and tense in brackets. Decide whether the verb should be <b>active</b> or <b>passive</b>. Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Clothes you wear</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Shopping for clothes</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your class is going to a formal university event, such as a graduation dinner. Students need suitable clothes, but many of them have a small budget. There are three options. Decide which option is best, and compare cost, comfort and waste. Use at least two passive sentences.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg>everyone buys a new formal outfit</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M10 11v2M14 11v2M4 21v1M20 21v1"/></svg>students wear smart clothes they already own</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>students rent outfits for the evening</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">overconsumption and waste</div>
+        <div class="center">Fast fashion: cheap clothes, high costs?</div>
+        <div class="br">workers and the supply chain</div>
+        <div class="br">repair, second-hand and recycling</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Why we buy clothes we never wear</button>
+      <button data-r="2" aria-pressed="false">Part 2 · The return of the tailor</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Where do donated clothes go?</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Who made my clothes?</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1 · Formal letter · complaint</button>
+      <button data-w="2" aria-pressed="false">Task 2 · Advantages and disadvantages</button>
+    </div>
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="stack" id="w-1">
+    <div class="box">
+      <span class="tag">Task 1 · Formal letter · complaint and request · 120–150 words</span>
+      <div class="taskq">You bought a jacket from a clothing shop, and it was damaged soon after you started wearing it. Write 120–150 words to the shop. Explain when the jacket was bought, what happened, and whether you would prefer a repair or a replacement.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and sign-off (Dear Sir or Madam / Yours faithfully).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>When and where the jacket was bought (+ price or receipt).</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>What happened, step by step.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>At least two passive sentences (was bought / was damaged …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>A clear request: repair or replacement.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Polite but firm tone; no angry or informal words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>made of / made from used correctly if needed.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter of complaint · about 145 words</div>
+            <div class="letter">
+              <p>Dear Sir or Madam,</p>
+              <p>I am writing to complain about a jacket I bought from your shop on Tran Phu Street.</p>
+              <p>The jacket <b>was bought</b> on 2 March for 850,000 dong, and I still have the receipt. It is a navy blue raincoat <b>made of</b> a light waterproof <b>fabric</b>, with two <b>pockets</b>.</p>
+              <p>Unfortunately, after only three weeks, the zip broke while I was closing it, and the stitching on the left <b>sleeve</b> came apart. The jacket <b>was washed</b> only once, by hand, as the label says, so I do not believe the damage <b>was caused</b> by careless use.</p>
+              <p>As I like the style and the jacket <b>fits</b> me well, I would prefer a repair rather than a refund. If a repair is not possible, I would be grateful for a replacement in the same size.</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours faithfully,<br>Tran Thu Ha</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="stack" id="w-2" hidden>
+    <div class="box">
+      <span class="tag">Task 2 · Advantages and disadvantages essay · 250+ words</span>
+      <div class="taskq">More and more people are buying second-hand clothes instead of new ones. What are the advantages and disadvantages of this trend? Write at least 250 words.</div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:360px" placeholder="In recent years, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and says the essay will look at both sides.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1: two or three advantages, each explained.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2: two or three disadvantages, each explained.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Each point has an example or a result.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion sums up and gives a short overall view.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: one advantage is, in addition, on the other hand, another drawback, overall.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>At least two passive sentences used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages · about 290 words</div>
+            <div class="letter">
+              <p>In recent years, <b>second-hand</b> clothing has become increasingly popular, especially among young people. Clothes that <b>were</b> once <b>thrown away</b> are now <b>sold</b> in markets, charity shops and on online platforms. This essay will discuss the main advantages and disadvantages of this trend.</p>
+              <p><b>On the one hand</b>, buying second-hand clothes has clear benefits. <b>The most obvious advantage is</b> the price. A good wool coat that costs two million dong in a shop may <b>be sold</b> for a quarter of that price second-hand, so students and families on a low income can dress well. <b>In addition</b>, it is better for the environment. Every <b>garment</b> that is reused means one less garment has to <b>be made</b>, which saves water, energy and <b>textile</b> waste. <b>Furthermore</b>, second-hand shops offer unusual items, so shoppers can create an <b>outfit</b> that nobody else is wearing.</p>
+              <p><b>On the other hand</b>, there are some drawbacks. <b>One disadvantage is</b> that the quality can be uncertain. Some items are already <b>worn out</b>, and it is not always possible to <b>try</b> them <b>on</b> when buying online. <b>Another drawback is</b> hygiene: clothes should <b>be washed</b> carefully before they are worn, and some people simply feel uncomfortable wearing clothes that belonged to a stranger. <b>Finally</b>, finding the right size or style can take a long time, because each item is different.</p>
+              <p><b>Overall</b>, although second-hand clothing is not suitable for every situation, I believe its advantages outweigh its disadvantages. As long as buyers check the quality and wash the clothes properly, it is a cheap and responsible way to dress.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep08-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"shirt": "<path d=\"M8 3L3 6l2 5 3-1v11h8V10l3 1 2-5-5-3c0 2-2 3-4 3S8 5 8 3z\"/>", "tape": "<circle cx=\"9\" cy=\"12\" r=\"6\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><path d=\"M15 12h6v4h-6M17 12v2M19 12v2\"/>", "squares": "<rect x=\"3\" y=\"3\" width=\"9\" height=\"9\" rx=\"1\"/><rect x=\"12\" y=\"12\" width=\"9\" height=\"9\" rx=\"1\"/><path d=\"M12 7h5v5M7 12v5h5\"/>", "sleeve": "<path d=\"M4 4h7l9 11-4 4-7-8v9H4z\"/><path d=\"M14 17l3-3\"/>", "pocket": "<path d=\"M5 4h14v9a7 7 0 0 1-14 0z\"/><path d=\"M5 8h14\"/>", "cotton": "<circle cx=\"8\" cy=\"9\" r=\"3\"/><circle cx=\"16\" cy=\"9\" r=\"3\"/><circle cx=\"12\" cy=\"6\" r=\"3\"/><path d=\"M12 12v9M9 15l3 2 3-2\"/>", "yarn": "<circle cx=\"11\" cy=\"12\" r=\"7\"/><path d=\"M5 9c4 1 8 5 9 9M7 6c4 2 8 7 9 11M10 5c3 3 6 7 7 9\"/><path d=\"M18 12c2 0 3 2 3 4\"/>", "mirror": "<ellipse cx=\"12\" cy=\"10\" rx=\"6\" ry=\"8\"/><path d=\"M12 18v3M8 21h8M10 6l-2 3\"/>", "torn": "<path d=\"M5 3h14v18H5z\"/><path d=\"M5 12l3-2 3 3 3-3 3 2 2-1\"/>", "roll": "<ellipse cx=\"7\" cy=\"12\" rx=\"3\" ry=\"7\"/><path d=\"M7 5h12v14H7M10 9h6M10 13h6\"/>", "hanger": "<path d=\"M12 7a2 2 0 1 1 2-2c0 1-2 1.5-2 3v1L3 16a1 1 0 0 0 .5 2h17a1 1 0 0 0 .5-2l-9-7\"/>", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.5 7.5L20 18M8.5 16.5L20 6\"/>", "recycle": "<path d=\"M7 19H4l3-5M17 19h3l-3-5M12 4l-2 3h4z\"/><path d=\"M8 11l4-7 4 7M7 19h10\"/>", "tie": "<path d=\"M10 3h4l-1 3 3 11-4 4-4-4 3-11z\"/>", "threads": "<path d=\"M4 4v16M9 4v16M14 4v16M19 4v16M2 8h20M2 13h20M2 18h20\"/>", "chain": "<path d=\"M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1\"/><path d=\"M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1\"/>", "leaf": "<path d=\"M5 19C5 10 11 4 20 4c0 9-6 15-15 15z\"/><path d=\"M5 19l8-8\"/>", "needle": "<path d=\"M4 20L18 6\"/><ellipse cx=\"19\" cy=\"5\" rx=\"1.5\" ry=\"2.5\" transform=\"rotate(45 19 5)\"/><path d=\"M6 12c3-4 8-2 6 2s-4 5 0 6\"/>", "bags": "<path d=\"M3 9h10l-1 12H4z\"/><path d=\"M6 9V7a2 2 0 0 1 4 0v2M12 6h9l-1 12h-6\"/><path d=\"M15 6V4a2 2 0 0 1 4 0v2\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.5\"/>", "wardrobe": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M12 3v18M10 11v2M14 11v2M4 21v1M20 21v1\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>"});
+const SETS=[{"words": [["outfit", "n", "bộ trang phục", "a casual outfit", "shirt"], ["fit", "v", "vừa kích cỡ", "fit well", "tape"], ["suit", "v", "hợp phong cách hoặc diện mạo", "suit your style", "sparkles"], ["match", "v", "hợp màu hoặc phối hợp", "match the trousers", "squares"], ["sleeve", "n", "tay áo", "long sleeves", "sleeve"], ["pocket", "n", "túi áo quần", "an inside pocket", "pocket"], ["cotton", "n", "vải sợi bông", "a cotton shirt", "cotton"], ["wool", "n", "len", "made of wool", "yarn"], ["try on", "phr v", "mặc thử", "try on a jacket", "mirror"], ["wear out", "phr v", "mòn do dùng", "wear out quickly", "torn"]], "gaps": [{"s": "She wore a smart black ___ to the job interview: a jacket, a white shirt and trousers.", "a": ["outfit"]}, {"s": "These jeans don't ___ me any more; they're too tight around the waist.", "a": ["fit"]}, {"s": "Bright colours really ___ you; you should wear them more often.", "a": ["suit"]}, {"s": "I need a tie that will ___ my blue shirt.", "a": ["match"]}, {"s": "It's very hot today, so I'm wearing a shirt with short ___.", "a": ["sleeves"]}, {"s": "I always keep my phone in the inside ___ of my jacket.", "a": ["pocket"]}, {"s": "In summer, a ___ shirt is cooler than a polyester one.", "a": ["cotton"]}, {"s": "My grandmother knitted this warm scarf from ___.", "a": ["wool"]}, {"s": "Can I ___ this jacket before I buy it?", "a": ["try on"]}, {"s": "Cheap shoes often ___ after only a few months.", "a": ["wear out"]}]}, {"words": [["fabric", "n", "vải", "a breathable fabric", "roll"], ["garment", "n", "một món quần áo", "repair a garment", "hanger"], ["alteration", "n", "việc sửa kích cỡ quần áo", "minor alterations", "scissors"], ["second-hand", "adj", "đã qua sử dụng", "second-hand clothing", "recycle"], ["dress code", "n phr", "quy định trang phục", "a workplace dress code", "tie"], ["ethical", "adj", "phù hợp nguyên tắc đạo đức", "ethical production", "heart"], ["textile", "n adj", "vải dệt hoặc thuộc dệt may", "textile production", "threads"], ["supply chain", "n phr", "chuỗi cung ứng", "a transparent supply chain", "chain"]], "gaps": [{"s": "Linen is a light, breathable ___ that is perfect for hot weather.", "a": ["fabric"]}, {"s": "Each ___ is checked by hand before it leaves the factory.", "a": ["garment"]}, {"s": "The trousers were too long, so the shop made some minor ___ for free.", "a": ["alterations", "alteration"]}, {"s": "I bought this ___ coat at a charity shop for only 100,000 dong.", "a": ["second-hand"]}, {"s": "Our office has a strict ___: no jeans and no trainers.", "a": ["dress code"], "wide": true}, {"s": "The brand says its production is ___ because workers are paid fairly.", "a": ["ethical"]}, {"s": "Vietnam has a large ___ industry that employs millions of people.", "a": ["textile"]}, {"s": "A transparent ___ shows customers every step, from the cotton farm to the shop.", "a": ["supply chain"], "wide": true}]}, {"words": [["biodegradable", "adj", "có khả năng phân hủy sinh học", "biodegradable fibres", "leaf"], ["craftsmanship", "n", "tay nghề thủ công", "skilled craftsmanship", "needle"], ["labour-intensive", "adj", "cần nhiều lao động", "labour-intensive production", "users"], ["overconsumption", "n", "tiêu dùng quá mức", "reduce overconsumption", "bags"], ["circular economy", "n phr", "kinh tế tuần hoàn", "a circular economy model", "cycle"], ["accountability", "n", "trách nhiệm giải trình", "corporate accountability", "scales"]], "gaps": [{"s": "Natural fibres such as cotton and wool are ___, while most synthetic fibres are not.", "a": ["biodegradable"]}, {"s": "The handmade silk dress is a fine example of traditional ___.", "a": ["craftsmanship"]}, {"s": "Sewing is still very ___, because most garments cannot be made by machines alone.", "a": ["labour-intensive"]}, {"s": "Cheap fashion and constant online advertising encourage ___.", "a": ["overconsumption"]}, {"s": "In a ___, old clothes are repaired, resold or recycled instead of being thrown away.", "a": ["circular economy"], "wide": true}, {"s": "Customers are demanding more ___ from brands about how their clothes are made.", "a": ["accountability"]}]}];
+const IPA={"outfit": "/ˈaʊtfɪt/", "fit": "/fɪt/", "suit": "/suːt/", "match": "/mætʃ/", "sleeve": "/sliːv/", "pocket": "/ˈpɒkɪt/", "cotton": "/ˈkɒtn/", "wool": "/wʊl/", "try on": "/ˌtraɪ ˈɒn/", "wear out": "/ˌweər ˈaʊt/", "fabric": "/ˈfæbrɪk/", "garment": "/ˈɡɑːmənt/", "alteration": "/ˌɔːltəˈreɪʃn/", "second-hand": "/ˌsekənd ˈhænd/", "dress code": "/ˈdres kəʊd/", "ethical": "/ˈeθɪkl/", "textile": "/ˈtekstaɪl/", "supply chain": "/səˈplaɪ tʃeɪn/", "biodegradable": "/ˌbaɪəʊdɪˈɡreɪdəbl/", "craftsmanship": "/ˈkrɑːftsmənʃɪp/", "labour-intensive": "/ˌleɪbər ɪnˈtensɪv/", "overconsumption": "/ˌəʊvəkənˈsʌmpʃn/", "circular economy": "/ˌsɜːkjələr ɪˈkɒnəmi/", "accountability": "/əˌkaʊntəˈbɪləti/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Most of our T-shirts ____ in Vietnam.", "o": ["make", "are made", "is made", "are making"], "a": "B", "e": "Present simple passive: <b>are + past participle</b>. The T-shirts do not make anything; somebody makes them."}, {"q": "This jacket ____ by my grandfather in 1975.", "o": ["was making", "is made", "made", "was made"], "a": "D", "e": "Past simple passive: <b>was + past participle</b> (a finished time: <i>in 1975</i>)."}, {"q": "The buttons ____ on by hand.", "o": ["sews", "are sewing", "are sewn", "is sewn"], "a": "C", "e": "Plural subject → <b>are</b> + past participle <b>sewn</b>."}, {"q": "My shirt is made ____ cotton, so it is cool in summer.", "o": ["of", "from", "by", "with"], "a": "A", "e": "<b>made of</b>: the material is still clearly the same (cotton → cotton shirt)."}, {"q": "This fabric is made ____ recycled plastic bottles.", "o": ["of", "by", "from", "in"], "a": "C", "e": "<b>made from</b>: the original material has been changed completely (bottles → fabric)."}, {"q": "When ____ the dress delivered?", "o": ["did", "were", "is it", "was"], "a": "D", "e": "Past simple passive question: <b>was</b> + subject + past participle."}, {"q": "The shirts ____ washed at high temperatures.", "o": ["are not", "not are", "should not", "do not"], "a": "A", "e": "Negative present passive: <b>are not / aren't</b> + past participle."}, {"q": "The new uniforms were designed ____ a famous Vietnamese designer.", "o": ["from", "by", "of", "with"], "a": "B", "e": "Use <b>by</b> to say who did the action (the agent)."}, {"q": "Which sentence is better? (We do not know who stole the bag.)", "o": ["Someone stole my bag yesterday by someone.", "My bag stole yesterday.", "My bag was stolen yesterday.", "My bag was stealing yesterday."], "a": "C", "e": "When the doer is unknown, use the passive without <i>by</i>: <b>My bag was stolen.</b>"}, {"q": "I bought ____ woollen scarf yesterday.", "o": ["a", "an", "the", "Ø"], "a": "A", "e": "Review · articles: <i>woollen</i> begins with a consonant sound /w/ → <b>a</b>."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Most of the cotton in our T-shirts", "grow · present simple", "is grown", ["is grown"], "Passive: cotton does not grow itself here; farmers grow it → <b>is grown</b> (uncountable → singular)."], ["in warm, sunny countries. When the plants are ready, the cotton", "pick · present simple", "is picked", ["is picked"], "Passive: the cotton <b>is picked</b> by workers or machines."], ["by hand or by machine. Next, the fibres", "clean · present simple", "are cleaned", ["are cleaned"], "Passive, plural subject <i>the fibres</i> → <b>are cleaned</b>."], ["and spun into thread. Many textile factories", "use · present simple", "use", ["use"], "Active: the factories do the action and there is an object (<i>huge machines</i>) → <b>use</b>."], ["huge machines for this stage. The thread", "knit · present simple", "is knitted", ["is knitted"], "Passive: <b>is knitted</b> into fabric (knit → knitted)."], ["into fabric, and then the fabric", "dye · present simple", "is dyed", ["is dyed"], "Passive: the fabric <b>is dyed</b> (dye → dyed)."], ["in different colours. Our own T-shirts", "design · past simple", "were designed", ["were designed"], "Past passive, plural subject → <b>were designed</b>."], ["in Ha Noi last year, but they", "make · past simple", "were made", ["were made"], "Past passive: <b>were made</b> (make → made)."], ["in a factory in the south. Last spring, our team", "visit · past simple", "visited", ["visited"], "Active: <i>our team</i> did the visiting, and <i>the factory</i> is the object → <b>visited</b>."], ["the factory to check working conditions. Every T-shirt", "check · past simple", "was checked", ["was checked"], "<b>Every</b> + singular noun, past passive → <b>was checked</b>."]];
+$("#gConj").innerHTML="<p><i>From field to wardrobe: the life of a cotton T-shirt</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" by hand before it left the factory.</p><p style='margin-top:6px'><i>Green Thread Clothing · About us</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Shop announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, please. Our summer sale starts today. All cotton T-shirts and shorts on the ground floor are thirty per cent off. Winter coats and wool jumpers on the first floor are not included in the sale. Please remember that sale items cannot be returned, so make sure you try them on in the changing rooms before you pay."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the announcement say about sale items?",
+    "o": [
+     "They can be returned within a week.",
+     "They are only on the first floor.",
+     "They cannot be returned.",
+     "They cannot be tried on."
+    ],
+    "a": "C",
+    "e": "<i>sale items cannot be returned, so make sure you try them on … before you pay.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from a tailor",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Mr Binh from Binh's Tailoring, calling for Ms Lan. The alterations to your trousers are finished: they've been shortened by three centimetres, as you asked. Unfortunately, the jacket isn't ready yet, because the buttons we ordered haven't arrived. It should be ready on Friday afternoon."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why is the jacket not ready?",
+    "o": [
+     "The tailor has been ill.",
+     "Ms Lan changed her mind.",
+     "The buttons have not arrived.",
+     "The fabric was damaged."
+    ],
+    "a": "C",
+    "e": "<i>the jacket isn't ready yet, because the buttons we ordered haven't arrived.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Washing instructions",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This sweater is made of pure wool, so please follow these instructions carefully. Wash it by hand in cool water, using a gentle soap. Do not put it in the tumble dryer, because the heat will make it shrink. After washing, lay it flat on a towel to dry, away from direct sunlight."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why should the sweater not go in the tumble dryer?",
+    "o": [
+     "It will lose its colour.",
+     "It will tear.",
+     "It will become smaller.",
+     "It will become rough."
+    ],
+    "a": "C",
+    "e": "<i>the heat will make it shrink</i> (= become smaller)."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Have you got clothes you never wear? Bring them to the Swap Shop on Le Loi Street this Saturday. For every clean garment you bring, you get one token, and each token can be exchanged for another item. No money is needed. Anything that isn't swapped by the end of the day will be given to a local charity."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What happens to clothes that are not swapped?",
+    "o": [
+     "They are thrown away.",
+     "They are sold online.",
+     "They are given to a charity.",
+     "They are returned to their owners."
+    ],
+    "a": "C",
+    "e": "<i>Anything that isn't swapped by the end of the day will be given to a local charity.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Message at work",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi everyone, it's Mai from the office. Just a reminder that the company dress code is changing from next month. Jeans will be allowed on Fridays, but trainers will still not be allowed. On days when you meet clients, please wear a jacket."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will be allowed from next month?",
+    "o": [
+     "Trainers every day.",
+     "Shorts in summer.",
+     "No jackets when meeting clients.",
+     "Jeans on Fridays."
+    ],
+    "a": "D",
+    "e": "<i>Jeans will be allowed on Fridays, but trainers will still not be allowed.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Message from a friend",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Thu, it's Hoa. I'm in the shop now. I've found two dresses for the wedding. The blue one fits perfectly, but it's quite expensive. The green one is cheaper, but the sleeves are too long, so it would need some alterations. I think I'll take the blue one. What do you think?"
+     ]
+    ]
+   },
+   "q": {
+    "q": "Which dress does Hoa plan to buy, and why?",
+    "o": [
+     "The green one, because it is cheaper.",
+     "Neither, because both are expensive.",
+     "The green one, because the sleeves are long.",
+     "The blue one, because it fits perfectly."
+    ],
+    "a": "D",
+    "e": "<i>The blue one fits perfectly … I think I'll take the blue one.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Museum guide",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This silk dress was made in Hue about a hundred years ago. It was sewn completely by hand, and the flowers on the front were embroidered with gold thread. Because silk is so delicate, the dress is kept in a glass case at a low temperature, and the lights are turned down to protect the colours."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why are the lights turned down?",
+    "o": [
+     "To save electricity.",
+     "Because the museum is closing.",
+     "To make the gold thread shine.",
+     "To protect the colours of the dress."
+    ],
+    "a": "D",
+    "e": "<i>the lights are turned down to protect the colours.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Online shop help line",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thank you for calling StyleBox. If you want to return an item, you must do so within thirty days. The item must not have been worn, and the labels must still be attached. Returns are free, but refunds can take up to ten working days to appear in your account."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Which condition is mentioned for returning an item?",
+    "o": [
+     "It must be returned within ten days.",
+     "The labels must still be on it.",
+     "You must pay for the return.",
+     "It must be washed first."
+    ],
+    "a": "B",
+    "e": "<i>The item must not have been worn, and the labels must still be attached.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Trying on a jacket",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Assistant",
+      "Hello. Can I help you?"
+     ],
+     [
+      "Customer",
+      "Yes, please. I'd like to try on this jacket in a medium."
+     ],
+     [
+      "Assistant",
+      "Of course. The changing rooms are over there. … How is it?"
+     ],
+     [
+      "Customer",
+      "The size is fine across the shoulders, but the sleeves are a bit long."
+     ],
+     [
+      "Assistant",
+      "That's very common with this style. We can shorten the sleeves for you. Minor alterations are free if you buy the jacket today, and they take about three days."
+     ],
+     [
+      "Customer",
+      "That's good. What's it made of? It feels quite heavy."
+     ],
+     [
+      "Assistant",
+      "The outside is wool, and the lining is cotton, so it's warm but it still breathes. It shouldn't be washed in a machine, though. Dry cleaning only."
+     ],
+     [
+      "Customer",
+      "Hmm. Dry cleaning is expensive. Do you have anything similar that can be washed at home?"
+     ],
+     [
+      "Assistant",
+      "This one here is made from recycled polyester. It's lighter and machine washable, and it's a little cheaper."
+     ],
+     [
+      "Customer",
+      "Let me try that one too, then."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the problem with the first jacket?",
+     "o": [
+      "It is too small across the shoulders.",
+      "The sleeves are slightly too long.",
+      "The colour does not suit the customer.",
+      "It has no pockets."
+     ],
+     "a": "B",
+     "e": "<i>The size is fine across the shoulders, but the sleeves are a bit long.</i>"
+    },
+    {
+     "q": "What does the assistant offer?",
+     "o": [
+      "A discount.",
+      "Free dry cleaning.",
+      "Free alterations if the customer buys today.",
+      "A different size."
+     ],
+     "a": "C",
+     "e": "<i>Minor alterations are free if you buy the jacket today.</i>"
+    },
+    {
+     "q": "Why is the customer unhappy about the first jacket?",
+     "o": [
+      "It is too light.",
+      "It is out of stock.",
+      "It is made of plastic.",
+      "It must be dry-cleaned."
+     ],
+     "a": "D",
+     "e": "<i>Dry cleaning only. … Dry cleaning is expensive.</i>"
+    },
+    {
+     "q": "What is true about the second jacket?",
+     "o": [
+      "It is made of wool.",
+      "It is heavier and more expensive.",
+      "It is made from recycled polyester and can be machine-washed.",
+      "It must be dry-cleaned."
+     ],
+     "a": "C",
+     "e": "<i>made from recycled polyester. It's lighter and machine washable, and it's a little cheaper.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Planning outfits for a wedding",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Nam",
+      "Linh, what are you going to wear to Tuan's wedding next month?"
+     ],
+     [
+      "Linh",
+      "I'm going to wear an áo dài. My mother's friend is a tailor, and she's making one for me. I was measured last week."
+     ],
+     [
+      "Nam",
+      "Lucky you. I've got a problem. My only suit was bought four years ago, and it doesn't fit me any more."
+     ],
+     [
+      "Linh",
+      "Why don't you rent one? There's a shop near the university that rents suits for about three hundred thousand a day."
+     ],
+     [
+      "Nam",
+      "I thought about that, but I've also got two job interviews next month. I'll need a suit for those too."
+     ],
+     [
+      "Linh",
+      "Then it's probably better to buy one. Three days of renting would cost almost as much as a cheap new suit."
+     ],
+     [
+      "Nam",
+      "True. But I don't want something that wears out after a year."
+     ],
+     [
+      "Linh",
+      "Then look for a plain dark suit. It won't go out of fashion, and you can wear the jacket with jeans as well."
+     ],
+     [
+      "Nam",
+      "Good idea. Will you come shopping with me on Saturday? You're better at choosing colours than I am."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How is Linh's outfit being made?",
+     "o": [
+      "She is making it herself.",
+      "A tailor is making it for her.",
+      "She is renting it.",
+      "Her mother bought it online."
+     ],
+     "a": "B",
+     "e": "<i>My mother's friend is a tailor, and she's making one for me.</i>"
+    },
+    {
+     "q": "What is wrong with Nam's suit?",
+     "o": [
+      "It has been damaged.",
+      "It no longer fits him.",
+      "It is the wrong colour.",
+      "It was lost."
+     ],
+     "a": "B",
+     "e": "<i>it doesn't fit me any more.</i>"
+    },
+    {
+     "q": "Why does Linh think Nam should buy a suit?",
+     "o": [
+      "Renting is not possible near the university.",
+      "He needs a suit on several occasions.",
+      "Suits are on sale.",
+      "Tuan asked him to."
+     ],
+     "a": "B",
+     "e": "<i>I've also got two job interviews next month … Then it's probably better to buy one.</i>"
+    },
+    {
+     "q": "What kind of suit does Linh recommend?",
+     "o": [
+      "A plain dark suit.",
+      "A bright, fashionable suit.",
+      "A second-hand suit.",
+      "A wool suit with a colourful tie."
+     ],
+     "a": "A",
+     "e": "<i>look for a plain dark suit. It won't go out of fashion.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · At a repair shop",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Customer",
+      "Good morning. Can you repair these jeans? The knee is torn, and a pocket is coming off."
+     ],
+     [
+      "Repairer",
+      "Let me see. The pocket is easy; it can be sewn back on in ten minutes. The knee is more difficult. I'd suggest a patch on the inside, so it doesn't show."
+     ],
+     [
+      "Customer",
+      "How much would that cost?"
+     ],
+     [
+      "Repairer",
+      "Sixty thousand for both. A new pair of jeans of this quality would cost you at least five hundred thousand."
+     ],
+     [
+      "Customer",
+      "That's much cheaper than I expected. Do many people bring clothes for repair these days?"
+     ],
+     [
+      "Repairer",
+      "More than before. Five years ago, most customers were older people. Now a lot of students come, because they know cheap clothes wear out quickly and they want their favourite things to last."
+     ],
+     [
+      "Customer",
+      "Interesting. When can I collect them?"
+     ],
+     [
+      "Repairer",
+      "Tomorrow after three. And keep the receipt; any problem with the repair is fixed for free within a month."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does the repairer suggest for the knee?",
+     "o": [
+      "Cutting the jeans into shorts.",
+      "Sewing on a colourful patch outside.",
+      "Buying a new pair.",
+      "Putting a patch on the inside."
+     ],
+     "a": "D",
+     "e": "<i>I'd suggest a patch on the inside, so it doesn't show.</i>"
+    },
+    {
+     "q": "How much will the repairs cost?",
+     "o": [
+      "Ten thousand dong.",
+      "Sixty thousand dong.",
+      "Five hundred thousand dong.",
+      "Nothing."
+     ],
+     "a": "B",
+     "e": "<i>Sixty thousand for both.</i>"
+    },
+    {
+     "q": "According to the repairer, why do more students come now?",
+     "o": [
+      "Their parents send them.",
+      "They want their favourite clothes to last.",
+      "Repairs are free for students.",
+      "They sell repaired clothes."
+     ],
+     "a": "B",
+     "e": "<i>they know cheap clothes wear out quickly and they want their favourite things to last.</i>"
+    },
+    {
+     "q": "What does the repairer say about the receipt?",
+     "o": [
+      "It is needed to collect the jeans.",
+      "Problems with the repair are fixed free within a month.",
+      "It gives a discount next time.",
+      "It must be shown to the bank."
+     ],
+     "a": "B",
+     "e": "<i>keep the receipt; any problem with the repair is fixed for free within a month.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · How a pair of jeans is made",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning. Today I'll take you through the life of an ordinary pair of jeans. Jeans are made of denim, a strong cotton fabric. First, cotton is grown and picked, and the fibres are spun into thread. Cotton needs a lot of water to grow, which is why some farms now use more efficient watering systems. Next, the thread is dyed blue. Traditionally, only the threads that run along the length of the fabric are coloured, while the others are left white. That's why the inside of your jeans looks lighter than the outside. Then the denim is woven, cut into pieces and sewn together. This stage is still very labour-intensive: a single pair of jeans may pass through the hands of more than ten workers, each responsible for one small task, such as pockets, belt loops or the zip. Finally, many jeans are washed or treated to make them look older and softer. Some of these finishing methods use a lot of water and chemicals, so a number of factories are now testing laser machines that create the same look with far less water. So next time you put on your jeans, remember that they've been on quite a journey."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is denim?",
+     "o": [
+      "A type of wool.",
+      "A kind of plastic fibre.",
+      "A strong cotton fabric.",
+      "A type of dye."
+     ],
+     "a": "C",
+     "e": "<i>Jeans are made of denim, a strong cotton fabric.</i>"
+    },
+    {
+     "q": "Why does the inside of jeans look lighter?",
+     "o": [
+      "Only some of the threads are dyed blue.",
+      "It is washed more often.",
+      "It is made of a different fabric.",
+      "It fades in the sun."
+     ],
+     "a": "A",
+     "e": "<i>only the threads that run along the length of the fabric are coloured, while the others are left white.</i>"
+    },
+    {
+     "q": "Why does the speaker call the sewing stage 'labour-intensive'?",
+     "o": [
+      "Many workers each do a small task.",
+      "It is done by robots.",
+      "It takes several months.",
+      "It uses a lot of water."
+     ],
+     "a": "A",
+     "e": "<i>a single pair of jeans may pass through the hands of more than ten workers, each responsible for one small task.</i>"
+    },
+    {
+     "q": "Why are some jeans washed or treated at the end?",
+     "o": [
+      "To make them waterproof.",
+      "To make them stronger.",
+      "To remove the blue colour completely.",
+      "To make them look older and softer."
+     ],
+     "a": "D",
+     "e": "<i>many jeans are washed or treated to make them look older and softer.</i>"
+    },
+    {
+     "q": "What is the advantage of the laser machines?",
+     "o": [
+      "They are cheaper than workers.",
+      "They make jeans darker.",
+      "They create the same look with much less water.",
+      "They sew the pockets automatically."
+     ],
+     "a": "C",
+     "e": "<i>laser machines that create the same look with far less water.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Running a second-hand clothes shop",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, everyone. I opened my second-hand clothes shop three years ago, and people often ask me where the clothes come from. About half of them are bought from people who are clearing out their wardrobes. The rest come from larger suppliers who sort donated clothes. Every garment is checked by hand. We look for holes, stains and broken zips. Small problems, like a missing button, are fixed by our tailor. Anything that cannot be repaired is sent to a recycling company, where it is turned into cleaning cloths or insulation for buildings. Everything we sell is washed or steamed before it goes on the rail. At first, most of my customers were students looking for low prices. Now I also see office workers who want good-quality brands, and older people who simply don't like waste. The hardest part of the business is not selling, but sorting. It takes a long time, and it can't be done by machines, because every item is different. My advice if you want to start buying second-hand is simple: go often, because the stock changes every week, and always try things on, because sizes vary a lot between brands and decades."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Where does about half of the shop's stock come from?",
+     "o": [
+      "Factories.",
+      "People clearing out their wardrobes.",
+      "Online auctions.",
+      "Other countries."
+     ],
+     "a": "B",
+     "e": "<i>About half of them are bought from people who are clearing out their wardrobes.</i>"
+    },
+    {
+     "q": "What happens to clothes that cannot be repaired?",
+     "o": [
+      "They are sent to be recycled.",
+      "They are sold at a lower price.",
+      "They are thrown away.",
+      "They are returned to the owner."
+     ],
+     "a": "A",
+     "e": "<i>Anything that cannot be repaired is sent to a recycling company.</i>"
+    },
+    {
+     "q": "How have the shop's customers changed?",
+     "o": [
+      "There are now more kinds of customers.",
+      "There are now only students.",
+      "Older people no longer come.",
+      "Most customers are now tourists."
+     ],
+     "a": "A",
+     "e": "<i>Now I also see office workers … and older people …</i>"
+    },
+    {
+     "q": "What is the most difficult part of the business?",
+     "o": [
+      "Selling.",
+      "Finding customers.",
+      "Washing.",
+      "Sorting."
+     ],
+     "a": "D",
+     "e": "<i>The hardest part of the business is not selling, but sorting.</i>"
+    },
+    {
+     "q": "Why does the speaker advise customers to try clothes on?",
+     "o": [
+      "The shop has no refunds.",
+      "The clothes are not washed.",
+      "Sizes vary between brands and decades.",
+      "It is required by law."
+     ],
+     "a": "C",
+     "e": "<i>always try things on, because sizes vary a lot between brands and decades.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Can fashion become circular?",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good afternoon. In a traditional economy, clothes are made, bought, worn and then thrown away. This is often called a linear model: it goes in one direction, from the factory to the bin. A circular economy tries to keep materials in use for as long as possible. For clothing, that means four things. First, clothes should be designed to last, with strong stitching and fabrics that do not wear out quickly. Second, they should be easy to repair. Some brands now sell spare buttons and zips, and a few offer free repairs. Third, when we no longer want them, clothes should be resold or passed on, not thrown away. Fourth, at the very end of their life, the fibres should be recycled into new fabric. This last step is harder than it sounds. Many garments are made from a mix of fibres, such as cotton and polyester, and it is difficult to separate them. That's why some designers now use a single material wherever possible, or choose biodegradable fibres that can break down naturally. None of this will work, however, without accountability. Brands need to report honestly how much they produce and what happens to unsold stock. A circular system is not only a technical challenge; it is also a question of honesty."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is a 'linear model'?",
+     "o": [
+      "Clothes are made, used and thrown away.",
+      "Clothes are made in straight lines.",
+      "Clothes are rented.",
+      "Clothes are recycled many times."
+     ],
+     "a": "A",
+     "e": "<i>clothes are made, bought, worn and then thrown away … from the factory to the bin.</i>"
+    },
+    {
+     "q": "Which of these is NOT one of the four steps mentioned?",
+     "o": [
+      "Designing clothes to last.",
+      "Making clothes easy to repair.",
+      "Recycling fibres into new fabric.",
+      "Producing more new styles."
+     ],
+     "a": "D",
+     "e": "The four steps are: design to last, repair, resell or pass on, recycle fibres. Producing more styles is not mentioned."
+    },
+    {
+     "q": "Why is recycling clothes difficult?",
+     "o": [
+      "Cotton cannot be recycled.",
+      "Recycling machines are illegal.",
+      "People refuse to recycle.",
+      "Many garments mix fibres that are hard to separate."
+     ],
+     "a": "D",
+     "e": "<i>Many garments are made from a mix of fibres … it is difficult to separate them.</i>"
+    },
+    {
+     "q": "Why do some designers use biodegradable fibres?",
+     "o": [
+      "They can break down naturally.",
+      "They are cheaper.",
+      "They are brighter.",
+      "They do not need washing."
+     ],
+     "a": "A",
+     "e": "<i>biodegradable fibres that can break down naturally.</i>"
+    },
+    {
+     "q": "What does the speaker say a circular system also needs?",
+     "o": [
+      "Honest reporting by brands.",
+      "More advertising.",
+      "Higher prices.",
+      "Fewer designers."
+     ],
+     "a": "A",
+     "e": "<i>None of this will work … without accountability. Brands need to report honestly …</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What kind of clothes do you usually wear?",["casual", "comfortable", "jeans", "a cotton T-shirt", "on special occasions", "smart"],[["Answer", "Most of the time, I wear …"], ["Reason", "I prefer them because …"], ["Contrast", "On special occasions, though, I …"]],"<p>Most of the time, I wear casual clothes: jeans and a <b>cotton</b> T-shirt. I prefer them because they're comfortable and easy to look after, and I have to walk a lot between classes. On special occasions, though, like weddings or presentations, I wear a smart shirt with long <b>sleeves</b> and dark trousers that <b>match</b> my shoes.</p>")+
+ sq("Q2","Do you have a favourite piece of clothing?",["my favourite", "it was given to me", "made of", "it fits", "it suits", "worn out"],[["Answer", "Yes, my favourite … is …"], ["Describe", "It's made of …, and it …"], ["Story", "It was given to me / bought …"], ["Feeling", "Even though …, I …"]],"<p>Yes, my favourite piece of clothing is an old grey <b>wool</b> jumper. It <b>was knitted</b> by my grandmother about five years ago, and it <b>fits</b> me perfectly. It isn't fashionable, and the elbows are almost <b>worn out</b>, but it's very warm and it reminds me of her. I wear it every winter, and I'd never throw it away.</p>")+
+ sq("Q3","Do you think clothes say a lot about a person?",["to some extent", "personality", "first impression", "a dress code", "judge", "on the other hand"],[["Answer", "To some extent, yes."], ["Reason", "Clothes can show …"], ["Other side", "On the other hand, …"]],"<p>To some extent, yes. Clothes can show a person's personality and how much they care about the <b>first impression</b> they make. For example, someone who wears bright colours is often quite outgoing. On the other hand, many people wear what their job or school requires, because of a <b>dress code</b>, so we shouldn't judge them too quickly.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Where do you usually buy your clothes?",["online", "a local market", "try on", "the size", "second-hand", "cheaper"],[["Answer", "I usually buy my clothes …"], ["Reason", "because …"], ["Problem / exception", "The only problem is …"]],"<p>I usually buy my clothes at a local market or online. Online shops are convenient and often <b>cheaper</b>, and sometimes I buy <b>second-hand</b> clothes from student groups on social media. The only problem with buying online is that I can't <b>try</b> things <b>on</b>, so once or twice a shirt didn't <b>fit</b> and I had to send it back.</p>")+
+ sq("Q5","Do you enjoy shopping for clothes? Why or why not?",["not really", "it takes too long", "crowded", "I know exactly what I want", "it depends on"],[["Answer", "Not really / Yes, I love it."], ["Reason", "The main reason is that …"], ["Detail", "When I go shopping, I …"]],"<p>Not really. The main reason is that it takes too long, and the shops in the city centre are always crowded at the weekend. When I go shopping, I usually know exactly what I want, so I go to one or two shops, <b>try on</b> a few things, and leave in less than an hour. My sister is the opposite: she can spend a whole afternoon looking at <b>outfits</b>.</p>")+
+ sq("Q6","Have you ever bought clothes that you never wore?",["on sale", "it didn't suit me", "the colour", "regret", "give away", "since then"],[["Answer", "Yes, unfortunately I have."], ["Story", "I bought … because …"], ["Problem", "But when I got home, …"], ["Lesson", "Since then, I …"]],"<p>Yes, unfortunately I have. Last year I bought a bright yellow jacket because it was on sale at half price. But when I got home, I realised the colour didn't <b>suit</b> me at all, and it didn't <b>match</b> any of my other clothes. In the end, it <b>was given</b> to a cousin. Since then, I only buy something if I can imagine wearing it at least ten times.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which option would you choose for the event?",["the most sensible option", "budget", "comfortable", "fit", "suit", "outfit", "dress code", "waste", "is worn only once", "are made", "taking everything into account"],[["Choose", "In my opinion, the most sensible option is …"], ["Cost", "First of all, it costs …"], ["Comfort", "Second, students are more comfortable because …"], ["Waste", "Third, it creates less waste. (passive) … is / are …"], ["Reject option 1", "Buying a new outfit is …, but …"], ["Reject option 3", "Renting outfits sounds …, but …"], ["Conclude", "Taking everything into account, …"]],"<p>In my opinion, the most sensible option is for students to <b>wear smart clothes they already own</b>. First of all, it costs nothing, which matters because many students have a small <b>budget</b>. A simple dark shirt or a plain dress with clean shoes is enough for most <b>dress codes</b>. Second, students are more comfortable in clothes that already <b>fit</b> them well, and they won't spend the evening worrying about a new <b>outfit</b>.</p><p>Third, it creates less waste. Millions of formal outfits <b>are bought</b> every year and <b>are worn</b> only once, and a lot of water and energy <b>are used</b> to make them. Buying a new outfit is exciting, but it is expensive and often unnecessary. Renting outfits sounds like a good compromise, but the clothes may not <b>fit</b> perfectly, and they must be collected and returned on time.</p><p>Taking everything into account, wearing what we already have is the cheapest, most comfortable and least wasteful choice.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["fast fashion", "overconsumption", "are thrown away", "supply chain", "labour-intensive", "ethical", "second-hand", "repair", "circular economy", "in my view", "overall"],[["Opening", "Today I'd like to talk about fast fashion. In my view, …"], ["Point 1", "First of all, fast fashion encourages overconsumption. …"], ["Example 1", "For example, …"], ["Point 2", "Second, there are hidden costs in the supply chain. …"], ["Example 2", "I once read / saw that …"], ["Solution", "However, there are some positive changes. …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about fast fashion. In my view, clothes have become very cheap, but the real costs <b>are paid</b> by the environment and by workers.</p><p>First of all, fast fashion encourages <b>overconsumption</b>. New styles <b>are released</b> almost every week, so people buy clothes they don't really need. For example, a friend of mine buys several T-shirts every month online, and many of them <b>are worn</b> only once or twice before they <b>are thrown away</b>.</p><p>Second, there are hidden costs in the <b>supply chain</b>. Sewing is very <b>labour-intensive</b>, and to keep prices low, some workers <b>are paid</b> very little and work long hours. That's why more customers now ask whether their clothes <b>were made</b> in an <b>ethical</b> way.</p><p>However, there are some positive changes. <b>Second-hand</b> shops are becoming popular, some brands offer free <b>repairs</b>, and old clothes can <b>be recycled</b> into new <b>fabric</b>. This is the idea of a <b>circular economy</b>.</p><p>Overall, I believe that cheap clothes are not really cheap. If we buy fewer, better clothes and look after them, we can reduce both waste and unfair work.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Should schools require students to wear uniforms?",["on balance", "equal", "save time", "express themselves", "comfortable", "dress code"],[["Answer", "On balance, I think …"], ["For", "One advantage is that …"], ["Against", "However, …"], ["Opinion", "So I would suggest …"]],"<p>On balance, I think uniforms are a good idea for schools. One advantage is that all students look equal, so poorer students don't feel embarrassed, and nobody wastes time choosing clothes in the morning. However, uniforms are sometimes uncomfortable, especially in hot weather, and students can't express themselves. So I would suggest a simple uniform made of <b>cotton</b>, with a relaxed <b>dress code</b> on Fridays.</p>")+
+ sq("F2","Who should be responsible for reducing clothing waste: companies or customers?",["both", "accountability", "design clothes that last", "take back", "buy less", "the biggest responsibility"],[["Answer", "I think both, but …"], ["Companies", "Companies should …"], ["Customers", "Customers, on the other hand, can …"], ["Conclude", "In the end, …"]],"<p>I think both, but companies have the biggest responsibility. Companies should design clothes that last, use materials that can <b>be recycled</b>, and take back old clothes from customers. There should also be more <b>accountability</b>, so that brands have to report how much they produce and throw away. Customers, on the other hand, can buy less, repair their clothes and choose <b>second-hand</b> items. In the end, real change will only happen if both sides act.</p>")+
+ sq("F3","Is it worth paying more for clothes that are made by hand?",["it depends", "craftsmanship", "last longer", "unique", "worth the money", "for everyday clothes"],[["Answer", "It depends on …"], ["Yes", "For special items, …"], ["No", "But for everyday clothes, …"], ["Conclude", "So, …"]],"<p>It depends on what you are buying. For special items, like a wedding dress or a traditional <i>áo dài</i>, I think it's worth paying more, because the <b>craftsmanship</b> is better, the garment <b>fits</b> perfectly, and it is unique. It will probably last longer too. But for everyday clothes, like T-shirts, I don't think most people can afford handmade items. So, it's worth it for a few important pieces, but not for everything.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + purpose", ["Dear Sir or Madam,", "complain about a jacket bought from your shop"], ["I am writing to complain about …"]], ["Paragraph 1", "When and where it was bought", ["date, price, receipt", "describe the jacket: colour, material, details"], ["The jacket was bought on … for …", "It is a … made of …"]], ["Paragraph 2", "What happened", ["after how long", "what broke / tore", "you used it correctly"], ["Unfortunately, after only …,", "It was washed only …, so I do not believe …"]], ["Paragraph 3", "Your request", ["repair or replacement? why?", "a second choice"], ["I would prefer … rather than …", "If … is not possible, I would be grateful for …"]], ["Closing", "Polite ending", ["look forward to a reply", "Yours faithfully, + full name"], ["I look forward to hearing from you.", "Yours faithfully,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + outline", ["second-hand clothing is increasingly popular", "clothes once thrown away are now sold", "this essay: advantages and disadvantages"], ["In recent years, …", "This essay will discuss …"]], ["Body 1", "Advantages", ["cheaper: a coat for a quarter of the price", "environment: less water, energy, textile waste", "unique outfits"], ["On the one hand, …", "The most obvious advantage is …", "In addition, …", "Furthermore, …"]], ["Body 2", "Disadvantages", ["uncertain quality; cannot try on online", "hygiene; some people feel uncomfortable", "takes time to find the right size"], ["On the other hand, …", "One disadvantage is that …", "Another drawback is …", "Finally, …"]], ["Conclusion", "Sum up + short view", ["not for every situation", "advantages outweigh disadvantages if you check and wash"], ["Overall, although …, I believe …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "386 words · 10 questions · 15 minutes", "title": "Why we buy clothes we never wear", "paras": ["Open almost any wardrobe and you will find at least one item that still has its label attached. It might be a shirt that was bought in a sale, a dress chosen for a party that was later cancelled, or a jacket that looked perfect in the shop but somehow never felt right at home. Most of us own more clothes than we wear, and many of them were never really needed in the first place.", "Psychologists who study shopping behaviour point to several reasons. The first is the excitement of a bargain. When a price is reduced, the brain focuses on the money that is saved rather than on whether the item is useful. A T-shirt that is fifty per cent off feels like a smart decision, even if the buyer already owns ten similar ones.", "The second reason is what researchers call the 'imagined self'. In the changing room, shoppers often buy clothes for the person they hope to become: someone who goes hiking every weekend, attends elegant dinners or works in a stylish office. Real life is usually more ordinary, and the hiking boots or the evening dress stay in their boxes.", "Online shopping has added a third reason. Because clothes cannot be tried on before they are ordered, many customers buy two or three sizes and plan to return the ones that do not fit. In practice, returning items takes time and effort, so some of them are simply kept and forgotten. Photos on websites can also be misleading: the colour or the fabric may look quite different in daylight.", "Finally, clothes are often bought to solve a problem that is not about clothes at all. People shop when they are bored, stressed or sad, and the pleasure of buying something new is real but short. By the time the parcel arrives, the feeling has usually disappeared.", "Experts suggest a few simple habits to break the cycle. Before buying, ask whether the item matches at least three things you already own. Wait twenty-four hours before ordering anything that is not essential. And once a season, take everything out of the wardrobe and decide what is really worn. Clothes that are no longer wanted can be sold, swapped or given away, so that they are worn by someone rather than by no one."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to wash clothes correctly.", "The history of department stores.", "Why people buy clothes they do not wear, and how to change this.", "How to sell clothes online."], "a": "C", "e": "The passage explains four reasons for unworn clothes and then suggests habits to break the cycle.", "p": [1, 6]}, {"t": "Detail", "q": "According to paragraph 1, what can be found in almost any wardrobe?", "o": ["A broken zip.", "An item that still has its label attached.", "A pair of hiking boots.", "Clothes made of wool."], "a": "B", "e": "Paragraph 1: <i>you will find at least one item that still has its label attached.</i>", "p": [1]}, {"t": "Detail", "q": "What happens in the brain when a price is reduced?", "o": ["It compares the quality of fabrics.", "It becomes more careful.", "It focuses on the money saved, not on usefulness.", "It decides to return the item."], "a": "C", "e": "Paragraph 2: <i>the brain focuses on the money that is saved rather than on whether the item is useful.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'the imagined self' refers to ____.", "o": ["the person shoppers hope to become", "a famous fashion model", "a shop assistant", "a photo on a website"], "a": "A", "e": "Paragraph 3: <i>shoppers often buy clothes for the person they hope to become.</i>", "p": [3]}, {"t": "Inference", "q": "Why do the hiking boots in paragraph 3 'stay in their boxes'?", "o": ["They do not fit.", "They were damaged.", "The buyer's real life does not include much hiking.", "They were bought online."], "a": "C", "e": "Paragraph 3: <i>Real life is usually more ordinary.</i>", "p": [3]}, {"t": "Detail", "q": "Why do some online shoppers order several sizes?", "o": ["To get a discount.", "Because sizes are always the same.", "To give some to friends.", "Because they cannot try clothes on first."], "a": "D", "e": "Paragraph 4: <i>Because clothes cannot be tried on before they are ordered, many customers buy two or three sizes.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'them' in 'some of them are simply kept and forgotten' refers to ____.", "o": ["items that should have been returned", "customers", "websites", "photos"], "a": "A", "e": "<i>returning items takes time and effort, so some of <b>them</b> are simply kept and forgotten.</i>", "p": [4]}, {"t": "Detail", "q": "According to paragraph 5, what is true about the pleasure of buying something new?", "o": ["It lasts for months.", "It increases when the parcel arrives.", "It is not real.", "It is real but short."], "a": "D", "e": "Paragraph 5: <i>the pleasure of buying something new is real but short.</i>", "p": [5]}, {"t": "Detail", "q": "Which habit is NOT suggested by experts?", "o": ["Checking whether a new item matches three things you own.", "Waiting a day before ordering non-essential items.", "Buying only in sales.", "Sorting your wardrobe once a season."], "a": "C", "e": "Paragraph 6 suggests the other three. Buying only in sales is not suggested; paragraph 2 shows sales can cause the problem.", "p": [6]}, {"t": "Purpose", "q": "Why does the writer end with 'worn by someone rather than by no one'?", "o": ["To criticise second-hand shops.", "To encourage people to pass on clothes they do not wear.", "To explain how clothes are made.", "To advertise a brand."], "a": "B", "e": "Paragraph 6: unwanted clothes <i>can be sold, swapped or given away</i>, so they are used by somebody.", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "393 words · 10 questions · 15 minutes", "title": "The return of the tailor", "paras": ["Twenty years ago, the small tailor's shop at the end of Hang Bong Street seemed to be dying. Its owner, Mr Quang, had learned his trade from his father, and the shop had once been busy with customers ordering suits for weddings and dresses for Tet. But as cheap ready-made clothes filled the shops, fewer and fewer people were willing to wait two weeks for a garment that was made by hand.", "Today, the shop is busier than it has been for decades, but the work has changed. Only a small part of Mr Quang's income now comes from new clothes. Most of it comes from alterations and repairs: trousers that need to be shortened, jackets that are too wide in the shoulders, zips that need to be replaced. 'People buy clothes online, and they almost never fit perfectly,' he explains. 'A small alteration can turn a cheap jacket into one that looks expensive.'", "Younger customers are a major reason for the change. Many of them are trying to buy fewer new clothes for environmental reasons, and they see repair as a way of making their favourite items last longer. Some bring second-hand garments that they found at markets and ask for them to be adjusted to their size. Others bring clothes that belonged to their parents.", "The shop has also benefited from social media. A short video of Mr Quang repairing a torn pair of jeans, filmed by a customer, was watched by thousands of people. Since then, several young people have asked whether he would take on an apprentice. 'Good craftsmanship cannot be learned from a video,' he says. 'It takes years of practice.' Nevertheless, last year he agreed to train his first apprentice, a 22-year-old fashion student.", "Not every tailor has been so fortunate. Rents in the city centre have risen sharply, and many small workshops have been forced to move to the suburbs or close. Tailoring is labour-intensive, and prices cannot easily be raised, because customers compare them with the cost of a new garment.", "Still, Mr Quang is optimistic. He believes that as people become more aware of the hidden costs of cheap clothing, the value of repair will be recognised. 'My father used to say that a good garment is not finished when it leaves the shop,' he says. 'It is finished when it is worn out.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How a tailor's business has survived by changing its work.", "How to become a fashion designer.", "Why tailors should close their shops.", "The history of Hang Bong Street."], "a": "A", "e": "The passage shows how the shop moved from new clothes to alterations and repairs and became busy again.", "p": [1, 2, 6]}, {"t": "Detail", "q": "Why was the shop struggling twenty years ago?", "o": ["Mr Quang was ill.", "The rent was too high.", "Cheap ready-made clothes became widely available.", "Customers did not like his designs."], "a": "C", "e": "Paragraph 1: <i>as cheap ready-made clothes filled the shops, fewer and fewer people were willing to wait.</i>", "p": [1]}, {"t": "Detail", "q": "Where does most of Mr Quang's income come from today?", "o": ["New suits.", "Teaching online classes.", "Selling second-hand clothes.", "Alterations and repairs."], "a": "D", "e": "Paragraph 2: <i>Most of it comes from alterations and repairs.</i>", "p": [2]}, {"t": "Inference", "q": "Why do online purchases create work for tailors?", "o": ["Clothes bought online rarely fit perfectly.", "Online clothes are always damaged.", "Online shops send customers to tailors.", "Online clothes have no zips."], "a": "A", "e": "Paragraph 2: <i>People buy clothes online, and they almost never fit perfectly.</i>", "p": [2]}, {"t": "Detail", "q": "Why do many younger customers have clothes repaired?", "o": ["Repairs are required by law.", "Their schools ask them to.", "They cannot find new clothes.", "They want to buy fewer new clothes for environmental reasons."], "a": "D", "e": "Paragraph 3: <i>trying to buy fewer new clothes for environmental reasons.</i>", "p": [3]}, {"t": "Detail", "q": "How did social media help the shop?", "o": ["Mr Quang started selling online.", "A famous singer visited the shop.", "He advertised his prices.", "A video of him repairing jeans was watched by thousands."], "a": "D", "e": "Paragraph 4: <i>A short video of Mr Quang repairing a torn pair of jeans … was watched by thousands of people.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 4, 'apprentice' is closest in meaning to ____.", "o": ["a customer", "a fashion model", "a young person learning a skill from an expert", "a shop owner"], "a": "C", "e": "Mr Quang agreed <i>to train his first apprentice</i>: a learner who works with an expert.", "p": [4]}, {"t": "Attitude", "q": "What is Mr Quang's view of learning tailoring from videos?", "o": ["It is the best way to learn.", "It cannot replace years of practice.", "It is too expensive.", "It is only useful for repairs."], "a": "B", "e": "Paragraph 4: <i>Good craftsmanship cannot be learned from a video … It takes years of practice.</i>", "p": [4]}, {"t": "Detail", "q": "Why is it difficult for tailors to raise their prices?", "o": ["The government controls prices.", "Customers compare them with the cost of new clothes.", "Fabric is cheap.", "Tailors work too slowly."], "a": "B", "e": "Paragraph 5: <i>customers compare them with the cost of a new garment.</i>", "p": [5]}, {"t": "Purpose", "q": "Why does the writer end with the words of Mr Quang's father?", "o": ["To show that a garment should be used until it wears out.", "To explain how suits are made.", "To criticise young customers.", "To describe the shop's location."], "a": "A", "e": "Paragraph 6: <i>It is finished when it is worn out</i> – a garment should be kept and used for its whole life.", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "383 words · 10 questions · 15 minutes", "title": "Where do donated clothes go?", "paras": ["When people clear out their wardrobes, many of them put unwanted clothes into a donation bin or take them to a charity shop. It feels like a good deed, and in many cases it is. But the journey of a donated garment is longer and more complicated than most donors imagine.", "In many wealthy countries, charity shops receive far more clothes than they can sell. Only a fraction of the donations are good enough, and in fashion enough, to be put on the shop's rails. The rest are sold to companies that sort used clothing on a large scale. These companies separate garments by type, quality and season, often by hand, because machines cannot yet judge whether a shirt is stained or a jacket is still fashionable.", "The best items may be sold again locally. A large share, however, is pressed into heavy bales and exported to other countries, where it is sold to traders in second-hand markets. For many traders, buying a bale is a gamble: they cannot see what is inside until they open it. Some bales contain valuable items, while others are full of clothes that are damaged or unsuitable for the local climate.", "This trade has supporters and critics. Supporters say that it provides affordable clothing and creates jobs for traders, tailors and repairers. Critics argue that the volume of used clothes has grown so much that some of it cannot be sold at all, and ends up in landfill sites or is burned. They also worry that cheap imported clothing makes it harder for local textile producers to compete.", "Garments that cannot be worn again are not always wasted. Some are cut into cleaning cloths, and others are shredded and used as insulation or padding. Recycling fibres into new fabric is possible, but at present it works best for clothes made of a single material, such as pure cotton or pure wool. Garments made from a mix of fibres are much harder to process.", "So what should a responsible donor do? Experts suggest donating only clean clothes in good condition, giving items directly to people who need them where possible, and, above all, buying fewer clothes in the first place. Donation is useful, but it is the last step in a garment's life, not a solution to overconsumption."], "qs": [{"t": "Main idea", "q": "What is the main purpose of the passage?", "o": ["To explain what happens to donated clothes and the problems involved.", "To persuade people never to donate clothes.", "To advertise charity shops.", "To describe how cotton is grown."], "a": "A", "e": "The passage follows donated clothes through sorting, export and recycling and discusses the issues.", "p": [1, 6]}, {"t": "Detail", "q": "What do many charity shops in wealthy countries receive?", "o": ["Too few clothes.", "Only new clothes.", "More clothes than they can sell.", "Only children's clothes."], "a": "C", "e": "Paragraph 2: <i>charity shops receive far more clothes than they can sell.</i>", "p": [2]}, {"t": "Detail", "q": "Why is used clothing often sorted by hand?", "o": ["Machines cannot yet judge stains or fashion.", "Workers are cheaper than machines.", "It is required by law.", "Machines damage the clothes."], "a": "A", "e": "Paragraph 2: <i>machines cannot yet judge whether a shirt is stained or a jacket is still fashionable.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'a gamble' is closest in meaning to ____.", "o": ["a tax", "a gift", "a rule", "a risk"], "a": "D", "e": "Traders <i>cannot see what is inside until they open it</i>, so buying a bale is a <b>risk</b>.", "p": [3]}, {"t": "Detail", "q": "Why might some bales be disappointing for traders?", "o": ["They may contain damaged or unsuitable clothes.", "They are too expensive to transport.", "They are always empty.", "They contain only new clothes."], "a": "A", "e": "Paragraph 3: <i>others are full of clothes that are damaged or unsuitable for the local climate.</i>", "p": [3]}, {"t": "Detail", "q": "What do supporters of the trade say?", "o": ["It reduces the price of new clothes.", "It provides affordable clothes and jobs.", "It protects local textile producers.", "It stops overconsumption."], "a": "B", "e": "Paragraph 4: <i>it provides affordable clothing and creates jobs.</i>", "p": [4]}, {"t": "Detail", "q": "What is one worry of critics?", "o": ["Some clothes cannot be sold and are dumped or burned.", "Used clothes are too expensive.", "Traders earn too much money.", "Bales are too small."], "a": "A", "e": "Paragraph 4: <i>some of it cannot be sold at all, and ends up in landfill sites or is burned.</i>", "p": [4]}, {"t": "Detail", "q": "Which clothes are easiest to recycle into new fabric?", "o": ["Clothes made from a mix of fibres.", "Clothes made of a single material.", "Clothes with many zips.", "Clothes that are stained."], "a": "B", "e": "Paragraph 5: <i>it works best for clothes made of a single material.</i>", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'it' in 'it works best' refers to ____.", "o": ["insulation", "pure cotton", "recycling fibres into new fabric", "a cleaning cloth"], "a": "C", "e": "<i>Recycling fibres into new fabric is possible, but at present <b>it</b> works best for …</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's final view of donating clothes?", "o": ["It solves the problem of overconsumption.", "It is useful but not a solution to buying too much.", "It is always harmful.", "It should be banned."], "a": "B", "e": "Paragraph 6: <i>Donation is useful, but it is the last step … not a solution to overconsumption.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "395 words · 10 questions · 15 minutes", "title": "Who made my clothes?", "paras": ["A cotton T-shirt is one of the simplest garments in the world, yet the story behind it can involve several countries. The cotton may be grown in one country, spun into thread in a second, knitted and dyed in a third, and sewn in a fourth before it is shipped to shops thousands of kilometres away. Each stage is carried out by a different company, and many of these companies never meet each other. Together, they form a long and often invisible supply chain.", "For most of the twentieth century, customers knew very little about this chain, and few of them asked. Clothes were judged by their price, their style and their quality. That began to change when serious accidents in garment factories were reported in the international media. Customers learned that some of the clothes they wore had been made in buildings that were unsafe, by workers who were paid very little.", "Since then, there has been growing pressure for accountability. Campaign groups ask brands to publish lists of the factories that make their products, and some large companies now do so. Independent inspectors visit factories to check safety, working hours and wages. Some brands also label their products to show which factory made them, so that customers can trace a garment back to its source.", "However, transparency is not easy to achieve. Many brands work with hundreds of suppliers, who may in turn pass part of the work to smaller workshops. Inspections can be announced in advance, so problems may be hidden on the day of the visit. And even when brands do publish information, most customers do not have the time or the knowledge to check it.", "There is also a question of price. Ethical production usually costs more, because safer buildings, fair wages and regular inspections are not free. Surveys often show that customers say they care about how their clothes are made, but at the checkout many still choose the cheapest option. Some experts call this the gap between what people say and what they do.", "Nevertheless, small changes add up. Every time a customer asks 'Who made my clothes?', a brand receives a signal that the answer matters. Clear information, fair laws and informed customers will not solve every problem in the supply chain, but together they can make it harder for unsafe and unfair practices to stay hidden."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to make a T-shirt at home.", "Efforts to make clothing supply chains more transparent and fair.", "Why cotton is the best fabric.", "How to become a factory inspector."], "a": "B", "e": "The passage describes long supply chains and the pressure for accountability and transparency.", "p": [1, 3, 6]}, {"t": "Detail", "q": "What does paragraph 1 say about the companies in a supply chain?", "o": ["Many of them never meet each other.", "They are all in one country.", "They share the same owner.", "They sell directly to customers."], "a": "A", "e": "Paragraph 1: <i>many of these companies never meet each other.</i>", "p": [1]}, {"t": "Detail", "q": "What made customers start asking about supply chains?", "o": ["Higher prices.", "Reports of serious factory accidents.", "New fashion styles.", "Online shopping."], "a": "B", "e": "Paragraph 2: <i>That began to change when serious accidents in garment factories were reported.</i>", "p": [2]}, {"t": "Detail", "q": "What do campaign groups ask brands to do?", "o": ["Lower their prices.", "Move factories to Europe.", "Stop making T-shirts.", "Publish lists of their factories."], "a": "D", "e": "Paragraph 3: <i>Campaign groups ask brands to publish lists of the factories that make their products.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 3, 'trace' is closest in meaning to ____.", "o": ["repair", "draw a picture of", "wash", "follow back to the origin"], "a": "D", "e": "<i>trace a garment back to its source</i> = follow it back to where it was made.", "p": [3]}, {"t": "Detail", "q": "Why can inspections fail to find problems?", "o": ["Inspectors are not trained.", "Factories are too small.", "They may be announced in advance.", "Inspectors only check prices."], "a": "C", "e": "Paragraph 4: <i>Inspections can be announced in advance, so problems may be hidden on the day of the visit.</i>", "p": [4]}, {"t": "Inference", "q": "What can be inferred about smaller workshops in paragraph 4?", "o": ["They are always safer.", "Brands may not know about all of them.", "They are owned by customers.", "They do not make clothes."], "a": "B", "e": "Suppliers <i>may in turn pass part of the work to smaller workshops</i>, which makes transparency hard.", "p": [4]}, {"t": "Detail", "q": "Why does ethical production usually cost more?", "o": ["Safety, fair wages and inspections cost money.", "Brands want higher profits.", "Cotton is expensive.", "Customers pay extra taxes."], "a": "A", "e": "Paragraph 5: <i>safer buildings, fair wages and regular inspections are not free.</i>", "p": [5]}, {"t": "Detail", "q": "What is 'the gap between what people say and what they do'?", "o": ["Inspectors say they visit but do not.", "Brands say they are ethical but are not.", "Workers say they are paid fairly but are not.", "Customers say they care but often buy the cheapest option."], "a": "D", "e": "Paragraph 5: <i>customers say they care … but at the checkout many still choose the cheapest option.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's attitude in the last paragraph?", "o": ["Hopeless.", "Angry with customers.", "Cautiously hopeful.", "Completely satisfied."], "a": "C", "e": "Paragraph 6: <i>will not solve every problem … but together they can make it harder for unsafe and unfair practices to stay hidden.</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
+[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep08-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep08-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep08-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep08-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "What are you wearing to the party? Have you chosen your ____ yet?", "o": ["pocket", "sleeve", "outfit", "fabric"], "a": "C", "e": "<b>outfit</b>: a set of clothes worn together."}, {"q": "These shoes don't ____; they're half a size too small.", "o": ["suit", "match", "fit", "wear out"], "a": "C", "e": "<b>fit</b>: be the right size."}, {"q": "That hairstyle really ____ you. You look great!", "o": ["fits", "tries", "matches", "suits"], "a": "D", "e": "<b>suit</b>: look good on somebody."}, {"q": "The red bag doesn't ____ your green dress.", "o": ["alter", "fit", "wear", "match"], "a": "D", "e": "<b>match</b>: look good together (colours, patterns)."}, {"q": "Can you roll up your ____? The doctor needs to check your arm.", "o": ["sleeve", "collar", "pocket", "outfit"], "a": "A", "e": "<b>sleeve</b>: the part of a shirt that covers the arm."}, {"q": "He put his keys in his trouser ____.", "o": ["sleeve", "fabric", "pocket", "garment"], "a": "C", "e": "<b>pocket</b>: a small bag sewn into clothes."}, {"q": "____ is a natural fibre that comes from a plant.", "o": ["Wool", "Cotton", "Polyester", "Leather"], "a": "B", "e": "<b>cotton</b> comes from the cotton plant."}, {"q": "This warm jumper is made of ____ from sheep in New Zealand.", "o": ["cotton", "silk", "wool", "plastic"], "a": "C", "e": "<b>wool</b> comes from sheep."}, {"q": "Always ____ shoes before you buy them, because sizes vary between brands.", "o": ["wear out", "match", "try on", "alter"], "a": "C", "e": "<b>try on</b>: put on clothes to check the size and look."}, {"q": "My son plays football every day, so his trainers ____ very quickly.", "o": ["suit", "try on", "fit in", "wear out"], "a": "D", "e": "<b>wear out</b>: become damaged through use."}, {"q": "Silk is a soft, smooth ____.", "o": ["garment", "fabric", "dress code", "pocket"], "a": "B", "e": "<b>fabric</b>: material for making clothes."}, {"q": "The tailor repaired every ____ in the order within a week.", "o": ["supply chain", "garment", "dress code", "textile industry"], "a": "B", "e": "<b>garment</b>: one item of clothing."}, {"q": "The dress is too long, but the shop offers free ____.", "o": ["dress codes", "alterations", "textiles", "pockets"], "a": "B", "e": "<b>alterations</b>: changes to make clothes fit."}, {"q": "Buying ____ clothes is cheaper and better for the environment.", "o": ["second-hand", "labour", "ethical", "textile"], "a": "A", "e": "<b>second-hand</b>: owned by somebody before."}, {"q": "The restaurant has a ____: men must wear a shirt with a collar.", "o": ["supply chain", "dress code", "garment", "fabric"], "a": "B", "e": "<b>dress code</b>: rules about what to wear."}, {"q": "Many customers want to buy from ____ brands that treat workers fairly.", "o": ["second-hand", "ethical", "worn-out", "textile"], "a": "B", "e": "<b>ethical</b>: morally right."}, {"q": "The ____ industry produces cloth and fabric.", "o": ["dress code", "garment code", "textile", "outfit"], "a": "C", "e": "<b>textile</b> industry: the industry that makes cloth."}, {"q": "A company's ____ includes farms, factories, transport companies and shops.", "o": ["supply chain", "outfit", "dress code", "alteration"], "a": "A", "e": "<b>supply chain</b>: all the steps that bring a product to the customer."}, {"q": "The jacket is a bit tight. Do you have it in a size that ____ better?", "o": ["fits", "suits", "matches", "wears"], "a": "A", "e": "Size → <b>fit</b>."}, {"q": "Does this tie ____ my shirt, or is the colour wrong?", "o": ["match", "fit", "try", "wear out"], "a": "A", "e": "Colours together → <b>match</b>."}, {"q": "Wool is warm, but ____ is lighter and better for hot weather.", "o": ["leather", "fur", "cotton", "rubber"], "a": "C", "e": "<b>cotton</b> is light and cool."}, {"q": "The coat has a secret inside ____ for your passport.", "o": ["pocket", "sleeve", "button", "collar"], "a": "A", "e": "<b>pocket</b>: a place to keep small things."}, {"q": "She sells ____ clothes online that she buys at markets and washes carefully.", "o": ["fitted", "ethical", "textile", "second-hand"], "a": "D", "e": "<b>second-hand</b> clothes are resold."}, {"q": "Please ____ the trousers in the changing room before you pay.", "o": ["try on", "wear out", "fit up", "match up"], "a": "A", "e": "<b>try on</b> in a changing room."}, {"q": "Hand-washing protects delicate ____ such as silk and lace.", "o": ["dress codes", "pockets", "supply chains", "fabrics"], "a": "D", "e": "Delicate <b>fabrics</b> need careful washing."}, {"q": "Uniforms ____ by all students at our school.", "o": ["are worn", "wear", "is worn", "were wearing"], "a": "A", "e": "Present passive: <b>are worn</b> (wear → worn)."}, {"q": "The factory ____ in 1998.", "o": ["was built", "is built", "built", "was building"], "a": "A", "e": "Past passive: <b>was built</b>."}, {"q": "These shoes ____ in Italy.", "o": ["made", "were made", "was made", "make"], "a": "B", "e": "Plural, past passive: <b>were made</b>."}, {"q": "Silk ____ from the cocoons of silkworms.", "o": ["are produced", "produces", "is produced", "producing"], "a": "C", "e": "Uncountable subject, present passive: <b>is produced</b>."}, {"q": "My jacket ____ last week, but it was ready the next day.", "o": ["damaged", "is damaged", "was damaged", "has damage"], "a": "C", "e": "Past passive: <b>was damaged</b>."}, {"q": "____ your suit made by a tailor?", "o": ["Did", "Is", "Does", "Has"], "a": "B", "e": "Present passive question: <b>Is</b> + subject + past participle."}, {"q": "The dresses ____ sold in shops; they are only sold online.", "o": ["weren't being", "don't", "isn't", "aren't"], "a": "D", "e": "Negative present passive: <b>aren't sold</b>."}, {"q": "The broken zip ____ for free last Monday.", "o": ["is replaced", "was replaced", "replaced", "were replaced"], "a": "B", "e": "Singular, past passive: <b>was replaced</b>."}, {"q": "Paper is made ____ wood.", "o": ["from", "of", "by", "in"], "a": "A", "e": "<b>made from</b>: the material is changed (wood → paper)."}, {"q": "This table is made ____ wood.", "o": ["from", "of", "by", "with"], "a": "B", "e": "<b>made of</b>: you can still see the wood."}, {"q": "Many sports shirts are made ____ recycled bottles.", "o": ["of", "by", "from", "at"], "a": "C", "e": "Bottles are transformed into fibre → <b>made from</b>."}, {"q": "My phone case was made ____ my brother. He's very creative.", "o": ["of", "from", "by", "in"], "a": "C", "e": "<b>made by</b> + the person who made it."}, {"q": "The scarf was made ____ Scotland.", "o": ["by", "of", "from", "in"], "a": "D", "e": "<b>made in</b> + place."}, {"q": "Choose the correct passive form of: 'Workers sew the labels on by hand.'", "o": ["The labels sew on by hand.", "The labels were sewing on by hand.", "The labels are sewn on by hand.", "The labels is sewn on by hand."], "a": "C", "e": "Present simple → <b>are sewn</b>."}, {"q": "Choose the correct passive form of: 'Somebody stole my coat at the party.'", "o": ["My coat stole at the party.", "My coat was stolen at the party.", "My coat is stolen at the party by somebody.", "My coat was stealing at the party."], "a": "B", "e": "Past simple → <b>was stolen</b>; omit <i>by somebody</i>."}, {"q": "Which sentence uses the passive for a good reason?", "o": ["A dress was bought by Lan.", "This jumper was knitted for my grandmother by me.", "My jeans were washed by me yesterday.", "Millions of T-shirts are sold every year."], "a": "D", "e": "The sellers are unknown and unimportant, so the passive focuses on the T-shirts. In the other sentences the doer is known and important, so the active is better."}, {"q": "The workers ____ fairly at this factory.", "o": ["are paying", "are paid", "pay", "is paid"], "a": "B", "e": "Workers receive the payment → passive <b>are paid</b>."}, {"q": "Our designer ____ all the patterns by hand.", "o": ["is drawn", "draws", "are drawn", "is drawing by"], "a": "B", "e": "The designer does the action and there is an object → active <b>draws</b>."}, {"q": "Where ____ these jeans made?", "o": ["did", "was", "do", "were"], "a": "D", "e": "Plural, past passive question: <b>were</b> these jeans made?"}, {"q": "The shop ____ at 9 p.m. every day.", "o": ["is closed by", "is closing by", "closes", "are closed"], "a": "C", "e": "Intransitive meaning, no object → active <b>closes</b>."}, {"q": "I need ____ new pair of jeans. ____ old ones are worn out.", "o": ["a / The", "the / A", "an / The", "a / A"], "a": "A", "e": "Review · articles: first mention <b>a</b>; known items <b>the</b>."}, {"q": "____ cotton is a natural fibre.", "o": ["Ø (no article)", "The", "An", "A"], "a": "A", "e": "Review · articles: uncountable material in general → no article."}, {"q": "She was wearing ____.", "o": ["a long red silk dress", "a silk long red dress", "a red silk long dress", "a silk red long dress"], "a": "A", "e": "Review · adjective order: size/length → colour → material + noun."}, {"q": "He bought a ____ jumper to keep warm in winter.", "o": ["wool", "woolly made", "woollen", "of wool"], "a": "C", "e": "Review · describing materials: <b>woollen</b> (adjective) or <i>a jumper made of wool</i>."}, {"q": "Working conditions in the factory ____ every three months by an independent team.", "o": ["check", "are checking", "is checked", "are checked"], "a": "D", "e": "Plural subject <i>conditions</i>, the action is done to them → <b>are checked</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep08-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

@@ -10,7 +10,7 @@ syllabus.html               Đề cương 21 unit: mục tiêu, ngữ pháp, 24 
 data/syllabus.js            Dữ liệu 21 unit, sinh tự động từ sheet "Syllabus 21 unit"
 data/lessons.js             Danh sách unit đã có bài học (sửa tay)
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
-units/                      Các bài học (Unit 1–7)
+units/                      Các bài học (Unit 1–8)
 practice/speaking/          Luyện nói B1 theo Part 1, 2 và 3
 practice/writing/           Lý thuyết Task 1, Task 2 và luyện viết có chấm điểm
 ```
@@ -32,10 +32,10 @@ Ghi âm cần HTTPS hoặc localhost và quyền dùng micro. Tính năng chuy�
 
 Dữ liệu được nhập từ `thanh990522/vstep-b1-speaking-lab` (`549b263`, gồm cả dữ liệu Writing) và `thanh990522/vstep-b1-writing` (`715ed30`, giao diện Writing). Các thay đổi sau này ở hai repo gốc không tự đồng bộ.
 
-## Thêm bài học mới (ví dụ Unit 8)
+## Thêm bài học mới (ví dụ Unit 9)
 
-1. Đặt file vào `units/` (ví dụ `units/unit-08-....html`).
-2. Thêm một dòng vào `data/lessons.js`: `8:"units/unit-08-....html",`
+1. Đặt file vào `units/` (ví dụ `units/unit-09-....html`).
+2. Thêm một dòng vào `data/lessons.js`: `9:"units/unit-09-....html",`
 
 Thẻ unit đó trên trang chủ và trang đề cương sẽ tự chuyển từ "Sắp có" sang "Vào học".
 
