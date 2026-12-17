@@ -11,9 +11,26 @@ data/syllabus.js            Dữ liệu 21 unit, sinh tự động từ sheet "S
 data/lessons.js             Danh sách unit đã có bài học (sửa tay)
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
 units/                      Các bài học (Unit 1–7)
+practice/speaking/          Luyện nói B1 theo Part 1, 2 và 3
+practice/writing/           Lý thuyết Task 1, Task 2 và luyện viết có chấm điểm
 ```
 
 Mỗi bài gồm 7 phần: Vocabulary · Grammar · Listening · Speaking · Reading · Writing · Unit Test.
+
+## Practice · Luyện kỹ năng B1
+
+Chọn **Speaking** hoặc **Writing** trong mục [Practice](index.html#practice) trên trang chủ.
+Hai phần chạy trực tiếp từ repo này, không cần tải dữ liệu từ hai repo gốc khi triển khai.
+
+- [Speaking](practice/speaking/index.html) có 45 câu hỏi chủ đề Hobbies. Chỉnh ngân hàng câu hỏi trong `practice/speaking/questions.js` theo trường `part`.
+- [Writing](practice/writing/index.html) có 16 đề Task 1 và 18 đề Task 2. Chỉnh `task1` và `task2` trong `practice/writing/questions.js`. Hai trang lý thuyết nằm trong `task1-theory.html` và `task2-theory.html` cùng thư mục.
+
+Giữ nguyên `id` của các đề hiện có để bản nháp và bản ghi trên trình duyệt vẫn gắn với đúng đề. Khi thêm đề, dùng `id` mới và cập nhật số lượng trên trang chủ và trang Writing.
+
+Để thử trên máy, chạy `python3 -m http.server 3000 --bind 127.0.0.1` từ thư mục gốc của repo.
+Ghi âm cần HTTPS hoặc localhost và quyền dùng micro. Tính năng chuyển giọng nói thành văn bản dùng nhận dạng của trình duyệt hoặc tải mô hình Whisper qua mạng.
+
+Dữ liệu được nhập từ `thanh990522/vstep-b1-speaking-lab` (`549b263`, gồm cả dữ liệu Writing) và `thanh990522/vstep-b1-writing` (`715ed30`, giao diện Writing). Các thay đổi sau này ở hai repo gốc không tự đồng bộ.
 
 ## Thêm bài học mới (ví dụ Unit 8)
 

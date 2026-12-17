@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VSTEP B1 Speaking Lab — Hobbies</title>
+<style>
+:root{
+  --bg:#f5f7fb;--card:#ffffff;--ink:#182033;--muted:#6b7280;--line:#e5e7eb;
+  --brand:#4f46e5;--brand2:#7c3aed;--soft:#eef2ff;--good:#047857;--warn:#b45309;--bad:#b91c1c;
+  --shadow:0 12px 35px rgba(31,41,55,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1450px;margin:auto;padding:14px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:white;font-weight:900;box-shadow:var(--shadow)}
+.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;color:var(--ink)}
+.btn:hover{border-color:#c7d2fe;background:#fafaff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.danger{color:var(--bad)}
+.layout{max-width:1450px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr) 360px;gap:18px;padding:18px 22px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sidebar{padding:16px;align-self:start;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:4px 0 10px}
+.part-tabs{display:grid;gap:8px}
+.part-btn{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:11px}
+.part-btn.active{border-color:#a5b4fc;background:var(--soft);color:#3730a3}
+.part-btn b{display:block}.part-btn span{font-size:12px;color:var(--muted)}
+.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin:12px 0}
+.q-list{display:grid;gap:6px}
+.q-item{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:10px;color:#374151;display:grid;grid-template-columns:28px 1fr;gap:7px}
+.q-item:hover{background:#f9fafb}.q-item.active{background:#eef2ff;color:#3730a3;font-weight:700}
+.q-num{font-size:11px;background:#f3f4f6;border-radius:7px;display:grid;place-items:center;height:23px}
+.q-item.active .q-num{background:#c7d2fe}
+.main{display:grid;gap:16px;min-width:0}
+.hero{padding:22px;background:linear-gradient(120deg,#ffffff 0%,#f2f3ff 100%)}
+.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:6px 9px;background:#eef2ff;color:#4338ca}
+.badge.green{background:#ecfdf5;color:#047857}.badge.gray{background:#f3f4f6;color:#4b5563}
+.question{font-size:25px;line-height:1.3;margin:4px 0 8px}
+.translation{color:var(--muted);font-size:15px}
+.question-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.section{padding:18px}
+.section h2{font-size:16px;margin:0 0 13px}
+.wordbank{display:flex;gap:8px;flex-wrap:wrap}
+.wordchip{border:1px solid #dbeafe;background:#f8fbff;border-radius:999px;padding:7px 10px;font-size:13px}
+.wordchip b{color:#1d4ed8}.wordchip span{color:var(--muted)}
+.structure{display:grid;gap:9px;counter-reset:steps}
+.step{display:flex;gap:10px;align-items:flex-start;background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.step:before{counter-increment:steps;content:counter(steps);width:23px;height:23px;border-radius:50%;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto}
+.practice{padding:18px}
+.timerbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-size:26px;font-weight:900}
+.timer small{font-size:11px;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.06em}
+.rec-dot{display:inline-block;width:9px;height:9px;background:#ef4444;border-radius:50%;margin-right:7px;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:14px;padding:13px;resize:vertical;line-height:1.55;outline:none}
+textarea:focus{border-color:#a5b4fc;box-shadow:0 0 0 3px #eef2ff}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px}
+.models{padding:18px}
+.model-tabs{display:flex;gap:8px;margin-bottom:10px}
+.model-tab{border:1px solid var(--line);background:white;border-radius:10px;padding:7px 11px;font-weight:800}
+.model-tab.active{background:#111827;color:#fff;border-color:#111827}
+.model-answer{line-height:1.7;background:#fafafa;border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap}
+.right{align-self:start;position:sticky;top:88px;display:grid;gap:14px}
+.scorecard{padding:16px}
+.score-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.score-ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--score,0)*10%),#e5e7eb 0);position:relative}
+.score-ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:white}
+.score-value{position:relative;z-index:2;text-align:center;font-size:25px;font-weight:900}.score-value small{display:block;font-size:10px;color:var(--muted)}
+.level{font-size:20px;font-weight:900}.level-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.rubric{display:grid;gap:9px;margin-top:15px}
+.criterion{display:grid;grid-template-columns:1fr 52px;gap:9px;align-items:center}
+.criterion .name{display:flex;justify-content:space-between;font-size:12px;font-weight:750}
+.bar{height:7px;background:#eef0f3;border-radius:999px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}
+.crit-score{text-align:right;font-weight:900}
+.feedback{padding:16px;max-height:52vh;overflow:auto}
+.feedback h3{font-size:14px;margin:14px 0 7px}.feedback p,.feedback li{font-size:12.5px;line-height:1.55;color:#4b5563}
+.feedback ul{padding-left:19px;margin:6px 0}
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.metric{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:9px}
+.metric b{font-size:15px;display:block}.metric span{font-size:10px;color:var(--muted)}
+.self-pron{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.self-pron label{font-size:12px;font-weight:800}.self-pron input{width:100%}
+.empty{color:var(--muted);font-size:13px;line-height:1.6}
+.footer-note{max-width:1450px;margin:auto;padding:0 22px 40px;color:var(--muted);font-size:12px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.62);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.modal-box{background:#fff;border-radius:18px;max-width:760px;width:100%;max-height:85vh;overflow:auto;padding:20px}
+.modal-box h2{margin-top:0}.source-note{font-size:13px;line-height:1.6;color:#4b5563}
+@media(max-width:1100px){.layout{grid-template-columns:250px 1fr}.right{grid-column:2;position:static;grid-template-columns:1fr 1fr}.feedback{max-height:none}}
+@media(max-width:780px){.layout{display:block;padding:12px}.sidebar,.right{position:static;max-height:none}.sidebar{margin-bottom:12px}.right{display:grid;grid-template-columns:1fr;margin-top:12px}.header-inner{padding:10px 12px}.header-actions .btn:nth-child(2){display:none}.question{font-size:21px}.q-list{max-height:260px;overflow:auto}}
+
+.part3-exam-card{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;box-shadow:var(--shadow)}
+.part3-exam-title{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.part3-diagram-wrap{overflow:auto;padding:4px 0}
+.part3-diagram{min-width:720px;max-width:920px;height:360px;margin:0 auto;position:relative}
+.part3-topic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:280px;min-height:100px;border:2px solid currentColor;border-radius:50%;background:#e5e7eb;color:#111827;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-weight:900;font-size:17px;line-height:1.3;z-index:3}
+.part3-node{position:absolute;width:220px;text-align:center;font-size:16px;line-height:1.35;padding:8px 10px}
+.part3-node.top{left:50%;top:4px;transform:translateX(-50%)}.part3-node.bottom{left:50%;bottom:4px;transform:translateX(-50%)}
+.part3-node.left{left:0;top:50%;transform:translateY(-50%)}.part3-node.right{right:0;top:50%;transform:translateY(-50%);font-style:italic}
+.p3-line{position:absolute;background:currentColor;z-index:1}.p3-vtop{width:2px;height:58px;left:50%;top:94px}.p3-vbottom{width:2px;height:58px;left:50%;bottom:94px}.p3-hleft{height:2px;width:82px;left:170px;top:50%}.p3-hright{height:2px;width:82px;right:170px;top:50%}
+.p3-arrow{position:absolute;width:0;height:0;z-index:2}.p3-arrow.top{left:calc(50% - 6px);top:87px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid currentColor}.p3-arrow.bottom{left:calc(50% - 6px);bottom:87px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:11px solid currentColor}.p3-arrow.left{left:161px;top:calc(50% - 6px);border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:11px solid currentColor}.p3-arrow.right{right:161px;top:calc(50% - 6px);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:11px solid currentColor}
+.part3-further{border-top:1px dashed var(--line);padding-top:14px;margin-top:10px}.part3-further h3{font-size:16px;margin:0 0 8px}.part3-further ol{margin:0;padding-left:23px}.part3-further li{margin:7px 0;line-height:1.45}.part3-further .fq-note{font-size:12px;color:var(--muted);margin-top:9px}
+.dark .part3-topic{background:#d1d5db;color:#111827}
+@media(max-width:780px){.part3-diagram{min-width:620px;height:330px}.part3-topic{width:240px;font-size:15px}.part3-node{width:180px;font-size:14px}.p3-hleft{left:136px;width:78px}.p3-hright{right:136px;width:78px}.p3-arrow.left{left:127px}.p3-arrow.right{right:127px}}
+
+
+.fq-btn{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;margin:4px 0;cursor:pointer;line-height:1.4}
+.fq-btn:hover{border-color:#a5b4fc;background:#f8faff}
+.fq-btn.active{border-color:#818cf8;background:#eef2ff;color:#3730a3;font-weight:800}
+.dark .fq-btn:hover,.dark .fq-btn.active{background:#272b52;color:#c7d2fe}
+
+
+/* =========================================================
+   VISUAL ILLUSTRATED REDESIGN
+   ========================================================= */
+:root{
+  --bg:#f4f6ff;
+  --card:#ffffff;
+  --ink:#20233a;
+  --muted:#7b8197;
+  --line:#e7e9f5;
+  --brand:#6559e8;
+  --brand2:#8b5cf6;
+  --accent:#06b6d4;
+  --mint:#10b981;
+  --coral:#fb7185;
+  --sun:#f59e0b;
+  --soft:#f1f3ff;
+  --shadow:0 18px 55px rgba(69,72,132,.10);
+  --shadow-sm:0 10px 28px rgba(69,72,132,.08);
+}
+html{background:var(--bg)}
+body{
+  background:
+    radial-gradient(circle at 5% 12%,rgba(129,140,248,.16),transparent 26%),
+    radial-gradient(circle at 95% 35%,rgba(34,211,238,.11),transparent 25%),
+    linear-gradient(180deg,#f8f9ff 0%,#f3f5ff 55%,#f8fbff 100%);
+  min-height:100vh; overflow-x:hidden;
+}
+.svg-sprite{pointer-events:none}
+svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ambient-layer{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.ambient-blob{position:absolute;border-radius:999px;filter:blur(1px);opacity:.55}
+.blob-a{width:310px;height:310px;background:#e0e7ff;left:-140px;top:210px}
+.blob-b{width:360px;height:360px;background:#cffafe;right:-190px;top:520px}
+.blob-c{width:260px;height:260px;background:#fce7f3;left:42%;bottom:-180px}
+.floating-sticker{
+  position:absolute;width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 35px rgba(71,80,140,.09);
+  display:grid;place-items:center;backdrop-filter:blur(10px);animation:floaty 7s ease-in-out infinite
+}
+.floating-sticker svg{width:25px;height:25px;color:#7c3aed}
+.sticker-camera{left:2.5%;top:38%;transform:rotate(-10deg)}
+.sticker-book{right:2%;top:17%;animation-delay:-1.3s}.sticker-music{right:4%;top:72%;animation-delay:-2.6s}
+.sticker-leaf{left:4%;top:77%;animation-delay:-4s}.sticker-sport{left:48%;top:7%;animation-delay:-5s}
+@keyframes floaty{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -13px;rotate:3deg}}
+
+.header{background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,.75)}
+.header-inner{max-width:1500px;padding:12px 22px}
+.logo{
+  width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#6259e8,#8b5cf6 58%,#22d3ee);
+  box-shadow:0 10px 25px rgba(99,102,241,.28);position:relative;overflow:hidden
+}
+.logo:before{content:"";position:absolute;width:35px;height:35px;border-radius:50%;background:rgba(255,255,255,.15);right:-11px;top:-9px}
+.logo-svg{width:24px;height:24px;color:white;position:relative;z-index:2}
+.brand h1{font-size:18px;letter-spacing:-.02em}.brand small{font-size:11.5px;color:#8187a0}
+.header-actions{gap:7px}
+.header .btn{border:1px solid #eceefa;background:rgba(255,255,255,.86);box-shadow:0 6px 18px rgba(78,82,135,.06)}
+.icon-btn{display:flex;align-items:center;gap:7px}.icon-btn svg{width:16px;height:16px}.btn-icon{font-weight:900;color:var(--brand)}
+
+.visual-banner{max-width:1500px;margin:16px auto 0;padding:0 22px}
+.visual-banner-inner{
+  min-height:280px;position:relative;overflow:hidden;border-radius:28px;
+  background:
+    radial-gradient(circle at 86% 16%,rgba(34,211,238,.22),transparent 30%),
+    radial-gradient(circle at 68% 90%,rgba(244,114,182,.17),transparent 31%),
+    linear-gradient(125deg,#ffffff 0%,#f6f5ff 52%,#eef8ff 100%);
+  border:1px solid rgba(215,219,243,.9);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:30px 34px
+}
+.visual-banner-inner:after{
+  content:"";position:absolute;inset:auto -70px -110px auto;width:300px;height:300px;border-radius:50%;
+  border:35px solid rgba(139,92,246,.06)
+}
+.banner-copy{position:relative;z-index:3;max-width:760px}
+.banner-kicker{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;letter-spacing:.13em;color:#6559e8}
+.banner-kicker svg{width:17px;height:17px}
+.banner-copy h1{font-size:clamp(34px,4.5vw,60px);line-height:1.02;letter-spacing:-.052em;margin:10px 0 12px;color:#252642}
+.banner-copy h1 span{background:linear-gradient(90deg,#6559e8,#8b5cf6,#06b6d4);-webkit-background-clip:text;color:transparent}
+.banner-copy p{font-size:15.5px;line-height:1.6;color:#727993;max-width:660px}
+.banner-mini-stats{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}
+.banner-mini-stats>div{min-width:88px;background:rgba(255,255,255,.72);border:1px solid rgba(222,225,244,.9);border-radius:15px;padding:9px 12px;box-shadow:0 8px 24px rgba(76,80,138,.06)}
+.banner-mini-stats b{display:block;font-size:18px;color:#4746a9}.banner-mini-stats span{font-size:10px;color:#8b90a6;text-transform:uppercase;letter-spacing:.08em}
+.banner-illustration{height:250px;position:relative;z-index:2}
+.student-illustration{position:absolute;right:0;bottom:-7px;width:min(100%,430px);height:270px}
+.speech-orbit{position:absolute;width:48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center;border:1px solid #edf0fa;box-shadow:0 12px 28px rgba(67,70,120,.12);z-index:4;animation:floaty 5.5s ease-in-out infinite}
+.speech-orbit svg{width:23px;height:23px}
+.orbit-one{right:40px;top:22px;color:#f97316}.orbit-two{left:38px;top:48px;color:#6559e8;animation-delay:-1s}.orbit-three{right:20px;bottom:22px;color:#06b6d4;animation-delay:-2s}
+
+.layout{max-width:1500px;grid-template-columns:305px minmax(0,1fr) 370px;gap:17px;padding:18px 22px 48px}
+.card,.part3-exam-card{border:1px solid rgba(226,229,244,.95);box-shadow:var(--shadow-sm);border-radius:22px}
+.sidebar{padding:15px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
+.side-title{font-size:10px;letter-spacing:.13em;color:#9a9fb4;margin:5px 1px 10px}
+.part-tabs{gap:9px}
+.part-btn{
+  display:grid;grid-template-columns:48px 1fr 20px;align-items:center;gap:10px;padding:11px;
+  min-height:74px;border:1px solid #eceefa;border-radius:16px;background:linear-gradient(180deg,#fff,#fbfbff);
+  transition:.2s ease;box-shadow:0 6px 16px rgba(73,78,136,.04)
+}
+.part-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(73,78,136,.09);border-color:#d8dcf5}
+.part-btn.active{background:linear-gradient(135deg,#f0efff,#f8fbff);border-color:#bfc2ff;color:#39399c}
+.part-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}.part-icon svg{width:22px;height:22px}
+.part-icon.p1{background:#eef2ff;color:#6366f1}.part-icon.p2{background:#fff7ed;color:#f97316}.part-icon.p3{background:#ecfeff;color:#0891b2}
+.part-copy{display:grid;line-height:1.15}.part-copy b{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#999eb2}.part-copy strong{font-size:13.5px;margin:3px 0}.part-copy small{font-size:10.5px;color:#9ba0b4}
+.part-arrow{font-size:22px;color:#b5b9cc}
+.search{border-radius:13px;background:#f8f9ff;border-color:#e9ebf6;padding:11px 12px}
+.q-list{gap:5px}.q-item{border-radius:12px;padding:9px}.q-item:hover{background:#f7f7ff}.q-item.active{background:linear-gradient(90deg,#eef2ff,#f6f8ff);box-shadow:inset 3px 0 #6559e8}
+.q-num{background:#eff1f8;color:#8389a1}.q-item.active .q-num{background:#dfe3ff;color:#4f46e5}
+
+.hero{
+  position:relative;overflow:hidden;min-height:260px;padding:25px 250px 24px 25px;
+  background:
+    radial-gradient(circle at 87% 30%,rgba(34,211,238,.12),transparent 23%),
+    radial-gradient(circle at 67% 92%,rgba(139,92,246,.11),transparent 25%),
+    linear-gradient(135deg,#fff 0%,#faf9ff 60%,#f2fbff 100%)
+}
+.hero:before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;border:24px solid rgba(99,102,241,.05);left:-52px;bottom:-67px}
+.kicker{gap:7px}.badge{padding:6px 10px;font-size:10px;letter-spacing:.04em}.badge.gray{background:#f2f4f8;color:#747a8d}.badge.green{background:#ecfdf5;color:#059669}
+.question{font-size:clamp(23px,2.6vw,34px);letter-spacing:-.032em;max-width:780px;color:#272943;margin-top:13px}.translation{font-size:14px;line-height:1.6;max-width:760px}
+.question-actions .btn{box-shadow:0 7px 20px rgba(63,68,124,.06);border-color:#eaecf5}
+.question-visual{position:absolute;right:22px;top:27px;width:205px;height:200px}
+.qv-main{position:absolute;left:55px;top:47px;width:110px;height:110px;border-radius:34px;background:linear-gradient(145deg,#6559e8,#8b5cf6);display:grid;place-items:center;color:#fff;box-shadow:0 18px 40px rgba(101,89,232,.27)}
+.qv-mic{width:46px;height:46px}.qv-card{position:absolute;width:46px;height:46px;border-radius:15px;background:#fff;display:grid;place-items:center;border:1px solid #e9ecf8;box-shadow:0 10px 24px rgba(72,76,130,.10);z-index:3}.qv-card svg{width:21px;height:21px}
+.qv-a{left:8px;top:18px;color:#06b6d4;transform:rotate(-8deg)}.qv-b{right:5px;top:8px;color:#f97316;transform:rotate(9deg)}.qv-c{right:3px;bottom:12px;color:#f59e0b;transform:rotate(-7deg)}
+.wave{position:absolute;border:2px solid rgba(255,255,255,.65);border-left:0;border-top:0;border-bottom:0;border-radius:50%;right:12px;top:36px;height:38px;width:20px}.w2{right:2px;height:54px;top:28px;opacity:.72}.w3{right:-9px;height:70px;top:20px;opacity:.4}
+
+.section{padding:18px 20px;background:rgba(255,255,255,.95)}
+.section-heading{display:flex!important;align-items:center;gap:11px;font-size:15px!important;margin:0 0 14px!important}
+.section-heading>span:last-child{display:grid;line-height:1.15}.section-heading small{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#a0a5b7;margin-bottom:3px}
+.heading-icon{width:39px;height:39px;border-radius:13px;display:grid!important;place-items:center;flex:0 0 auto}.heading-icon svg{width:19px;height:19px}
+.heading-icon.mint{background:#ecfdf5;color:#059669}.heading-icon.lavender{background:#f3f0ff;color:#7c3aed}.heading-icon.coral{background:#fff1f2;color:#e11d48}.heading-icon.sky{background:#ecfeff;color:#0891b2}
+.section-heading.compact{margin-bottom:10px!important}
+.wordbank{gap:8px}.wordchip{padding:8px 11px;border-radius:12px;background:linear-gradient(180deg,#f9fbff,#f2f7ff);border-color:#dce8ff;box-shadow:0 5px 14px rgba(59,130,246,.04)}
+.wordchip:before{content:"✦";font-size:9px;color:#60a5fa;margin-right:4px}
+.wordchip b{color:#2563eb}
+.structure{grid-template-columns:1fr 1fr;gap:9px}.step{min-height:62px;border-radius:14px;background:linear-gradient(180deg,#fbfbff,#f7f7ff);border-color:#e8e8f8;align-items:center}.step:before{width:29px;height:29px;background:linear-gradient(135deg,#ede9fe,#dbeafe);color:#5b50c9}
+
+.practice{position:relative;overflow:hidden;padding:20px;background:linear-gradient(145deg,#fff,#fffafb 48%,#f8fbff)}
+.practice:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#fce7f3;right:-105px;bottom:-110px;opacity:.55}
+.practice-illustration{display:flex;align-items:center;gap:12px;margin-bottom:15px;padding:11px 13px;border:1px solid #eceef8;border-radius:15px;background:linear-gradient(90deg,#fafaff,#f6fbff);width:max-content;max-width:100%;position:relative;z-index:2}
+.mic-pod{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#fb7185,#f97316);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(251,113,133,.25)}.mic-pod svg{width:20px;height:20px}.practice-illustration>span{font-size:11px;font-weight:800;color:#7f8499;text-transform:uppercase;letter-spacing:.07em}
+.sound-bars{height:32px;display:flex;align-items:center;gap:3px}.sound-bars i{display:block;width:4px;background:linear-gradient(#8b5cf6,#22d3ee);border-radius:99px;animation:sound 1.1s ease-in-out infinite}.sound-bars i:nth-child(1){height:10px}.sound-bars i:nth-child(2){height:22px;animation-delay:-.2s}.sound-bars i:nth-child(3){height:30px;animation-delay:-.4s}.sound-bars i:nth-child(4){height:18px;animation-delay:-.6s}.sound-bars i:nth-child(5){height:8px;animation-delay:-.8s}
+@keyframes sound{0%,100%{transform:scaleY(.6);opacity:.65}50%{transform:scaleY(1.1);opacity:1}}
+.timerbar{background:#fafbff;border:1px solid #eceef8;border-radius:16px;padding:12px 14px}.timer{font-size:28px;color:#353750}.timer small{color:#9ca1b3}
+#activeQuestionBox{background:linear-gradient(90deg,#f7f7ff,#f8fcff)!important;border-color:#e5e7f5!important;border-left:4px solid #6559e8!important}
+textarea{border-radius:16px!important;background:#fcfcff;border-color:#e4e7f3!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);font-size:14px}
+textarea:focus{border-color:#a5b4fc!important;box-shadow:0 0 0 4px #eef2ff!important}
+.btn.primary{background:linear-gradient(135deg,#6559e8,#7c3aed);border-color:transparent;box-shadow:0 9px 22px rgba(101,89,232,.22)}
+.btn.primary:hover{transform:translateY(-1px)}
+.note{color:#8a90a5}
+
+.models{background:linear-gradient(145deg,#fff,#fbfaff);padding:20px}.model-answer{border-radius:16px;background:#fbfbff;border-color:#e9e9f7;line-height:1.75}
+.model-tabs{margin-top:4px}
+
+.part3-exam-card{padding:19px;background:linear-gradient(145deg,#fff,#fafaff);overflow:hidden;position:relative}
+.part3-exam-card:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#ecfeff;right:-100px;top:-110px}
+.part3-exam-title{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;background:#f3f0ff;color:#6559e8;letter-spacing:.08em;position:relative;z-index:2}
+.part3-diagram-wrap{position:relative;z-index:2;background:linear-gradient(180deg,#fff,#fdfdff);border:1px solid #eef0f8;border-radius:18px;margin-top:12px;padding:8px}
+.part3-topic{border-color:#6862d7!important;background:linear-gradient(145deg,#eef2ff,#f5f3ff)!important;color:#35364f!important;box-shadow:0 14px 30px rgba(99,102,241,.14)}
+.part3-node{background:#fff;border:1px solid #ebedf7;border-radius:13px;box-shadow:0 7px 18px rgba(70,74,127,.07);font-weight:700}
+.part3-node.top{color:#0f766e}.part3-node.left{color:#7c3aed}.part3-node.bottom{color:#ea580c}.part3-node.right{color:#2563eb;background:#eff6ff;border-style:dashed}
+.part3-further{position:relative;z-index:2}.part3-further h3:before{content:"💬 ";font-size:16px}
+.fq-btn{border-radius:12px!important;background:#fbfcff!important}.fq-btn:hover{transform:translateX(3px);border-color:#c4b5fd!important}.fq-btn.active{background:linear-gradient(90deg,#eef2ff,#f5f3ff)!important;border-color:#a5b4fc!important}
+
+.right{gap:14px}.scorecard{padding:17px;background:linear-gradient(145deg,#fff,#fbfbff)}
+.scorecard-title{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #eef0f7}.scorecard-icon{width:39px;height:39px;border-radius:13px;background:#eef2ff;color:#5b5bd6;display:grid;place-items:center}.scorecard-icon svg{width:19px;height:19px}.scorecard-title div{display:grid}.scorecard-title small{font-size:9px;letter-spacing:.12em;color:#9ea3b7;font-weight:900}.scorecard-title b{font-size:13px}
+.score-ring{width:105px;height:105px;background:conic-gradient(#6559e8 calc(var(--score,0)*10%),#edf0f7 0);box-shadow:0 12px 28px rgba(99,102,241,.13)}.score-ring:after{inset:10px}.score-value{font-size:27px}
+.level{font-size:18px}.level-sub{line-height:1.45;max-width:170px}
+.rubric{gap:11px}.criterion{grid-template-columns:1fr 48px}.bar{height:8px;background:#eff1f6}.bar i{background:linear-gradient(90deg,#6559e8,#8b5cf6,#22d3ee)}
+.self-pron{background:#fafbff;border:1px solid #eef0f8;border-radius:13px;padding:10px;margin-top:13px}
+.feedback{padding:17px;background:linear-gradient(180deg,#fff,#fcfcff)}.feedback h3{color:#45475f;padding-left:10px;border-left:3px solid #8b5cf6}.metric{border-radius:12px;background:#f8f9ff}.metric b{color:#4f46e5}
+
+.learning-strip{max-width:1450px;margin:0 auto 16px;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.learning-strip>div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.84);border:1px solid #e8eaf5;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(75,80,140,.05)}
+.learning-strip svg{width:22px;height:22px;color:#6559e8}.learning-strip span{display:grid}.learning-strip b{font-size:12px}.learning-strip small{font-size:10px;color:#9297aa;margin-top:2px}
+.footer-note{padding-bottom:35px}
+
+.modal{backdrop-filter:blur(7px)}.modal-box{border-radius:24px;border:1px solid #e7e9f3;box-shadow:0 30px 80px rgba(25,31,65,.22)}
+
+@media(max-width:1200px){
+  .layout{grid-template-columns:275px minmax(0,1fr)}
+  .right{grid-column:2;grid-template-columns:1fr 1fr}
+  .visual-banner-inner{grid-template-columns:1.1fr .9fr}
+}
+@media(max-width:900px){
+  .visual-banner-inner{grid-template-columns:1fr;padding:25px}.banner-illustration{display:none}
+  .hero{padding-right:25px}.question-visual{display:none}.structure{grid-template-columns:1fr}
+  .learning-strip{grid-template-columns:1fr 1fr}
+}
+@media(max-width:780px){
+  .visual-banner{padding:0 12px}.visual-banner-inner{border-radius:22px}
+  .banner-copy h1{font-size:38px}.banner-mini-stats>div{min-width:72px}
+  .layout{padding:12px}.sidebar{margin-bottom:12px}.part-btn{grid-template-columns:44px 1fr 18px}
+  .learning-strip{padding:0 12px}.floating-sticker{display:none}
+}
+@media(max-width:520px){
+  .banner-copy h1{font-size:32px}.banner-mini-stats{display:grid;grid-template-columns:1fr 1fr}
+  .learning-strip{grid-template-columns:1fr}.question{font-size:23px}
+}
+
+
+.chip-emoji{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:#fff;margin-right:4px;font-size:12px;box-shadow:0 2px 7px rgba(59,130,246,.08)}
+
+
+.audio-input-lab{display:grid;gap:12px;margin-bottom:12px}
+.audio-drop{
+  display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;
+  padding:13px;border:1px dashed #a5b4fc;border-radius:16px;
+  background:linear-gradient(100deg,#f8f7ff,#f3fbff);transition:.2s
+}
+.audio-drop.dragover{border-color:#6559e8;background:#f1efff;transform:translateY(-1px)}
+.audio-drop-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#6559e8,#06b6d4);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(101,89,232,.2)}
+.audio-drop-icon svg{width:23px;height:23px}.audio-drop-copy{display:grid}.audio-drop-copy b{font-size:13px}.audio-drop-copy span{font-size:10.5px;color:var(--muted);margin-top:3px}
+.audio-file-btn{position:relative;overflow:hidden}.record-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.record-led{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-left:auto}.record-led i{width:9px;height:9px;border-radius:50%;background:#cbd5e1}.record-led.recording i{background:#ef4444;box-shadow:0 0 0 5px rgba(239,68,68,.12);animation:pulseRec 1s infinite}.record-led.recording span{color:#dc2626;font-weight:800}
+@keyframes pulseRec{50%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+.audio-preview-wrap{border:1px solid var(--line);border-radius:16px;padding:11px;background:#fbfcff}
+#audioPreview{width:100%;height:40px}#waveCanvas{display:block;width:100%;height:120px;margin-top:8px;border-radius:11px;background:linear-gradient(#f8faff,#fff);border:1px solid #eef1f8}
+.audio-file-meta{font-size:10.5px;color:var(--muted);margin-top:6px}
+.ai-analysis-box{padding:13px;border:1px solid #e9e5ff;border-radius:16px;background:linear-gradient(120deg,#faf8ff,#f4fbff)}
+.ai-head{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center}.ai-orb{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:11px;font-weight:900;box-shadow:0 8px 20px rgba(124,58,237,.2)}
+.ai-head>div:last-child{display:grid}.ai-head b{font-size:12.5px}.ai-head span{font-size:10.5px;color:var(--muted);margin-top:3px}
+.ai-progress{height:6px;background:#e8eaf4;border-radius:99px;margin:11px 0 7px;overflow:hidden}.ai-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#2563eb,#06b6d4);transition:.25s}
+.ai-status{font-size:11px;color:var(--muted);min-height:18px;margin-bottom:9px}.ai-status.error{color:#b42318}.ai-status.ok{color:#047857;font-weight:700}
+.audio-evidence-panel{margin-top:13px;border:1px solid #e7eaf5;border-radius:14px;padding:11px;background:linear-gradient(145deg,#fafbff,#f6fbff)}
+.audio-evidence-title{font-size:10px;font-weight:900;letter-spacing:.07em;color:#777e97;text-transform:uppercase;margin-bottom:8px}
+.audio-evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.audio-evidence-grid>div{padding:7px 8px;border:1px solid #eceef6;background:#fff;border-radius:10px}.audio-evidence-grid b{display:block;font-size:13px;color:#4746a9}.audio-evidence-grid span{font-size:9px;color:#9ca2b5;text-transform:uppercase;letter-spacing:.05em}
+textarea#transcript[readonly]{background:#f8fafc!important;color:#4b5563;cursor:default}
+.dark .audio-drop,.dark .ai-analysis-box,.dark .audio-preview-wrap,.dark .audio-evidence-panel{background:var(--card)}
+@media(max-width:620px){.audio-drop{grid-template-columns:45px 1fr}.audio-file-btn{grid-column:1/-1;text-align:center}.record-led{margin-left:0}.audio-evidence-grid{grid-template-columns:1fr 1fr}}
+
+
+/* ===== ONE-CLICK MIC → STOP → AI SCORE ===== */
+.oneclick-speaking{display:grid;gap:14px}
+.big-mic-btn{width:100%;display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:center;text-align:left;border:1px solid #dfe3f5;border-radius:22px;padding:17px 19px;background:linear-gradient(135deg,#fff 0%,#f7f5ff 52%,#effbff 100%);color:var(--ink);box-shadow:0 14px 36px rgba(80,84,145,.10);transition:.2s}
+.big-mic-btn:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(80,84,145,.14)}
+.big-mic-btn.recording{border-color:#fda4af;background:linear-gradient(135deg,#fff7f8,#fff1f2,#fff7ed);box-shadow:0 16px 42px rgba(244,63,94,.14)}
+.big-mic-btn.processing{border-color:#c4b5fd;background:linear-gradient(135deg,#faf8ff,#f4f7ff,#effbff)}
+.big-mic-icon{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#6559e8,#8b5cf6,#06b6d4);box-shadow:0 13px 28px rgba(101,89,232,.27)}
+.big-mic-icon svg{width:31px;height:31px}.big-mic-btn.recording .big-mic-icon{background:linear-gradient(145deg,#f43f5e,#fb7185,#f97316);animation:micPulse 1.15s infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 11px rgba(244,63,94,.10),0 13px 28px rgba(244,63,94,.22)}}
+.big-mic-copy{display:grid}.big-mic-copy b{font-size:17px;letter-spacing:-.01em}.big-mic-copy small{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.auto-flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:center}
+.flow-step{display:grid;grid-template-columns:29px 1fr;gap:7px;align-items:center;padding:8px;border:1px solid #eceef7;border-radius:13px;background:#fbfcff;color:#9aa0b5;transition:.25s}.flow-step>span{width:27px;height:27px;border-radius:9px;background:#eff1f6;display:grid;place-items:center;font-size:10px;font-weight:900}.flow-step>div{display:grid;line-height:1.1}.flow-step b{font-size:10.5px}.flow-step small{font-size:8.5px;margin-top:3px}
+.flow-step.active{background:#f3f0ff;border-color:#c4b5fd;color:#5b50c9;box-shadow:0 6px 18px rgba(101,89,232,.08)}.flow-step.active>span{background:linear-gradient(135deg,#6559e8,#8b5cf6);color:#fff}.flow-step.done{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.flow-step.done>span{background:#10b981;color:#fff}.flow-line{height:2px;background:#e9ebf3}.flow-line.done{background:#86efac}
+.auto-status-card{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;padding:11px 13px;border:1px solid #e9ebf5;border-radius:15px;background:linear-gradient(90deg,#fafbff,#f7fbff)}.auto-status-icon{width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #edf0f6;display:grid;place-items:center;font-size:19px}.auto-status-copy{display:grid}.auto-status-copy b{font-size:12px}.auto-status-copy span{font-size:10.5px;color:var(--muted);margin-top:3px}.auto-loader{width:22px;height:22px;border-radius:50%;border:3px solid #e7eaf3;border-top-color:#7c3aed;display:none}.auto-loader.show{display:block;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.oneclick-speaking .audio-preview-wrap{margin-top:0}.dark .big-mic-btn,.dark .flow-step,.dark .auto-status-card{background:var(--card)}
+@media(max-width:760px){.auto-flow{grid-template-columns:1fr;gap:6px}.flow-line{width:2px;height:12px;margin-left:22px}.big-mic-btn{grid-template-columns:58px 1fr}.big-mic-icon{width:54px;height:54px;border-radius:18px}}
+
+.course-back{display:inline-block;color:var(--brand);font-size:13px;font-weight:700;text-decoration:none;margin-bottom:4px}
+.course-back:hover{text-decoration:underline}
+@media(max-width:780px){.header-inner{flex-wrap:wrap;gap:8px}.brand small{display:none}}
+</style>
+</head>
+<body>
+
+<svg class="svg-sprite" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6h6L5 7zM19 7l-3 6h6l-3-6z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l4 4M18 6.5l-4 4M6 17.5l4-4M18 17.5l-4-4"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M10 5a3 3 0 0 0-5 2 3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 4 2V5zM14 5a3 3 0 0 1 5 2 3 3 0 0 1 1 5 3 3 0 0 1-2 5 3 3 0 0 1-4 2V5z"/><path d="M7 9h3M14 9h3M7 14h3M14 14h3"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4h6v4a2 2 0 1 0 4 0V4h6v6h-4a2 2 0 1 0 0 4h4v6h-6v-4a2 2 0 1 0-4 0v4H4v-6h4a2 2 0 1 0 0-4H4V4z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6M12 2v3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6 7 .9-5 4.7 1.3 6.8L12 17l-6.3 3.4L7 13.6 2 8.9 9 8l3-6z"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4V7z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5zM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 5 9 5 16c0 2 1 4 3 4 7 0 12-7 12-16zM5 20c3-5 7-8 12-11"/></symbol>
+  <symbol id="i-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3l3 4-2 4-5-1-1-4M21 12l-5 1-2 5 3 3M8 10l-3 4 2 5M13 11l3 2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h3a5 5 0 0 0 5-5c0-3-4-5-9-5z"/><circle cx="7" cy="9" r="1"/><circle cx="10" cy="6" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 2l1.2 4.3L17 8l-3.8 1.7L12 14l-1.2-4.3L7 8l3.8-1.7L12 2zM5 14l.8 2.6L8 18l-2.2 1.4L5 22l-.8-2.6L2 18l2.2-1.4L5 14zM19 13l.7 2.1L22 16l-2.3.9L19 19l-.7-2.1L16 16l2.3-.9L19 13z"/></symbol>
+</svg>
+<div class="ambient-layer" aria-hidden="true">
+  <div class="ambient-blob blob-a"></div><div class="ambient-blob blob-b"></div><div class="ambient-blob blob-c"></div>
+  <div class="floating-sticker sticker-camera"><svg><use href="#i-camera"/></svg></div>
+  <div class="floating-sticker sticker-book"><svg><use href="#i-book"/></svg></div>
+  <div class="floating-sticker sticker-music"><svg><use href="#i-music"/></svg></div>
+  <div class="floating-sticker sticker-leaf"><svg><use href="#i-leaf"/></svg></div>
+  <div class="floating-sticker sticker-sport"><svg><use href="#i-sport"/></svg></div>
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo"><svg class="logo-svg"><use href="#i-mic"/></svg></div>
+      <div><a class="course-back" href="../../index.html#practice">← Khóa học</a><h1>VSTEP B1 Speaking Lab — Hobbies</h1><small>B1 question bank • exam-style Part 3 diagram • further questions • B1-focused feedback</small></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn icon-btn" id="randomBtn"><span class="btn-icon">✦</span> Random</button>
+      <button class="btn icon-btn" id="mockBtn"><svg><use href="#i-target"/></svg> Mock set</button>
+      <button class="btn icon-btn" id="aboutBtn"><span class="btn-icon">i</span> Rubric</button>
+    </div>
+  </div>
+</header>
+
+<section class="visual-banner">
+  <div class="visual-banner-inner">
+    <div class="banner-copy">
+      <div class="banner-kicker"><svg><use href="#i-sparkles"/></svg> B1 HOBBIES SPEAKING PLAYGROUND</div>
+      <h1>Speak it. Shape it. <span>Score it.</span></h1>
+      <p>Luyện nói VSTEP theo từng câu hỏi với mind map, wordbank, cấu trúc B1, ghi âm và feedback tiếng Việt.</p>
+      <div class="banner-mini-stats">
+        <div><b>45</b><span>prompts</span></div>
+        <div><b>3</b><span>parts</span></div>
+        <div><b>5</b><span>criteria</span></div>
+        <div><b>B1</b><span>focus</span></div>
+      </div>
+    </div>
+    <div class="banner-illustration" aria-hidden="true">
+      <div class="speech-orbit orbit-one"><svg><use href="#i-camera"/></svg></div>
+      <div class="speech-orbit orbit-two"><svg><use href="#i-book"/></svg></div>
+      <div class="speech-orbit orbit-three"><svg><use href="#i-music"/></svg></div>
+      <svg class="student-illustration" viewBox="0 0 420 270">
+        <defs>
+          <linearGradient id="shirtGrad" x1="0" x2="1"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+          <linearGradient id="bubbleGrad" x1="0" x2="1"><stop stop-color="#ecfeff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+        </defs>
+        <ellipse cx="220" cy="245" rx="145" ry="17" fill="#c7d2fe" opacity=".5"/>
+        <path d="M75 74 Q85 32 130 38 h110 q33 0 39 29 v74 q0 20-22 20H140l-36 25 9-25H98q-28 0-28-27z" fill="url(#bubbleGrad)" stroke="#c7d2fe" stroke-width="3"/>
+        <circle cx="112" cy="100" r="7" fill="#6366f1"/><circle cx="138" cy="100" r="7" fill="#8b5cf6"/><circle cx="164" cy="100" r="7" fill="#06b6d4"/>
+        <path d="M194 118h50" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="292" cy="80" r="39" fill="#f7c9a9"/>
+        <path d="M255 77q8-49 45-42 30 6 35 37-12-14-29-13-22 2-51 18z" fill="#2f3559"/>
+        <circle cx="280" cy="81" r="3.5" fill="#273046"/><circle cx="307" cy="81" r="3.5" fill="#273046"/>
+        <path d="M287 96q10 8 20 0" fill="none" stroke="#b4534d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M256 129q36-26 74 0l26 91H235z" fill="url(#shirtGrad)"/>
+        <path d="M256 151q-34 8-52 42" fill="none" stroke="#f7c9a9" stroke-width="16" stroke-linecap="round"/>
+        <path d="M330 151q32 6 47 40" fill="none" stroke="#f7c9a9" stroke-width="16" stroke-linecap="round"/>
+        <rect x="191" y="186" width="35" height="67" rx="17" fill="#1f2937"/>
+        <rect x="198" y="176" width="21" height="30" rx="10" fill="#334155"/>
+        <path d="M209 253v-18" stroke="#475569" stroke-width="8"/><path d="M185 252h48" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+        <path d="M212 166q-8-21-31-26M210 154q-3-15-17-24M213 177q-15-24-43-21" stroke="#06b6d4" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="360" cy="65" r="23" fill="#fff7ed" stroke="#fed7aa" stroke-width="3"/><path d="M350 66h20M360 56v20" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="355" cy="222" r="27" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="3"/><path d="M345 222l7 7 14-16" stroke="#059669" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="card sidebar">
+    <div class="side-title">VSTEP speaking parts</div>
+    <div class="part-tabs">
+      <button class="part-btn active" data-part="1"><span class="part-icon p1"><svg><use href="#i-chat"/></svg></span><span class="part-copy"><b>Part 1</b><strong>Social Interaction</strong><small>25 hobby/free-time questions</small></span><span class="part-arrow">›</span></button>
+      <button class="part-btn" data-part="2"><span class="part-icon p2"><svg><use href="#i-scale"/></svg></span><span class="part-copy"><b>Part 2</b><strong>Solution Discussion</strong><small>10 hobby situations</small></span><span class="part-arrow">›</span></button>
+      <button class="part-btn" data-part="3"><span class="part-icon p3"><svg><use href="#i-map"/></svg></span><span class="part-copy"><b>Part 3</b><strong>Topic Development</strong><small>10 topic prompts</small></span><span class="part-arrow">›</span></button>
+    </div>
+    <input class="search" id="search" placeholder="Search questions..." />
+    <div class="side-title" id="bankTitle">Question bank</div>
+    <div class="q-list" id="qList"></div>
+  </aside>
+
+  <main class="main">
+    <section class="card hero">
+      <div class="kicker">
+        <span class="badge" id="partBadge">PART 1</span>
+        <span class="badge gray" id="typeBadge">Social Interaction</span>
+        <span class="badge green" id="timingBadge">Practice: 45 sec</span>
+      </div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="translation" id="questionVi"></div>
+
+      <div class="question-visual" aria-hidden="true">
+        <div class="qv-card qv-a"><svg><use href="#i-headphones"/></svg></div>
+        <div class="qv-card qv-b"><svg><use href="#i-chat"/></svg></div>
+        <div class="qv-card qv-c"><svg><use href="#i-star"/></svg></div>
+        <div class="qv-main">
+          <svg class="qv-mic"><use href="#i-mic"/></svg>
+          <span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span>
+        </div>
+      </div>
+      <div class="question-actions">
+        <button class="btn" id="speakQuestion">🔊 Listen to question</button>
+        <button class="btn" id="copyQuestion">📋 Copy</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </section>
+
+    <section class="part3-exam-card" id="part3ExamCard" style="display:none">
+      <div class="part3-exam-title">Part 3 · Topic Development — Exam-style prompt</div>
+      <div class="part3-diagram-wrap">
+        <div class="part3-diagram">
+          <div class="part3-node top" id="p3Top"></div>
+          <div class="part3-node left" id="p3Left"></div>
+          <div class="part3-node right">(Your ideas)</div>
+          <div class="part3-node bottom" id="p3Bottom"></div>
+          <div class="p3-line p3-vtop"></div><div class="p3-line p3-vbottom"></div>
+          <div class="p3-line p3-hleft"></div><div class="p3-line p3-hright"></div>
+          <div class="p3-arrow top"></div><div class="p3-arrow bottom"></div>
+          <div class="p3-arrow left"></div><div class="p3-arrow right"></div>
+          <div class="part3-topic" id="p3Topic"></div>
+        </div>
+      </div>
+      <div class="part3-further">
+        <h3>Further questions</h3>
+        <ol id="p3FurtherList"></ol>
+        <div class="fq-note">Practice: answer each question in about 20–30 seconds using Answer → Reason → Example/Detail.</div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2 class="section-heading"><span class="heading-icon mint"><svg><use href="#i-brain"/></svg></span><span><small>Vocabulary booster</small>Wordbank for this question</span></h2>
+      <div class="wordbank" id="wordbank"></div>
+    </section>
+
+    <section class="card section">
+      <h2 class="section-heading"><span class="heading-icon lavender"><svg><use href="#i-puzzle"/></svg></span><span><small>Answer roadmap</small>Suggested structure</span></h2>
+      <div class="structure" id="structure"></div>
+    </section>
+
+    <section class="card practice">
+
+      <div class="practice-illustration" aria-hidden="true">
+        <div class="mic-pod"><svg><use href="#i-mic"/></svg></div>
+        <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i></div>
+        <span>Speak naturally</span>
+      </div>
+      <div class="timerbar">
+        <div>
+          <div class="timer" id="timer"><small>Thời gian luyện</small><span id="timerValue">00:45</span></div>
+        </div>
+        <div class="toolrow">
+          <button class="btn" id="timerBtn">▶ Start timer</button>
+          <button class="btn" id="prepBtn" style="display:none">⏳ Start prep</button>
+        </div>
+      </div>
+      <div id="activeQuestionBox" style="margin:0 0 12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#f9fafb">
+        <div style="font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--muted);text-transform:uppercase">Câu hỏi đang trả lời</div>
+        <div id="activeQuestionText" style="font-weight:800;margin-top:3px"></div>
+      </div>
+      <h2 class="section-heading compact"><span class="heading-icon coral"><svg><use href="#i-mic"/></svg></span><span><small>Real audio input</small>Thu âm hoặc tải file bài nói</span></h2>
+
+      <div class="oneclick-speaking">
+        <button class="big-mic-btn" id="micBtn">
+          <span class="big-mic-icon"><svg><use href="#i-mic"/></svg></span>
+          <span class="big-mic-copy">
+            <b id="micMainLabel">Bấm để bắt đầu nói</b>
+            <small id="micSubLabel">Mic sẽ thu âm trực tiếp bài trả lời của bạn</small>
+          </span>
+        </button>
+
+        <div class="auto-flow" id="autoFlow">
+          <div class="flow-step active" data-stage="record"><span>1</span><div><b>Record</b><small>Thu âm bài nói</small></div></div>
+          <div class="flow-line"></div>
+          <div class="flow-step" data-stage="transcribe"><span>2</span><div><b>AI Listen</b><small>Tạo transcript</small></div></div>
+          <div class="flow-line"></div>
+          <div class="flow-step" data-stage="score"><span>3</span><div><b>Score</b><small>Chấm 5 tiêu chí</small></div></div>
+          <div class="flow-line"></div>
+          <div class="flow-step" data-stage="feedback"><span>4</span><div><b>Feedback</b><small>Góp ý tiếng Việt</small></div></div>
+        </div>
+
+        <div class="auto-status-card">
+          <div class="auto-status-icon" id="autoStatusIcon">🎙️</div>
+          <div class="auto-status-copy">
+            <b id="autoStatusTitle">Sẵn sàng</b>
+            <span id="aiStatus">Bấm microphone và bắt đầu trả lời.</span>
+          </div>
+          <div class="auto-loader" id="autoLoader"></div>
+        </div>
+
+        <div class="audio-preview-wrap" id="audioPreviewWrap" style="display:none">
+          <audio id="audioPreview" controls></audio>
+          <canvas id="waveCanvas" width="900" height="150"></canvas>
+          <div class="audio-file-meta" id="audioFileMeta"></div>
+        </div>
+
+        <!-- Hidden compatibility controls: students never need these. -->
+        <div id="audioDrop" hidden></div>
+        <input type="file" id="audioFile" accept="audio/*" hidden>
+        <button id="analyzeAudioBtn" hidden disabled></button>
+        <button id="clearBtn" hidden></button>
+        <div id="recordLed" style="display:none"><i></i><span></span></div>
+        <div class="ai-progress" style="display:none"><i id="aiProgressBar"></i></div>
+      </div>
+
+      <h2 class="section-heading compact" style="margin-top:16px!important"><span class="heading-icon sky"><svg><use href="#i-chat"/></svg></span><span><small>Generated from audio</small>Transcript AI tự tạo sau khi Stop</span></h2>
+      <textarea id="transcript" readonly placeholder="Transcript sẽ tự xuất hiện sau khi AI phân tích file audio..."></textarea>
+
+      <button id="scoreBtn" hidden></button>
+      <div class="note" id="micNote"><b>Chỉ 2 thao tác:</b> bấm mic để nói → bấm <b>STOP</b> khi hoàn tất. Sau đó AI tự tạo transcript, phân tích audio, chấm điểm và mở feedback/model answer — không cần bấm thêm nút nào.</div>
+    </section>
+
+    <section class="card models" id="modelsSection" style="display:none">
+      <h2 class="section-heading compact"><span class="heading-icon sky"><svg><use href="#i-star"/></svg></span><span><small>After submission</small>Model answer B1</span></h2><div class="note" style="margin:0 0 12px">Unlocked after submission. The B1 model always matches the exact question you are currently answering.</div>
+      <div class="model-tabs"><span class="badge green">B1 MODEL</span></div>
+      <div class="model-answer" id="modelAnswer"></div>
+      <div class="toolrow"><button class="btn" id="speakModel">🔊 Listen to model</button></div>
+    </section>
+  </main>
+
+  <aside class="right">
+    <section class="card scorecard">
+      <div class="scorecard-title"><span class="scorecard-icon"><svg><use href="#i-chart"/></svg></span><div><small>B1 PERFORMANCE</small><b>Your speaking snapshot</b></div></div>
+      <div class="score-top">
+        <div class="score-ring" id="scoreRing" style="--score:0"><div class="score-value"><span id="overall">—</span><small>/ 10</small></div></div>
+        <div>
+          <div class="level" id="level">Chưa chấm</div>
+          <div class="level-sub" id="levelSub">Hãy hoàn thành câu trả lời trước.</div>
+        </div>
+      </div>
+      <div class="rubric" id="rubric"></div>
+      <div class="audio-evidence-panel" id="audioEvidencePanel">
+        <div class="audio-evidence-title">🎧 Dữ liệu từ file nghe thật</div>
+        <div class="audio-evidence-grid">
+          <div><b id="evDuration">—</b><span>thời lượng</span></div>
+          <div><b id="evSpeech">—</b><span>thời gian nói</span></div>
+          <div><b id="evPause">—</b><span>pause ratio</span></div>
+          <div><b id="evSnr">—</b><span>signal clarity</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card feedback" id="feedback">
+      <h2 style="font-size:16px;margin:0 0 10px">📝 Feedback chi tiết</h2>
+      <div class="empty">Feedback chẩn đoán sẽ xuất hiện tại đây sau khi chấm theo 5 tiêu chí: Grammar, Vocabulary, Pronunciation, Fluency và Discourse Management.</div>
+    </section>
+  </aside>
+</div>
+
+
+<div class="learning-strip">
+  <div><svg><use href="#i-mic"/></svg><span><b>Speak</b><small>Trả lời tự nhiên</small></span></div>
+  <div><svg><use href="#i-brain"/></svg><span><b>Build</b><small>Phát triển ý B1</small></span></div>
+  <div><svg><use href="#i-chart"/></svg><span><b>Review</b><small>Đọc feedback tiếng Việt</small></span></div>
+  <div><svg><use href="#i-star"/></svg><span><b>Repeat</b><small>Nói lại tốt hơn</small></span></div>
+</div>
+
+<div class="footer-note"><b>Practice diagnostic only · AI transcription downloads a browser model on first use · Audio never needs to be manually transcribed.</b><br>
+  Practice note: this B1 version focuses on clear answers, familiar vocabulary, basic connected speech and understandable pronunciation. The score is a learning estimate, not an official VSTEP result.
+</div>
+
+<div class="modal" id="aboutModal">
+  <div class="modal-box">
+    <button class="btn" style="float:right" id="closeModal">✕</button>
+    <h2>B1 rubric & scoring notes</h2>
+    <div class="source-note">
+      <p><b>Test structure:</b> VSTEP.3–5 Speaking is officially described as a 12-minute, three-part test: Social Interaction, Solution Discussion, and Topic Development.</p>
+      <p><b>Five speaking criteria:</b> Grammar, Vocabulary, Pronunciation, Fluency, and Discourse Management are the dimensions documented in VSTEP speaking-rater research.</p>
+      <p><b>B1 focus:</b> The tool rewards clear basic grammar, familiar topic vocabulary, understandable pronunciation, reasonably continuous speech and simple organization.</p><p><b>How this version scores:</b> the learner must provide real audio. The browser decodes the waveform and measures timing, pauses, signal clarity and clipping. Whisper automatically transcribes the same audio; Grammar, Vocabulary and Discourse are calculated only from that generated transcript. Manual transcript editing is disabled. Pronunciation is an audio-based intelligibility estimate, not phoneme-level examiner scoring.</p>
+      <p><b>Question coverage:</b> This is a B1-focused hobby/free-time practice bank built from common VSTEP-style question patterns. It is not an official confidential exam bank.</p>
+    </div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script>
+let currentPart = 1;
+let activeFurtherIndex = null;
+let currentId = QUESTIONS[0].id;
+const modelLevel = 'b1';
+let recognition = null;
+let isRecognizing = false;
+let recognitionConf = [];
+let attemptStartedAt = null;
+let attemptEndedAt = null;
+let timerInt = null;
+let secondsLeft = 45;
+let mockQueue = [];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const current = () => QUESTIONS.find(q=>q.id===currentId);
+const activeQuestionText = () => {
+  const q=current();
+  if(q.part===3 && activeFurtherIndex!==null && q.furtherQuestionModels?.[activeFurtherIndex]){
+    return q.furtherQuestionModels[activeFurtherIndex].question;
+  }
+  return q.question;
+};
+const activeModelText = () => {
+  const q=current();
+  if(q.part===3 && activeFurtherIndex!==null && q.furtherQuestionModels?.[activeFurtherIndex]){
+    return q.furtherQuestionModels[activeFurtherIndex].model;
+  }
+  return q.b1;
+};
+const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+
+function hobbyEmoji(term){
+  const t=(term||'').toLowerCase();
+  if(/read|book|novel|fiction/.test(t)) return '📚';
+  if(/music|guitar|piano|song/.test(t)) return '🎵';
+  if(/photo|camera/.test(t)) return '📷';
+  if(/sport|badminton|football|exercise|fitness|walk|cycling|hiking|swim|yoga/.test(t)) return '🏸';
+  if(/garden|plant|flower/.test(t)) return '🌿';
+  if(/paint|draw|craft|creative|pottery|art/.test(t)) return '🎨';
+  if(/cook|baking|food/.test(t)) return '🍳';
+  if(/friend|social|people|team|relationship/.test(t)) return '🤝';
+  if(/stress|relax|well-being|health|calm/.test(t)) return '✨';
+  if(/online|digital|technology|screen/.test(t)) return '💻';
+  if(/money|cost|fee|income|expensive|affordable/.test(t)) return '💰';
+  if(/time|schedule|routine/.test(t)) return '⏰';
+  if(/skill|learn|knowledge/.test(t)) return '🧠';
+  return '💡';
+}
+
+function renderList(){
+  const term = $('#search').value.trim().toLowerCase();
+  const qs = QUESTIONS.filter(q=>q.part===currentPart && (!term || (q.question+" "+q.vi).toLowerCase().includes(term)));
+  $('#bankTitle').textContent = `Question bank · ${qs.length}`;
+  $('#qList').innerHTML = qs.map((q,i)=>`
+    <button class="q-item ${q.id===currentId?'active':''}" data-id="${q.id}">
+      <span class="q-num">${i+1}</span><span>${esc(q.question)}</span>
+    </button>`).join('');
+  $$('.q-item').forEach(b=>b.onclick=()=>{currentId=b.dataset.id; activeFurtherIndex=null; resetAttempt(); render();});
+}
+function render(){
+  const q=current();
+  if(typeof realAudio!=='undefined' && realAudio.blob && realAudio.questionKey!==activeAudioQuestionKey()){
+    resetRealAudio();
+  }
+  currentPart=q.part;
+  if(typeof resetMicVisual==='function') resetMicVisual();
+  $$('.part-btn').forEach(b=>b.classList.toggle('active',+b.dataset.part===currentPart));
+  $('#partBadge').textContent=`PART ${q.part}`;
+  $('#typeBadge').textContent=q.type;
+  $('#timingBadge').textContent=q.prepTime?`Prep ${q.prepTime}s · Speak ${q.practiceTime}s`:`Practice ${q.practiceTime}s`;
+  $('#questionText').textContent=q.question;
+  $('#questionVi').textContent=q.vi;
+
+  const p3Card = $('#part3ExamCard');
+  if(q.part===3 && q.diagramIdeas && q.furtherQuestions){
+    p3Card.style.display='block';
+    $('#p3Topic').textContent=q.question.replace(/\.$/,'');
+    $('#p3Top').textContent=q.diagramIdeas[0] || '';
+    $('#p3Left').textContent=q.diagramIdeas[1] || '';
+    $('#p3Bottom').textContent=q.diagramIdeas[2] || '';
+    $('#p3FurtherList').innerHTML=q.furtherQuestions.map((x,i)=>`<li style="list-style:none;margin-left:-18px"><button class="fq-btn ${activeFurtherIndex===i?'active':''}" data-fq="${i}">${esc(x)}</button></li>`).join('');
+    $$('.fq-btn').forEach(btn=>btn.onclick=()=>{
+      activeFurtherIndex=+btn.dataset.fq;
+      if(typeof resetRealAudio==='function') resetRealAudio();
+      if(typeof resetMicVisual==='function') resetMicVisual();
+      $('#transcript').value='';
+      localStorage.removeItem('vstep_answer_'+q.id);
+      const modelsSection=$('#modelsSection');
+      if(modelsSection) modelsSection.style.display='none';
+      $('#activeQuestionText').textContent=activeQuestionText();
+  if(typeof realAudio!=='undefined' && realAudio.blob && realAudio.questionKey!==activeAudioQuestionKey()){
+    resetRealAudio();
+  }
+      $('#modelAnswer').textContent=activeModelText();
+      $('#structure').innerHTML=[
+        'Answer: Trả lời trực tiếp câu hỏi.',
+        'Reason: Giải thích lý do chính.',
+        'Example/Detail: Thêm ví dụ hoặc chi tiết ngắn.'
+      ].map(s=>`<div class="step">${esc(s)}</div>`).join('');
+      $$('.fq-btn').forEach(x=>x.classList.toggle('active',x===btn));
+      recognitionConf=[];
+      attemptStartedAt=null;attemptEndedAt=null;
+      resetTimer(45);
+      $('#overall').textContent='—';$('#level').textContent='Chưa chấm';$('#levelSub').textContent='Hãy hoàn thành câu trả lời trước.';
+      $('#scoreRing').style.setProperty('--score',0);
+      renderRubric({});
+      $('#feedback').innerHTML='<h2 style="font-size:16px;margin:0 0 10px">📝 Feedback chi tiết</h2><div class="empty">Feedback chẩn đoán sẽ xuất hiện tại đây sau khi chấm.</div>';
+    });
+  }else{
+    p3Card.style.display='none';
+    activeFurtherIndex=null;
+  }
+  $('#activeQuestionText').textContent=activeQuestionText();
+  $('#wordbank').innerHTML=q.wordbank.map(w=>`<div class="wordchip"><span class="chip-emoji">${hobbyEmoji(w.term)}</span><b>${esc(w.term)}</b> <span>· ${esc(w.vi)}</span></div>`).join('');
+  const activeStructure=(q.part===3 && activeFurtherIndex!==null)
+    ? [
+        'Answer: Trả lời trực tiếp câu hỏi.',
+        'Reason: Giải thích lý do chính.',
+        'Example/Detail: Thêm ví dụ hoặc chi tiết ngắn.'
+      ]
+    : q.structure;
+  $('#structure').innerHTML=activeStructure.map(s=>`<div class="step">${esc(s)}</div>`).join('');
+  $('#modelAnswer').textContent=activeModelText();
+  $('#prepBtn').style.display=q.prepTime?'inline-block':'none';
+  resetTimer(q.practiceTime);
+  $('#transcript').value=(typeof realAudio!=='undefined' && realAudio.analyzed && realAudio.questionKey===activeAudioQuestionKey()) ? realAudio.transcript : '';
+  renderList();
+}
+function resetAttempt(){
+  recognitionConf=[];
+  attemptStartedAt=null;attemptEndedAt=null;
+  const modelsSection = $('#modelsSection');
+  if(modelsSection) modelsSection.style.display='none';
+  stopTimer();
+  $('#overall').textContent='—';$('#level').textContent='Chưa chấm';$('#levelSub').textContent='Hãy hoàn thành câu trả lời trước.';
+  $('#scoreRing').style.setProperty('--score',0);
+  renderRubric({});
+  $('#feedback').innerHTML='<h2 style="font-size:16px;margin:0 0 10px">📝 Feedback chi tiết</h2><div class="empty">Feedback chẩn đoán sẽ xuất hiện tại đây sau khi chấm.</div>';
+}
+function resetTimer(sec){
+  stopTimer();secondsLeft=sec;updateTimer();
+}
+function updateTimer(){
+  const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
+  $('#timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function stopTimer(){
+  if(timerInt){clearInterval(timerInt);timerInt=null;}
+  $('#timerBtn').textContent='▶ Start timer';
+}
+function startTimer(sec){
+  stopTimer();secondsLeft=sec;updateTimer();attemptStartedAt=Date.now();
+  $('#timerBtn').textContent='⏸ Pause';
+  timerInt=setInterval(()=>{
+    secondsLeft--;updateTimer();
+    if(secondsLeft<=0){clearInterval(timerInt);timerInt=null;attemptEndedAt=Date.now();$('#timerBtn').textContent='↻ Restart timer';}
+  },1000);
+}
+$('#timerBtn').onclick=()=>{
+  if(timerInt){clearInterval(timerInt);timerInt=null;attemptEndedAt=Date.now();$('#timerBtn').textContent='▶ Resume';}
+  else startTimer(secondsLeft>0?secondsLeft:current().practiceTime);
+};
+$('#prepBtn').onclick=()=>{
+  let n=current().prepTime||60; stopTimer();secondsLeft=n;updateTimer();
+  $('#timerBtn').textContent='Prep running...';
+  timerInt=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(timerInt);timerInt=null;startTimer(current().practiceTime);}},1000)
+};
+
+function say(text){
+  if(!('speechSynthesis' in window)) return alert('Text-to-speech is not supported in this browser.');
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u);
+}
+$('#speakQuestion').onclick=()=>say(activeQuestionText());
+$('#speakModel').onclick=()=>say(activeModelText());
+$('#copyQuestion').onclick=async()=>{await navigator.clipboard.writeText(activeQuestionText());$('#copyQuestion').textContent='✓ Copied';setTimeout(()=>$('#copyQuestion').textContent='📋 Copy',900)};
+$('#clearBtn').onclick=()=>{$('#transcript').value='';localStorage.removeItem('vstep_answer_'+currentId);resetAttempt();};
+// Transcript is read-only and generated only from the submitted audio.
+
+function setupRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR) return;
+  recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{isRecognizing=true;attemptStartedAt=Date.now();$('#micBtn').innerHTML='<span class="rec-dot"></span>Stop speaking';};
+  recognition.onend=()=>{isRecognizing=false;attemptEndedAt=Date.now();$('#micBtn').textContent='🎤 Bắt đầu nói';};
+  recognition.onerror=e=>{$('#micNote').textContent='Speech recognition error: '+e.error+'. You can still type/paste your transcript.';};
+  recognition.onresult=e=>{
+    let finalText='';let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];const t=r[0].transcript;
+      if(r.isFinal){finalText+=t+' '; if(typeof r[0].confidence==='number' && r[0].confidence>0) recognitionConf.push(r[0].confidence);}
+      else interim+=t;
+    }
+    if(finalText){
+      const old=$('#transcript').value.trim();
+      $('#transcript').value=(old?old+' ':'')+finalText.trim();
+      localStorage.setItem('vstep_answer_'+currentId,$('#transcript').value);
+    }
+    $('#micNote').textContent=interim?`Listening… ${interim}`:'Listening… speak naturally. Pauses and fillers affect the fluency estimate.';
+  };
+}
+setupRecognition();
+$('#micBtn').onclick=()=>{
+  if(!recognition) return alert('Browser speech recognition is unavailable here. Please use Chrome/Edge or type/paste your transcript.');
+  try{ if(isRecognizing) recognition.stop(); else {recognitionConf=[];recognition.start();} }catch(e){}
+};
+
+function clamp(n,a=0,b=10){return Math.max(a,Math.min(b,n))}
+function wordsOf(t){return (t.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[])}
+function sentencesOf(t){return t.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean)}
+function countMatches(t, arr){let c=0;for(const x of arr){const m=t.match(new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'));if(m)c+=m.length;}return c}
+
+
+
+
+function setFlowStage(stage){
+  const order=['record','transcribe','score','feedback'];
+  const idx=order.indexOf(stage);
+  $$('.flow-step').forEach((el,i)=>{
+    el.classList.toggle('active',i===idx);
+    el.classList.toggle('done',stage==='done'||i<idx);
+  });
+  $$('.flow-line').forEach((el,i)=>el.classList.toggle('done',stage==='done'||i<idx));
+}
+function setAutoStatus(icon,title,msg,loading=false){
+  if($('#autoStatusIcon')) $('#autoStatusIcon').textContent=icon;
+  if($('#autoStatusTitle')) $('#autoStatusTitle').textContent=title;
+  if($('#aiStatus')) $('#aiStatus').textContent=msg;
+  if($('#autoLoader')) $('#autoLoader').classList.toggle('show',loading);
+}
+function resetMicVisual(){
+  if(!$('#micBtn')) return;
+  $('#micBtn').disabled=false;
+  $('#micBtn').classList.remove('recording','processing');
+  $('#micMainLabel').textContent='Bấm để bắt đầu nói';
+  $('#micSubLabel').textContent='Mic sẽ thu âm trực tiếp bài trả lời của bạn';
+  setFlowStage('record');
+  setAutoStatus('🎙️','Sẵn sàng','Bấm microphone và bắt đầu trả lời.',false);
+}
+
+// ============================================================
+// REAL AUDIO ENGINE
+// Scoring requires an uploaded/recorded audio Blob.
+// Whisper generates the transcript from that same audio.
+// ============================================================
+let realAudio = {
+  blob:null, name:'', url:null, buffer:null, mono:null, audio16k:null,
+  metrics:null, asr:null, transcript:'', analyzed:false, questionKey:null
+};
+let mediaRecorder=null, mediaStream=null, recordedChunks=[];
+let whisperPipe=null;
+
+function activeAudioQuestionKey(){
+  return currentId + ':' + (activeFurtherIndex===null?'main':'fq'+activeFurtherIndex);
+}
+function resetRealAudio(){
+  if(realAudio.url) URL.revokeObjectURL(realAudio.url);
+  realAudio={blob:null,name:'',url:null,buffer:null,mono:null,audio16k:null,metrics:null,asr:null,transcript:'',analyzed:false,questionKey:null};
+  const a=$('#audioPreview'); if(a){a.removeAttribute('src');a.load();}
+  $('#audioPreviewWrap').style.display='none';
+  $('#audioFile').value='';
+  $('#transcript').value='';
+  $('#analyzeAudioBtn').disabled=true;
+  $('#aiProgressBar').style.width='0%';
+  setFlowStage('record');
+  setAutoStatus('🎙️','Sẵn sàng','Bấm microphone và bắt đầu trả lời.',false);
+  $('#audioFileMeta').textContent='';
+  $('#recordLed').className='record-led';
+  $('#recordLed').innerHTML='<i></i><span>Chưa ghi âm</span>';
+  updateAudioEvidence(null);
+  drawEmptyWave();
+}
+function updateAudioEvidence(m){
+  $('#evDuration').textContent=m?m.totalDuration.toFixed(1)+'s':'—';
+  $('#evSpeech').textContent=m?m.speechDuration.toFixed(1)+'s':'—';
+  $('#evPause').textContent=m?Math.round(m.pauseRatio*100)+'%':'—';
+  $('#evSnr').textContent=m?(Number.isFinite(m.snrDb)?m.snrDb.toFixed(1)+' dB':'—'):'—';
+}
+function setAIStatus(msg, cls=''){
+  if($('#aiStatus')) $('#aiStatus').textContent=msg;
+  if(cls==='error') setAutoStatus('⚠️','Có lỗi',msg,false);
+  else if(cls==='ok') setAutoStatus('✅','Hoàn tất',msg,false);
+}
+function setAIProgress(p){ $('#aiProgressBar').style.width=Math.max(0,Math.min(100,p))+'%'; }
+
+async function setAudioBlob(blob, name='recording.webm'){
+  resetRealAudio();
+  realAudio.blob=blob; realAudio.name=name; realAudio.questionKey=activeAudioQuestionKey();
+  realAudio.url=URL.createObjectURL(blob);
+  $('#audioPreview').src=realAudio.url;
+  $('#audioPreviewWrap').style.display='block';
+  $('#audioFileMeta').textContent=`${name} · ${(blob.size/1024/1024).toFixed(2)} MB`;
+  $('#analyzeAudioBtn').disabled=false;
+  $('#recordLed').className='record-led';
+  $('#recordLed').innerHTML='<i style="background:#10b981"></i><span>Audio đã sẵn sàng</span>';
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const arr=await blob.arrayBuffer();
+    realAudio.buffer=await ctx.decodeAudioData(arr.slice(0));
+    realAudio.mono=mixToMono(realAudio.buffer);
+    realAudio.audio16k=resampleLinear(realAudio.mono,realAudio.buffer.sampleRate,16000);
+    realAudio.metrics=analyzeWave(realAudio.mono,realAudio.buffer.sampleRate);
+    drawWave(realAudio.mono,realAudio.metrics);
+    updateAudioEvidence(realAudio.metrics);
+    $('#audioFileMeta').textContent+=` · ${realAudio.metrics.totalDuration.toFixed(1)}s`;
+    await ctx.close();
+  }catch(err){
+    setAIStatus('Không thể giải mã codec audio này trong trình duyệt. Hãy thử WAV, MP3 hoặc WEBM.', 'error');
+    console.error(err);
+  }
+}
+function mixToMono(buffer){
+  const len=buffer.length, ch=buffer.numberOfChannels, mono=new Float32Array(len);
+  for(let c=0;c<ch;c++){
+    const d=buffer.getChannelData(c);
+    for(let i=0;i<len;i++) mono[i]+=d[i]/ch;
+  }
+  return mono;
+}
+function resampleLinear(input, srcRate, dstRate){
+  if(srcRate===dstRate) return input;
+  const ratio=srcRate/dstRate;
+  const outLen=Math.max(1,Math.round(input.length/ratio));
+  const out=new Float32Array(outLen);
+  for(let i=0;i<outLen;i++){
+    const pos=i*ratio, j=Math.floor(pos), frac=pos-j;
+    const a=input[Math.min(j,input.length-1)], b=input[Math.min(j+1,input.length-1)];
+    out[i]=a+(b-a)*frac;
+  }
+  return out;
+}
+function percentile(arr,p){
+  if(!arr.length)return 0;
+  const a=[...arr].sort((x,y)=>x-y), idx=Math.min(a.length-1,Math.max(0,Math.floor((a.length-1)*p)));
+  return a[idx];
+}
+function analyzeWave(samples,sr){
+  const frame=Math.max(1,Math.round(sr*0.025)), hop=Math.max(1,Math.round(sr*0.010));
+  const rms=[], peaks=[];
+  for(let start=0;start+frame<=samples.length;start+=hop){
+    let sum=0, peak=0;
+    for(let i=start;i<start+frame;i++){const v=samples[i];sum+=v*v;peak=Math.max(peak,Math.abs(v));}
+    rms.push(Math.sqrt(sum/frame)); peaks.push(peak);
+  }
+  const noiseFloor=percentile(rms,0.18);
+  const hi=percentile(rms,0.90);
+  const threshold=Math.max(0.0045, noiseFloor*2.8, hi*0.12);
+  const voiced=rms.map(v=>v>threshold);
+  // smooth isolated holes/spikes
+  for(let i=2;i<voiced.length-2;i++){
+    const around=voiced.slice(i-2,i+3).filter(Boolean).length;
+    if(around>=4)voiced[i]=true;
+    if(around<=1)voiced[i]=false;
+  }
+  const segments=[];
+  let start=null;
+  for(let i=0;i<voiced.length;i++){
+    if(voiced[i] && start===null)start=i;
+    if((!voiced[i] || i===voiced.length-1) && start!==null){
+      const end=voiced[i]?i:i-1;
+      segments.push([start*hop/sr,(end*hop+frame)/sr]);start=null;
+    }
+  }
+  // merge gaps shorter than 180 ms
+  const merged=[];
+  for(const seg of segments){
+    if(merged.length && seg[0]-merged[merged.length-1][1]<0.18) merged[merged.length-1][1]=seg[1];
+    else merged.push([...seg]);
+  }
+  const first=merged.length?merged[0][0]:0;
+  const last=merged.length?merged[merged.length-1][1]:0;
+  const span=Math.max(0,last-first);
+  const speechDuration=merged.reduce((a,[s,e])=>a+Math.max(0,e-s),0);
+  const pauses=[];
+  for(let i=1;i<merged.length;i++){
+    const d=merged[i][0]-merged[i-1][1];
+    if(d>=0.25)pauses.push(d);
+  }
+  const pauseDuration=pauses.reduce((a,b)=>a+b,0);
+  const pauseRatio=span?pauseDuration/span:1;
+  let clips=0, sq=0;
+  for(const v of samples){if(Math.abs(v)>=0.985)clips++;sq+=v*v;}
+  const overallRms=Math.sqrt(sq/Math.max(1,samples.length));
+  const speechRmsVals=rms.filter((_,i)=>voiced[i]);
+  const noiseRmsVals=rms.filter((_,i)=>!voiced[i]);
+  const speechRms=speechRmsVals.length?speechRmsVals.reduce((a,b)=>a+b,0)/speechRmsVals.length:0;
+  const noiseRms=noiseRmsVals.length?Math.max(1e-6,noiseRmsVals.reduce((a,b)=>a+b,0)/noiseRmsVals.length):1e-6;
+  const snrDb=20*Math.log10(Math.max(1e-6,speechRms)/noiseRms);
+  const meanSpeech=speechRms || 1e-6;
+  const speechStd=speechRmsVals.length?Math.sqrt(speechRmsVals.reduce((a,v)=>a+(v-meanSpeech)**2,0)/speechRmsVals.length):0;
+  const rmsCV=speechStd/meanSpeech;
+  return {
+    totalDuration:samples.length/sr, firstSpeech:first,lastSpeech:last,responseSpan:span,
+    speechDuration,pauseDuration,pauseRatio,pauseCount:pauses.length,
+    longPauseCount:pauses.filter(x=>x>=1).length,longestPause:pauses.length?Math.max(...pauses):0,
+    clippingPct:clips/Math.max(1,samples.length)*100, overallRms,speechRms,noiseRms,snrDb,rmsCV,
+    threshold,segments:merged
+  };
+}
+function drawEmptyWave(){
+  const c=$('#waveCanvas'); if(!c)return; const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+}
+function drawWave(samples,metrics){
+  const c=$('#waveCanvas');if(!c||!samples)return;const g=c.getContext('2d'),W=c.width,H=c.height;
+  g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H);
+  // speech regions
+  if(metrics?.segments){
+    g.fillStyle='rgba(99,102,241,.08)';
+    for(const [s,e] of metrics.segments){const x=s/metrics.totalDuration*W, w=(e-s)/metrics.totalDuration*W;g.fillRect(x,0,w,H);}
+  }
+  g.strokeStyle='#7c3aed';g.lineWidth=1.4;g.beginPath();
+  const step=Math.max(1,Math.floor(samples.length/W));
+  for(let x=0;x<W;x++){
+    let min=1,max=-1;
+    const a=x*step,b=Math.min(samples.length,a+step);
+    for(let i=a;i<b;i++){const v=samples[i];if(v<min)min=v;if(v>max)max=v;}
+    const y1=(1-max)*H/2,y2=(1-min)*H/2;
+    g.moveTo(x,y1);g.lineTo(x,y2);
+  }
+  g.stroke();
+  g.strokeStyle='rgba(100,116,139,.3)';g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+}
+async function getWhisper(){
+  if(whisperPipe)return whisperPipe;
+  setAIStatus('Đang tải engine AI trong trình duyệt… lần đầu có thể mất một lúc.');
+  setAIProgress(5);
+  try{
+    const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm');
+    const {pipeline,env}=mod;
+    env.allowLocalModels=false;
+    env.useBrowserCache=true;
+    const progress_callback=(p)=>{
+      if(p && typeof p.progress==='number'){
+        setAIProgress(8+Math.round(p.progress*0.52));
+        if(p.file) setAIStatus(`Đang tải model Whisper: ${p.file} · ${Math.round(p.progress)}%`);
+      }
+    };
+    try{
+      if(navigator.gpu){
+        whisperPipe=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{device:'webgpu',progress_callback});
+      }else{
+        whisperPipe=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{progress_callback});
+      }
+    }catch(gpuErr){
+      console.warn('WebGPU init failed; falling back.',gpuErr);
+      whisperPipe=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{progress_callback});
+    }
+    setAIProgress(62);
+    return whisperPipe;
+  }catch(err){
+    setAIStatus('Không tải được Whisper. Cần Internet lần đầu và trình duyệt hiện đại (khuyến nghị Chrome/Edge).', 'error');
+    throw err;
+  }
+}
+async function analyzeRealAudio(){
+  if(!realAudio.blob || !realAudio.audio16k){
+    return alert('Hãy upload hoặc ghi âm file bài nói thật trước.');
+  }
+  if(realAudio.questionKey!==activeAudioQuestionKey()){
+    return alert('Audio này thuộc câu hỏi trước. Hãy ghi âm hoặc upload lại cho câu hỏi hiện tại.');
+  }
+  if(realAudio.metrics.speechDuration<2.5){
+    return alert('Không phát hiện đủ lời nói trong file. Hãy kiểm tra file audio và thử lại.');
+  }
+  $('#analyzeAudioBtn').disabled=true;
+  try{
+    const transcriber=await getWhisper();
+    setAIStatus('Đang nghe và chuyển chính file audio thành transcript…');
+    setAIProgress(68);
+    const result=await transcriber(realAudio.audio16k,{
+      return_timestamps:'word',
+      chunk_length_s:30,
+      stride_length_s:5
+    });
+    setAIProgress(94);
+    const transcript=(result?.text||'').trim();
+    if(!transcript || wordsOf(transcript).length<2) throw new Error('Whisper returned too little text');
+    realAudio.asr=result;
+    realAudio.transcript=transcript;
+    realAudio.analyzed=true;
+    $('#transcript').value=transcript;
+    setAIProgress(100);
+    setAIStatus(`Phân tích xong: AI nhận diện ${wordsOf(transcript).length} từ từ audio thật. Bây giờ có thể chấm điểm.`, 'ok');
+    $('#analyzeAudioBtn').disabled=false;
+  }catch(err){
+    console.error(err);$('#analyzeAudioBtn').disabled=false;
+    if(!$('#aiStatus').classList.contains('error')) setAIStatus('AI không thể tạo transcript từ file này. Hãy thử file rõ hơn hoặc định dạng WAV/MP3/WEBM.', 'error');
+  }
+}
+function asrTimestampMetrics(asr){
+  const chunks=asr?.chunks||[];
+  const valid=chunks.filter(c=>Array.isArray(c.timestamp) && c.timestamp[0]!=null && c.timestamp[1]!=null);
+  if(!valid.length)return {timestampWords:0,wordAudioSpan:0,meanWordDuration:0};
+  let total=0;
+  for(const c of valid) total+=Math.max(0,c.timestamp[1]-c.timestamp[0]);
+  return {timestampWords:valid.length,wordAudioSpan:total,meanWordDuration:total/valid.length};
+}
+
+// File upload / drag-drop
+$('#audioFile').addEventListener('change',e=>{
+  const f=e.target.files?.[0];if(f)setAudioBlob(f,f.name);
+});
+const drop=$('#audioDrop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('dragover')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('dragover')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files?.[0];if(f && f.type.startsWith('audio/'))setAudioBlob(f,f.name)});
+
+// Actual microphone recording -> audio Blob
+$('#micBtn').onclick=async()=>{
+  if(mediaRecorder && mediaRecorder.state==='recording'){
+    $('#micBtn').disabled=true;
+    $('#micBtn').classList.remove('recording');
+    $('#micBtn').classList.add('processing');
+    $('#micMainLabel').textContent='Đang xử lý bài nói...';
+    $('#micSubLabel').textContent='Không cần bấm thêm — AI sẽ tự chấm';
+    setFlowStage('transcribe');
+    setAutoStatus('🧠','AI đang nghe','Đang chuẩn bị bản ghi...',true);
+    attemptEndedAt=Date.now();
+    mediaRecorder.stop();
+    return;
+  }
+  if(mediaRecorder && mediaRecorder.state!=='inactive') return;
+  try{
+    resetAttempt();
+    resetRealAudio();
+    mediaStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    recordedChunks=[];
+    mediaRecorder=new MediaRecorder(mediaStream);
+    mediaRecorder.ondataavailable=e=>{if(e.data && e.data.size) recordedChunks.push(e.data)};
+    mediaRecorder.onstop=async()=>{
+      try{
+        const type=mediaRecorder.mimeType||'audio/webm';
+        const blob=new Blob(recordedChunks,{type});
+        mediaStream?.getTracks().forEach(t=>t.stop()); mediaStream=null;
+
+        setFlowStage('transcribe');
+        setAutoStatus('🧠','AI đang nghe','Đang giải mã audio và tạo transcript...',true);
+        await setAudioBlob(blob,'vstep-speaking-recording.webm');
+        setFlowStage('transcribe');
+        setAutoStatus('🧠','AI đang nghe','Đang tạo transcript từ chính bản ghi...',true);
+        await analyzeRealAudio();
+        if(!realAudio.analyzed) throw new Error('AI chưa tạo được transcript từ bản ghi. Hãy thử nói rõ hơn hoặc kiểm tra kết nối Internet.');
+
+        setFlowStage('score');
+        setAutoStatus('📊','Đang chấm điểm','Đang phân tích 5 tiêu chí VSTEP B1...',true);
+        await new Promise(r=>setTimeout(r,180));
+        scoreResponse();
+
+        setFlowStage('feedback');
+        setAutoStatus('✅','Đã chấm xong','Feedback tiếng Việt và model answer đã sẵn sàng.',false);
+        setTimeout(()=>setFlowStage('done'),450);
+
+        $('#micBtn').classList.remove('processing','recording');
+        $('#micBtn').disabled=false;
+        $('#micMainLabel').textContent='Nói lại để cải thiện điểm';
+        $('#micSubLabel').textContent='Bấm mic để bắt đầu một lần nói mới';
+      }catch(err){
+        console.error(err);
+        $('#micBtn').classList.remove('processing','recording');
+        $('#micBtn').disabled=false;
+        $('#micMainLabel').textContent='Thử ghi âm lại';
+        $('#micSubLabel').textContent='Bấm để bắt đầu lại';
+        setFlowStage('record');
+        setAutoStatus('⚠️','Chưa chấm được',err.message||'Có lỗi khi xử lý bản ghi.',false);
+      }
+    };
+    mediaRecorder.start(250); attemptStartedAt=Date.now();
+    $('#micBtn').classList.add('recording');
+    $('#micMainLabel').textContent='STOP — Hoàn tất bài nói';
+    $('#micSubLabel').textContent='Bấm Stop, sau đó AI sẽ tự chấm ngay';
+    setFlowStage('record');
+    setAutoStatus('🔴','Đang thu âm','Hãy trả lời tự nhiên. Bấm STOP khi nói xong.',false);
+  }catch(err){
+    resetMicVisual();
+    setAutoStatus('⚠️','Không mở được microphone',err.message,false);
+  }
+};
+$('#clearBtn').onclick=()=>{resetRealAudio();resetAttempt();};
+$('#analyzeAudioBtn').onclick=analyzeRealAudio;
+
+function scoreResponse(){
+  const q=current();
+  if(!realAudio.blob){
+    alert('Bản này chỉ chấm từ audio thật. Hãy upload file hoặc ghi âm trước.');
+    return;
+  }
+  if(realAudio.questionKey!==activeAudioQuestionKey()){
+    alert('Audio không thuộc câu hỏi hiện tại. Hãy ghi âm/upload lại.');
+    return;
+  }
+  if(!realAudio.analyzed || !realAudio.transcript){
+    alert('Hãy bấm “Phân tích file & tạo transcript” trước khi chấm.');
+    return;
+  }
+
+  const text=realAudio.transcript.trim();
+  const m=realAudio.metrics;
+  const asrM=asrTimestampMetrics(realAudio.asr);
+  const w=wordsOf(text), n=w.length, sents=sentencesOf(text), low=text.toLowerCase();
+
+  const functionWords=new Set(['the','a','an','and','or','but','so','because','to','of','in','on','at','for','with','is','are','was','were','be','been','being','i','you','he','she','it','we','they','my','your','his','her','our','their','this','that','these','those','do','does','did','have','has','had','can','could','will','would','should','may','might','very','really']);
+  const contentWords=w.filter(x=>!functionWords.has(x));
+  const freq={};contentWords.forEach(x=>freq[x]=(freq[x]||0)+1);
+  const repeatedContent=Object.values(freq).filter(v=>v>=4).reduce((a,b)=>a+(b-3),0);
+  const fillers=countMatches(low,['um','uh','erm','you know']);
+  const basicLinkers=countMatches(low,['because','so','but','also','for example','for instance','first','second','third','finally','however','overall','another reason','another point','in addition','as a result']);
+  const clauseSignals=countMatches(low,['because','although','while','if','when','which','that','who','since','but','so']);
+  const exampleSignals=countMatches(low,['for example','for instance','such as']);
+  const reasonSignals=countMatches(low,['because','the main reason','one reason','another reason']);
+  const conclusionSignals=countMatches(low,['overall','in conclusion','to sum up','for these reasons']);
+  const topicTerms=(q.wordbank||[]).map(x=>x.term.toLowerCase());
+  const topicHits=topicTerms.filter(term=>low.includes(term)||low.includes(term.split(' ')[0])).length;
+
+  const obviousErrors=[
+    [/\bi very like\b/i,'“I very like …” → “I really like … / I like … very much.”'],
+    [/\bi am agree\b/i,'“I am agree” → “I agree.”'],
+    [/\bpeople is\b/i,'“people is” → “people are.”'],
+    [/\bhe have\b/i,'“he have” → “he has.”'],
+    [/\bshe have\b/i,'“she have” → “she has.”'],
+    [/\bit help me\b/i,'“it help me” → “it helps me.”'],
+    [/\bit make me\b/i,'“it make me” → “it makes me.”'],
+    [/\bmore easier\b/i,'“more easier” → “easier.”'],
+    [/\bcan helps\b/i,'Sau “can” dùng động từ nguyên mẫu: “can help”.'],
+    [/\bshould to\b/i,'Sau “should” dùng động từ nguyên mẫu.'],
+    [/\balthough\b[^.]{0,80}\bbut\b/i,'Không dùng “although … but …” trong cùng cấu trúc.']
+  ];
+  const foundErrors=obviousErrors.filter(([r])=>r.test(text)).map(x=>x[1]);
+
+  const verbHints=/\b(am|is|are|was|were|be|have|has|had|do|does|did|can|could|will|would|should|may|might|like|love|enjoy|prefer|think|believe|help|make|go|play|read|watch|learn|spend|feel|work|study|use|need|want|start|take|give|join|become|improve|reduce|develop|provide|allow|choose|recommend)\b/i;
+  const fragmentCount=sents.filter(s=>wordsOf(s).length>=3&&!verbHints.test(s)).length;
+  const avgSent=n/Math.max(1,sents.length);
+
+  const isFurther=q.part===3&&activeFurtherIndex!==null;
+  let targetMin;
+  if(q.part===1)targetMin=25;
+  else if(q.part===2)targetMin=75;
+  else if(isFurther)targetMin=30;
+  else targetMin=120;
+
+  // Grammar — transcript is generated exclusively from the submitted audio.
+  let grammar=4.1+Math.min(1.55,clauseSignals*.28)+(sents.length>=3?.35:0)+(n>=targetMin?.4:-.55);
+  grammar-=foundErrors.length*.65+fragmentCount*.32;
+  if(avgSent>29)grammar-=.4;if(avgSent>=8&&avgSent<=22)grammar+=.25;
+  grammar=clamp(grammar,2.5,8.5);
+
+  // Vocabulary
+  const uniqueContent=new Set(contentWords).size;
+  const lexicalRatio=contentWords.length?uniqueContent/contentWords.length:0;
+  let vocab=4.0+Math.min(1.7,topicHits*.38)+(lexicalRatio>.62?.8:lexicalRatio>.50?.45:.15)+(n>=targetMin?.35:0);
+  vocab-=Math.min(1.1,repeatedContent*.18);vocab=clamp(vocab,2.5,8.5);
+
+  // Real-audio fluency: response span includes actual pauses.
+  const responseSpan=Math.max(1,m.responseSpan||m.totalDuration);
+  const speechRate=n/(responseSpan/60);
+  const articulationRate=n/(Math.max(1,m.speechDuration)/60);
+  let flu=4.0;
+  if(speechRate>=80&&speechRate<=150)flu+=1.65;
+  else if(speechRate>=65&&speechRate<=170)flu+=1.0;
+  else flu+=.2;
+  if(m.pauseRatio<=.18)flu+=1.15;
+  else if(m.pauseRatio<=.30)flu+=.65;
+  else if(m.pauseRatio<=.42)flu+=.2;
+  else flu-=.55;
+  flu-=Math.min(1.0,m.longPauseCount*.22);
+  flu-=Math.min(.8,fillers*.12);
+  if(n>=targetMin)flu+=.35;
+  flu=clamp(flu,2.5,8.7);
+
+  // Pronunciation/Intelligibility estimate from real audio, not self-rating.
+  // Components: acoustic signal clarity + clipping + ASR recognizability + speech stability.
+  const snrNorm=clamp((m.snrDb-5)/22,0,1);
+  const signalScore=3.2+snrNorm*5.0;
+  const clipPenalty=m.clippingPct>.8?1.2:m.clippingPct>.25?.55:0;
+  const density=n/Math.max(1,m.speechDuration); // recognized words per active-speech second
+  const recogScore=density>=1.1&&density<=3.2?7.6:(density>=.75&&density<=3.8?6.3:4.5);
+  const timestampRatio=asrM.timestampWords?Math.min(1,asrM.timestampWords/Math.max(1,n)):.55;
+  const timestampScore=4.0+timestampRatio*4.0;
+  const stability=clamp(1-Math.abs((m.rmsCV||.5)-.55),0,1);
+  let pron=signalScore*.35+recogScore*.35+timestampScore*.2+(3.5+stability*4.5)*.1-clipPenalty;
+  pron=clamp(pron,2.8,8.6);
+
+  // Discourse — task-specific organization from audio-generated transcript.
+  let discourse=3.8,structureNotes=[];
+  if(q.part===1){
+    const hasReason=reasonSignals>0||/\bbecause\b/i.test(low),hasDetail=exampleSignals>0||sents.length>=3;
+    if(hasReason){discourse+=1.1;structureNotes.push('có Reason');}
+    if(hasDetail){discourse+=.9;structureNotes.push('có Example/Detail');}
+    if(n>=targetMin)discourse+=.55;if(basicLinkers>=1)discourse+=.35;
+  }else if(q.part===2){
+    const hasChoice=/\b(i would choose|i choose|the best (choice|option)|i think .* is the best|i prefer)\b/i.test(low);
+    const compare=/\b(but|however|compared with|while|whereas|another option|the other option)\b/i.test(low);
+    const conclude=conclusionSignals>0||/\bso i (think|would choose|prefer)\b/i.test(low);
+    if(hasChoice){discourse+=.8;structureNotes.push('Choice');}
+    if(reasonSignals>=1||basicLinkers>=2){discourse+=.8;structureNotes.push('Reasons');}
+    if(compare){discourse+=.8;structureNotes.push('Compare');}
+    if(conclude){discourse+=.55;structureNotes.push('Conclusion');}
+    if(n>=targetMin)discourse+=.35;
+  }else if(isFurther){
+    const hasReason=reasonSignals>0||/\bbecause\b/i.test(low),hasDetail=exampleSignals>0||sents.length>=3;
+    if(hasReason){discourse+=1.0;structureNotes.push('Reason');}
+    if(hasDetail){discourse+=.85;structureNotes.push('Example/Detail');}
+    if(n>=targetMin)discourse+=.6;if(basicLinkers>=1)discourse+=.35;
+  }else{
+    const p1=/\b(first|firstly|one (important|main) (reason|point|benefit|problem))\b/i.test(low);
+    const p2=/\b(second|secondly|another (reason|point|benefit|problem))\b/i.test(low);
+    const p3=/\b(third|thirdly|finally|a third|one more (reason|point|benefit|problem)|another important (reason|point|benefit|problem))\b/i.test(low);
+    const concl=conclusionSignals>0;
+    if(p1){discourse+=.65;structureNotes.push('Point 1');}
+    if(p2){discourse+=.65;structureNotes.push('Point 2');}
+    if(p3){discourse+=.8;structureNotes.push('Point 3');}
+    if(exampleSignals>=1||sents.length>=6){discourse+=.55;structureNotes.push('giải thích/ví dụ');}
+    if(concl){discourse+=.55;structureNotes.push('Conclusion');}
+    if(n>=targetMin)discourse+=.35;
+    if(!p3)structureNotes.push('chưa thấy Point 3 rõ');
+  }
+  discourse+=Math.min(.4,topicHits*.1);discourse=clamp(discourse,2.5,8.7);
+
+  const scores={Grammar:grammar,Vocabulary:vocab,Pronunciation:pron,Fluency:flu,"Discourse Management":discourse};
+  const overall=Object.values(scores).reduce((a,b)=>a+b,0)/5;
+  let level,sub;
+  if(overall<4){level='Đang phát triển lên B1';sub='Cần tăng độ rõ, độ chính xác cơ bản và phát triển ý.';}
+  else if(overall<5.5){level='Mức mục tiêu B1';sub='Đã xử lý được chủ đề quen thuộc nhưng cần ổn định hơn.';}
+  else{level='B1 khá vững';sub='Bài nói nhìn chung rõ và đủ phát triển cho mục tiêu B1.';}
+
+  $('#overall').textContent=overall.toFixed(1);$('#level').textContent=level;$('#levelSub').textContent=sub;
+  $('#scoreRing').style.setProperty('--score',overall.toFixed(1));renderRubric(scores);
+  $('#modelAnswer').textContent=activeModelText();$('#modelsSection').style.display='block';
+
+  const missing=(q.wordbank||[]).filter(item=>!low.includes(item.term.toLowerCase())&&!low.includes(item.term.toLowerCase().split(' ')[0])).slice(0,4);
+  let discourseWhy;
+  if(q.part===3&&!isFurther)discourseWhy=`Part 3 được kiểm theo Opening → Point 1 → Point 2 → Point 3 → Conclusion. Từ transcript audio, hệ thống nhận thấy: ${structureNotes.join(', ')}.`;
+  else if(q.part===2)discourseWhy=`Part 2 được kiểm theo Choice → Reasons → Compare → Conclusion. Từ transcript audio, hệ thống nhận thấy: ${structureNotes.join(', ')||'chưa đủ tín hiệu cấu trúc rõ'}.`;
+  else discourseWhy=`Câu trả lời được kiểm theo Answer → Reason → Example/Detail. Từ transcript audio, hệ thống nhận thấy: ${structureNotes.join(', ')||'chưa đủ tín hiệu cấu trúc rõ'}.`;
+
+  const priorities=[];
+  if(grammar<5.2)priorities.push('Ưu tiên sửa lỗi chia động từ và cấu trúc câu cơ bản.');
+  else priorities.push('Giữ câu rõ và chính xác; thêm câu nối tự nhiên.');
+  if(flu<5.2)priorities.push(`Giảm khoảng dừng dài: pause ratio hiện khoảng ${Math.round(m.pauseRatio*100)}%, long pauses ${m.longPauseCount}.`);
+  else priorities.push('Duy trì nhịp nói hiện tại và hạn chế filler không cần thiết.');
+  if(q.part===3&&!isFurther&&!/\b(third|thirdly|finally|a third|one more|another important)\b/i.test(low))priorities.push('Part 3: làm Point 3 rõ ràng trước Conclusion.');
+  else if(vocab<5.2)priorities.push('Dùng thêm 2–3 cụm wordbank đúng chủ đề.');
+  else priorities.push('Tiếp tục dùng từ vựng chủ đề tự nhiên, không cố nhồi từ khó.');
+
+  $('#feedback').innerHTML=`
+    <h2 style="font-size:16px;margin:0 0 10px">🎧 Feedback từ file audio thật</h2>
+    <div class="metric-grid">
+      <div class="metric"><b>${n}</b><span>từ AI nhận diện</span></div>
+      <div class="metric"><b>${Math.round(speechRate)}</b><span>speech rate</span></div>
+      <div class="metric"><b>${Math.round(m.pauseRatio*100)}%</b><span>pause ratio</span></div>
+      <div class="metric"><b>${Number.isFinite(m.snrDb)?m.snrDb.toFixed(1):'—'}</b><span>SNR dB</span></div>
+    </div>
+
+    <h3>1. Grammar · ${grammar.toFixed(1)}/10</h3>
+    <p>Grammar được phân tích từ transcript do Whisper tự tạo từ chính audio. Bạn dùng ${clauseSignals} tín hiệu nối mệnh đề; độ dài câu trung bình ${avgSent.toFixed(1)} từ.</p>
+    ${foundErrors.length?`<ul>${foundErrors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'<p>Không phát hiện mẫu lỗi B1 cơ bản nào trong nhóm lỗi hệ thống đang theo dõi.</p>'}
+
+    <h3>2. Vocabulary · ${vocab.toFixed(1)}/10</h3>
+    <p>AI nhận diện ${topicHits}/${(q.wordbank||[]).length} nhóm từ/cụm gợi ý của chủ đề; lexical variety ước tính ${Math.round(lexicalRatio*100)}%.</p>
+    ${missing.length?`<p><b>Có thể bổ sung:</b> ${missing.map(x=>`<span class="wordchip"><b>${esc(x.term)}</b> · ${esc(x.vi)}</span>`).join(' ')}</p>`:''}
+
+    <h3>3. Pronunciation / Intelligibility · ${pron.toFixed(1)}/10</h3>
+    <p>Điểm này không dùng self-rating. Nó dựa trên audio thật: signal clarity khoảng ${Number.isFinite(m.snrDb)?m.snrDb.toFixed(1):'—'} dB, clipping ${m.clippingPct.toFixed(2)}%, ${n} từ được Whisper nhận diện trong ${m.speechDuration.toFixed(1)} giây speech activity và ${asrM.timestampWords} từ có timestamp.</p>
+    <p><b>Giới hạn:</b> đây là ước tính độ dễ hiểu của phát âm từ audio + ASR, chưa phải phân tích từng phoneme/final sound như giám khảo hoặc hệ thống pronunciation chuyên dụng.</p>
+
+    <h3>4. Fluency · ${flu.toFixed(1)}/10</h3>
+    <p>Được tính trực tiếp từ waveform: response span ${responseSpan.toFixed(1)}s; actual speech ${m.speechDuration.toFixed(1)}s; speech rate ${Math.round(speechRate)} từ/phút; articulation rate ${Math.round(articulationRate)} từ/phút; ${m.pauseCount} pause(s), trong đó ${m.longPauseCount} pause ≥ 1 giây; pause ratio ${Math.round(m.pauseRatio*100)}%.</p>
+
+    <h3>5. Discourse Management · ${discourse.toFixed(1)}/10</h3>
+    <p>${discourseWhy}</p>
+
+    <h3>Vì sao điểm tổng là ${overall.toFixed(1)}/10?</h3>
+    <p>Điểm tổng là trung bình 5 tiêu chí. Bản này chỉ cho phép chấm khi có <b>audio thật</b> và transcript AI được sinh trực tiếp từ audio đó; transcript không thể nhập tay để thay đổi điểm.</p>
+
+    <h3>3 ưu tiên cho lần nói tiếp theo</h3>
+    <ul>${priorities.map(x=>`<li>${x}</li>`).join('')}</ul>
+
+    <p class="note"><b>Lưu ý:</b> Audio analysis giúp Fluency và mức độ dễ hiểu của phát âm có căn cứ thực tế hơn. Tuy nhiên, browser Whisper + acoustic features vẫn không thay thế được giám khảo VSTEP nghe trực tiếp, đặc biệt với đánh giá phoneme, stress và intonation.</p>
+  `;
+}
+
+function renderRubric(scores){
+  const names=['Grammar','Vocabulary','Pronunciation','Fluency','Discourse Management'];
+  $('#rubric').innerHTML=names.map(n=>{
+    const v=scores[n]??0;
+    return `<div class="criterion"><div><div class="name"><span>${n}</span></div><div class="bar"><i style="width:${v*10}%"></i></div></div><div class="crit-score">${scores[n]!==undefined?v.toFixed(1):'—'}</div></div>`
+  }).join('');
+}
+renderRubric({});
+
+$('#scoreBtn').onclick=()=>scoreResponse();
+
+$$('.part-btn').forEach(b=>b.onclick=()=>{currentPart=+b.dataset.part;const first=QUESTIONS.find(q=>q.part===currentPart);currentId=first.id;activeFurtherIndex=null;resetAttempt();render();});
+$('#search').oninput=renderList;
+$('#nextBtn').onclick=()=>{
+  const arr=QUESTIONS.filter(q=>q.part===currentPart), i=arr.findIndex(q=>q.id===currentId);
+  currentId=arr[(i+1)%arr.length].id;activeFurtherIndex=null;resetAttempt();render();
+};
+$('#randomBtn').onclick=()=>{
+  const arr=QUESTIONS.filter(q=>q.part===currentPart);
+  currentId=arr[Math.floor(Math.random()*arr.length)].id;activeFurtherIndex=null;resetAttempt();render();
+};
+$('#mockBtn').onclick=()=>{
+  const p1=QUESTIONS.filter(q=>q.part===1).sort(()=>Math.random()-.5).slice(0,3);
+  const p2=QUESTIONS.filter(q=>q.part===2).sort(()=>Math.random()-.5).slice(0,1);
+  const p3=QUESTIONS.filter(q=>q.part===3).sort(()=>Math.random()-.5).slice(0,1);
+  mockQueue=[...p1,...p2,...p3];
+  alert('Mock set ready: 3 Part 1 questions + 1 Part 2 + 1 Part 3. The first question will open now; use Next to continue within its part or Random for extra practice.');
+  currentId=mockQueue[0].id;activeFurtherIndex=null;resetAttempt();render();
+};
+$('#aboutBtn').onclick=()=>$('#aboutModal').classList.add('show');
+$('#closeModal').onclick=()=>$('#aboutModal').classList.remove('show');
+$('#aboutModal').onclick=e=>{if(e.target.id==='aboutModal')$('#aboutModal').classList.remove('show')};
+
+render();
+</script>
+<script id="mic-recorder-fix" src="mic-recorder-fix.js"></script>
+<script id="transcript-review-fix" src="transcript-review-fix.js"></script>
+</body>
+</html>

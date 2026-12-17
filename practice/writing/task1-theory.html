@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Writing Task 1 B1 — Theory Handbook</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5eaf1;--brand:#2563eb;--brand2:#7c3aed;--green:#047857;--amber:#b45309;--red:#b42318;--soft:#eff6ff;--shadow:0 18px 50px rgba(30,41,59,.08);--reading:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.68}
+body.dark{--bg:#0f172a;--card:#111c31;--ink:#e6edf7;--muted:#9aa8bd;--line:#293650;--soft:#172642;--shadow:none}
+.top{position:sticky;top:50px;z-index:40;background:color-mix(in srgb,var(--card) 91%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1480px;margin:auto;display:flex;gap:12px;align-items:center;padding:11px 20px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900}.brand b{display:block;line-height:1.2}.brand small{color:var(--muted)}.search{flex:1;max-width:650px;margin-left:18px}.search input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:10px 13px;outline:none}.actions{display:flex;gap:8px;margin-left:auto}button,select{font:inherit}.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:750}.progress{height:3px;background:var(--line)}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.hero{max-width:1480px;margin:20px auto 0;padding:0 20px}.hero-card{padding:34px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 88% 20%,rgba(124,58,237,.14),transparent 30%),radial-gradient(circle at 72% 85%,rgba(37,99,235,.11),transparent 27%),var(--card);box-shadow:var(--shadow)}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.13em;color:var(--brand)}h1{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.045em;margin:9px 0 12px;max-width:900px}h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;color:transparent}.hero p{font-size:17px;color:var(--muted);max-width:880px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin-top:22px}.stat{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,#eff6ff);border-radius:15px;padding:13px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}
+.shell{max-width:1480px;margin:18px auto 55px;padding:0 20px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.sidebar{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px;box-shadow:var(--shadow)}.side-title{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.11em;padding:5px 8px 9px}.nav-item{display:grid;grid-template-columns:28px 1fr;gap:7px;text-decoration:none;color:var(--muted);font-size:13px;line-height:1.32;padding:8px 9px;border-radius:10px}.nav-item:hover,.nav-item.active{background:#eff6ff;color:#1d4ed8;font-weight:800}.dark .nav-item:hover,.dark .nav-item.active{background:#1d3155;color:#bfdbfe}
+.main{display:grid;gap:16px;min-width:0}.chapter{scroll-margin-top:82px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.chapter.search-hidden{display:none}.chapter-head{display:grid;grid-template-columns:49px 1fr 36px;gap:12px;align-items:center;padding:19px 21px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--card) 82%,#eff6ff))}.chapter-icon{width:45px;height:45px;border-radius:14px;background:#eff6ff;display:grid;place-items:center;font-size:22px}.dark .chapter-icon{background:#1d3155}.chapter-index{font-size:10px;color:var(--brand);font-weight:900;letter-spacing:.12em}.chapter h2{font-size:22px;line-height:1.2;margin:2px 0}.collapse-btn{cursor:pointer;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}.chapter-body{padding:22px;font-size:calc(1rem * var(--reading))}h3{font-size:18px;margin:27px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}p{margin:10px 0}ul{padding-left:23px}li{margin:5px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini{border:1px solid var(--line);border-radius:15px;padding:13px;background:color-mix(in srgb,var(--card) 88%,#f8fafc)}.mini b{display:block;color:var(--brand)}.mini span{font-size:12px;color:var(--muted)}.mini p{font-size:13px;margin-bottom:0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px;line-height:1.48}th{background:color-mix(in srgb,var(--card) 80%,#eff6ff);text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px}td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.callout{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:13px 15px;margin:14px 0;background:color-mix(in srgb,var(--card) 82%,#eff6ff)}.callout p{margin:4px 0}.callout.tip{border-left-color:var(--green);background:color-mix(in srgb,var(--card) 83%,#ecfdf5)}.callout.warning{border-left-color:var(--amber);background:color-mix(in srgb,var(--card) 84%,#fff7ed)}.callout.info{border-left-color:#0891b2}
+.steps{display:grid;gap:8px;margin:12px 0}.steps>div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.steps b{color:var(--brand)}.example{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:14px;margin:14px 0;background:color-mix(in srgb,var(--card) 84%,#ecfdf5)}.formula{font-size:18px;font-weight:900;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);color:#1d4ed8;margin:12px 0}.dark .formula{background:#243255;color:#dbeafe}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tone-card{border:1px solid var(--line);border-radius:14px;padding:14px}.tone-card.informal{border-top:4px solid var(--green)}.tone-card.formal{border-top:4px solid var(--brand)}.tone-card b{font-size:16px}.tone-card p{margin:6px 0;font-size:13px}
+.structure-card{display:grid;gap:8px}.structure-card>div{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.structure-card>div>span{width:27px;height:27px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:900;font-size:12px}.structure-card p{margin:0;font-size:13px;color:var(--muted)}
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.type-grid>div{border:1px solid var(--line);border-radius:14px;padding:13px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.type-grid b{display:block;color:var(--brand)}.type-grid span{font-size:12px;color:var(--muted)}.type-grid p{font-size:13px;margin-bottom:0}
+.phrase-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.phrase-grid span{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:13px}.dark .phrase-grid span{background:#1d3155;color:#bfdbfe}
+.swap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.swap-grid>div{border:1px solid var(--line);border-radius:12px;padding:11px}.swap-grid b{display:block;color:var(--red)}.swap-grid span{font-size:13px;color:var(--green)}
+.checklist{display:grid;gap:8px}.checklist label{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:color-mix(in srgb,var(--card) 92%,#f8fafc)}.checklist input{margin-right:8px}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.timeline>div{border:1px solid var(--line);border-radius:13px;padding:11px}.timeline b{display:block;color:var(--brand);font-size:18px}.timeline span{font-size:12px;color:var(--muted)}
+.model-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.model-tab{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:800}.model-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}.model-panel{display:none}.model-panel.active{display:block}.model-meta{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:900;margin-bottom:7px}.letter{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:15px;padding:15px 17px;background:color-mix(in srgb,var(--card) 88%,#f8fafc)}.letter p{margin:10px 0}
+.builder{border:1px solid var(--line);border-radius:15px;padding:14px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.builder label{font-weight:800}.builder select{margin-left:8px;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--card);color:var(--ink)}.copy-btn{float:right;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--card);color:var(--ink);font-weight:750}pre{white-space:pre-wrap;font-family:inherit;line-height:1.65;margin:15px 0 0;padding:13px;border-radius:12px;background:var(--card);border:1px dashed #93c5fd}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick-grid>div{border:1px solid var(--line);border-radius:13px;padding:11px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}.quick-grid b{display:block;color:var(--brand)}.quick-grid span{font-size:12px;color:var(--muted)}
+.source-links{display:grid;gap:8px;margin-top:12px}.source-links a{color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:color-mix(in srgb,var(--card) 90%,#f8fafc)}
+.search-empty{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:35px;text-align:center;color:var(--muted)}footer{max-width:1480px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.topin{flex-wrap:wrap}.search{order:3;flex-basis:100%;margin:0;max-width:none}.brand small{display:none}.hero,.shell{padding-left:11px;padding-right:11px}.hero-card{padding:23px 17px}.chapter-body{padding:15px}.chapter-head{padding:14px;grid-template-columns:43px 1fr 32px}.grid3,.compare,.type-grid,.swap-grid,.quick-grid{grid-template-columns:1fr}.structure-card>div{grid-template-columns:32px 1fr}.structure-card>div p{grid-column:2}.timeline{grid-template-columns:1fr 1fr}.copy-btn{float:none;margin-top:10px;display:block}}
+@media print{.top,.sidebar,.collapse-btn,.model-tabs,.copy-btn{display:none!important}.shell{display:block}.chapter{box-shadow:none;break-inside:avoid}body{background:#fff}.model-panel{display:block!important;margin-bottom:16px}}
+</style>
+
+<style id="writing-suite-nav-style">
+.writing-suite-nav{position:sticky;top:0;z-index:1000;background:rgba(17,24,39,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.writing-suite-nav .wsn-inner{max-width:1500px;margin:auto;padding:8px 18px;display:flex;align-items:center;gap:8px;overflow:auto}
+.writing-suite-nav a{white-space:nowrap;text-decoration:none;color:#dbeafe;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.writing-suite-nav a:hover,.writing-suite-nav a.active{background:#fff;color:#4338ca}
+.writing-suite-nav .suite-brand{color:#fff;font-weight:900;margin-right:auto;font-size:12px;white-space:nowrap}
+.writing-suite-nav .practice-link{background:linear-gradient(90deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+</style>
+
+</head>
+<body>
+
+<style id="writing-suite-nav-style">
+.writing-suite-nav{position:sticky;top:0;z-index:1000;background:rgba(17,24,39,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.writing-suite-nav .wsn-inner{max-width:1500px;margin:auto;padding:8px 18px;display:flex;align-items:center;gap:8px;overflow:auto}
+.writing-suite-nav a{white-space:nowrap;text-decoration:none;color:#dbeafe;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.writing-suite-nav a:hover,.writing-suite-nav a.active{background:#fff;color:#4338ca}
+.writing-suite-nav .suite-brand{color:#fff;font-weight:900;margin-right:auto;font-size:12px;white-space:nowrap}
+.writing-suite-nav .practice-link{background:linear-gradient(90deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+</style>
+
+<nav class="writing-suite-nav"><div class="wsn-inner">
+<a class="course-back" href="../../index.html#practice">← Khóa học</a>
+<span class="suite-brand">✍️ VSTEP B1 Writing Suite</span>
+<a href="index.html">🏠 Dashboard</a>
+<a href="task1-theory.html" class="active">📨 Task 1 Theory</a>
+<a href="task2-theory.html" class="">📝 Task 2 Theory</a>
+<a href="practice.html" class="practice-link">🚀 Practice & Auto-score</a>
+</div></nav>
+<header class="top">
+<div class="topin">
+<div class="logo">W1</div>
+<div class="brand"><b>VSTEP Writing Task 1</b><small>B1 • Letter & Email Theory</small></div>
+<div class="search"><input id="search" placeholder="Tìm: complaint, formal, apology, grammar..."></div>
+<div class="actions"><button class="btn" id="fontBtn">A±</button><button class="btn" id="themeBtn">☾ Dark</button><button class="btn" onclick="window.print()">🖨 Print</button></div>
+</div>
+<div class="progress"><i id="progressBar"></i></div>
+</header>
+
+<div class="hero"><div class="hero-card">
+<div class="eyebrow">VSTEP WRITING • TASK 1 • B1 ONLY</div>
+<h1>Viết email <span>đúng mục đích – đúng tone – đủ ý</span></h1>
+<p>Handbook trực quan dành riêng cho B1: cách đọc đề, chọn formal/informal, skeleton 4 đoạn, 8 dạng thư/email, language bank, grammar, lỗi thường gặp, model answers và checklist tự chấm.</p>
+<div class="stats">
+<div class="stat"><b>120+ words</b><span>Yêu cầu tối thiểu</span></div>
+<div class="stat"><b>1/3</b><span>Điểm Writing</span></div>
+<div class="stat"><b>8 types</b><span>Dạng thư/email chính</span></div>
+<div class="stat"><b>B1 only</b><span>Simple • Clear • Accurate</span></div>
+</div>
+</div></div>
+
+<div class="shell">
+<aside class="sidebar"><div class="side-title">NỘI DUNG — 20 CHƯƠNG</div><a class="nav-item" href="#c1"><span>🎯</span><span>Tổng quan VSTEP Writing Task 1</span></a><a class="nav-item" href="#c2"><span>📊</span><span>B1 cần thể hiện gì ở 4 tiêu chí?</span></a><a class="nav-item" href="#c3"><span>🧭</span><span>Bước 1 — Đọc đề và xác định 4 thứ</span></a><a class="nav-item" href="#c4"><span>👥</span><span>Formal hay Informal?</span></a><a class="nav-item" href="#c5"><span>🧱</span><span>Khung 4 đoạn dùng cho hầu hết Task 1</span></a><a class="nav-item" href="#c6"><span>🗂️</span><span>8 dạng thư/email Task 1 thường gặp</span></a><a class="nav-item" href="#c7"><span>📨</span><span>Dạng Request — hỏi thông tin / nhờ giúp</span></a><a class="nav-item" href="#c8"><span>😔</span><span>Dạng Apology — xin lỗi</span></a><a class="nav-item" href="#c9"><span>⚠️</span><span>Dạng Complaint — phàn nàn</span></a><a class="nav-item" href="#c10"><span>🎉</span><span>Dạng Invitation / Arrangement</span></a><a class="nav-item" href="#c11"><span>💡</span><span>Dạng Advice / Thank-you / Information</span></a><a class="nav-item" href="#c12"><span>🧩</span><span>Grammar cốt lõi cho Task 1 B1</span></a><a class="nav-item" href="#c13"><span>🧠</span><span>Vocabulary & Collocations B1</span></a><a class="nav-item" href="#c14"><span>🔗</span><span>Organization & Linking Words</span></a><a class="nav-item" href="#c15"><span>🛠️</span><span>20 lỗi Task 1 B1 thường gặp</span></a><a class="nav-item" href="#c16"><span>✅</span><span>Checklist tự chấm B1</span></a><a class="nav-item" href="#c17"><span>📝</span><span>3 bài mẫu B1 hoàn chỉnh</span></a><a class="nav-item" href="#c18"><span>🧰</span><span>Interactive Structure Builder</span></a><a class="nav-item" href="#c19"><span>⚡</span><span>Quick Reference trước khi thi</span></a><a class="nav-item" href="#c20"><span>📚</span><span>Nguồn & lưu ý sử dụng</span></a></aside>
+<main class="main"><div class="search-empty" id="empty">Không tìm thấy nội dung phù hợp.</div><section class="chapter" id="c1" data-title="Tổng quan VSTEP Writing Task 1">
+<div class="chapter-head">
+  <div class="chapter-icon">🎯</div>
+  <div><div class="chapter-index">CHAPTER 01</div><h2>Tổng quan VSTEP Writing Task 1</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<p><b>Task 1</b> yêu cầu viết một <b>letter/email tối thiểu 120 từ</b>. Toàn bộ kỹ năng Writing có 60 phút cho 2 tasks; Task 1 chiếm <b>1/3 điểm Writing</b>.</p>
+<div class="grid3">
+  <div class="mini"><b>Loại bài</b><span>Letter / Email</span><p>Trả lời đúng người nhận, mục đích và các bullet points trong đề.</p></div>
+  <div class="mini"><b>Độ dài</b><span>At least 120 words</span><p>Nên viết đủ nội dung thay vì cố kéo dài bằng câu không liên quan.</p></div>
+  <div class="mini"><b>Mục tiêu B1</b><span>Clear & appropriate</span><p>Viết rõ ràng, đúng mục đích, có tổ chức và ngôn ngữ đủ chính xác.</p></div>
+</div>
+<div class="callout info"><b>Gợi ý quản lý thời gian</b><p>Khoảng <b>20 phút</b> cho Task 1 là một chiến lược luyện tập hợp lý vì Task 1 chiếm 1/3 điểm, nhưng đây là <b>gợi ý luyện thi</b>, không phải thời lượng bắt buộc riêng do đề thi quy định.</p></div>
+</div>
+</section><section class="chapter" id="c2" data-title="B1 cần thể hiện gì ở 4 tiêu chí?">
+<div class="chapter-head">
+  <div class="chapter-icon">📊</div>
+  <div><div class="chapter-index">CHAPTER 02</div><h2>B1 cần thể hiện gì ở 4 tiêu chí?</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Tiêu chí</th><th>Mục tiêu B1</th><th>Câu hỏi tự kiểm tra</th></tr></thead><tbody>
+<tr><td><b>Task Fulfillment</b></td><td>Trả lời đúng mục đích giao tiếp và xử lý đủ các yêu cầu chính của đề.</td><td>Tôi đã trả lời tất cả bullet points chưa? Tone có hợp người nhận không?</td></tr>
+<tr><td><b>Organization</b></td><td>Bài có mở đầu, thân bài, kết thúc; thông tin sắp xếp dễ theo dõi.</td><td>Mỗi đoạn có một chức năng rõ không? Các ý có nối với nhau không?</td></tr>
+<tr><td><b>Vocabulary</b></td><td>Dùng đủ từ vựng quen thuộc cho tình huống; có một số collocations phù hợp.</td><td>Tôi có lặp good/nice/very quá nhiều không? Từ dùng có đúng nghĩa không?</td></tr>
+<tr><td><b>Grammar</b></td><td>Dùng được cấu trúc cơ bản và một số câu ghép/câu phức đơn giản; lỗi không làm mất nghĩa.</td><td>Thì, chia động từ, số ít/số nhiều, giới từ và trật tự từ có ổn không?</td></tr>
+</tbody></table></div>
+<div class="callout tip"><b>Nguyên tắc B1</b><p><b>Đúng yêu cầu + rõ ý + đúng tone</b> quan trọng hơn việc cố dùng từ quá khó hoặc câu quá dài.</p></div>
+</div>
+</section><section class="chapter" id="c3" data-title="Bước 1 — Đọc đề và xác định 4 thứ">
+<div class="chapter-head">
+  <div class="chapter-icon">🧭</div>
+  <div><div class="chapter-index">CHAPTER 03</div><h2>Bước 1 — Đọc đề và xác định 4 thứ</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<p>Trước khi viết, hãy gạch chân 4 yếu tố:</p>
+<div class="steps">
+<div><b>1. WHO?</b><span>Viết cho ai? Friend, teacher, manager, hotel, company…</span></div>
+<div><b>2. WHY?</b><span>Mục đích là gì? Invite, ask, complain, apologize, thank…</span></div>
+<div><b>3. WHAT?</b><span>Những bullet points nào bắt buộc phải trả lời?</span></div>
+<div><b>4. TONE?</b><span>Informal, neutral/semi-formal hay formal?</span></div>
+</div>
+<div class="example"><b>Ví dụ đọc đề:</b><br>You borrowed a book from your English teacher and accidentally damaged it. Write an email to your teacher. In your email: <b>apologize</b>, <b>explain what happened</b>, and <b>say what you will do</b>.<br><br>
+→ WHO: teacher → TONE: polite/neutral → PURPOSE: apology → 3 content points: apologize / explain / solution.</div>
+</div>
+</section><section class="chapter" id="c4" data-title="Formal hay Informal?">
+<div class="chapter-head">
+  <div class="chapter-icon">👥</div>
+  <div><div class="chapter-index">CHAPTER 04</div><h2>Formal hay Informal?</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Quy tắc chọn tone</h3>
+<div class="table-wrap"><table><thead><tr><th>Người nhận</th><th>Tone</th><th>Ví dụ mở đầu</th><th>Ví dụ kết thư</th></tr></thead><tbody>
+<tr><td>Bạn bè, người thân</td><td>Informal</td><td>Hi Anna, / Dear Tom,</td><td>Best wishes, / Take care,</td></tr>
+<tr><td>Giáo viên, đồng nghiệp chưa quá thân, người quen</td><td>Neutral / Semi-formal</td><td>Dear Mr Brown, / Dear Ms Lee,</td><td>Best regards, / Kind regards,</td></tr>
+<tr><td>Công ty, tổ chức, người không biết tên</td><td>Formal</td><td>Dear Sir or Madam,</td><td>Yours faithfully,</td></tr>
+<tr><td>Người biết tên nhưng quan hệ trang trọng</td><td>Formal</td><td>Dear Mr Smith,</td><td>Yours sincerely,</td></tr>
+</tbody></table></div>
+
+<h3>Khác biệt ngôn ngữ</h3>
+<div class="compare">
+  <div class="tone-card informal"><b>Informal</b>
+    <p>Thanks for your email.</p><p>I’m really sorry that…</p><p>Can you…?</p><p>Hope to see you soon!</p>
+  </div>
+  <div class="tone-card formal"><b>Formal / Neutral</b>
+    <p>Thank you for your email.</p><p>I am writing to apologize for…</p><p>Could you please…?</p><p>I look forward to hearing from you.</p>
+  </div>
+</div>
+<div class="callout warning"><b>Lỗi tone thường gặp</b><p>Không viết <i>Hey bro!</i> cho manager; cũng không cần viết một email cho bạn thân bằng ngôn ngữ quá trang trọng như <i>I am writing to inform you that…</i>.</p></div>
+</div>
+</section><section class="chapter" id="c5" data-title="Khung 4 đoạn dùng cho hầu hết Task 1">
+<div class="chapter-head">
+  <div class="chapter-icon">🧱</div>
+  <div><div class="chapter-index">CHAPTER 05</div><h2>Khung 4 đoạn dùng cho hầu hết Task 1</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="formula">Greeting → Opening/Purpose → Main Details → Closing → Sign-off</div>
+<div class="structure-card">
+  <div><span>1</span><b>Greeting</b><p>Dear Anna, / Dear Mr Brown, / Dear Sir or Madam,</p></div>
+  <div><span>2</span><b>Opening + Purpose</b><p>Thanks for your email. / I am writing to ask about… / I am writing to complain about…</p></div>
+  <div><span>3</span><b>Main body</b><p>Xử lý lần lượt 2–3 bullet points. Có thể chia thành 2 đoạn nếu cần.</p></div>
+  <div><span>4</span><b>Closing</b><p>Hope to hear from you soon. / I look forward to hearing from you.</p></div>
+  <div><span>5</span><b>Sign-off</b><p>Best wishes, / Kind regards, / Yours sincerely,</p></div>
+</div>
+<div class="callout tip"><b>Mẹo B1</b><p>Mỗi bullet point nên có ít nhất <b>1 câu trả lời trực tiếp + 1 câu giải thích/chi tiết</b>. Như vậy bài vừa đủ phát triển mà không bị lan man.</p></div>
+</div>
+</section><section class="chapter" id="c6" data-title="8 dạng thư/email Task 1 thường gặp">
+<div class="chapter-head">
+  <div class="chapter-icon">🗂️</div>
+  <div><div class="chapter-index">CHAPTER 06</div><h2>8 dạng thư/email Task 1 thường gặp</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="type-grid">
+<div><b>📨 Request</b><span>Xin thông tin / yêu cầu giúp đỡ</span><p>I am writing to ask about…<br>Could you please…?</p></div>
+<div><b>😔 Apology</b><span>Xin lỗi + giải thích + giải pháp</span><p>I am very sorry for…<br>I hope you can understand.</p></div>
+<div><b>⚠️ Complaint</b><span>Nêu vấn đề + ảnh hưởng + yêu cầu</span><p>I am writing to complain about…<br>I would like you to…</p></div>
+<div><b>🎉 Invitation</b><span>Mời + thông tin + phản hồi</span><p>I’d like to invite you to…<br>Let me know if you can come.</p></div>
+<div><b>🙏 Thank-you</b><span>Cảm ơn + lý do + cảm xúc</span><p>Thank you very much for…<br>It was really kind of you.</p></div>
+<div><b>💡 Advice</b><span>Khuyên + lý do + lựa chọn</span><p>I think you should…<br>Why don’t you…?</p></div>
+<div><b>ℹ️ Giving information</b><span>Thông báo / cập nhật</span><p>I’m writing to tell you about…<br>Here are the details.</p></div>
+<div><b>📅 Arrangement</b><span>Sắp xếp / thay đổi kế hoạch</span><p>Are you free on…?<br>Would it be possible to…?</p></div>
+</div>
+</div>
+</section><section class="chapter" id="c7" data-title="Dạng Request — hỏi thông tin / nhờ giúp">
+<div class="chapter-head">
+  <div class="chapter-icon">📨</div>
+  <div><div class="chapter-index">CHAPTER 07</div><h2>Dạng Request — hỏi thông tin / nhờ giúp</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức</h3><div class="formula">Purpose → Specific questions → Reason → Polite closing</div>
+<div class="phrase-grid">
+<span>I am writing to ask about…</span><span>I would like to know…</span><span>Could you please tell me…?</span><span>Could you also let me know…?</span><span>I would be grateful if you could…</span><span>I look forward to hearing from you.</span>
+</div>
+<div class="example"><b>Mini-plan:</b><br>
+Opening: I am writing to ask for some information about your English course.<br>
+Point 1: Ask about start date and schedule.<br>
+Point 2: Ask about tuition fee.<br>
+Point 3: Ask whether materials are included.<br>
+Closing: I look forward to hearing from you.</div>
+</div>
+</section><section class="chapter" id="c8" data-title="Dạng Apology — xin lỗi">
+<div class="chapter-head">
+  <div class="chapter-icon">😔</div>
+  <div><div class="chapter-index">CHAPTER 08</div><h2>Dạng Apology — xin lỗi</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức A-E-S</h3><div class="formula">Apologize → Explain → Solution</div>
+<div class="phrase-grid">
+<span>I’m really sorry that…</span><span>I would like to apologize for…</span><span>This happened because…</span><span>Unfortunately,…</span><span>I will make sure that…</span><span>I hope you can understand.</span>
+</div>
+<div class="callout info"><b>Ở B1</b><p>Không cần giải thích quá dài. Một lời xin lỗi rõ + lý do hợp lý + giải pháp cụ thể thường hiệu quả hơn.</p></div>
+</div>
+</section><section class="chapter" id="c9" data-title="Dạng Complaint — phàn nàn">
+<div class="chapter-head">
+  <div class="chapter-icon">⚠️</div>
+  <div><div class="chapter-index">CHAPTER 09</div><h2>Dạng Complaint — phàn nàn</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Công thức P-I-S</h3><div class="formula">Problem → Impact → Solution requested</div>
+<div class="phrase-grid">
+<span>I am writing to complain about…</span><span>Unfortunately,…</span><span>The main problem was…</span><span>As a result,…</span><span>I would like you to…</span><span>I hope this problem can be solved soon.</span>
+</div>
+<div class="example"><b>Không nên:</b> Your service was terrible and I am very angry!<br>
+<b>Tốt hơn:</b> Unfortunately, the room was not clean when I arrived. I would therefore like to request a partial refund.</div>
+</div>
+</section><section class="chapter" id="c10" data-title="Dạng Invitation / Arrangement">
+<div class="chapter-head">
+  <div class="chapter-icon">🎉</div>
+  <div><div class="chapter-index">CHAPTER 10</div><h2>Dạng Invitation / Arrangement</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Invitation</h3>
+<div class="phrase-grid"><span>I’d like to invite you to…</span><span>It will take place on…</span><span>We’re planning to…</span><span>I hope you can come.</span><span>Let me know if you’re free.</span></div>
+<h3>Arrangement / Change of plan</h3>
+<div class="phrase-grid"><span>Are you free on…?</span><span>Would Saturday be okay for you?</span><span>Could we meet at…?</span><span>I’m afraid I can’t…</span><span>Would it be possible to change…?</span></div>
+</div>
+</section><section class="chapter" id="c11" data-title="Dạng Advice / Thank-you / Information">
+<div class="chapter-head">
+  <div class="chapter-icon">💡</div>
+  <div><div class="chapter-index">CHAPTER 11</div><h2>Dạng Advice / Thank-you / Information</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<h3>Advice</h3>
+<div class="phrase-grid"><span>I think you should…</span><span>You could also…</span><span>Why don’t you…?</span><span>If I were you, I would…</span><span>I hope this helps.</span></div>
+<h3>Thank-you</h3>
+<div class="phrase-grid"><span>Thank you so much for…</span><span>It was really kind of you to…</span><span>I really enjoyed…</span><span>I really appreciate your help.</span></div>
+<h3>Giving information</h3>
+<div class="phrase-grid"><span>I’m writing to tell you about…</span><span>Here are the details.</span><span>The event will be held on…</span><span>You will need to…</span><span>Please let me know if you have any questions.</span></div>
+</div>
+</section><section class="chapter" id="c12" data-title="Grammar cốt lõi cho Task 1 B1">
+<div class="chapter-head">
+  <div class="chapter-icon">🧩</div>
+  <div><div class="chapter-index">CHAPTER 12</div><h2>Grammar cốt lõi cho Task 1 B1</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Mục đích</th><th>Cấu trúc B1</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Thói quen / thông tin</td><td>Present Simple</td><td>The course starts at 7 p.m.</td></tr>
+<tr><td>Sự việc đã xảy ra</td><td>Past Simple</td><td>I left my bag on the bus yesterday.</td></tr>
+<tr><td>Kế hoạch</td><td>be going to / Present Continuous</td><td>We’re going to have dinner at 7.</td></tr>
+<tr><td>Lời hứa / quyết định</td><td>will</td><td>I will replace the book tomorrow.</td></tr>
+<tr><td>Yêu cầu lịch sự</td><td>Could you please…?</td><td>Could you please send me the timetable?</td></tr>
+<tr><td>Lời khuyên</td><td>should / could</td><td>You should book the tickets early.</td></tr>
+<tr><td>Lý do</td><td>because / since</td><td>I missed the meeting because I was ill.</td></tr>
+<tr><td>Kết quả</td><td>so / as a result</td><td>The bus was late, so I missed my class.</td></tr>
+<tr><td>Điều kiện</td><td>If + present, will/can…</td><td>If you are free, we can meet on Friday.</td></tr>
+<tr><td>Tương phản</td><td>but / however</td><td>The hotel was cheap, but the room was noisy.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><b>Mục tiêu B1</b><p>Hãy dùng <b>đa dạng vừa đủ</b>: câu đơn + because/so/but + một vài cấu trúc lịch sự. Không cần cố nhồi quá nhiều câu phức.</p></div>
+</div>
+</section><section class="chapter" id="c13" data-title="Vocabulary & Collocations B1">
+<div class="chapter-head">
+  <div class="chapter-icon">🧠</div>
+  <div><div class="chapter-index">CHAPTER 13</div><h2>Vocabulary & Collocations B1</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Chủ đề</th><th>Cụm hữu ích</th></tr></thead><tbody>
+<tr><td>Course / study</td><td>course fee • class schedule • study materials • improve my English • attend a class</td></tr>
+<tr><td>Travel / hotel</td><td>book a room • check in • hotel staff • public transport • tourist attraction</td></tr>
+<tr><td>Event</td><td>hold an event • take place • join the event • bring some food • arrive on time</td></tr>
+<tr><td>Problem</td><td>have a problem with • poor service • arrive late • be damaged • not work properly</td></tr>
+<tr><td>Request</td><td>ask for information • send me details • change the date • give me a refund • solve the problem</td></tr>
+<tr><td>Feelings</td><td>be pleased • be disappointed • be sorry • be excited • be worried</td></tr>
+</tbody></table></div>
+<h3>Tránh lặp từ đơn giản</h3>
+<div class="swap-grid">
+<div><b>good</b><span>useful • enjoyable • helpful • suitable</span></div>
+<div><b>bad</b><span>poor • disappointing • inconvenient</span></div>
+<div><b>very happy</b><span>really pleased • excited</span></div>
+<div><b>very sorry</b><span>really sorry • sincerely apologize</span></div>
+</div>
+</div>
+</section><section class="chapter" id="c14" data-title="Organization & Linking Words">
+<div class="chapter-head">
+  <div class="chapter-icon">🔗</div>
+  <div><div class="chapter-index">CHAPTER 14</div><h2>Organization & Linking Words</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<p>Task 1 là thư/email, vì vậy từ nối nên <b>tự nhiên và vừa phải</b>. Không cần biến email thành essay.</p>
+<div class="table-wrap"><table><thead><tr><th>Chức năng</th><th>Từ/cụm B1</th></tr></thead><tbody>
+<tr><td>Thêm ý</td><td>also • and • another thing is…</td></tr>
+<tr><td>Lý do</td><td>because • since</td></tr>
+<tr><td>Kết quả</td><td>so • as a result</td></tr>
+<tr><td>Tương phản</td><td>but • however</td></tr>
+<tr><td>Trình tự</td><td>first • then • finally</td></tr>
+<tr><td>Ví dụ</td><td>for example</td></tr>
+</tbody></table></div>
+<div class="callout warning"><b>Không nên</b><p>Dùng quá nhiều <i>Firstly, Secondly, Moreover, Furthermore, In conclusion</i> trong một email ngắn. Chúng thường làm văn phong thiếu tự nhiên.</p></div>
+</div>
+</section><section class="chapter" id="c15" data-title="20 lỗi Task 1 B1 thường gặp">
+<div class="chapter-head">
+  <div class="chapter-icon">🛠️</div>
+  <div><div class="chapter-index">CHAPTER 15</div><h2>20 lỗi Task 1 B1 thường gặp</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="table-wrap"><table><thead><tr><th>Lỗi</th><th>Cách sửa</th></tr></thead><tbody>
+<tr><td>Không trả lời hết bullet points.</td><td>Đánh dấu từng bullet trước khi viết; kiểm lại sau khi viết.</td></tr>
+<tr><td>Sai tone.</td><td>Xác định người nhận trước tiên.</td></tr>
+<tr><td>Không có purpose ở đầu thư.</td><td>Viết rõ: I am writing to… / Thanks for your email.</td></tr>
+<tr><td>Mở đầu dài, không cần thiết.</td><td>Đi thẳng vào mục đích trong 1–2 câu.</td></tr>
+<tr><td>Một đoạn duy nhất.</td><td>Chia 3–4 đoạn theo chức năng.</td></tr>
+<tr><td>Mỗi bullet chỉ có 2–3 từ.</td><td>Thêm giải thích/chi tiết.</td></tr>
+<tr><td>Viết dưới 120 từ.</td><td>Dành 1 phút cuối kiểm tra word count gần đúng.</td></tr>
+<tr><td>Viết quá dài và lạc đề.</td><td>Ưu tiên bullet points; không thêm câu chuyện không liên quan.</td></tr>
+<tr><td>Dùng “I very like”.</td><td>I really like / I like … very much.</td></tr>
+<tr><td>Dùng “I am agree”.</td><td>I agree.</td></tr>
+<tr><td>Quên -s ngôi thứ ba.</td><td>He/She/It + V-s/es.</td></tr>
+<tr><td>Sai Past Simple.</td><td>Kiểm tra động từ sau yesterday/last…</td></tr>
+<tr><td>Dùng “will” sau if trong mệnh đề if.</td><td>If you are free, we can…</td></tr>
+<tr><td>Lặp “good” quá nhiều.</td><td>Dùng useful, suitable, enjoyable, helpful.</td></tr>
+<tr><td>Dùng từ quá khó nhưng sai.</td><td>Ưu tiên từ đơn giản, chính xác.</td></tr>
+<tr><td>Thiếu greeting.</td><td>Dear… / Hi… tùy tone.</td></tr>
+<tr><td>Thiếu closing/sign-off.</td><td>Best wishes / Kind regards / Yours sincerely…</td></tr>
+<tr><td>Dùng contraction trong thư rất formal.</td><td>Ưu tiên I am / I would / cannot khi cần trang trọng.</td></tr>
+<tr><td>Không kiểm tra chính tả.</td><td>Dành 2 phút cuối để proofread.</td></tr>
+<tr><td>Học thuộc một template cho mọi đề.</td><td>Giữ skeleton nhưng thay purpose, tone và content theo đề.</td></tr>
+</tbody></table></div>
+</div>
+</section><section class="chapter" id="c16" data-title="Checklist tự chấm B1">
+<div class="chapter-head">
+  <div class="chapter-icon">✅</div>
+  <div><div class="chapter-index">CHAPTER 16</div><h2>Checklist tự chấm B1</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="checklist">
+<label><input type="checkbox"> Bài có ít nhất 120 từ.</label>
+<label><input type="checkbox"> Tôi xác định đúng người nhận và tone.</label>
+<label><input type="checkbox"> Opening cho biết rõ mục đích viết.</label>
+<label><input type="checkbox"> Tôi đã trả lời tất cả bullet points.</label>
+<label><input type="checkbox"> Mỗi bullet có đủ chi tiết để người đọc hiểu.</label>
+<label><input type="checkbox"> Bài được chia thành các đoạn hợp lý.</label>
+<label><input type="checkbox"> Tôi dùng một số linking words tự nhiên.</label>
+<label><input type="checkbox"> Tôi dùng đúng các thì cơ bản.</label>
+<label><input type="checkbox"> Tôi đã kiểm tra verb forms, số ít/số nhiều và spelling.</label>
+<label><input type="checkbox"> Closing và sign-off phù hợp tone.</label>
+</div>
+<h3>Quy trình 20 phút luyện tập</h3>
+<div class="timeline">
+<div><b>0–3'</b><span>Đọc đề, xác định WHO–WHY–WHAT–TONE, lên 3–4 ý.</span></div>
+<div><b>3–16'</b><span>Viết bài theo skeleton.</span></div>
+<div><b>16–18'</b><span>Kiểm bullet points + tone + paragraphing.</span></div>
+<div><b>18–20'</b><span>Kiểm grammar, spelling, word count.</span></div>
+</div>
+</div>
+</section><section class="chapter" id="c17" data-title="3 bài mẫu B1 hoàn chỉnh">
+<div class="chapter-head">
+  <div class="chapter-icon">📝</div>
+  <div><div class="chapter-index">CHAPTER 17</div><h2>3 bài mẫu B1 hoàn chỉnh</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="model-tabs">
+<button class="model-tab active" data-model="request">Request</button>
+<button class="model-tab" data-model="apology">Apology</button>
+<button class="model-tab" data-model="complaint">Complaint</button>
+</div>
+<div id="model-request" class="model-panel active">
+<div class="model-meta">FORMAL/NEUTRAL • REQUEST • ~140 WORDS</div>
+<div class="letter">
+<p>Dear Sir or Madam,</p>
+<p>I am writing to ask for some information about the English course advertised on your website. I am interested in joining the course next month because I would like to improve my speaking and writing skills.</p>
+<p>Could you please tell me when the course starts and how many classes there are each week? I would also like to know the course fee and whether the study materials are included in the price. Finally, could you let me know if students need to take a placement test before joining the class?</p>
+<p>I would be grateful if you could send me these details soon, as I need to arrange my work schedule.</p>
+<p>I look forward to hearing from you.</p>
+<p>Yours faithfully,<br>Minh</p>
+</div></div>
+
+<div id="model-apology" class="model-panel">
+<div class="model-meta">NEUTRAL • APOLOGY • ~135 WORDS</div>
+<div class="letter">
+<p>Dear Ms Brown,</p>
+<p>I am writing to apologize for damaging the book that I borrowed from you last week. I am very sorry about this because I know the book is useful for your classes.</p>
+<p>Yesterday, I was reading it at a café when I accidentally knocked over a glass of water. Some of the pages became wet before I could move the book. I tried to dry them carefully, but several pages are still damaged.</p>
+<p>I would like to buy a new copy and give it to you as soon as possible. If the same edition is not available, please let me know which book I should buy instead.</p>
+<p>I am really sorry for the problem, and I hope you can understand.</p>
+<p>Kind regards,<br>Nam</p>
+</div></div>
+
+<div id="model-complaint" class="model-panel">
+<div class="model-meta">FORMAL • COMPLAINT • ~145 WORDS</div>
+<div class="letter">
+<p>Dear Manager,</p>
+<p>I am writing to complain about my recent stay at your hotel from 10 to 12 August. I chose your hotel because it had good reviews, but unfortunately I had several problems during my stay.</p>
+<p>First, the air conditioner in my room did not work properly, so the room was very hot at night. I reported the problem to reception, but it was not repaired. In addition, the room was not cleaned on the second day, even though I asked the staff about it in the morning.</p>
+<p>I was disappointed because these problems made my stay uncomfortable. I would therefore like to request a partial refund or a discount on a future booking.</p>
+<p>I hope you can deal with this matter soon.</p>
+<p>Yours sincerely,<br>Thanh Ha</p>
+</div></div>
+</div>
+</section><section class="chapter" id="c18" data-title="Interactive Structure Builder">
+<div class="chapter-head">
+  <div class="chapter-icon">🧰</div>
+  <div><div class="chapter-index">CHAPTER 18</div><h2>Interactive Structure Builder</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<p>Chọn mục đích để xem skeleton B1 có thể tái sử dụng. Hãy thay phần trong <b>[ ]</b> bằng thông tin thật từ đề.</p>
+<div class="builder">
+<label>Purpose
+<select id="purposeSelect">
+<option value="request">Request information</option>
+<option value="apology">Apology</option>
+<option value="complaint">Complaint</option>
+<option value="invitation">Invitation</option>
+<option value="advice">Advice</option>
+<option value="thanks">Thank-you</option>
+</select>
+</label>
+<button class="copy-btn" id="copyBuilder">📋 Copy skeleton</button>
+<pre id="builderOutput"></pre>
+</div>
+</div>
+</section><section class="chapter" id="c19" data-title="Quick Reference trước khi thi">
+<div class="chapter-head">
+  <div class="chapter-icon">⚡</div>
+  <div><div class="chapter-index">CHAPTER 19</div><h2>Quick Reference trước khi thi</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<div class="quick-grid">
+<div><b>1. WHO?</b><span>Viết cho ai?</span></div>
+<div><b>2. WHY?</b><span>Mục đích viết?</span></div>
+<div><b>3. WHAT?</b><span>Đủ bullet points?</span></div>
+<div><b>4. TONE?</b><span>Formal / Neutral / Informal?</span></div>
+<div><b>5. STRUCTURE</b><span>Greeting → Purpose → Details → Closing → Sign-off</span></div>
+<div><b>6. LANGUAGE</b><span>Simple, clear, accurate B1 English.</span></div>
+<div><b>7. WORDS</b><span>At least 120 words.</span></div>
+<div><b>8. CHECK</b><span>Task • Organization • Vocabulary • Grammar.</span></div>
+</div>
+<div class="formula">B1 Task 1 = Answer every point + use the right tone + organize clearly + check basic grammar.</div>
+</div>
+</section><section class="chapter" id="c20" data-title="Nguồn & lưu ý sử dụng">
+<div class="chapter-head">
+  <div class="chapter-icon">📚</div>
+  <div><div class="chapter-index">CHAPTER 20</div><h2>Nguồn & lưu ý sử dụng</h2></div>
+  <button class="collapse-btn" aria-label="Thu gọn">−</button>
+</div>
+<div class="chapter-body">
+<p>Tài liệu này được thiết kế cho mục tiêu luyện <b>B1</b>. Định dạng bài thi được đối chiếu với thông tin VSTEP.3–5 của Trung tâm Khảo thí ULIS–VNU: Writing gồm 60 phút, 2 tasks; Task 1 là letter/email tối thiểu 120 từ và chiếm 1/3 điểm Writing.</p>
+<p>Phần tự đánh giá sử dụng bốn nhóm tiêu chí thường được mô tả trong nghiên cứu sử dụng rubric VSTEP Writing: <b>Task Fulfillment, Organization, Vocabulary và Grammar</b>. Các mô tả trong handbook được đơn giản hóa cho mục đích học B1, không phải bản rubric giám khảo chính thức đầy đủ.</p>
+<div class="source-links">
+<a href="https://vstep.vnu.edu.vn/test-format/" target="_blank" rel="noopener">Official VSTEP test format — ULIS-VNU</a>
+<a href="https://jfs.ulis.vnu.edu.vn/index.php/fs/article/download/5565/4683" target="_blank" rel="noopener">VNU Journal of Foreign Studies — VSTEP Writing criteria discussion</a>
+</div>
+</div>
+</section></main>
+</div>
+<footer>VSTEP Writing Task 1 B1 Handbook • Tài liệu luyện tập • Không thay thế rubric/điểm chấm chính thức.</footer>
+
+<script>
+const chapters=[...document.querySelectorAll('.chapter')], nav=[...document.querySelectorAll('.nav-item')];
+window.addEventListener('scroll',()=>{const h=document.documentElement;const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;document.getElementById('progressBar').style.width=Math.max(0,Math.min(100,pct))+'%'},{passive:true});
+const obs=new IntersectionObserver(es=>{const x=es.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(x)nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+x.target.id))},{rootMargin:'-20% 0px -65% 0px',threshold:[0,.2,.5]});chapters.forEach(c=>obs.observe(c));
+document.querySelectorAll('.collapse-btn').forEach(b=>b.onclick=()=>{const body=b.closest('.chapter').querySelector('.chapter-body');const hide=body.style.display!=='none';body.style.display=hide?'none':'';b.textContent=hide?'+':'−'});
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light':'☾ Dark'};
+let fs=1;document.getElementById('fontBtn').onclick=()=>{fs=fs>=1.15?.92:fs+.075;document.documentElement.style.setProperty('--reading',fs)};
+document.getElementById('search').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;chapters.forEach(c=>{const hit=!q||c.textContent.toLowerCase().includes(q);c.classList.toggle('search-hidden',!hit);if(hit)n++});document.getElementById('empty').style.display=n?'none':'block'};
+
+document.querySelectorAll('.model-tab').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('.model-tab').forEach(x=>x.classList.toggle('active',x===btn));
+ document.querySelectorAll('.model-panel').forEach(p=>p.classList.toggle('active',p.id==='model-'+btn.dataset.model));
+});
+
+const skeletons={
+request:`Dear [Name/Sir or Madam],
+
+I am writing to ask for some information about [topic].
+
+Could you please tell me [question 1]? I would also like to know [question 2]. In addition, could you let me know [question 3]?
+
+I need this information because [reason].
+
+I look forward to hearing from you.
+
+Kind regards,
+[Your name]`,
+apology:`Dear [Name],
+
+I am writing to apologize for [problem].
+
+I am very sorry because [reason / why it matters]. This happened because [explanation].
+
+To solve the problem, I will [solution]. I hope this is acceptable.
+
+I am really sorry again, and I hope you can understand.
+
+Kind regards,
+[Your name]`,
+complaint:`Dear [Manager/Sir or Madam],
+
+I am writing to complain about [service/product/situation].
+
+The main problem was [problem 1]. Also, [problem 2]. As a result, [impact].
+
+I would like you to [solution requested].
+
+I hope this problem can be solved soon.
+
+Yours sincerely,
+[Your name]`,
+invitation:`Hi [Name],
+
+How are you? I'd like to invite you to [event].
+
+It will take place on [date/time] at [place]. We are planning to [activities]. You can bring [item/person] if you like.
+
+I really hope you can come. Please let me know if you're free.
+
+Best wishes,
+[Your name]`,
+advice:`Hi [Name],
+
+Thanks for telling me about [problem]. I think I can give you a few suggestions.
+
+First, you should [advice 1] because [reason]. You could also [advice 2]. If I were you, I would [advice 3].
+
+I hope this helps. Let me know what you decide.
+
+Best wishes,
+[Your name]`,
+thanks:`Dear/Hi [Name],
+
+Thank you very much for [help/gift/event].
+
+I really enjoyed/appreciated [detail]. It was very kind of you to [specific action]. Because of your help, [positive result].
+
+Thanks again. I hope I can return the favor soon.
+
+Best wishes,
+[Your name]`
+};
+const select=document.getElementById('purposeSelect'), output=document.getElementById('builderOutput');
+function updateBuilder(){output.textContent=skeletons[select.value]} select.onchange=updateBuilder;updateBuilder();
+document.getElementById('copyBuilder').onclick=async()=>{await navigator.clipboard.writeText(output.textContent);const b=document.getElementById('copyBuilder');b.textContent='✓ Copied';setTimeout(()=>b.textContent='📋 Copy skeleton',900)};
+</script>
+</body>
+</html>
