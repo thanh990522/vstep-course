@@ -7,5 +7,6 @@ window.LESSONS={
   5:"units/unit-05-homes-and-buildings.html",
   6:"units/unit-06-describing-things.html",
   7:"units/unit-07-food-and-drink.html",
-  8:"units/unit-08-clothes.html"
+  8:"units/unit-08-clothes.html",
+  9:"units/unit-09-shopping.html"
 };

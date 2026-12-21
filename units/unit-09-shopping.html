@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 9 · Shopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 9</span><h1><span class="hl">Shopping</span></h1><span class="vi-t">Mua sắm</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Relative clauses · defining and non-defining</h2><p class="lead">Use relative clauses to say exactly <b>which</b> product, shop or seller you mean, and to add useful extra information when you explain a buying decision. Review: articles and the passive (Unit 8).</p></div>
+
+  <div class="box">
+    <h3>1 · Relative pronouns and adverbs</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Word</th><th>Used for</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>who</td><td><span class="fml f-pos">people</span></td><td><span class="eg">The assistant <b>who</b> served me was very patient.</span></td></tr>
+        <tr><td>which</td><td><span class="fml f-pos">things, animals</span></td><td><span class="eg">The phone <b>which</b> I ordered arrived broken.</span></td></tr>
+        <tr><td>that</td><td><span class="fml f-pos">people or things · defining clauses only</span></td><td><span class="eg">Shops <b>that</b> offer free delivery are popular.</span></td></tr>
+        <tr><td>whose</td><td><span class="fml f-q">possession · whose + noun</span></td><td><span class="eg">The customer <b>whose</b> order was lost got a refund.</span></td></tr>
+        <tr><td>where</td><td><span class="fml f-q">places (= in / at which)</span></td><td><span class="eg">This is the market <b>where</b> I buy fruit.</span></td></tr>
+        <tr><td>when</td><td><span class="fml f-q">times (= on / in which)</span></td><td><span class="eg">Friday is the day <b>when</b> prices are reduced.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2">Do not repeat the subject or object: <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">The man who he sold me the bike …</span> → <b>The man who sold me the bike …</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">the bag which I bought it</span> → <b>the bag which I bought</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Defining and non-defining relative clauses</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Defining</th><th>Non-defining</th></tr></thead>
+      <tbody>
+        <tr><td>Job</td><td><span class="fml f-pos">tells us <b>which one</b>: necessary information</span><span class="eg">The laptop <b>that I bought last week</b> has stopped working.</span></td>
+          <td><span class="fml f-q">adds <b>extra</b> information: the sentence is clear without it</span><span class="eg">My laptop, <b>which I bought last week</b>, has stopped working.</span></td></tr>
+        <tr><td>Commas</td><td>No commas</td><td>Commas before and after (or a comma + full stop)</td></tr>
+        <tr><td>Pronouns</td><td>who / which / <b>that</b> / whose / where / when</td><td>who / which / whose / where / when · <b>never that</b></td></tr>
+        <tr><td>Leaving out the pronoun</td><td>Possible when it is the <b>object</b>: <span class="eg" style="display:inline">the shoes (that) I returned</span><br>Not possible when it is the <b>subject</b>: <span class="eg" style="display:inline">the shop <b>that</b> sells shoes</span></td><td>Never possible: <span class="eg" style="display:inline">Mr Long, <b>who</b> I met yesterday, …</span></td></tr>
+        <tr><td>Whole idea</td><td>—</td><td><b>which</b> can refer to the whole previous clause: <span class="eg" style="display:inline">The delivery was late, <b>which</b> annoyed me.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">My phone, that is new, is great.</span> → <b>My phone, which is new, is great.</b> · The verb agrees with the noun before the pronoun: <span class="eg" style="display:inline">shops that <b>sell</b> · a shop that <b>sells</b></span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · Relative clauses for describing products and sellers</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Purpose</th><th>Useful patterns</th></tr></thead>
+      <tbody>
+        <tr><td>Identify a product</td><td><span class="eg">It's the model <b>that</b> has a two-year warranty.</span><span class="eg">I want a bag <b>which</b> I can use every day.</span></td></tr>
+        <tr><td>Identify a seller</td><td><span class="eg">a retailer <b>that</b> offers free returns · a seller <b>whose</b> reviews are all positive · a shop <b>where</b> you can try things on</span></td></tr>
+        <tr><td>Explain a choice</td><td><span class="eg">I chose the shop on Le Loi Street, <b>which</b> is more expensive but gives better support.</span></td></tr>
+        <tr><td>With the passive (Unit 8)</td><td><span class="eg">The headphones, <b>which were made</b> in Korea, are very light.</span><span class="eg">Items <b>that are bought</b> in a sale cannot always be returned.</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review · articles:</b> a defining clause usually makes a noun specific, so it often takes <b>the</b>: <span class="eg" style="display:inline"><b>the</b> shop that sells …</span> · first mention <b>a / an</b>, second mention <b>the</b>: <span class="eg" style="display:inline">I bought <b>an</b> umbrella. <b>The</b> umbrella broke.</span> · general plural nouns take no article: <span class="eg" style="display:inline"><b>Ø</b> Customers want low prices.</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Relative pronoun + correct verb form</h3>
+    <p class="lead">Complete the customer review. In each gap write a <b>relative pronoun or adverb</b> (who, which, that, whose, where, when) and the <b>correct form of the verb</b> in brackets. Remember: after a comma use <b>who / which</b>, not <i>that</i>. Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Shopping habits</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Shops in your area</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> You need to buy a laptop for your studies. There are three options. Decide which option is the best, and compare <b>price</b>, <b>support</b> (warranty, repairs, returns) and <b>evidence of quality</b>. Use at least three relative clauses.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/></svg>a local computer shop</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>a large online retailer</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></svg>a second-hand seller</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">influencers and online reviews</div>
+        <div class="center">Advertising and the modern consumer</div>
+        <div class="br">sales, discounts and impulse buying</div>
+        <div class="br">protecting consumers</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · The supermarket that thinks for you</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A second life for second-hand goods</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Can we trust online reviews?</button>
+      <button data-r="4" aria-pressed="false">Part 4 · When a purchase goes wrong</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Formal email · complaint</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · advice</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Discussion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Two-part question</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal email · complaint and request · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You ordered an item from an online shop, but the item you received is different from the description on the website.</p><p>Write an email to the shop. In your email, you should: <b>identify</b> your order; <b>explain</b> two problems with the item; <b>request</b> a specific and reasonable solution.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and sign-off (Dear Sir or Madam / Yours faithfully).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>The order is identified: item, order number, date, price.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Two clear problems compared with the description.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>At least two relative clauses (which / that / who …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>A specific, reasonable request (refund, replacement, partial refund) + a deadline or next step.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Polite but firm tone; no angry or informal words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Shopping vocabulary: order, delivery, refund, return, receipt, misleading.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal complaint email · about 140 words</div>
+            <div class="letter">
+              <p>Dear Sir or Madam,</p>
+              <p>I am writing to complain about an <b>order</b> <b>which</b> I received from your website last week.</p>
+              <p>On 12 October, I ordered a black leather backpack (order number BK2207) for 1,450,000 dong. The <b>delivery</b> arrived on 16 October.</p>
+              <p>Unfortunately, the backpack is different from the description in two ways. First, the website says it is made of real leather, but the label <b>that</b> is sewn inside says "100% polyester". Second, the description mentions a laptop pocket <b>which</b> fits a 15-inch laptop, but my 14-inch laptop does not fit. I believe the product page is <b>misleading</b>.</p>
+              <p>I would therefore like to <b>return</b> the backpack and receive a full <b>refund</b>, including the delivery charge. Could you please send me a free return label within seven days?</p>
+              <p>I have attached photos of the label and my <b>receipt</b>.</p>
+              <p>Yours faithfully,<br>Nguyen Bao Tram</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · giving advice · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Khoa.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>There's a huge online sale next weekend, and everything is up to 70% off! I want to buy a new phone and some headphones, and maybe a few other things. But last year I bought lots of stuff in a sale and never used half of it. How can I avoid making the same mistake? Any tips?</p><p>Khoa</p></div><p>Write an email to Khoa. In your email, you should: <b>respond</b> to his news; <b>give</b> him advice on how to shop wisely in the sale; <b>tell</b> him about a good or bad shopping experience you have had.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Khoa, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Informal greeting and ending (Hi Khoa / Good luck / Take care).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>I responded to his news at the start.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>At least two pieces of advice, each with a reason.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>A short personal shopping experience.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>At least two relative clauses (which / that / who / where).</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Shopping vocabulary: discount, bargain, impulse purchase, compare prices, return.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Advice language (you should, I'd suggest, why don't you …?).</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Friendly tone; short forms are fine.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 145 words</div>
+            <div class="letter">
+              <p>Hi Khoa,</p>
+              <p>Thanks for your email. A 70% <b>discount</b> sounds amazing, but you're right to be careful!</p>
+              <p>My first tip is to write a list before the sale starts, with only the things <b>that</b> you really need, like the phone and the headphones. Then stick to it. Second, <b>compare prices</b> on a price-tracking website <b>which</b> shows the normal price. Some "sale" prices are the same as last month's. Also, check if you can <b>return</b> items, because many sale products can't be returned.</p>
+              <p>I learned this the hard way. Last year, during a midnight sale, I bought a smartwatch <b>which</b> was "only 40% of the original price". It looked like a real <b>bargain</b>, but it was an <b>impulse purchase</b>. I've worn it about three times!</p>
+              <p>If you like, send me the links before you buy, and I'll give you my honest opinion.</p>
+              <p>Good luck and happy shopping!<br>Take care,<br>Vy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · discuss both views and give your opinion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people think that online shopping will soon replace traditional shops completely. Others believe that traditional shops will always have an important role. Discuss both views and give your own opinion.</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="Over the last decade, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases both views and says the essay will discuss them + gives my opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1: why some people think online shopping will replace shops (2–3 reasons).</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2: why others think shops will survive (2–3 reasons).</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>My own opinion is clear (in the introduction, a body paragraph or the conclusion).</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Each reason has an example or a result.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: on the one hand, on the other hand, in addition, for example, in my view.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>At least two relative clauses (defining and non-defining).</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion essay · about 290 words</div>
+            <div class="letter">
+              <p>Over the last decade, online shopping has grown rapidly, and many traditional shops have closed. Some people believe that shops will soon disappear completely, while others think they will always have an important role. This essay will discuss both views before explaining why I agree with the second.</p>
+              <p><b>On the one hand</b>, there are strong reasons to think that online shopping will take over. <b>First</b>, it is extremely convenient. <b>Consumers</b> can <b>compare prices</b>, read reviews and place an <b>order</b> at any time of day, without travelling or waiting in a <b>queue</b>. <b>In addition</b>, online <b>retailers</b>, <b>which</b> do not have to pay rent for large shops, can often offer lower prices and bigger <b>discounts</b>. <b>For example</b>, many electronic products are noticeably cheaper on websites than in shopping centres.</p>
+              <p><b>On the other hand</b>, traditional shops offer things <b>that</b> the internet cannot. Customers can see, touch and try products before buying, <b>which</b> is especially important for clothes, shoes and furniture. They can also get immediate help from staff <b>who</b> know the products well, and they can take the item home the same day instead of waiting for <b>delivery</b>. <b>Furthermore</b>, for many people, shopping is a social activity: friends meet in markets and shopping centres to spend time together, not only to buy things.</p>
+              <p><b>In my view</b>, online shopping will continue to grow, but it will not replace shops completely. Instead, the two will work together. Many retailers already let customers order online and collect or <b>return</b> items in a shop, and successful shops are becoming places <b>where</b> people go for advice and experiences.</p>
+              <p><b>In conclusion</b>, although online shopping has clear advantages in price and convenience, traditional shops meet needs <b>that</b> websites cannot. I believe both will remain part of our lives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · two-part question (causes and solutions) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many people buy things that they do not really need. Why do people make so many impulse purchases? What can consumers do to avoid them?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Most people have bought …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the topic and mentions both questions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 answers question 1: two or three causes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 answers question 2: two or three solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Each cause and solution is explained with an example or result.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion answers both questions briefly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: one reason is, another factor, as a result, one solution is, finally.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>At least two relative clauses used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question essay · about 290 words</div>
+            <div class="letter">
+              <p>Most people have bought something that they never used: a gadget, a pair of shoes or a kitchen tool <b>which</b> stayed in its box. These <b>impulse purchases</b> waste money and resources. This essay will explain why they are so common and suggest what <b>consumers</b> can do to avoid them.</p>
+              <p><b>There are several reasons</b> for impulse buying. <b>One reason is</b> that shops and websites are designed to encourage it. Supermarkets place sweets and small items next to the checkout, <b>where</b> customers have to wait, and online shops show messages <b>which</b> say "Only two left!" to make people decide quickly. <b>Another factor is</b> the attraction of a <b>bargain</b>. When a product has a large <b>discount</b>, buyers often think about the money they are saving rather than whether they need it. <b>Finally</b>, many people shop to improve their mood. <b>As a result</b>, they buy when they are bored or stressed, and the good feeling disappears soon after the purchase.</p>
+              <p><b>Fortunately</b>, there are simple ways to avoid this. <b>One solution is</b> to make a shopping list and only buy the items <b>that</b> are on it. <b>Another useful habit is</b> to wait twenty-four hours before buying anything that is not essential. If you still want it the next day, it is probably a real need. <b>In addition</b>, consumers should <b>compare prices</b> and check whether a "sale" price is really lower than usual. <b>For example</b>, a price-tracking app <b>which</b> shows the price history of a product can reveal <b>misleading</b> offers. Finally, people <b>who</b> shop when they feel low could try other activities, such as exercise or meeting friends.</p>
+              <p><b>In conclusion</b>, impulse purchases are caused by clever marketing, the appeal of discounts and emotional shopping. By planning, waiting and checking prices, consumers can spend their money more wisely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep09-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"person": "<circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M4 21c0-4 4-7 8-7s8 3 8 7\"/>", "receipt": "<path d=\"M6 2h12v20l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 7h6M9 11h6M9 15h4\"/>", "refund": "<path d=\"M4 9h11a5 5 0 0 1 0 10H8\"/><path d=\"M8 5L4 9l4 4\"/>", "percent": "<path d=\"M19 5L5 19\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.5\"/>", "cart": "<path d=\"M3 4h2l2 11h11l2-8H6\"/><circle cx=\"9\" cy=\"19\" r=\"1.5\"/><circle cx=\"17\" cy=\"19\" r=\"1.5\"/>", "truck": "<path d=\"M2 6h11v10H2zM13 10h4l3 3v3h-7\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>", "returnbox": "<path d=\"M3 8l9-5 9 5v8l-9 5-9-5z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/><path d=\"M15 3l-2 2 2 2\"/>", "queue": "<circle cx=\"5\" cy=\"7\" r=\"2\"/><circle cx=\"12\" cy=\"7\" r=\"2\"/><circle cx=\"19\" cy=\"7\" r=\"2\"/><path d=\"M2 19c0-3 1.5-6 3-6s3 3 3 6M9 19c0-3 1.5-6 3-6s3 3 3 6M16 19c0-3 1.5-6 3-6s3 3 3 6\"/>", "store": "<path d=\"M3 9l2-5h14l2 5\"/><path d=\"M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "gem": "<path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20M9 3l3 18 3-18\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "thumb": "<path d=\"M7 10v11H3V10zM7 10l4-8c2 0 3 1 3 3v4h5a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 2H7\"/>", "fake": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/>", "magnet": "<path d=\"M5 3v9a7 7 0 0 0 14 0V3h-5v9a2 2 0 0 1-4 0V3z\"/><path d=\"M5 7h5M14 7h5\"/>", "gavel": "<path d=\"M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 6 6 6-6M8 15l-5 5\"/>", "hook": "<path d=\"M12 2v12a4 4 0 0 1-8 0v-2\"/><path d=\"M4 12l-2 2M12 2l3 2\"/>", "laptop": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"11\" rx=\"1\"/><path d=\"M2 19h20\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\"/>", "recycle": "<path d=\"M20 11a8 8 0 0 0-14-5L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14 5l2-2\"/><path d=\"M20 20v-4h-4\"/>"});
+const SETS=[{"words": [["customer", "n", "khách hàng", "serve a customer", "person"], ["receipt", "n", "hóa đơn biên nhận", "keep the receipt", "receipt"], ["refund", "n v", "hoàn tiền", "request a refund", "refund"], ["discount", "n", "giảm giá", "offer a discount", "percent"], ["bargain", "n", "món hời", "find a bargain", "tag"], ["order", "n v", "đơn hàng hoặc đặt hàng", "place an order", "cart"], ["delivery", "n", "giao hàng", "arrange delivery", "truck"], ["return", "v", "trả lại hàng", "return an item", "returnbox"], ["queue", "n v", "hàng chờ hoặc xếp hàng", "join a queue", "queue"], ["compare prices", "v phr", "so sánh giá", "compare prices online", "scales"]], "gaps": [{"s": "The shop assistant was busy, so another ___ had to wait for ten minutes.", "a": ["customer"]}, {"s": "Keep the ___ in case you need to return the shoes.", "a": ["receipt"]}, {"s": "The jacket had a hole in it, so I asked for a ___.", "a": ["refund"]}, {"s": "Students get a 10% ___ if they show their student card.", "a": ["discount"]}, {"s": "I paid only 200,000 dong for these boots. What a ___!", "a": ["bargain"]}, {"s": "I placed an ___ for a new phone case yesterday, and it arrived this morning.", "a": ["order"]}, {"s": "___ is free for orders over 500,000 dong.", "a": ["Delivery", "delivery"]}, {"s": "If the shirt doesn't fit, you can ___ it within 30 days.", "a": ["return"]}, {"s": "There was a long ___ at the checkout, so we left.", "a": ["queue"]}, {"s": "Before you buy a laptop, ___ online to find the best deal.", "a": ["compare prices"], "wide": true}]}, {"words": [["retailer", "n", "nhà bán lẻ", "an online retailer", "store"], ["warranty", "n", "bảo hành", "a two-year warranty", "shield"], ["impulse purchase", "n phr", "mua hàng bốc đồng", "avoid an impulse purchase", "bolt"], ["misleading", "adj", "gây hiểu lầm", "misleading advertising", "alert"], ["consumer", "n", "người tiêu dùng", "consumer choice", "users"], ["brand loyalty", "n phr", "lòng trung thành thương hiệu", "build brand loyalty", "heart"], ["value", "n", "giá trị", "assess the value", "gem"], ["complaint", "n", "lời khiếu nại", "handle a complaint", "megaphone"]], "gaps": [{"s": "This phone is cheaper at an online ___ than in the shop.", "a": ["retailer"]}, {"s": "The washing machine comes with a two-year ___, so repairs are free until 2028.", "a": ["warranty"]}, {"s": "I didn't need those sunglasses; they were an ___ at the checkout.", "a": ["impulse purchase"], "wide": true}, {"s": "The advert was ___: it said 'free gift', but you had to pay for delivery.", "a": ["misleading"]}, {"s": "Every ___ has the right to know what is in the food they buy.", "a": ["consumer"]}, {"s": "My father has bought the same brand of car for 30 years; that's real ___.", "a": ["brand loyalty"], "wide": true}, {"s": "Before you sell your old bike, ask an expert to assess its ___.", "a": ["value"]}, {"s": "The manager handled my ___ quickly and politely.", "a": ["complaint"]}]}, {"words": [["transparency", "n", "sự minh bạch", "pricing transparency", "eye"], ["endorsement", "n", "sự quảng bá tán thành", "a paid endorsement", "thumb"], ["counterfeit", "adj n", "giả mạo hoặc hàng giả", "counterfeit products", "fake"], ["susceptibility", "n", "mức dễ bị tác động", "susceptibility to advertising", "magnet"], ["redress", "n", "biện pháp khắc phục thiệt hại", "seek redress", "gavel"], ["exploitative", "adj", "mang tính lợi dụng", "exploitative practices", "hook"]], "gaps": [{"s": "Customers want more ___ about how prices are calculated.", "a": ["transparency"]}, {"s": "The singer was paid for her ___ of the face cream.", "a": ["endorsement"]}, {"s": "Police seized thousands of ___ handbags with fake designer logos.", "a": ["counterfeit"]}, {"s": "Children's ___ to advertising is one reason some countries limit adverts on children's TV.", "a": ["susceptibility"]}, {"s": "If a product injures you, you can seek ___ from the company.", "a": ["redress"]}, {"s": "Charging extra for a 'free' trial that is hard to cancel is an ___ practice.", "a": ["exploitative"]}]}];
+const IPA={"customer": "/ˈkʌstəmə(r)/", "receipt": "/rɪˈsiːt/", "refund": "/ˈriːfʌnd/", "discount": "/ˈdɪskaʊnt/", "bargain": "/ˈbɑːɡən/", "order": "/ˈɔːdə(r)/", "delivery": "/dɪˈlɪvəri/", "return": "/rɪˈtɜːn/", "queue": "/kjuː/", "compare prices": "/kəmˌpeə ˈpraɪsɪz/", "retailer": "/ˈriːteɪlə(r)/", "warranty": "/ˈwɒrənti/", "impulse purchase": "/ˈɪmpʌls ˌpɜːtʃəs/", "misleading": "/ˌmɪsˈliːdɪŋ/", "consumer": "/kənˈsjuːmə(r)/", "brand loyalty": "/ˌbrænd ˈlɔɪəlti/", "value": "/ˈvæljuː/", "complaint": "/kəmˈpleɪnt/", "transparency": "/trænsˈpærənsi/", "endorsement": "/ɪnˈdɔːsmənt/", "counterfeit": "/ˈkaʊntəfɪt/", "susceptibility": "/səˌseptəˈbɪləti/", "redress": "/rɪˈdres/", "exploitative": "/ɪkˈsplɔɪtətɪv/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "The woman ____ served me was very helpful.", "o": ["which", "who", "whose", "where"], "a": "B", "e": "<b>who</b> (or <i>that</i>) for people."}, {"q": "The phone ____ I bought last week has stopped working.", "o": ["who", "where", "whose", "which"], "a": "D", "e": "<b>which</b> (or <i>that</i>, or no pronoun) for things."}, {"q": "That's the shop ____ I bought my jacket.", "o": ["which", "who", "where", "when"], "a": "C", "e": "<b>where</b> = in which, for places."}, {"q": "The customer ____ order was lost received a full refund.", "o": ["whose", "who", "which", "that"], "a": "A", "e": "<b>whose</b> + noun shows possession (the customer's order)."}, {"q": "My new laptop, ____ cost 15 million dong, is very fast.", "o": ["that", "who", "which", "what"], "a": "C", "e": "Non-defining clause (between commas): use <b>which</b>, never <i>that</i>."}, {"q": "Mr Long, ____ runs the shop on the corner, always gives me a discount.", "o": ["whose", "that", "which", "who"], "a": "D", "e": "Non-defining clause about a person: <b>who</b>, never <i>that</i>."}, {"q": "In which sentence can the relative pronoun be left out?", "o": ["The bike that I bought is red.", "The man who sold me the bike was friendly.", "The shop which sells shoes is closed.", "My sister, who works here, is busy."], "a": "A", "e": "The pronoun can be omitted in a <b>defining</b> clause when it is the <b>object</b>: <i>The bike (that) I bought</i>."}, {"q": "The delivery arrived three days late, ____ annoyed me.", "o": ["that", "which", "what", "who"], "a": "B", "e": "<b>which</b> can refer to the whole previous clause (= and this annoyed me)."}, {"q": "I remember the day ____ the new shopping centre opened.", "o": ["which", "where", "when", "who"], "a": "C", "e": "<b>when</b> = on which, for times."}, {"q": "The shoes, ____ in Vietnam, are sold all over Europe.", "o": ["which are made", "that are made", "which make", "who are made"], "a": "A", "e": "Review of Unit 8 · non-defining clause + passive: <b>which are made</b>."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Last month I ordered a pair of headphones from SoundPlus, an online retailer", "+ sell · present simple", "which sells", ["which sells"], "Non-defining clause (after a comma) about a thing: <b>which</b> + singular verb <b>sells</b>."], ["mainly electronics. The headphones,", "+ advertise · present simple passive", "which are advertised", ["which are advertised"], "Non-defining, plural subject, passive (review of Unit 8): <b>which are advertised</b>."], ["as 'noise-cancelling', did not block any noise at all. The customer service agent", "+ answer · past simple", "who answered", ["who answered", "that answered"], "Defining clause about a person: <b>who</b> (or <i>that</i>) + <b>answered</b>."], ["my first email was polite, but she could not help. She sent me to a website", "+ I · have to · past simple", "where I had to", ["where I had to"], "Place: <b>where</b> + subject + verb: <b>where I had to</b>."], ["fill in a long form. After two weeks, a man", "+ name · be · past simple", "whose name was", ["whose name was"], "Possession: <b>whose</b> + noun (<i>his name</i>) → <b>whose name was</b>."], ["Mr Tran phoned me. He offered me a 20% discount,", "+ be · past simple", "which was", ["which was"], "<b>which</b> refers to the whole idea (the offer): <b>which was</b>."], ["not what I wanted. In the end, I returned the headphones by post,", "+ cost · past simple", "which cost", ["which cost"], "Non-defining clause about the whole action: <b>which cost</b> (cost → cost)."], ["me another 30,000 dong. The refund", "+ I · receive · past simple", "that I received", ["that I received", "which I received", "I received"], "Defining clause, object: <b>that / which</b> can be left out: <i>The refund (that) I received</i>."], ["finally arrived yesterday, a month after the day", "+ I · place · past simple", "when I placed", ["when I placed", "that I placed", "I placed"], "Time: <b>when</b> (or <i>that</i>, or no pronoun) + <b>I placed</b>."], ["my order. I will only buy from shops", "+ reply · present simple", "that reply", ["that reply", "which reply"], "Defining clause, plural <i>shops</i> → plural verb: <b>that reply</b>."]];
+$("#gConj").innerHTML="<p><i>Customer review · ★★☆☆☆</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" to complaints quickly.</p><p style='margin-top:6px'><i>Reviewed by Hoang Anh, Da Nang</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Supermarket announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good evening, shoppers. The store will close in fifteen minutes. All fresh bread and cakes in the bakery are now half price. Please note that checkout number four is closed, so customers with fewer than ten items are asked to use the self-service machines near the exit. Thank you."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What are customers with fewer than ten items asked to do?",
+    "o": [
+     "Go to checkout number four.",
+     "Go to the bakery.",
+     "Use the self-service machines.",
+     "Come back tomorrow."
+    ],
+    "a": "C",
+    "e": "<i>customers with fewer than ten items are asked to use the self-service machines near the exit.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Delivery voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Quick Parcel calling for Mr Duc. We tried to deliver your order this morning, but nobody was at home. We'll try again tomorrow between two and five p.m. If that time isn't convenient, you can collect the parcel from our office on Nguyen Hue Street, which is open until eight."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will happen tomorrow?",
+    "o": [
+     "Mr Duc must pay for delivery.",
+     "The parcel will be returned to the seller.",
+     "The company will try to deliver again in the afternoon.",
+     "The office will be closed."
+    ],
+    "a": "C",
+    "e": "<i>We'll try again tomorrow between two and five p.m.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Phone shop advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Looking for a new phone? At PhoneWorld, every phone that you buy this month comes with a free case and a two-year warranty. And if you find the same phone cheaper in another shop within seven days, we'll refund the difference. Visit any of our twelve stores today."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What happens if a customer finds the same phone cheaper elsewhere?",
+    "o": [
+     "They get a free case.",
+     "They can return the phone for free.",
+     "They get the difference back.",
+     "Their warranty becomes longer."
+    ],
+    "a": "C",
+    "e": "<i>if you find the same phone cheaper in another shop within seven days, we'll refund the difference.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Message from a friend",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Linh, it's Tuan. I'm at the electronics shop. They've got the headphones you wanted, but they're 1.2 million, not 900,000 as it said on the website. The website price was only for online orders. Shall I buy them anyway, or do you want to order online? Call me back."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why are the headphones more expensive than Linh expected?",
+    "o": [
+     "They are a newer model.",
+     "The sale has finished.",
+     "The website price was only for online orders.",
+     "Tuan chose a different colour."
+    ],
+    "a": "C",
+    "e": "<i>The website price was only for online orders.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Bookshop announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Welcome to Page Turner Books. This weekend, customers who buy two books get a third one free. The free book must be the cheapest of the three. Our café on the second floor is also offering a free drink to anyone who shows a receipt from the bookshop."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How can a customer get a free drink?",
+    "o": [
+     "By buying three books.",
+     "By joining the loyalty club.",
+     "By visiting on Sunday morning.",
+     "By showing a receipt from the bookshop."
+    ],
+    "a": "D",
+    "e": "<i>a free drink to anyone who shows a receipt from the bookshop.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Customer service message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thank you for contacting HomeGoods. We're sorry that your kettle arrived damaged. You don't need to send it back. A replacement has already been ordered, and it will be delivered within three working days. Please keep the damaged kettle until the new one arrives, in case our driver needs to see it."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should the customer do with the damaged kettle?",
+    "o": [
+     "Send it back immediately.",
+     "Throw it away.",
+     "Take it to a shop.",
+     "Keep it until the new one arrives."
+    ],
+    "a": "D",
+    "e": "<i>Please keep the damaged kettle until the new one arrives.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Market tour guide",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This is the oldest part of the market, where the fabric sellers have worked for more than eighty years. Prices here are not written on the goods, so you are expected to ask. It's normal to bargain a little, but please be polite. Most sellers accept cash only, so there's an ATM by the north gate."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the guide say about paying?",
+    "o": [
+     "Visitors should not bargain.",
+     "Prices are fixed.",
+     "Cards are accepted everywhere.",
+     "Most sellers only accept cash."
+    ],
+    "a": "D",
+    "e": "<i>Most sellers accept cash only, so there's an ATM by the north gate.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Online shopping tip on the radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Here's today's consumer tip. Before you buy from a website you don't know, check three things. First, look for a real address and phone number. Second, read reviews on other websites, not only on the shop's own page. And third, be careful if the price is much lower than everywhere else: that's often a warning sign."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where does the speaker advise reading reviews?",
+    "o": [
+     "Only on the shop's own page.",
+     "On other websites.",
+     "In newspapers.",
+     "On the product box."
+    ],
+    "a": "B",
+    "e": "<i>read reviews on other websites, not only on the shop's own page.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Returning a pair of shoes",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Assistant",
+      "Good morning. How can I help you?"
+     ],
+     [
+      "Customer",
+      "Hi. I bought these trainers here last Saturday, but I'd like to return them."
+     ],
+     [
+      "Assistant",
+      "I see. Is there a problem with them?"
+     ],
+     [
+      "Customer",
+      "Not really. They fitted well in the shop, but after walking in them for a day, they hurt my feet. They're a bit too narrow."
+     ],
+     [
+      "Assistant",
+      "Have you got the receipt?"
+     ],
+     [
+      "Customer",
+      "Yes, here it is. I paid by card."
+     ],
+     [
+      "Assistant",
+      "Thanks. As they've been worn outside, I'm afraid I can't give you a refund. But I can exchange them for another pair, or give you a gift card for the full amount."
+     ],
+     [
+      "Customer",
+      "Oh. Do you have the same model in a wider fit?"
+     ],
+     [
+      "Assistant",
+      "Not in this colour, but we have it in grey. Would you like to try them?"
+     ],
+     [
+      "Customer",
+      "Yes, please. If they're comfortable, I'll take those."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the customer want to return the trainers?",
+     "o": [
+      "They are the wrong colour.",
+      "They are too narrow.",
+      "They are damaged.",
+      "They were too expensive."
+     ],
+     "a": "B",
+     "e": "<i>they hurt my feet. They're a bit too narrow.</i>"
+    },
+    {
+     "q": "How did the customer pay?",
+     "o": [
+      "In cash.",
+      "With a gift card.",
+      "By card.",
+      "Online."
+     ],
+     "a": "C",
+     "e": "<i>I paid by card.</i>"
+    },
+    {
+     "q": "Why can't the customer get a refund?",
+     "o": [
+      "The receipt is missing.",
+      "They were bought in a sale.",
+      "It is more than a week since the purchase.",
+      "The trainers have been worn outside."
+     ],
+     "a": "D",
+     "e": "<i>As they've been worn outside, I'm afraid I can't give you a refund.</i>"
+    },
+    {
+     "q": "What will the customer probably do?",
+     "o": [
+      "Take a gift card.",
+      "Ask for the manager.",
+      "Try on a grey pair in a wider fit.",
+      "Keep the original trainers."
+     ],
+     "a": "C",
+     "e": "<i>we have it in grey. Would you like to try them? — Yes, please. If they're comfortable, I'll take those.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Choosing a phone plan",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Nam",
+      "Mai, you know about phones. Which of these two deals is better?"
+     ],
+     [
+      "Mai",
+      "Let's see. The first one is a phone for six million, and then you pay 150,000 a month for data."
+     ],
+     [
+      "Nam",
+      "And the second one gives me the phone for free, but I pay 400,000 a month for two years."
+     ],
+     [
+      "Mai",
+      "'Free' sounds great, but it's a bit misleading. Over two years, that's 9.6 million in total."
+     ],
+     [
+      "Nam",
+      "And the first one?"
+     ],
+     [
+      "Mai",
+      "Six million plus 150,000 times twenty-four. That's 3.6 million, so 9.6 million altogether. Exactly the same."
+     ],
+     [
+      "Nam",
+      "Really? So it doesn't matter?"
+     ],
+     [
+      "Mai",
+      "Not quite. With the first deal, you own the phone straight away and you can change the data plan whenever you want. With the second, you're stuck in a contract for two years."
+     ],
+     [
+      "Nam",
+      "I hate contracts. But I haven't got six million right now."
+     ],
+     [
+      "Mai",
+      "Then maybe wait a month, save a bit more, and buy it in the sale. The phone shops usually offer discounts in November."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does Mai say the 'free' phone offer is misleading?",
+     "o": [
+      "The phone is second-hand.",
+      "The total cost over two years is high.",
+      "The data is very slow.",
+      "The phone is not included."
+     ],
+     "a": "B",
+     "e": "<i>'Free' sounds great, but it's a bit misleading. Over two years, that's 9.6 million in total.</i>"
+    },
+    {
+     "q": "What is the total cost of the first deal over two years?",
+     "o": [
+      "3.6 million.",
+      "9.6 million.",
+      "6 million.",
+      "12 million."
+     ],
+     "a": "B",
+     "e": "<i>Six million plus … 3.6 million, so 9.6 million altogether.</i>"
+    },
+    {
+     "q": "What is the main advantage of the first deal, according to Mai?",
+     "o": [
+      "It is cheaper.",
+      "There is no long contract.",
+      "It includes more data.",
+      "It has a better phone."
+     ],
+     "a": "B",
+     "e": "<i>you can change the data plan whenever you want. With the second, you're stuck in a contract for two years.</i>"
+    },
+    {
+     "q": "What does Mai suggest?",
+     "o": [
+      "Saving for a month and buying in a sale.",
+      "Borrowing money.",
+      "Choosing the second deal.",
+      "Buying a second-hand phone."
+     ],
+     "a": "A",
+     "e": "<i>maybe wait a month, save a bit more, and buy it in the sale.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Calling about a late order",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Agent",
+      "Thank you for calling ShopNow. My name's Hanh. How can I help?"
+     ],
+     [
+      "Customer",
+      "Hello. I ordered a desk lamp ten days ago, and it still hasn't arrived. The website said delivery would take three to five days."
+     ],
+     [
+      "Agent",
+      "I'm sorry about that. Could I have your order number, please?"
+     ],
+     [
+      "Customer",
+      "Yes, it's SN 4 0 7 2 9."
+     ],
+     [
+      "Agent",
+      "Thank you. … I can see the problem. The lamp was sent to your old address. It seems the address on your account wasn't updated."
+     ],
+     [
+      "Customer",
+      "Oh no. I changed it last month, I'm sure."
+     ],
+     [
+      "Agent",
+      "You changed it in your profile, but the order used the address that was saved on your payment card. It's a common mistake. The parcel will come back to our warehouse tomorrow."
+     ],
+     [
+      "Customer",
+      "So what happens now?"
+     ],
+     [
+      "Agent",
+      "I'll send it again to the new address with express delivery, at no extra cost. You'll receive it on Thursday, and I'll add a 50,000-dong voucher to your account for the inconvenience."
+     ],
+     [
+      "Customer",
+      "That's very kind. Thank you."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How long ago did the customer place the order?",
+     "o": [
+      "Three days ago.",
+      "Five days ago.",
+      "A month ago.",
+      "Ten days ago."
+     ],
+     "a": "D",
+     "e": "<i>I ordered a desk lamp ten days ago.</i>"
+    },
+    {
+     "q": "Why has the lamp not arrived?",
+     "o": [
+      "It was out of stock.",
+      "It was sent to an old address.",
+      "The driver lost it.",
+      "The payment failed."
+     ],
+     "a": "B",
+     "e": "<i>The lamp was sent to your old address.</i>"
+    },
+    {
+     "q": "Where did the old address come from?",
+     "o": [
+      "The customer's profile.",
+      "The payment card details.",
+      "The warehouse.",
+      "A previous order by mistake."
+     ],
+     "a": "B",
+     "e": "<i>the order used the address that was saved on your payment card.</i>"
+    },
+    {
+     "q": "What will the customer receive besides the lamp?",
+     "o": [
+      "A full refund.",
+      "A 50,000-dong voucher.",
+      "A free lamp.",
+      "Free delivery for a year."
+     ],
+     "a": "B",
+     "e": "<i>I'll add a 50,000-dong voucher to your account for the inconvenience.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · How supermarkets guide what we buy",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good afternoon. Have you ever gone into a supermarket for milk and come out with a full basket? That is not an accident. Supermarkets are carefully designed to keep customers inside longer and to encourage them to spend more. Take the position of basic products. Milk, eggs and bread, which almost everybody needs, are usually placed at the back of the store. To reach them, shoppers have to walk past hundreds of other products, and some of those end up in the basket. Shelves are organised in a similar way. The most expensive brands are normally placed at eye level, where they are easy to see, while cheaper versions are on the bottom shelves. Products for children, such as sweets and toys, are often placed lower down, at a child's eye level. Then there is the checkout. While customers wait in the queue, they are surrounded by chocolate, chewing gum and small batteries: cheap items that people pick up without thinking. These are classic impulse purchases. Some stores even use music and smell. Slow music has been found to make people walk more slowly, and the smell of fresh bread near the entrance makes shoppers feel hungry. So what can you do? Write a list, eat before you go, and look at the top and bottom shelves, not only the middle. You may be surprised how much you save."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why are milk, eggs and bread placed at the back of the store?",
+     "o": [
+      "They need to be kept cold.",
+      "They are delivered through the back door.",
+      "So shoppers walk past many other products.",
+      "They are the cheapest products."
+     ],
+     "a": "C",
+     "e": "<i>To reach them, shoppers have to walk past hundreds of other products.</i>"
+    },
+    {
+     "q": "Where are the most expensive brands usually placed?",
+     "o": [
+      "At eye level.",
+      "On the bottom shelves.",
+      "Near the entrance.",
+      "At the checkout."
+     ],
+     "a": "A",
+     "e": "<i>The most expensive brands are normally placed at eye level.</i>"
+    },
+    {
+     "q": "Why are sweets placed near the checkout?",
+     "o": [
+      "To encourage impulse purchases.",
+      "Because they are fresh.",
+      "To keep them away from children.",
+      "Because they are heavy."
+     ],
+     "a": "A",
+     "e": "<i>cheap items that people pick up without thinking. These are classic impulse purchases.</i>"
+    },
+    {
+     "q": "What effect does slow music have?",
+     "o": [
+      "It makes people leave quickly.",
+      "It makes the queue shorter.",
+      "It makes people hungry.",
+      "It makes people walk more slowly."
+     ],
+     "a": "D",
+     "e": "<i>Slow music has been found to make people walk more slowly.</i>"
+    },
+    {
+     "q": "Which piece of advice is NOT given by the speaker?",
+     "o": [
+      "Write a list.",
+      "Eat before you go.",
+      "Shop only at night.",
+      "Look at the top and bottom shelves."
+     ],
+     "a": "C",
+     "e": "The speaker advises a list, eating first and checking top and bottom shelves. Shopping at night is not mentioned."
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · How 'sale' prices work",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello everyone. Today's topic is sale prices, and how to know whether a discount is really a bargain. The first thing to understand is the 'was' price. When a label says 'Was 1 million, now 600,000', it suggests that you are saving 400,000. But in some cases, the product was sold at the higher price for only a very short time, or in only one shop. In many countries, there are rules about this, but they are not always followed, so the 'was' price can be misleading. A second trick is time pressure. Messages like 'Only two hours left!' or 'Three people are looking at this item' push customers to decide quickly, before they have compared prices. Third, watch out for 'buy one, get one free' offers. They are good value if you really need two, for example two bottles of shampoo. But if the second item goes bad before you can use it, as often happens with fresh fruit, the deal is worth much less. So how can consumers protect themselves? Use a price-tracking website or app, which shows how a product's price has changed over several months. If the 'sale' price is the same as the normal price last month, it isn't really a sale. And always ask yourself one simple question: Would I buy this if it weren't on sale? If the answer is no, it's not a bargain."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why can the 'was' price be misleading?",
+     "o": [
+      "It is always lower than the real price.",
+      "The product may have been sold at that price only briefly.",
+      "It includes delivery.",
+      "It is printed in a foreign currency."
+     ],
+     "a": "B",
+     "e": "<i>the product was sold at the higher price for only a very short time, or in only one shop.</i>"
+    },
+    {
+     "q": "What is the purpose of messages like 'Only two hours left!'?",
+     "o": [
+      "To make customers decide quickly.",
+      "To give accurate information.",
+      "To reduce the price.",
+      "To advertise new products."
+     ],
+     "a": "A",
+     "e": "<i>push customers to decide quickly, before they have compared prices.</i>"
+    },
+    {
+     "q": "When is a 'buy one, get one free' offer good value?",
+     "o": [
+      "When you really need two.",
+      "When it is fresh fruit.",
+      "When it is expensive.",
+      "When the shop is busy."
+     ],
+     "a": "A",
+     "e": "<i>They are good value if you really need two.</i>"
+    },
+    {
+     "q": "What does a price-tracking website show?",
+     "o": [
+      "The cheapest shop near you.",
+      "Delivery times.",
+      "Reviews from other customers.",
+      "How a product's price has changed over time."
+     ],
+     "a": "D",
+     "e": "<i>which shows how a product's price has changed over several months.</i>"
+    },
+    {
+     "q": "What question does the speaker suggest asking?",
+     "o": [
+      "Is this the newest model?",
+      "Can I return this?",
+      "Would I buy this if it weren't on sale?",
+      "Is this made locally?"
+     ],
+     "a": "C",
+     "e": "<i>Would I buy this if it weren't on sale? If the answer is no, it's not a bargain.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Shopping safely on online marketplaces",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good evening. Online marketplaces, where thousands of independent sellers offer their goods on one website, have made shopping cheaper and easier. But they also create new risks, and tonight I'd like to talk about three of them. The first is fake reviews. Some sellers pay people to write five-star reviews, or offer customers a discount in return for a good rating. A product whose reviews were all written in the same week, using similar words, should make you suspicious. It is often more useful to read the three-star reviews, which tend to be more balanced. The second risk is poor-quality or unsafe products. Chargers and toys bought from unknown sellers sometimes fail basic safety tests. For anything electrical, or anything for children, it's safer to buy from a seller that the marketplace has verified, or from the brand's official store. The third risk is payment. Some sellers ask customers to pay by bank transfer outside the website, often by offering a lower price. Never do this. If you pay through the marketplace, your money is protected, and you can ask for a refund if the item never arrives. If something does go wrong, act quickly. Take photos, keep all messages, and make a complaint through the website as soon as possible, because most marketplaces only accept complaints within a limited time."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is an online marketplace, according to the speaker?",
+     "o": [
+      "A website where many independent sellers offer goods.",
+      "A traditional market with a website.",
+      "A shop that only sells electronics.",
+      "An app for comparing prices."
+     ],
+     "a": "A",
+     "e": "<i>Online marketplaces, where thousands of independent sellers offer their goods on one website.</i>"
+    },
+    {
+     "q": "Which reviews does the speaker say are often more useful?",
+     "o": [
+      "Five-star reviews.",
+      "One-star reviews.",
+      "Reviews written by the seller.",
+      "Three-star reviews."
+     ],
+     "a": "D",
+     "e": "<i>It is often more useful to read the three-star reviews, which tend to be more balanced.</i>"
+    },
+    {
+     "q": "What does the speaker recommend for electrical products?",
+     "o": [
+      "Buy the cheapest one.",
+      "Read only five-star reviews.",
+      "Buy second-hand.",
+      "Buy from a verified seller or the official store."
+     ],
+     "a": "D",
+     "e": "<i>it's safer to buy from a seller that the marketplace has verified, or from the brand's official store.</i>"
+    },
+    {
+     "q": "Why should customers pay through the marketplace?",
+     "o": [
+      "Their money is protected.",
+      "It is faster.",
+      "They get a discount.",
+      "Delivery is free."
+     ],
+     "a": "A",
+     "e": "<i>If you pay through the marketplace, your money is protected.</i>"
+    },
+    {
+     "q": "Why should customers complain quickly?",
+     "o": [
+      "Most marketplaces only accept complaints for a limited time.",
+      "Sellers often close their shops.",
+      "Photos become unclear.",
+      "Prices go up."
+     ],
+     "a": "A",
+     "e": "<i>most marketplaces only accept complaints within a limited time.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Do you prefer shopping online or in shops?",["it depends on", "convenient", "compare prices", "delivery", "try on", "for clothes"],[["Answer", "It depends on what I'm buying."], ["Online", "For …, I prefer online shopping because …"], ["Shops", "But for …, I'd rather go to a shop where …"]],"<p>It depends on what I'm buying. For books and electronics, I prefer shopping online, because it's convenient and I can <b>compare prices</b> on several websites in a few minutes. <b>Delivery</b> is usually fast too. But for clothes and shoes, I'd rather go to a shop <b>where</b> I can try things on, because sizes are never the same from one brand to another.</p>")+
+ sq("Q2","What was the last thing you bought?",["the last thing", "I needed", "a discount", "a bargain", "which", "I'm happy with"],[["Answer", "The last thing I bought was …"], ["Why", "I needed it because …"], ["Price", "It was … , which …"], ["Feeling", "So far, I'm …"]],"<p>The last thing I bought was a pair of running shoes. I needed them because my old ones had a hole in them. I found them on a sports website <b>which</b> was offering a 30% <b>discount</b>, so they cost only 900,000 dong. That was a real <b>bargain</b>. So far, I'm very happy with them: they're light and comfortable.</p>")+
+ sq("Q3","Do you usually plan what you buy, or do you buy things on impulse?",["usually plan", "a shopping list", "an impulse purchase", "on sale", "regret", "these days"],[["Answer", "I usually … , but sometimes …"], ["Planning", "Before I go shopping, I …"], ["Example", "The last time I bought something on impulse, …"]],"<p>I usually plan, but sometimes I make an <b>impulse purchase</b>. Before I go to the supermarket, I write a shopping list and try to stick to it. The last time I bought something on impulse was a phone case <b>that</b> I saw at the checkout. It was on sale, but I already had two at home, so I regretted it later.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","What kinds of shops are there near your home?",["a convenience store", "a traditional market", "a pharmacy", "within walking distance", "open late", "where"],[["Answer", "Near my home there are …"], ["Detail", "There's a … where …"], ["Use", "I go there when …"]],"<p>Near my home there are a few small shops, a pharmacy and a convenience store <b>that</b> is open until midnight. Within walking distance, there's also a traditional market <b>where</b> my mother buys fresh vegetables every morning. I mostly use the convenience store when I need something quickly, like milk or snacks.</p>")+
+ sq("Q5","Is there a shop you often go to? Why?",["my favourite", "the owner", "friendly", "who", "a discount", "regular customer"],[["Answer", "Yes, I often go to …"], ["Describe", "It's run by …, who …"], ["Reason", "I keep going back because …"]],"<p>Yes, I often go to a small bookshop near my university. It's run by an old man <b>who</b> knows a lot about books and always recommends something interesting. I keep going back because he's friendly, and as a regular <b>customer</b>, I get a 10% <b>discount</b>. It's also a quiet place <b>where</b> I can read for a while before I buy.</p>")+
+ sq("Q6","Have you ever returned something you bought?",["return", "it didn't work", "the receipt", "a refund", "an exchange", "the staff"],[["Answer", "Yes, I have. / No, never."], ["Story", "I bought … , which …"], ["What happened", "I took it back with the receipt and …"]],"<p>Yes, I have. Last year I bought a hair dryer, <b>which</b> stopped working after two days. I took it back to the shop with the <b>receipt</b>, and the staff were very helpful. They offered me a <b>refund</b> or an exchange, and I chose a different model <b>that</b> had better reviews. It still works perfectly.</p>");
+
+$("#sp2").innerHTML=sq("Q","Where would you buy the laptop, and why?",["the most sensible option", "warranty", "a retailer that …", "customers whose …", "compare prices", "return", "refund", "evidence of quality", "a seller who …", "risky", "taking everything into account"],[["Choose", "In my opinion, the best option is …"], ["Price", "First, in terms of price, … , which …"], ["Support", "Second, … offers a warranty / free returns, …"], ["Quality", "Third, there is clear evidence of quality: … whose reviews …"], ["Reject option 1", "A local shop, where …, is …, but …"], ["Reject option 3", "A second-hand seller who … might be cheaper, but …"], ["Conclude", "Taking everything into account, …"]],"<p>In my opinion, the best option is to buy the laptop from <b>a large online retailer</b>. First, in terms of price, online retailers are usually the cheapest, and I can <b>compare prices</b> on several websites in a few minutes, <b>which</b> is very convenient.</p><p>Second, a big retailer offers good support. Most laptops <b>that are sold</b> by official online stores come with a two-year <b>warranty</b>, and if the laptop is faulty, I can <b>return</b> it within thirty days for a full <b>refund</b>.</p><p>Third, there is clear evidence of quality. I can read reviews from customers <b>who</b> have used the same model for months, and I can check the full technical details before I place an <b>order</b>.</p><p>A local shop, <b>where</b> I can try the keyboard and ask questions, is a good choice too, but it is often more expensive. A second-hand seller <b>who</b> advertises on social media might be cheaper, but it is risky: there is usually no warranty, and the battery may be old.</p><p>Taking everything into account, a large online retailer gives me the best balance of price, support and quality.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["consumer", "advertising", "influencer", "misleading", "brand loyalty", "impulse purchase", "discount", "complaint", "in my view", "overall"],[["Opening", "Today I'd like to talk about how advertising affects consumers. In my view, …"], ["Point 1", "First of all, influencers who … have a lot of power. …"], ["Example 1", "For example, …"], ["Point 2", "Second, sales and discounts, which …, encourage impulse purchases. …"], ["Example 2", "I once …"], ["Solution", "However, consumers can protect themselves. …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about how advertising affects <b>consumers</b>. In my view, adverts today are much harder to recognise than in the past, so shoppers need to be more careful.</p><p>First of all, influencers <b>who</b> have millions of followers have a lot of power. Young people often trust them more than traditional adverts. For example, when a popular singer posts a photo with a new lipstick, it can sell out in a day, even if the post is <b>misleading</b> and the singer <b>was paid</b> to say it is good.</p><p>Second, big sales and <b>discounts</b>, <b>which</b> often have a countdown clock, encourage <b>impulse purchases</b>. I once bought a smartwatch during a midnight sale because the website said there were only five left. I hardly ever wear it.</p><p>However, consumers can protect themselves. They can <b>compare prices</b>, wait a day before buying, and make a <b>complaint</b> when an advert is not honest. Governments can also require influencers to say clearly when a post is an advert.</p><p>Overall, I believe that advertising is useful when it gives real information, but consumers should always ask who is paying for the message.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Do you think people buy too many things nowadays?",["to some extent", "cheap", "online shopping", "one click", "waste", "on the other hand"],[["Answer", "To some extent, yes."], ["Reason", "One reason is that …"], ["Other side", "On the other hand, …"]],"<p>To some extent, yes. One reason is that shopping has become very easy: with online shopping, you can buy almost anything with one click, and products are often very cheap. As a result, many people buy things <b>that</b> they use only once or twice, which creates a lot of waste. On the other hand, shopping also creates jobs, so I think the real problem is buying without thinking, not shopping itself.</p>")+
+ sq("F2","Why are some people loyal to one brand?",["brand loyalty", "trust", "quality", "a habit", "a loyalty card", "status"],[["Answer", "I think there are several reasons."], ["Reason 1", "First, …"], ["Reason 2", "Also, …"], ["Opinion", "Personally, …"]],"<p>I think there are several reasons for <b>brand loyalty</b>. First, people trust a brand <b>whose</b> products have worked well for them before, so buying it again feels safe. Also, it becomes a habit, and many shops give loyalty cards <b>which</b> offer points or discounts. For some people, an expensive brand is also a sign of status. Personally, I'm loyal to a brand only as long as the quality and the <b>value</b> stay good.</p>")+
+ sq("F3","Will traditional markets disappear in the future?",["I doubt it", "fresh", "bargain", "social", "online shopping", "adapt"],[["Answer", "I doubt it, / I think so, …"], ["Reason", "Traditional markets offer …"], ["Change", "However, they will need to …"], ["Conclude", "So, …"]],"<p>I doubt it, at least not in Vietnam. Traditional markets offer fresh food at good prices, and many people enjoy talking with sellers <b>who</b> know them and will let them <b>bargain</b> a little. It's also a social place. However, markets will need to adapt to online shopping, for example by accepting card payments or taking orders through social media. So, I think they will change, but they won't disappear.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + purpose", ["Dear Sir or Madam,", "complain about an order received from your website"], ["I am writing to complain about …"]], ["Paragraph 1", "Identify the order", ["date ordered, item, order number, price", "delivery date"], ["On …, I ordered … (order number …) for …", "The delivery arrived on …"]], ["Paragraph 2", "Two problems", ["problem 1: material is different from the description", "problem 2: size of the pocket", "the description is misleading"], ["Unfortunately, … is different from the description in two ways.", "First, … Second, …", "the label that … · a pocket which …"]], ["Paragraph 3", "Specific request", ["return + full refund including delivery", "free return label within 7 days"], ["I would therefore like to …", "Could you please … within …?"]], ["Closing", "Evidence + sign-off", ["photos and receipt attached", "Yours faithfully, + full name"], ["I have attached …", "Yours faithfully,"]]]);
+outline($("#w3Outline"),[["Opening", "Greeting + respond to news", ["thanks for your email", "70% discount: amazing, but be careful"], ["Thanks for your email.", "… sounds amazing, but …"]], ["Paragraph 1", "Advice + reasons", ["write a list of things that you really need", "compare prices on a site which shows normal prices", "check the return policy"], ["My first tip is to …", "Second, …", "Also, check if …, because …"]], ["Paragraph 2", "Your experience", ["smartwatch in a midnight sale", "looked like a bargain → impulse purchase", "hardly used"], ["I learned this the hard way.", "Last year, I bought … which …"]], ["Paragraph 3", "Offer to help", ["send me the links", "honest opinion"], ["If you like, …"]], ["Closing", "Friendly ending", ["good luck", "Take care, + name"], ["Good luck and …!", "Take care,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase both views + opinion", ["online shopping has grown; shops have closed", "view 1: shops will disappear · view 2: shops will stay", "I agree with the second"], ["Over the last decade, …", "Some people believe … while others think …", "This essay will discuss both views …"]], ["Body 1", "View 1: online will replace shops", ["convenient: compare prices, order any time, no queue", "online retailers, which pay no rent, are cheaper", "example: electronics"], ["On the one hand, …", "First, …", "In addition, …", "For example, …"]], ["Body 2", "View 2: shops will survive", ["see, touch, try → clothes, furniture", "help from staff who know products; take home today", "shopping as a social activity"], ["On the other hand, … things that …", "They can also …", "Furthermore, …"]], ["Body 3", "Your opinion", ["online will grow but not replace shops", "the two work together: order online, collect in store", "shops as places where people get advice"], ["In my view, …", "Instead, …"]], ["Conclusion", "Sum up", ["online: price, convenience · shops: needs websites cannot meet", "both will remain"], ["In conclusion, although …, …"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + both questions", ["things bought and never used", "this essay: why + what consumers can do"], ["Most people have bought something that …", "This essay will explain … and suggest …"]], ["Body 1", "Causes", ["shop and website design: checkout items, 'Only two left!'", "the attraction of a bargain/discount", "shopping to improve mood"], ["One reason is that …", "Another factor is …", "Finally, …", "As a result, …"]], ["Body 2", "Solutions", ["shopping list: buy only items that are on it", "wait 24 hours", "compare prices; price-tracking app which shows history", "other activities when feeling low"], ["One solution is to …", "Another useful habit is …", "In addition, …", "For example, …"]], ["Conclusion", "Answer both questions briefly", ["causes: marketing, discounts, emotions", "solutions: plan, wait, check prices"], ["In conclusion, … are caused by …", "By …, consumers can …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "438 words · 10 questions · 15 minutes", "title": "The supermarket that thinks for you", "paras": ["When Ms Thao opened her first small supermarket in Hai Phong twelve years ago, she arranged the shelves in the most logical way she could imagine. Similar products stood together, the busiest items were near the entrance, and the checkout was right by the door so that customers could leave quickly. Sales were reasonable, but they never grew as much as she had hoped. Customers came in, bought exactly what was on their list, and left within a few minutes.", "Everything changed when she attended a course for small retailers. There she learned that large supermarket chains plan every metre of their stores with the help of research into consumer behaviour. 'I had designed my shop for my own convenience,' she says. 'They design theirs for the way people actually behave, which is not always logical.' She returned home with a notebook full of ideas and a little worried about some of them.", "One of the first changes she made was to move the basic products that customers buy every day, such as rice, eggs and cooking oil, to the back wall. To reach them, shoppers now walk past fruit, snacks and household goods. Ms Thao admits that she felt uncomfortable about this at first. 'It felt like a trick,' she explains. 'But many customers told me they had discovered products they did not know we sold.'", "She also changed the height of her products. Items with the highest profit for the shop were placed at eye level, where they are noticed first, while the cheapest brands went to the lowest shelves. At the checkout, which she moved further inside the shop, she put small, inexpensive items like chewing gum and batteries. Within six months, the average amount each customer spent had risen by almost a fifth.", "Not everyone is comfortable with these methods. Consumer groups argue that the same techniques can push people, especially children, into buying things they neither need nor can afford. Placing sweets at a child's eye level next to the checkout, where parents must wait in a queue, is a common example. In some countries, a number of supermarkets have agreed to remove sweets from the checkout area for this reason.", "Ms Thao has tried to find a balance. Her checkouts now offer fruit and bottles of water instead of sweets, and the labels on her shelves show the price per kilo so that shoppers can compare value easily. 'A good layout should help customers find what they want,' she says. 'It should not stop them from thinking.' Her regular customers seem to agree: most of them have shopped with her for years."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to open a supermarket cheaply.", "Why supermarkets should not sell sweets.", "How a shop owner used store layout to increase sales, and the concerns it raises.", "The history of supermarkets in Hai Phong."], "a": "C", "e": "The passage describes Ms Thao's layout changes, their effect on sales, and the debate about such methods.", "p": [1, 4, 5, 6]}, {"t": "Detail", "q": "How did Ms Thao first arrange her supermarket?", "o": ["In the way large chains do.", "In the way that seemed most logical to her.", "According to customer surveys.", "With the checkout at the back."], "a": "B", "e": "Paragraph 1: <i>she arranged the shelves in the most logical way she could imagine.</i>", "p": [1]}, {"t": "Detail", "q": "What did Ms Thao learn on the course?", "o": ["Customers prefer short visits.", "Small shops should always be logical.", "Large chains design stores based on how people really behave.", "Large chains sell cheaper products."], "a": "C", "e": "Paragraph 2: <i>large supermarket chains plan every metre … with the help of research into consumer behaviour.</i>", "p": [2]}, {"t": "Reference", "q": "In paragraph 2, 'theirs' refers to ____.", "o": ["the large chains' stores", "the customers' homes", "the courses", "the products"], "a": "A", "e": "<i>They design <b>theirs</b></i> = the large supermarket chains design their stores.", "p": [2]}, {"t": "Detail", "q": "Why did Ms Thao move rice, eggs and cooking oil to the back wall?", "o": ["They were too heavy for the front.", "To keep them cool.", "So that customers would walk past other products.", "Because customers asked her to."], "a": "C", "e": "Paragraph 3: <i>To reach them, shoppers now walk past fruit, snacks and household goods.</i>", "p": [3]}, {"t": "Inference", "q": "Why did Ms Thao feel better about moving the basic products?", "o": ["Her sales fell.", "Her rent became cheaper.", "The course teacher told her to.", "Customers said they discovered new products."], "a": "D", "e": "Paragraph 3: <i>many customers told me they had discovered products they did not know we sold.</i>", "p": [3]}, {"t": "Detail", "q": "What happened within six months of the changes?", "o": ["The average spending per customer rose by almost 20%.", "The number of customers doubled.", "The shop closed.", "Prices fell by a fifth."], "a": "A", "e": "Paragraph 4: <i>the average amount each customer spent had risen by almost a fifth.</i>", "p": [4]}, {"t": "Detail", "q": "What is the main concern of consumer groups?", "o": ["Supermarkets are too small.", "Queues are too long.", "Prices per kilo are not shown.", "Layout techniques can push people, especially children, into unnecessary buying."], "a": "D", "e": "Paragraph 5: <i>the same techniques can push people, especially children, into buying things they neither need nor can afford.</i>", "p": [5]}, {"t": "Vocabulary", "q": "In paragraph 6, 'balance' is closest in meaning to ____.", "o": ["a bank account", "a weighing machine", "a fair middle position", "a discount"], "a": "C", "e": "<i>tried to find a balance</i> = a position between using the techniques and protecting customers.", "p": [6]}, {"t": "Attitude", "q": "What is Ms Thao's view of store layout now?", "o": ["It should increase sales at any cost.", "It should help customers but not stop them from thinking.", "It is not important.", "It should be the same as in big chains."], "a": "B", "e": "Paragraph 6: <i>A good layout should help customers find what they want … It should not stop them from thinking.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "424 words · 10 questions · 15 minutes", "title": "A second life for second-hand goods", "paras": ["Ten years ago, buying a used phone or a second-hand sofa usually meant visiting a dusty shop or answering a small advertisement in a newspaper. Today, millions of people buy and sell used goods through apps and websites with a few taps on a screen. What was once seen as a choice for people who could not afford new things has become a normal part of shopping for many consumers.", "Price is the most obvious reason. A laptop that is two years old may cost less than half of its original price but still be perfectly suitable for studying. Students, young families and people who are setting up their first home have been among the most enthusiastic buyers. 'I furnished my whole flat for less than the cost of one new sofa,' says Minh Chau, a 24-year-old office worker from Da Nang.", "For others, the main attraction is environmental. Every product that is reused means one less product has to be made, transported and eventually thrown away. Some buyers also enjoy finding unusual items that are no longer sold in shops, such as old cameras or furniture with a history. For them, a second-hand shop feels more like a treasure hunt than an ordinary shopping trip.", "However, second-hand shopping has its risks. Unlike a retailer, a private seller usually offers no warranty, and returning an item can be difficult or impossible. Photos may hide scratches or faults, and descriptions such as 'like new' can be misleading. Buyers of electronics face particular problems: a phone may look perfect but have a weak battery or, in rare cases, may have been stolen.", "To reduce these risks, the larger platforms have introduced new services. Some hold the buyer's money until the item has been received and checked, and only then pay the seller. Others employ technicians who test electronic devices and give them a grade before they are sold. Sellers whose ratings are consistently high receive a badge, which helps buyers decide whom to trust. These services usually add a small fee, but many customers are happy to pay it for the extra peace of mind.", "Experts advise buyers to follow a few simple rules: meet in a public place, test the item before paying, compare prices with similar products, and be careful if a deal looks too good to be true. Used carefully, they say, the second-hand market can offer excellent value. As one platform manager put it, 'The best bargain is not the cheapest item. It is the one that still works a year later.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The growth of second-hand shopping, its benefits, risks and safeguards.", "How to repair old phones.", "Why new products are better than used ones.", "The history of newspaper advertisements."], "a": "A", "e": "The passage covers reasons for the growth of second-hand buying, its risks and how platforms reduce them.", "p": [1, 4, 5]}, {"t": "Detail", "q": "How has the image of second-hand shopping changed?", "o": ["It is now seen as dangerous.", "It is only for collectors.", "It has become a normal part of shopping for many people.", "It is now more expensive than new."], "a": "C", "e": "Paragraph 1: <i>has become a normal part of shopping for many consumers.</i>", "p": [1]}, {"t": "Detail", "q": "What example does Minh Chau give?", "o": ["She sold her laptop.", "She works for a platform.", "She bought a stolen phone.", "She furnished her flat for less than one new sofa."], "a": "D", "e": "Paragraph 2: <i>I furnished my whole flat for less than the cost of one new sofa.</i>", "p": [2]}, {"t": "Detail", "q": "According to paragraph 3, why do some people buy second-hand for environmental reasons?", "o": ["Reusing a product means one less has to be made and thrown away.", "Used products are made of natural materials.", "Second-hand shops recycle plastic.", "Delivery is not needed."], "a": "A", "e": "Paragraph 3: <i>Every product that is reused means one less product has to be made, transported and eventually thrown away.</i>", "p": [3]}, {"t": "Detail", "q": "Which risk of second-hand shopping is mentioned in paragraph 4?", "o": ["Platforms charge high taxes.", "Prices are always too high.", "Items are delivered late.", "Private sellers usually give no warranty."], "a": "D", "e": "Paragraph 4: <i>a private seller usually offers no warranty.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 4, 'misleading' is closest in meaning to ____.", "o": ["written by experts", "very detailed", "difficult to read", "giving a false idea"], "a": "D", "e": "<i>descriptions such as 'like new' can be misleading</i> = they can give buyers a wrong idea.", "p": [4]}, {"t": "Detail", "q": "How do some platforms protect buyers' money?", "o": ["They ask buyers to pay in cash.", "They give every buyer a refund.", "They pay the seller only after the buyer has received and checked the item.", "They ban electronics."], "a": "C", "e": "Paragraph 5: <i>hold the buyer's money until the item has been received and checked, and only then pay the seller.</i>", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'which' in 'receive a badge, which helps buyers' refers to ____.", "o": ["the seller's rating", "the badge", "the fee", "the technician"], "a": "B", "e": "<i>Sellers … receive a badge, <b>which</b> helps buyers decide whom to trust.</i>", "p": [5]}, {"t": "Inference", "q": "What can be inferred about the extra services?", "o": ["They are free.", "Many customers think the small fee is worth paying.", "Sellers refuse to use them.", "They make items more expensive than new ones."], "a": "B", "e": "Paragraph 5: <i>These services usually add a small fee, but many customers are happy to pay it.</i>", "p": [5]}, {"t": "Purpose", "q": "Why does the writer end with the platform manager's words?", "o": ["To show that real value means lasting quality, not just a low price.", "To advertise a platform.", "To warn against all second-hand buying.", "To explain how batteries work."], "a": "A", "e": "<i>The best bargain is not the cheapest item. It is the one that still works a year later.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "427 words · 10 questions · 15 minutes", "title": "Can we trust online reviews?", "paras": ["Before buying almost anything online, from a hairdryer to a hotel room, most of us check the star rating and read a few reviews. Surveys in many countries suggest that a large majority of consumers trust online reviews almost as much as advice from friends. Yet behind the friendly comments and five-star ratings, there is a growing industry that tries to influence what we read. Understanding how it works can help shoppers make better decisions and avoid expensive mistakes.", "The simplest form of manipulation is the fake review. Some sellers pay people, or use computer programs, to post positive reviews of their own products. Others go further and leave negative reviews of their competitors. Because a product with a rating of 4.8 attracts far more customers than one with 4.2, even a small number of fake reviews can make a real difference to sales. For small sellers competing with thousands of similar products, the temptation to cheat can be strong.", "A less obvious method is the incentivised review. Here, customers are offered a discount, a free gift or a refund in return for leaving a review. The seller may not say directly that the review must be positive, but many customers feel they should be generous after receiving something free. Research has found that such reviews tend to be noticeably more positive than ordinary ones.", "Then there are influencers, who recommend products to their followers on social media. Their posts often look like personal advice, but some are paid endorsements. In many countries, influencers are now required to label such posts clearly as advertising, but the rules are not always followed, and young followers in particular may not notice the difference. A product shown by a popular influencer can sell out within hours, whether or not it is any good.", "Platforms have responded in several ways. Some use software to detect suspicious patterns, such as dozens of reviews posted on the same day from new accounts. Others mark reviews from customers whose purchase has been confirmed, so that readers know the writer actually bought the product. Platforms say they remove millions of fake reviews every year, although critics argue that many more are never found.", "For consumers, the best defence is a healthy amount of doubt. Experts suggest reading the middle-rated reviews, which are often more detailed and balanced, checking whether reviews mention specific facts, and looking at what the reviewer has written about other products. A product with a few honest complaints may, in the end, be more trustworthy than one that nobody has ever criticised."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Ways in which online reviews are manipulated and how consumers can respond.", "How to write a good review.", "Why star ratings are always accurate.", "How influencers become famous."], "a": "A", "e": "The passage describes fake reviews, incentivised reviews, paid endorsements and how platforms and consumers respond.", "p": [1, 2, 6]}, {"t": "Detail", "q": "According to paragraph 1, how much do many consumers trust online reviews?", "o": ["Not at all.", "More than their own experience.", "Almost as much as advice from friends.", "Only for hotels."], "a": "C", "e": "Paragraph 1: <i>trust online reviews almost as much as advice from friends.</i>", "p": [1]}, {"t": "Detail", "q": "Why can a small number of fake reviews make a big difference?", "o": ["A slightly higher rating attracts many more customers.", "Platforms pay for each review.", "Fake reviews are longer.", "Customers only read one review."], "a": "A", "e": "Paragraph 2: <i>a product with a rating of 4.8 attracts far more customers than one with 4.2.</i>", "p": [2]}, {"t": "Detail", "q": "What is an incentivised review?", "o": ["A review written by the seller.", "A review written by software.", "A review of a competitor.", "A review given in return for a discount, gift or refund."], "a": "D", "e": "Paragraph 3: <i>customers are offered a discount, a free gift or a refund in return for leaving a review.</i>", "p": [3]}, {"t": "Inference", "q": "Why are incentivised reviews often more positive?", "o": ["Customers feel they should be generous after getting something free.", "The products are better.", "The seller writes them.", "They are checked by experts."], "a": "A", "e": "Paragraph 3: <i>many customers feel they should be generous after receiving something free.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'paid endorsements' are ____.", "o": ["free product samples", "recommendations that someone is paid to give", "complaints about a product", "personal diaries"], "a": "B", "e": "<i>Their posts often look like personal advice, but some are paid endorsements</i> = recommendations made for money.", "p": [4]}, {"t": "Detail", "q": "What problem with influencer rules is mentioned?", "o": ["They are not always followed.", "They are too strict.", "They only apply to adults.", "They ban all advertising."], "a": "A", "e": "Paragraph 4: <i>the rules are not always followed.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'whose purchase has been confirmed' describes ____.", "o": ["platforms", "customers", "critics", "sellers"], "a": "B", "e": "<i>reviews from <b>customers whose</b> purchase has been confirmed</i>.", "p": [5]}, {"t": "Attitude", "q": "How do critics view the platforms' efforts?", "o": ["They think platforms find every fake review.", "They think fake reviews are harmless.", "They believe many fake reviews are never found.", "They want platforms to stop reviews completely."], "a": "C", "e": "Paragraph 5: <i>critics argue that many more are never found.</i>", "p": [5]}, {"t": "Detail", "q": "Which piece of advice is given in the last paragraph?", "o": ["Read only five-star reviews.", "Read middle-rated reviews and check for specific facts.", "Never buy products with complaints.", "Trust influencers more than reviews."], "a": "B", "e": "Paragraph 6: <i>reading the middle-rated reviews … checking whether reviews mention specific facts.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "441 words · 10 questions · 15 minutes", "title": "When a purchase goes wrong", "paras": ["Most purchases go smoothly. The product arrives on time, works as described and does exactly what the customer expected. But sooner or later, almost everyone has an experience that goes wrong: a washing machine that breaks after a month, a parcel that never arrives, or a jacket that looks completely different from the photo. How customers react in these situations can make a big difference to the result. Acting quickly and calmly, with the right information, gives customers the best chance of a fair solution.", "The first step, experts agree, is to keep evidence. A receipt, an order confirmation email or a bank statement proves when and where the item was bought. Photos of the damaged product and copies of any messages with the seller are also useful. Many complaints fail not because the customer is wrong, but because they cannot prove what happened.", "The second step is to contact the seller directly and calmly. Customer service staff are more likely to help someone who explains the problem clearly and politely than someone who is angry. A good complaint describes the product, explains what is wrong, and says exactly what the customer wants: a repair, a replacement or a refund. Asking for a reasonable solution usually brings a faster answer than making a long list of demands.", "If the product is still under warranty, the manufacturer may also be responsible for repairs. Some customers do not realise that a warranty can last one or two years, and they pay for repairs that should have been free. It is worth checking the warranty card, which is often thrown away together with the box. Keeping it in a folder with the receipt takes only a minute and can save a lot of money later.", "When the seller refuses to help, customers have other options. Large online platforms usually have their own system for handling disputes, and payment by credit card may allow the customer to ask the bank to return the money. In many countries, consumer organisations also give free advice and can help customers take further steps. The rules vary from place to place, so it is important to check what applies locally. Customers who know their options are much less likely to give up too early.", "Finally, customers can share their experience through reviews. An honest, factual review helps other consumers make better choices and encourages companies to treat their customers fairly. Interestingly, studies of customer behaviour suggest that a complaint which is handled well can actually increase brand loyalty: customers who have a problem solved quickly often trust the company more than those who never had a problem at all."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to sell products online.", "Steps customers can take when a purchase goes wrong.", "Why products break so often.", "How warranties are written."], "a": "B", "e": "The passage gives a series of steps: keep evidence, contact the seller, use the warranty, other options, reviews.", "p": [1, 2, 3, 5, 6]}, {"t": "Detail", "q": "According to paragraph 2, why do many complaints fail?", "o": ["The customer cannot prove what happened.", "The customer is wrong.", "The seller has closed.", "The product is too old."], "a": "A", "e": "Paragraph 2: <i>Many complaints fail not because the customer is wrong, but because they cannot prove what happened.</i>", "p": [2]}, {"t": "Detail", "q": "Which of these is NOT mentioned as evidence in paragraph 2?", "o": ["A receipt.", "A letter from a lawyer.", "Photos of the damaged product.", "An order confirmation email."], "a": "B", "e": "Paragraph 2 lists a receipt, an order email, a bank statement, photos and messages. A lawyer's letter is not mentioned.", "p": [2]}, {"t": "Detail", "q": "What should a good complaint include?", "o": ["A long list of demands.", "A threat to leave a bad review.", "Angry language.", "A description of the product, the problem and the solution wanted."], "a": "D", "e": "Paragraph 3: <i>A good complaint describes the product, explains what is wrong, and says exactly what the customer wants.</i>", "p": [3]}, {"t": "Inference", "q": "Why does the writer advise asking for a reasonable solution?", "o": ["It is required by law.", "It is cheaper for the customer.", "Sellers never give refunds.", "It usually leads to a faster answer."], "a": "D", "e": "Paragraph 3: <i>Asking for a reasonable solution usually brings a faster answer than making a long list of demands.</i>", "p": [3]}, {"t": "Detail", "q": "Why do some customers pay for repairs that should be free?", "o": ["The repairs are too complicated.", "Manufacturers refuse to help.", "They do not know how long their warranty lasts.", "They lost the product."], "a": "C", "e": "Paragraph 4: <i>Some customers do not realise that a warranty can last one or two years.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'which' in 'the warranty card, which is often thrown away' refers to ____.", "o": ["the box", "the warranty card", "the manufacturer", "the repair"], "a": "B", "e": "<i>the warranty card, <b>which</b> is often thrown away together with the box.</i>", "p": [4]}, {"t": "Detail", "q": "What does the writer say about the rules for consumer protection?", "o": ["They vary from place to place.", "They are the same everywhere.", "They only apply to online shopping.", "They do not exist."], "a": "A", "e": "Paragraph 5: <i>The rules vary from place to place, so it is important to check what applies locally.</i>", "p": [5]}, {"t": "Vocabulary", "q": "In paragraph 5, 'disputes' is closest in meaning to ____.", "o": ["decisions", "deliveries", "discounts", "disagreements"], "a": "D", "e": "<i>their own system for handling disputes</i> = disagreements between buyers and sellers.", "p": [5]}, {"t": "Detail", "q": "According to the last paragraph, what can a well-handled complaint do?", "o": ["Reduce prices.", "End the warranty.", "Increase brand loyalty.", "Stop all bad reviews."], "a": "C", "e": "Paragraph 6: <i>a complaint which is handled well can actually increase brand loyalty.</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep09-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep09-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep09-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep09-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "The shop was full of ____ looking for presents before Tet.", "o": ["receipts", "retailers", "customers", "warranties"], "a": "C", "e": "<b>customer</b>: a person who buys things in a shop."}, {"q": "You can't return anything without the ____.", "o": ["queue", "bargain", "receipt", "delivery"], "a": "C", "e": "<b>receipt</b>: the paper that proves you paid."}, {"q": "The camera didn't work, so the shop gave me a full ____.", "o": ["discount", "order", "value", "refund"], "a": "D", "e": "<b>refund</b>: money given back."}, {"q": "There's a 30% ____ on all summer clothes this week.", "o": ["warranty", "complaint", "receipt", "discount"], "a": "D", "e": "<b>discount</b>: a reduction in price."}, {"q": "I got this leather bag for half price. It was a real ____.", "o": ["bargain", "complaint", "queue", "consumer"], "a": "A", "e": "<b>bargain</b>: something bought for less than its usual price."}, {"q": "You can track your ____ online after you pay.", "o": ["receipt", "value", "order", "brand"], "a": "C", "e": "<b>order</b>: goods you have asked to buy."}, {"q": "Next-day ____ costs an extra 30,000 dong.", "o": ["warranty", "delivery", "discount", "retailer"], "a": "B", "e": "<b>delivery</b>: bringing goods to your home."}, {"q": "If the shoes are too small, you can ____ them and get a bigger size.", "o": ["refund", "queue", "return", "compare"], "a": "C", "e": "<b>return</b>: take or send goods back to the shop."}, {"q": "We had to ____ for half an hour to pay at the supermarket.", "o": ["order", "deliver", "queue", "return"], "a": "C", "e": "<b>queue</b>: wait in a line."}, {"q": "It's a good idea to ____ on several websites before buying a TV.", "o": ["make a receipt", "join a queue", "place a refund", "compare prices"], "a": "D", "e": "<b>compare prices</b>: check prices in different places."}, {"q": "Amazon and Tiki are large online ____.", "o": ["consumers", "retailers", "customers", "warranties"], "a": "B", "e": "<b>retailer</b>: a business that sells goods to the public."}, {"q": "The fridge broke after six months, but it was still under ____.", "o": ["discount", "warranty", "value", "delivery"], "a": "B", "e": "<b>warranty</b>: the maker's promise to repair the product free for a period."}, {"q": "I saw the chocolate at the checkout and bought it without thinking. It was an ____.", "o": ["brand loyalty", "impulse purchase", "order", "complaint"], "a": "B", "e": "<b>impulse purchase</b>: something bought suddenly, without planning."}, {"q": "The photo was ____: the room looked much bigger than it really was.", "o": ["misleading", "loyal", "valuable", "delivered"], "a": "A", "e": "<b>misleading</b>: giving a wrong idea."}, {"q": "____ today can compare prices on their phones in seconds.", "o": ["Retailers", "Consumers", "Receipts", "Warranties"], "a": "B", "e": "<b>consumer</b>: a person who buys goods or services."}, {"q": "Many people always buy the same brand of phone. This is called ____.", "o": ["impulse purchase", "brand loyalty", "delivery", "a refund"], "a": "B", "e": "<b>brand loyalty</b>: continuing to buy one brand."}, {"q": "The house has increased in ____ since the new road was built.", "o": ["complaint", "queue", "value", "order"], "a": "C", "e": "<b>value</b>: how much something is worth."}, {"q": "I made a ____ about the rude shop assistant.", "o": ["complaint", "discount", "bargain", "delivery"], "a": "A", "e": "<b>make a complaint</b>: say formally that you are not satisfied."}, {"q": "The online shop offers free ____ for orders over 300,000 dong.", "o": ["delivery", "refund", "warranty", "queue"], "a": "A", "e": "Free <b>delivery</b>."}, {"q": "The ____ was very angry because his order arrived broken.", "o": ["customer", "receipt", "discount", "value"], "a": "A", "e": "<b>customer</b>: the person who bought it."}, {"q": "'Lose 10 kilos in a week!' This kind of ____ advertising should be banned.", "o": ["loyal", "valuable", "misleading", "returned"], "a": "C", "e": "<b>misleading</b> advertising makes false claims."}, {"q": "Supermarkets use loyalty cards to build ____.", "o": ["brand loyalty", "complaints", "receipts", "queues"], "a": "A", "e": "Loyalty cards encourage customers to return: <b>brand loyalty</b>."}, {"q": "Can I pay by card? I'd like a ____, please.", "o": ["warranty", "value", "retailer", "receipt"], "a": "D", "e": "Ask for a <b>receipt</b> after paying."}, {"q": "Shops often put sweets near the checkout to encourage ____.", "o": ["impulse purchases", "warranties", "refunds", "complaints"], "a": "A", "e": "Sweets at the checkout → <b>impulse purchases</b>."}, {"q": "The laptop comes with a two-year ____, which covers all repairs.", "o": ["discount", "bargain", "delivery", "warranty"], "a": "D", "e": "<b>warranty</b> covers repairs."}, {"q": "The assistant ____ helped me was very patient.", "o": ["who", "which", "whose", "where"], "a": "A", "e": "People → <b>who / that</b>."}, {"q": "I can't find the receipt ____ came with the shoes.", "o": ["which", "where", "who", "whose"], "a": "A", "e": "Things → <b>which / that</b>."}, {"q": "This is the market ____ my mother buys vegetables.", "o": ["which", "where", "who", "whose"], "a": "B", "e": "Place → <b>where</b>."}, {"q": "The man ____ car was parked outside the shop got a fine.", "o": ["who", "which", "whose", "that"], "a": "C", "e": "Possession → <b>whose</b> + noun."}, {"q": "I'll never forget the day ____ I bought my first bike.", "o": ["who", "where", "when", "which"], "a": "C", "e": "Time → <b>when</b>."}, {"q": "Choose the correct sentence.", "o": ["My phone, that is new, is great.", "My phone, which is new, is great.", "My phone which is new, is great.", "My phone, who is new, is great."], "a": "B", "e": "Non-defining clause: commas + <b>which</b> (not <i>that</i>)."}, {"q": "Hoa Binh Market, ____ opened in 1960, is still busy every morning.", "o": ["that", "when", "where", "which"], "a": "D", "e": "Non-defining, subject of <i>opened</i> → <b>which</b>."}, {"q": "My aunt, ____ owns a bakery, makes the best bread in town.", "o": ["that", "who", "which", "whose"], "a": "B", "e": "Non-defining, person → <b>who</b>."}, {"q": "The jacket ____ is too small for me. (Choose the correct option.)", "o": ["I bought", "what I bought", "I bought it", "who I bought"], "a": "A", "e": "Object pronoun can be omitted: <b>The jacket (that) I bought</b>. Do not repeat <i>it</i>."}, {"q": "In which sentence is the relative pronoun necessary?", "o": ["The cake that I ate was delicious.", "The shop that sells phones is closed.", "The book which you lent me is great.", "The bag that she chose is red."], "a": "B", "e": "<i>that</i> is the <b>subject</b> of <i>sells</i>, so it cannot be omitted."}, {"q": "The shop refunded my money, ____ was very kind of them.", "o": ["what", "that", "which", "who"], "a": "C", "e": "<b>which</b> refers to the whole clause."}, {"q": "People ____ shop online often compare prices first.", "o": ["which", "whose", "who", "where"], "a": "C", "e": "People → <b>who</b>."}, {"q": "The customers ____ complaints were ignored left bad reviews.", "o": ["who", "that", "which", "whose"], "a": "D", "e": "<b>whose</b> complaints = their complaints."}, {"q": "The website ____ I ordered from has very fast delivery.", "o": ["where", "who", "which", "whose"], "a": "C", "e": "<b>which</b> + preposition at the end: <i>the website which I ordered from</i>."}, {"q": "The headphones ____ yesterday don't work.", "o": ["which delivered", "which were delivered", "who were delivered", "were delivered"], "a": "B", "e": "Review of Unit 8 · relative clause + passive: <b>which were delivered</b>."}, {"q": "The TV, ____ in Korea, has a three-year warranty.", "o": ["was made", "that was made", "which made", "which was made"], "a": "D", "e": "Non-defining + passive: <b>which was made</b>."}, {"q": "Is this the bag ____ you were talking about?", "o": ["who", "that", "where", "whose"], "a": "B", "e": "Defining, thing → <b>that / which</b> (or no pronoun)."}, {"q": "The shop assistant, ____ name I've forgotten, was very helpful.", "o": ["who", "whose", "which", "that"], "a": "B", "e": "<b>whose name</b> = his/her name."}, {"q": "That's the café ____ we met for the first time.", "o": ["which", "who", "whose", "where"], "a": "D", "e": "Place → <b>where</b>."}, {"q": "All the items ____ on sale are 50% off.", "o": ["who are", "where are", "that are", "whose are"], "a": "C", "e": "Things → <b>that / which</b> + are."}, {"q": "I bought ____ umbrella yesterday. ____ umbrella broke today.", "o": ["an / The", "a / The", "an / A", "the / An"], "a": "A", "e": "Review · articles: <b>an</b> umbrella (vowel sound); second mention <b>the</b>."}, {"q": "____ customers who keep their receipts can get a refund.", "o": ["The", "An", "A", "Ø (no article)"], "a": "A", "e": "Review · articles: a defining clause makes the noun specific → <b>The</b> customers who …"}, {"q": "Most of our products ____ in Vietnam.", "o": ["are made", "make", "is made", "making"], "a": "A", "e": "Review of Unit 8 · present passive, plural → <b>are made</b>."}, {"q": "My order ____ to the wrong address last week.", "o": ["sent", "is sent", "was sent", "were sent"], "a": "C", "e": "Review of Unit 8 · past passive, singular → <b>was sent</b>."}, {"q": "Choose the correct sentence.", "o": ["The man who he sold me the phone was rude.", "The man sold me the phone was rude.", "The man which sold me the phone was rude.", "The man who sold me the phone was rude."], "a": "D", "e": "Do not repeat the subject (<i>he</i>); use <b>who</b> for people."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep09-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
