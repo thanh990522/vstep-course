@@ -340,6 +340,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -526,13 +530,12 @@ ul.frames li + li{margin-top:4px}
   </div>
 
   <!-- TASK 1A -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1A · Formal letter · complaint and request · at least 120 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You bought a jacket from a clothing shop, and it was damaged soon after you started wearing it.</p><p>Write a letter to the shop. In your letter, you should: <b>explain</b> when the jacket was bought; <b>describe</b> what happened; <b>say</b> whether you would prefer a repair or a replacement.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal letter · complaint and request · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You bought a jacket from a clothing shop, and it was damaged soon after you started wearing it.</p><p>Write a letter to the shop. In your letter, you should: <b>explain</b> when the jacket was bought; <b>describe</b> what happened; <b>say</b> whether you would prefer a repair or a replacement.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -541,7 +544,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w1Txt" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
           <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
@@ -576,16 +579,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 1B -->
-  <div class="stack" id="w-3" hidden>
-    <div class="box">
-      <span class="tag">Task 1B · Informal email · giving advice · at least 120 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Minh.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>I've got some great news: I've been invited to a job interview at a bank next Friday! The problem is that I've got no idea what to wear. I only have jeans and T-shirts, and I can't afford an expensive suit. What should I wear? Where can I get the clothes? Help!</p><p>Minh</p></div><p>Write an email to Minh. In your email, you should: <b>congratulate</b> him; <b>advise</b> him what to wear and explain why; <b>suggest</b> how he can get the clothes without spending too much money.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · giving advice · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Minh.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>I've got some great news: I've been invited to a job interview at a bank next Friday! The problem is that I've got no idea what to wear. I only have jeans and T-shirts, and I can't afford an expensive suit. What should I wear? Where can I get the clothes? Help!</p><p>Minh</p></div><p>Write an email to Minh. In your email, you should: <b>congratulate</b> him; <b>advise</b> him what to wear and explain why; <b>suggest</b> how he can get the clothes without spending too much money.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w3Outline"></div>
@@ -594,7 +595,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w3Txt" placeholder="Hi Minh, …" aria-label="Your letter"></textarea>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Minh, …" aria-label="Your letter"></textarea>
           <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
@@ -628,16 +629,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 2A -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2A · Essay · advantages and disadvantages · at least 250 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">More and more people are buying second-hand clothes instead of new ones. What are the advantages and disadvantages of this trend?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">More and more people are buying second-hand clothes instead of new ones. What are the advantages and disadvantages of this trend?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -646,7 +645,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="In recent years, …" aria-label="Your essay"></textarea>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In recent years, …" aria-label="Your essay"></textarea>
           <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
@@ -678,16 +677,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 2B -->
-  <div class="stack" id="w-4" hidden>
-    <div class="box">
-      <span class="tag">Task 2B · Essay · opinion (agree or disagree) · at least 250 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that clothing companies, not customers, should be responsible for reducing the amount of clothing that is thrown away. To what extent do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · opinion (agree or disagree) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that clothing companies, not customers, should be responsible for reducing the amount of clothing that is thrown away. To what extent do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w4Outline"></div>
@@ -696,7 +693,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w4Txt" style="min-height:360px" placeholder="Every year, …" aria-label="Your essay"></textarea>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Every year, …" aria-label="Your essay"></textarea>
           <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
@@ -728,7 +725,6 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 

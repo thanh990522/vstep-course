@@ -340,6 +340,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -528,13 +532,12 @@ ul.frames li + li{margin-top:4px}
   </div>
 
   <!-- TASK 1A -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1A · Formal letter · making suggestions · at least 120 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You are a regular customer at a café near your university. You have noticed that a lot of food is thrown away there.</p><p>Write a letter to the café manager. In your letter, you should: <b>suggest</b> two ways to reduce food waste; <b>explain</b> the causes of the problem and the likely benefits of your ideas. Do not claim that one diet suits everybody.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal letter · making suggestions · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You are a regular customer at a café near your university. You have noticed that a lot of food is thrown away there.</p><p>Write a letter to the café manager. In your letter, you should: <b>suggest</b> two ways to reduce food waste; <b>explain</b> the causes of the problem and the likely benefits of your ideas. Do not claim that one diet suits everybody.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -543,7 +546,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w1Txt" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
           <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
@@ -578,16 +581,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 1B -->
-  <div class="stack" id="w-3" hidden>
-    <div class="box">
-      <span class="tag">Task 1B · Informal email · recommending and inviting · at least 120 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your English-speaking friend Emma.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi!</p><p>I can't believe I'm finally coming to Vietnam next month! I really want to try the local food, but you know I'm vegetarian, and I can't eat very spicy food. Which dishes do you think I'd enjoy? Where's the best place to eat them? And could we cook something together one evening?</p><p>Love,<br>Emma</p></div><p>Write an email to Emma. In your email, you should: <b>recommend</b> two dishes that suit her and explain why; <b>suggest</b> where to eat them; <b>agree</b> to cook together and say what you will need to buy.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · recommending and inviting · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your English-speaking friend Emma.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi!</p><p>I can't believe I'm finally coming to Vietnam next month! I really want to try the local food, but you know I'm vegetarian, and I can't eat very spicy food. Which dishes do you think I'd enjoy? Where's the best place to eat them? And could we cook something together one evening?</p><p>Love,<br>Emma</p></div><p>Write an email to Emma. In your email, you should: <b>recommend</b> two dishes that suit her and explain why; <b>suggest</b> where to eat them; <b>agree</b> to cook together and say what you will need to buy.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w3Outline"></div>
@@ -596,7 +597,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w3Txt" placeholder="Hi Emma, …" aria-label="Your letter"></textarea>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Emma, …" aria-label="Your letter"></textarea>
           <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
@@ -630,16 +631,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 2A -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2A · Essay · opinion (agree or disagree) · at least 250 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that all secondary schools should teach students how to cook simple, healthy meals. To what extent do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · opinion (agree or disagree) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that all secondary schools should teach students how to cook simple, healthy meals. To what extent do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -648,7 +647,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="These days, …" aria-label="Your essay"></textarea>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="These days, …" aria-label="Your essay"></textarea>
           <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
@@ -681,16 +680,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 2B -->
-  <div class="stack" id="w-4" hidden>
-    <div class="box">
-      <span class="tag">Task 2B · Essay · causes and solutions · at least 250 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">In many cities, a large amount of food is wasted every day by households, shops and restaurants. What are the causes of this problem, and what measures could be taken to solve it?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · causes and solutions · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">In many cities, a large amount of food is wasted every day by households, shops and restaurants. What are the causes of this problem, and what measures could be taken to solve it?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w4Outline"></div>
@@ -699,7 +696,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w4Txt" style="min-height:360px" placeholder="Food waste has become …" aria-label="Your essay"></textarea>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Food waste has become …" aria-label="Your essay"></textarea>
           <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
@@ -731,7 +728,6 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 

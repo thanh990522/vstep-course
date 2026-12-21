@@ -340,6 +340,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -531,13 +535,12 @@ ul.frames li + li{margin-top:4px}
   </div>
 
   <!-- TASK 1A -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1A · Informal email · giving advice · at least 120 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Nam.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>Guess what? I'm starting university next month, and I need to buy a laptop. You bought one last year, didn't you? There are so many models, and the cheap ones look almost the same as the expensive ones. What should I look for? Is it really worth paying more? I'll have to carry it to classes every day by bus.</p><p>Write back soon!<br>Nam</p></div><p>Write an email to Nam. In your email, you should: <b>describe</b> the laptop you use and what you like about it; <b>advise</b> him which features matter most and why; <b>say</b> whether you think it is worth paying more for a better model.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal email · giving advice · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Nam.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>Guess what? I'm starting university next month, and I need to buy a laptop. You bought one last year, didn't you? There are so many models, and the cheap ones look almost the same as the expensive ones. What should I look for? Is it really worth paying more? I'll have to carry it to classes every day by bus.</p><p>Write back soon!<br>Nam</p></div><p>Write an email to Nam. In your email, you should: <b>describe</b> the laptop you use and what you like about it; <b>advise</b> him which features matter most and why; <b>say</b> whether you think it is worth paying more for a better model.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -546,7 +549,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w1Txt" placeholder="Hi Nam, …" aria-label="Your letter"></textarea>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi Nam, …" aria-label="Your letter"></textarea>
           <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
@@ -580,16 +583,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 1B -->
-  <div class="stack" id="w-3" hidden>
-    <div class="box">
-      <span class="tag">Task 1B · Formal letter · asking for information · at least 120 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have seen this advertisement on a student website.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>FOR SALE · study desk and chair</b></p><p>Wooden desk with two drawers and an adjustable office chair. Used for two years, good condition. 1,200,000 dong for both. Contact Mr Long.</p></div><p>Write a letter to Mr Long. In your letter, you should: <b>say</b> who you are and why you are interested; <b>ask</b> about the size and condition of the desk and the chair; <b>ask</b> about delivery and whether the price can be reduced.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal letter · asking for information · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have seen this advertisement on a student website.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>FOR SALE · study desk and chair</b></p><p>Wooden desk with two drawers and an adjustable office chair. Used for two years, good condition. 1,200,000 dong for both. Contact Mr Long.</p></div><p>Write a letter to Mr Long. In your letter, you should: <b>say</b> who you are and why you are interested; <b>ask</b> about the size and condition of the desk and the chair; <b>ask</b> about delivery and whether the price can be reduced.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w3Outline"></div>
@@ -598,7 +599,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w3Txt" placeholder="Dear Mr Long, …" aria-label="Your letter"></textarea>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Mr Long, …" aria-label="Your letter"></textarea>
           <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
@@ -632,16 +633,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 2A -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2A · Essay · two-part question · at least 250 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many people now replace their phones, laptops and other devices every one or two years, even when the old ones still work. Why do people do this? Is this a positive or negative development?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · two-part question · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many people now replace their phones, laptops and other devices every one or two years, even when the old ones still work. Why do people do this? Is this a positive or negative development?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -650,7 +649,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="Nowadays, …" aria-label="Your essay"></textarea>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="Nowadays, …" aria-label="Your essay"></textarea>
           <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
@@ -682,16 +681,14 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
   <!-- TASK 2B -->
-  <div class="stack" id="w-4" hidden>
-    <div class="box">
-      <span class="tag">Task 2B · Essay · discuss both views and give your opinion · at least 250 words</span>
-      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people prefer to buy cheap products and replace them when they break, while others prefer to pay more for products that last a long time. Discuss both views and give your own opinion.</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · discuss both views and give your opinion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people prefer to buy cheap products and replace them when they break, while others prefer to pay more for products that last a long time. Discuss both views and give your own opinion.</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w4Outline"></div>
@@ -700,7 +697,7 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w4Txt" style="min-height:360px" placeholder="When people go shopping, …" aria-label="Your essay"></textarea>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="When people go shopping, …" aria-label="Your essay"></textarea>
           <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
@@ -732,7 +729,6 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
