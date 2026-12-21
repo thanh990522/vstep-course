@@ -521,18 +521,20 @@ ul.frames li + li{margin-top:4px}
 <!-- ================= WRITING ================= -->
 <section class="pane" id="p-write" hidden>
   <div class="row" style="justify-content:space-between">
-    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
     <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
-      <button data-w="1" aria-pressed="true">Task 1 · Product review</button>
-      <button data-w="2" aria-pressed="false">Task 2 · Two-part question essay</button>
+      <button data-w="1" aria-pressed="true">Task 1A · Informal email · advice</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal letter · enquiry</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Two-part question</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Discussion</button>
     </div>
   </div>
 
-  <!-- TASK 1 -->
+  <!-- TASK 1A -->
   <div class="stack" id="w-1">
     <div class="box">
-      <span class="tag">Task 1 · Product review · 120–150 words</span>
-      <div class="taskq">You recently bought a desk lamp, the BrightDesk L2, for studying at home. Write a 120–150 word review for an online shop. Describe the lamp, explain what you like and dislike about it, and say whether you would recommend it.</div>
+      <span class="tag">Task 1A · Informal email · giving advice · at least 120 words</span>
+      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Nam.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>Guess what? I'm starting university next month, and I need to buy a laptop. You bought one last year, didn't you? There are so many models, and the cheap ones look almost the same as the expensive ones. What should I look for? Is it really worth paying more? I'll have to carry it to classes every day by bus.</p><p>Write back soon!<br>Nam</p></div><p>Write an email to Nam. In your email, you should: <b>describe</b> the laptop you use and what you like about it; <b>advise</b> him which features matter most and why; <b>say</b> whether you think it is worth paying more for a better model.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
     </div>
     <div class="cols2">
       <div class="stack">
@@ -543,49 +545,100 @@ ul.frames li + li{margin-top:4px}
       </div>
       <div class="stack">
         <div class="box">
-          <h3>Your review</h3>
-          <textarea id="w1Txt" placeholder="BrightDesk L2 – …" aria-label="Your review"></textarea>
-          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" placeholder="Hi Nam, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
-              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
-              <label class="check"><input type="checkbox" id="w1k2"><span>A short title and a clear overall opinion at the start.</span></label>
-              <label class="check"><input type="checkbox" id="w1k3"><span>I described the lamp: size, material, design.</span></label>
-              <label class="check"><input type="checkbox" id="w1k4"><span>Strengths: at least two features with results.</span></label>
-              <label class="check"><input type="checkbox" id="w1k5"><span>One weakness, explained politely.</span></label>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Informal greeting and ending (Hi Nam / Best wishes).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>I answered Nam's email in the first two sentences.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>I described my laptop: size, weight, features.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>I gave advice on two or three features, with reasons.</span></label>
             </div>
             <div>
-              <label class="check"><input type="checkbox" id="w1k6"><span>A comparison (much brighter than / not as … as).</span></label>
-              <label class="check"><input type="checkbox" id="w1k7"><span>too / enough or so / such … that used correctly.</span></label>
-              <label class="check"><input type="checkbox" id="w1k8"><span>At least 4 words from this unit.</span></label>
-              <label class="check"><input type="checkbox" id="w1k9"><span>A recommendation in the last sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k6"><span>I said whether it is worth paying more, and why.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Comparatives (lighter than, not as … as, much better).</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>too / enough or so / such … that used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Friendly tone; short forms are fine (I'm, it's).</span></label>
               <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
             </div>
           </div>
         </div>
         <div class="box">
-          <div class="row" style="justify-content:space-between"><h3>Sample review</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
           <div id="w1Model" hidden>
-            <div class="lab" style="margin-bottom:6px">B1+ · product review · about 150 words</div>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 160 words</div>
             <div class="letter">
-              <p><b>BrightDesk L2 – a smart choice for students</b> ★★★★☆</p>
-              <p>I bought the BrightDesk L2 three months ago for studying, and I am very pleased with it.</p>
-              <p>The lamp has a simple, modern design. It is made of grey metal with a <b>smooth</b> plastic head, and it is <b>compact enough</b> to fit on a small desk. Its best <b>feature</b> is the <b>adjustable</b> arm, which lets you move the light where you need it. It also has three brightness levels.</p>
-              <p>Compared with my old lamp, it is <b>much brighter</b>, but it uses <b>far less</b> electricity. It is <b>so comfortable</b> to work under <b>that</b> my eyes no longer feel tired after studying.</p>
-              <p>My only complaint is that the base is <b>a bit too light</b>, so the lamp falls over if the arm is pushed too far.</p>
-              <p>At 450,000 dong, it is excellent <b>value for money</b>, and I would recommend it to other students.</p>
+              <p>Hi Nam,</p>
+              <p>Great to hear from you, and congratulations on getting into university! I'm happy to help with the laptop.</p>
+              <p>Mine is a 14-inch model that weighs about 1.3 kilos, so it's <b>much lighter than</b> my old one, and it fits easily into my backpack. The best <b>feature</b> is the battery: it lasts <b>long enough</b> for a whole day of classes.</p>
+              <p>Since you'll carry yours on the bus every day, I'd look for three things: a <b>lightweight</b>, <b>durable</b> body, a battery that lasts at least eight hours, and a comfortable keyboard. Don't worry about a powerful graphics card; you won't need it for essays and online classes.</p>
+              <p>Is it worth paying more? Only a little. The most expensive models are <b>not</b> much <b>better than</b> mid-range ones for students, but very cheap laptops are often <b>so slow that</b> they're frustrating to use. A mid-range model is the best <b>value for money</b>.</p>
+              <p>Let me know what you choose!<br>Best wishes,<br>Lan</p>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- TASK 2 -->
+  <!-- TASK 1B -->
+  <div class="stack" id="w-3" hidden>
+    <div class="box">
+      <span class="tag">Task 1B · Formal letter · asking for information · at least 120 words</span>
+      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have seen this advertisement on a student website.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>FOR SALE · study desk and chair</b></p><p>Wooden desk with two drawers and an adjustable office chair. Used for two years, good condition. 1,200,000 dong for both. Contact Mr Long.</p></div><p>Write a letter to Mr Long. In your letter, you should: <b>say</b> who you are and why you are interested; <b>ask</b> about the size and condition of the desk and the chair; <b>ask</b> about delivery and whether the price can be reduced.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" placeholder="Dear Mr Long, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Formal greeting and ending (Dear Mr Long / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>The purpose is clear in the first two sentences.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>I said who I am and why I need the furniture.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Questions about size and condition.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Questions about delivery and price.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Polite indirect questions (Could you tell me whether …?).</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>No informal short forms (I'm, don't).</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter of enquiry · about 145 words</div>
+            <div class="letter">
+              <p>Dear Mr Long,</p>
+              <p>I am writing in response to your advertisement for a study desk and chair on the student website. I am a first-year student, and I have just moved into a small rented room, so I need furniture for studying.</p>
+              <p>First, could you tell me the exact <b>size</b> of the desk? My room is quite small, so the desk must be <b>compact enough</b> to fit next to the bed. I would also like to know whether the <b>wooden</b> surface has any scratches and whether the height of the chair is still easy to adjust.</p>
+              <p>In addition, I would be grateful if you could tell me whether you are able to deliver the furniture to District 3. Finally, as I am a student, I wonder whether the price could be reduced to 1,000,000 dong.</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours sincerely,<br>Pham Thu Trang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TASK 2A -->
   <div class="stack" id="w-2" hidden>
     <div class="box">
-      <span class="tag">Task 2 · Two-part question essay · 250+ words</span>
-      <div class="taskq">Many people now replace their phones, laptops and other devices every one or two years, even when the old ones still work. Why do people do this? Is this a positive or negative development? Write at least 250 words.</div>
+      <span class="tag">Task 2A · Essay · two-part question · at least 250 words</span>
+      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many people now replace their phones, laptops and other devices every one or two years, even when the old ones still work. Why do people do this? Is this a positive or negative development?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
     </div>
     <div class="cols2">
       <div class="stack">
@@ -598,7 +651,7 @@ ul.frames li + li{margin-top:4px}
         <div class="box">
           <h3>Your essay</h3>
           <textarea id="w2Txt" style="min-height:360px" placeholder="Nowadays, …" aria-label="Your essay"></textarea>
-          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
               <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
@@ -625,6 +678,56 @@ ul.frames li + li{margin-top:4px}
               <p><b>There are several reasons for this trend.</b> <b>The main reason is</b> that technology changes very quickly. Each new model is <b>slightly faster</b>, has a better camera or a <b>more compact</b> design, and advertising makes these small improvements seem very important. <b>Another reason is</b> that older devices often stop receiving software updates. <b>As a result</b>, some apps no longer work, and users feel they have no choice but to upgrade. <b>In addition</b>, for many young people, a new phone is a fashion item that shows their status to friends.</p>
               <p><b>In my opinion, this habit does more harm than good.</b> <b>Firstly</b>, it is <b>such a waste of money that</b> many people buy devices on credit and struggle to pay for them. A two-year-old phone is usually still <b>good enough</b> for calls, messages and online classes. <b>Secondly</b>, it is harmful to the environment. Producing a new device uses metals and energy, and millions of old phones end up as electronic waste. <b>However</b>, it is fair to say that newer devices are often <b>more energy-efficient</b> and safer, so replacing a very old or broken device can be sensible.</p>
               <p><b>In conclusion</b>, people replace their devices frequently because of fast technological change, software updates and social pressure. Although new models have some benefits, I believe this trend is mostly negative, and people should keep their devices for as long as they <b>function</b> well.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="stack" id="w-4" hidden>
+    <div class="box">
+      <span class="tag">Task 2B · Essay · discuss both views and give your opinion · at least 250 words</span>
+      <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people prefer to buy cheap products and replace them when they break, while others prefer to pay more for products that last a long time. Discuss both views and give your own opinion.</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+    </div>
+    <div class="cols2">
+      <div class="stack">
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:360px" placeholder="When people go shopping, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the topic and gives my opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 explains why some people buy cheap products.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 explains why others pay more for durable products.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Each view has a reason and an example.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>My own opinion is clear and supported.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: on the one hand, on the other hand, for instance, in my view.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Comparatives and so / such … that used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion essay · about 290 words</div>
+            <div class="letter">
+              <p>When people go shopping for everyday products such as shoes, kettles or headphones, they often have to choose between a cheap item and a more expensive one that is likely to last longer. Both choices have their supporters. This essay will discuss both views, but I believe that paying more for <b>durable</b> products is usually the wiser choice.</p>
+              <p><b>On the one hand</b>, there are good reasons to buy cheap products. <b>The main reason is</b> that many people have a limited budget, so a lower price is simply what they can afford. <b>In addition</b>, some products go out of fashion or become out of date quickly. <b>For instance</b>, a student may prefer a cheap phone case, because she will probably want a new design next year anyway. For such items, spending more would not offer better <b>value for money</b>.</p>
+              <p><b>On the other hand</b>, many people prefer to pay more for products that last. A well-made pair of leather shoes may cost <b>twice as much as</b> a cheap pair, but it can last five years instead of one, so in the long run it is <b>cheaper</b>. Durable products also produce <b>far less</b> waste, because fewer items end up in the bin. <b>Moreover</b>, high-quality products are often <b>more comfortable</b> and safer to use.</p>
+              <p><b>In my view</b>, the second approach is better for most important items. Although cheap products are useful when money is short, buying something <b>so poorly made that</b> it breaks after a few months is a false economy. <b>In conclusion</b>, while cheap goods have a place, I believe people should spend a little more on things they use every day, because durable products save money and protect the environment.</p>
             </div>
           </div>
         </div>
@@ -1681,8 +1784,10 @@ let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+
 
 /* writing outlines */
 function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
-outline($("#w1Outline"),[["Title + opening", "Name the product + overall opinion", ["a short title with the product name", "when and why you bought it", "overall: pleased / disappointed"], ["… – a smart choice for …", "I bought … for …, and overall I am …"]], ["Paragraph 1", "Describe the lamp", ["size, material, design", "best feature + what it lets you do", "other features"], ["It is made of …", "compact enough to …", "Its best feature is …, which lets you …"]], ["Paragraph 2", "Strengths with results", ["compare with your old lamp", "the result for you"], ["Compared with …, it is much …", "It is so … that …"]], ["Paragraph 3", "One weakness", ["what the problem is", "when it happens"], ["My only complaint is that …", "a bit too …, so …"]], ["Closing", "Price + recommendation", ["value for money?", "who would you recommend it to?"], ["At … dong, it is …", "I would (not) recommend it to …"]]]);
+outline($("#w1Outline"),[["Opening", "Greeting + reply to Nam", ["thank / congratulate", "say you are happy to help"], ["Great to hear from you …", "I'm happy to help with …"]], ["Paragraph 1", "Describe your laptop", ["size, weight", "best feature"], ["Mine is …, so it's much lighter than …", "The best feature is …"]], ["Paragraph 2", "Advice: what to look for", ["light and durable", "battery life", "keyboard; what he does not need"], ["Since you'll …, I'd look for …", "Don't worry about …"]], ["Paragraph 3", "Is it worth paying more?", ["mid-range = best value", "very cheap = too slow"], ["… are not much better than …", "… so slow that …"]], ["Closing", "Friendly ending", ["ask him to tell you", "Best wishes, + name"], ["Let me know …", "Best wishes,"]]]);
+outline($("#w3Outline"),[["Opening", "Greeting + reason for writing", ["Dear Mr Long,", "your advertisement on the student website"], ["I am writing in response to …"]], ["Paragraph 1", "Who you are + why you need it", ["first-year student", "small rented room"], ["I am …, and I have just …"]], ["Paragraph 2", "Questions: size and condition", ["exact size; must fit a small room", "scratches? adjustable chair still works?"], ["Could you tell me …?", "I would also like to know whether …"]], ["Paragraph 3", "Questions: delivery and price", ["delivery to your area", "a lower price"], ["I would be grateful if you could …", "I wonder whether …"]], ["Closing", "Polite ending", ["look forward to a reply", "Yours sincerely, + full name"], ["I look forward to hearing from you.", "Yours sincerely,"]]]);
 outline($("#w2Outline"),[["Introduction", "Paraphrase + answer both questions", ["people buy new devices every 1–2 years, even when old ones work", "this essay: reasons + my view (negative overall)"], ["Nowadays, it is common for …", "This essay will explain … and argue that …"]], ["Body 1", "Why? (2–3 reasons)", ["fast technological change + advertising", "no more software updates → apps stop working", "fashion / status"], ["The main reason is that …", "Another reason is that …", "As a result,", "In addition,"]], ["Body 2", "Positive or negative? (your view)", ["waste of money; old phones are still good enough", "harmful to the environment: metals, energy, e-waste", "but: newer devices are safer / use less energy"], ["In my opinion, …", "Firstly,", "Secondly,", "However, it is fair to say that …"]], ["Conclusion", "Repeat both answers", ["reasons: technology, updates, social pressure", "view: mostly negative; keep devices longer"], ["In conclusion,", "Although …, I believe …"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + your opinion", ["cheap item vs expensive, long-lasting item", "both views + my view: durable is wiser"], ["When people go shopping for …", "This essay will discuss both views, but I believe …"]], ["Body 1", "View 1: buy cheap", ["limited budget", "fashion / technology changes quickly", "example: phone case"], ["On the one hand, …", "The main reason is that …", "For instance, …"]], ["Body 2", "View 2: pay more for durable products", ["lasts longer → cheaper in the long run", "less waste", "more comfortable and safer"], ["On the other hand, …", "… twice as much as …", "Moreover, …"]], ["Body 3", "Your opinion", ["durable is better for important items", "cheap and badly made = false economy"], ["In my view, …", "Although …, …"]], ["Conclusion", "Sum up + repeat your opinion", ["cheap goods have a place, but …"], ["In conclusion, while …, I believe …"]]]);
 
 /* ================= READING ================= */
 function exam(host,cfg){
@@ -1714,15 +1819,15 @@ exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "436 words · 10 questio
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
-seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
-[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
   const el=$("#"+t);el.value=store.get("vstep06-"+t)||"";
   const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
   el.addEventListener("input",()=>{store.set("vstep06-"+t,el.value);upd();});upd();});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep06-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep06-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[{"q": "A football and an orange have the same round ____.", "o": ["weight", "size", "shape", "texture"], "a": "C", "e": "<b>shape</b>: the form of something, e.g. round or square."}, {"q": "These shoes are too big. Do you have them in a smaller ____?", "o": ["weight", "shape", "size", "feature"], "a": "C", "e": "<b>size</b>: how big or small something is."}, {"q": "The airline allows a maximum ____ of 7 kilos for hand luggage.", "o": ["size", "function", "shape", "weight"], "a": "D", "e": "<b>weight</b>: how heavy something is."}, {"q": "My father made a ____ box for my toys from an old oak table.", "o": ["plastic", "portable", "smooth", "wooden"], "a": "D", "e": "<b>wooden</b>: made of wood."}, {"q": "Many cafés no longer give customers ____ straws because they pollute the sea.", "o": ["plastic", "rough", "wooden", "durable"], "a": "A", "e": "<b>plastic</b>: made of plastic."}, {"q": "Sand the wood until the surface feels completely ____.", "o": ["rough", "compact", "smooth", "lightweight"], "a": "C", "e": "<b>smooth</b>: flat and even, with no rough parts."}, {"q": "The old towel feels ____ on my skin, so I want a softer one.", "o": ["smooth", "rough", "comfortable", "useful"], "a": "B", "e": "<b>rough</b>: not smooth; uneven to touch."}, {"q": "Cyclists prefer ____ helmets because heavy ones hurt their necks.", "o": ["rough", "wooden", "lightweight", "intricate"], "a": "C", "e": "<b>lightweight</b>: not heavy."}, {"q": "A torch is a ____ thing to keep at home in case the electricity goes off.", "o": ["rough", "portable", "useful", "plastic"], "a": "C", "e": "<b>useful</b>: helpful for doing something."}, {"q": "I can't wear these shoes for long. They aren't very ____.", "o": ["durable", "compact", "useful", "comfortable"], "a": "D", "e": "<b>comfortable</b>: pleasant to wear, sit on or use."}, {"q": "Boots for mountain walking must be made of ____ materials that last for years.", "o": ["smooth", "durable", "portable", "plastic"], "a": "B", "e": "<b>durable</b>: able to last a long time without breaking."}, {"q": "A ____ charger is small enough to keep in your pocket.", "o": ["wooden", "portable", "rough", "comfortable"], "a": "B", "e": "<b>portable</b>: easy to carry."}, {"q": "The desk is ____, so you can raise it and work standing up.", "o": ["compact", "adjustable", "versatile", "durable"], "a": "B", "e": "<b>adjustable</b>: can be changed to suit you."}, {"q": "This camera has a ____ design, so it fits easily into a handbag.", "o": ["compact", "useful", "rough", "heavy"], "a": "A", "e": "<b>compact</b>: small and neatly designed."}, {"q": "A ____ coat can be worn in the city, in the office and on a mountain.", "o": ["rough", "versatile", "wooden", "plastic"], "a": "B", "e": "<b>versatile</b>: useful in many different situations."}, {"q": "The camera's best ____ is that it works under water.", "o": ["weight", "feature", "shape", "size"], "a": "B", "e": "<b>feature</b>: an important part or characteristic of a product."}, {"q": "The main ____ of a fridge is to keep food cold.", "o": ["feature", "weight", "function", "value"], "a": "C", "e": "<b>function</b>: the purpose of something; what it does."}, {"q": "The shoes were cheap and lasted five years. They were excellent ____.", "o": ["value for money", "trade-off", "function", "size"], "a": "A", "e": "<b>value for money</b>: worth the price you paid."}, {"q": "My phone still ____ well after four years.", "o": ["functions", "features", "shapes", "weighs"], "a": "A", "e": "<b>function</b> (verb): to work or operate."}, {"q": "The sofa is ____ and practical, so we use it every day.", "o": ["comfortable", "rough", "susceptible", "obsolete"], "a": "A", "e": "<b>comfortable</b> fits a sofa we sit on every day."}, {"q": "Most supermarkets now sell ____ bags that can be used hundreds of times.", "o": ["lightweight", "rough", "durable", "intricate"], "a": "C", "e": "Bags used hundreds of times are <b>durable</b>."}, {"q": "The tent is very ____: it weighs only one kilo.", "o": ["lightweight", "versatile", "useful", "smooth"], "a": "A", "e": "<b>lightweight</b>: one kilo is very light for a tent."}, {"q": "Check the ____ of the box before you post it; large parcels cost more.", "o": ["shape", "function", "feature", "size"], "a": "D", "e": "<b>size</b> affects the price of large parcels."}, {"q": "The seat height is ____, so both my son and I can ride the bike.", "o": ["adjustable", "rough", "compact", "plastic"], "a": "A", "e": "<b>adjustable</b>: you can change the seat height."}, {"q": "The most useful ____ of this kettle is that it switches off automatically.", "o": ["shape", "weight", "size", "feature"], "a": "D", "e": "<b>feature</b>: a useful characteristic of a product."}, {"q": "My new phone is ____ than my old one.", "o": ["thinner", "more thin", "thiner", "the thinnest"], "a": "A", "e": "thin → <b>thinner</b> (double the final consonant)."}, {"q": "This bag is ____ expensive than that one.", "o": ["more", "most", "the more", "much"], "a": "A", "e": "Long adjective → <b>more</b> expensive than."}, {"q": "It's the ____ chair in the shop.", "o": ["comfortablest", "most comfortable", "more comfortable", "much comfortable"], "a": "B", "e": "<b>the most</b> + long adjective."}, {"q": "This is the ____ film I have seen this year.", "o": ["worse", "baddest", "worst", "most bad"], "a": "C", "e": "Irregular: bad → worse → <b>the worst</b>."}, {"q": "The plastic box is ____ heavier than the wooden one.", "o": ["more", "very", "far", "too"], "a": "C", "e": "<b>far / much / a lot</b> + comparative."}, {"q": "The red kettle is ____ the blue one: they both cost 300,000 dong.", "o": ["as cheap than", "as cheap as", "cheaper as", "so cheap as"], "a": "B", "e": "Equal: <b>as + adjective + as</b>."}, {"q": "Laptops today are not ____ heavy as they were twenty years ago.", "o": ["so much", "more", "than", "as"], "a": "D", "e": "<b>not as + adjective + as</b>."}, {"q": "This bag is ____ from the one in the photo.", "o": ["differently", "different", "same", "similar"], "a": "B", "e": "<b>different from</b> (similar <b>to</b>, the same <b>as</b>)."}, {"q": "The ____ you pay, the better the quality usually is.", "o": ["more", "most", "much", "many"], "a": "A", "e": "<b>The more …, the better …</b>"}, {"q": "The box is too heavy ____.", "o": ["for me lifting", "for me to lift", "that I lift it", "to me lift"], "a": "B", "e": "<b>too + adjective + for somebody + to-infinitive</b>."}, {"q": "The room isn't ____ for a double bed.", "o": ["enough big", "too big", "big enough", "so big"], "a": "C", "e": "<b>adjective + enough</b>."}, {"q": "We don't have ____ to buy a new sofa this year.", "o": ["money enough", "too money", "enough money", "so money"], "a": "C", "e": "<b>enough + noun</b>."}, {"q": "The shelf was ____ to reach without a ladder.", "o": ["enough high", "so high", "such high", "too high"], "a": "D", "e": "<b>too + adjective + to-infinitive</b>: the action is not possible."}, {"q": "This coffee is too hot ____.", "o": ["for drink", "to drink it", "to drink", "drinking"], "a": "C", "e": "After <i>too + adjective + to</i>, do not repeat the object: <b>too hot to drink</b>."}, {"q": "The lamp was ____ bright that it hurt my eyes.", "o": ["such", "so", "too", "enough"], "a": "B", "e": "<b>so + adjective + that</b>."}, {"q": "It was ____ useful advice that I wrote it down.", "o": ["such a", "so", "so a", "such"], "a": "D", "e": "<i>advice</i> is uncountable → <b>such</b> (no <i>a</i>)."}, {"q": "They are ____ good speakers that you can hear them in the next room.", "o": ["so", "such", "too", "such a"], "a": "B", "e": "Plural noun → <b>such</b> + adjective + plural noun."}, {"q": "There were ____ many people in the shop that we left.", "o": ["such", "so", "too", "very"], "a": "B", "e": "<b>so many / so much / so few / so little + noun + that</b>."}, {"q": "It's ____ old phone that it can't install new apps.", "o": ["such a", "so an", "so", "such an"], "a": "D", "e": "<i>old</i> starts with a vowel sound → <b>such an</b> old phone."}, {"q": "The camera is ____ that I can carry it in my shirt pocket.", "o": ["such small", "too small", "so small", "small enough"], "a": "C", "e": "<b>so + adjective + that + result</b>."}, {"q": "Choose the correct order: She has ____.", "o": ["a lovely round wooden table", "a round lovely wooden table", "a wooden lovely round table", "a wooden round lovely table"], "a": "A", "e": "Review of Unit 2 · opinion → shape → material + noun."}, {"q": "I bought ____ umbrella yesterday. ____ umbrella is already broken.", "o": ["an / The", "a / The", "the / An", "an / A"], "a": "A", "e": "Review of Unit 5 · first mention <b>an</b> (vowel sound); second mention <b>the</b>."}, {"q": "Of the three laptops, the silver one is ____.", "o": ["the lightest", "lighter", "lightest of", "more light"], "a": "A", "e": "Comparing three or more → superlative <b>the lightest</b>."}, {"q": "Your bag is ____ mine.", "o": ["the same like", "the same than", "the same as", "same as"], "a": "C", "e": "<b>the same as</b>."}, {"q": "The instructions are ____ simple ____ a child can follow them.", "o": ["such / that", "too / to", "enough / that", "so / that"], "a": "D", "e": "<b>so + adjective + that</b>."}];
+const TEST=[{"q": "A football and an orange have the same round ____.", "o": ["weight", "size", "shape", "texture"], "a": "C", "e": "<b>shape</b>: the form of something, e.g. round or square."}, {"q": "These shoes are too big. Do you have them in a smaller ____?", "o": ["weight", "shape", "size", "feature"], "a": "C", "e": "<b>size</b>: how big or small something is."}, {"q": "The airline allows a maximum ____ of 7 kilos for hand luggage.", "o": ["size", "function", "shape", "weight"], "a": "D", "e": "<b>weight</b>: how heavy something is."}, {"q": "My father made a ____ box for my toys from an old oak table.", "o": ["plastic", "portable", "smooth", "wooden"], "a": "D", "e": "<b>wooden</b>: made of wood."}, {"q": "Many cafés no longer give customers ____ straws because they pollute the sea.", "o": ["plastic", "rough", "wooden", "durable"], "a": "A", "e": "<b>plastic</b>: made of plastic."}, {"q": "Sand the wood until the surface feels completely ____.", "o": ["rough", "compact", "smooth", "lightweight"], "a": "C", "e": "<b>smooth</b>: flat and even, with no rough parts."}, {"q": "The old towel feels ____ on my skin, so I want a softer one.", "o": ["smooth", "rough", "comfortable", "useful"], "a": "B", "e": "<b>rough</b>: not smooth; uneven to touch."}, {"q": "Cyclists prefer ____ helmets because heavy ones hurt their necks.", "o": ["rough", "wooden", "lightweight", "compact"], "a": "C", "e": "<b>lightweight</b>: not heavy."}, {"q": "A torch is a ____ thing to keep at home in case the electricity goes off.", "o": ["rough", "portable", "useful", "plastic"], "a": "C", "e": "<b>useful</b>: helpful for doing something."}, {"q": "I can't wear these shoes for long. They aren't very ____.", "o": ["durable", "compact", "useful", "comfortable"], "a": "D", "e": "<b>comfortable</b>: pleasant to wear, sit on or use."}, {"q": "Boots for mountain walking must be made of ____ materials that last for years.", "o": ["smooth", "durable", "portable", "plastic"], "a": "B", "e": "<b>durable</b>: able to last a long time without breaking."}, {"q": "A ____ charger is small enough to keep in your pocket.", "o": ["wooden", "portable", "rough", "comfortable"], "a": "B", "e": "<b>portable</b>: easy to carry."}, {"q": "The desk is ____, so you can raise it and work standing up.", "o": ["compact", "adjustable", "versatile", "durable"], "a": "B", "e": "<b>adjustable</b>: can be changed to suit you."}, {"q": "This camera has a ____ design, so it fits easily into a handbag.", "o": ["compact", "useful", "rough", "heavy"], "a": "A", "e": "<b>compact</b>: small and neatly designed."}, {"q": "A ____ coat can be worn in the city, in the office and on a mountain.", "o": ["rough", "versatile", "wooden", "plastic"], "a": "B", "e": "<b>versatile</b>: useful in many different situations."}, {"q": "The camera's best ____ is that it works under water.", "o": ["weight", "feature", "shape", "size"], "a": "B", "e": "<b>feature</b>: an important part or characteristic of a product."}, {"q": "The main ____ of a fridge is to keep food cold.", "o": ["feature", "weight", "function", "value"], "a": "C", "e": "<b>function</b>: the purpose of something; what it does."}, {"q": "The shoes were cheap and lasted five years. They were excellent ____.", "o": ["value for money", "feature", "function", "size"], "a": "A", "e": "<b>value for money</b>: worth the price you paid."}, {"q": "My phone still ____ well after four years.", "o": ["functions", "features", "shapes", "weighs"], "a": "A", "e": "<b>function</b> (verb): to work or operate."}, {"q": "The sofa is ____ and practical, so we use it every day.", "o": ["comfortable", "rough", "plastic", "portable"], "a": "A", "e": "<b>comfortable</b> fits a sofa we sit on every day."}, {"q": "Most supermarkets now sell ____ bags that can be used hundreds of times.", "o": ["lightweight", "rough", "durable", "smooth"], "a": "C", "e": "Bags used hundreds of times are <b>durable</b>."}, {"q": "The tent is very ____: it weighs only one kilo.", "o": ["lightweight", "versatile", "useful", "smooth"], "a": "A", "e": "<b>lightweight</b>: one kilo is very light for a tent."}, {"q": "Check the ____ of the box before you post it; large parcels cost more.", "o": ["shape", "function", "feature", "size"], "a": "D", "e": "<b>size</b> affects the price of large parcels."}, {"q": "The seat height is ____, so both my son and I can ride the bike.", "o": ["adjustable", "rough", "compact", "plastic"], "a": "A", "e": "<b>adjustable</b>: you can change the seat height."}, {"q": "The most useful ____ of this kettle is that it switches off automatically.", "o": ["shape", "weight", "size", "feature"], "a": "D", "e": "<b>feature</b>: a useful characteristic of a product."}, {"q": "My new phone is ____ than my old one.", "o": ["thinner", "more thin", "thiner", "the thinnest"], "a": "A", "e": "thin → <b>thinner</b> (double the final consonant)."}, {"q": "This bag is ____ expensive than that one.", "o": ["more", "most", "the more", "much"], "a": "A", "e": "Long adjective → <b>more</b> expensive than."}, {"q": "It's the ____ chair in the shop.", "o": ["comfortablest", "most comfortable", "more comfortable", "much comfortable"], "a": "B", "e": "<b>the most</b> + long adjective."}, {"q": "This is the ____ film I have seen this year.", "o": ["worse", "baddest", "worst", "most bad"], "a": "C", "e": "Irregular: bad → worse → <b>the worst</b>."}, {"q": "The plastic box is ____ heavier than the wooden one.", "o": ["more", "very", "far", "too"], "a": "C", "e": "<b>far / much / a lot</b> + comparative."}, {"q": "The red kettle is ____ the blue one: they both cost 300,000 dong.", "o": ["as cheap than", "as cheap as", "cheaper as", "so cheap as"], "a": "B", "e": "Equal: <b>as + adjective + as</b>."}, {"q": "Laptops today are not ____ heavy as they were twenty years ago.", "o": ["so much", "more", "than", "as"], "a": "D", "e": "<b>not as + adjective + as</b>."}, {"q": "This bag is ____ from the one in the photo.", "o": ["differently", "different", "same", "similar"], "a": "B", "e": "<b>different from</b> (similar <b>to</b>, the same <b>as</b>)."}, {"q": "The ____ you pay, the better the quality usually is.", "o": ["more", "most", "much", "many"], "a": "A", "e": "<b>The more …, the better …</b>"}, {"q": "The box is too heavy ____.", "o": ["for me lifting", "for me to lift", "that I lift it", "to me lift"], "a": "B", "e": "<b>too + adjective + for somebody + to-infinitive</b>."}, {"q": "The room isn't ____ for a double bed.", "o": ["enough big", "too big", "big enough", "so big"], "a": "C", "e": "<b>adjective + enough</b>."}, {"q": "We don't have ____ to buy a new sofa this year.", "o": ["money enough", "too money", "enough money", "so money"], "a": "C", "e": "<b>enough + noun</b>."}, {"q": "The shelf was ____ to reach without a ladder.", "o": ["enough high", "so high", "such high", "too high"], "a": "D", "e": "<b>too + adjective + to-infinitive</b>: the action is not possible."}, {"q": "This coffee is too hot ____.", "o": ["for drink", "to drink it", "to drink", "drinking"], "a": "C", "e": "After <i>too + adjective + to</i>, do not repeat the object: <b>too hot to drink</b>."}, {"q": "The lamp was ____ bright that it hurt my eyes.", "o": ["such", "so", "too", "enough"], "a": "B", "e": "<b>so + adjective + that</b>."}, {"q": "It was ____ useful advice that I wrote it down.", "o": ["such a", "so", "so a", "such"], "a": "D", "e": "<i>advice</i> is uncountable → <b>such</b> (no <i>a</i>)."}, {"q": "They are ____ good speakers that you can hear them in the next room.", "o": ["so", "such", "too", "such a"], "a": "B", "e": "Plural noun → <b>such</b> + adjective + plural noun."}, {"q": "There were ____ many people in the shop that we left.", "o": ["such", "so", "too", "very"], "a": "B", "e": "<b>so many / so much / so few / so little + noun + that</b>."}, {"q": "It's ____ old phone that it can't install new apps.", "o": ["such a", "so an", "so", "such an"], "a": "D", "e": "<i>old</i> starts with a vowel sound → <b>such an</b> old phone."}, {"q": "The camera is ____ that I can carry it in my shirt pocket.", "o": ["such small", "too small", "so small", "small enough"], "a": "C", "e": "<b>so + adjective + that + result</b>."}, {"q": "Choose the correct order: She has ____.", "o": ["a lovely round wooden table", "a round lovely wooden table", "a wooden lovely round table", "a wooden round lovely table"], "a": "A", "e": "Review of Unit 2 · opinion → shape → material + noun."}, {"q": "I bought ____ umbrella yesterday. ____ umbrella is already broken.", "o": ["an / The", "a / The", "the / An", "an / A"], "a": "A", "e": "Review of Unit 5 · first mention <b>an</b> (vowel sound); second mention <b>the</b>."}, {"q": "Of the three laptops, the silver one is ____.", "o": ["the lightest", "lighter", "lightest of", "more light"], "a": "A", "e": "Comparing three or more → superlative <b>the lightest</b>."}, {"q": "Your bag is ____ mine.", "o": ["the same like", "the same than", "the same as", "same as"], "a": "C", "e": "<b>the same as</b>."}, {"q": "The instructions are ____ simple ____ a child can follow them.", "o": ["such / that", "too / to", "enough / that", "so / that"], "a": "D", "e": "<b>so + adjective + that</b>."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
