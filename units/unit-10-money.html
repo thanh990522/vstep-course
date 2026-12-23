@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 10 · Money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 10</span><h1><span class="hl">Money</span></h1><span class="vi-t">Tiền bạc</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Zero and first conditionals · unless · time clauses</h2><p class="lead">Explain a budget plan: what is always true about money, what will happen <b>if</b> something happens, and what you will do <b>when</b>, <b>as soon as</b> or <b>until</b> something happens. Review: quantifiers, comparisons and relative clauses.</p></div>
+
+  <div class="box">
+    <h3>1 · Zero conditional and first conditional</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th></th><th>Zero conditional</th><th>First conditional</th></tr></thead>
+      <tbody>
+        <tr><td>Use</td><td><span class="fml f-pos">general truths, facts, habits: <b>always</b> true</span></td>
+          <td><span class="fml f-q">a real, possible situation in the <b>future</b> and its result</span></td></tr>
+        <tr><td>Form</td><td><span class="fml f-pos">If / When + present simple, present simple</span></td>
+          <td><span class="fml f-q">If + present simple, will / won't + verb</span></td></tr>
+        <tr><td>Examples</td><td><span class="eg">If you borrow money from a bank, you <b>pay</b> interest.</span><span class="eg">When prices <b>rise</b>, people <b>buy</b> less.</span></td>
+          <td><span class="eg">If I <b>save</b> 100,000 dong a week, I <b>will have</b> over 5 million in a year.</span><span class="eg">If you <b>don't pay</b> the bill, they<b>'ll cut off</b> the electricity.</span></td></tr>
+        <tr><td>Other main-clause forms</td><td>imperative: <span class="eg" style="display:inline">If you <b>get</b> paid in cash, <b>put</b> some in a savings box.</span></td>
+          <td>can / may / might / should: <span class="eg" style="display:inline">If the price <b>goes</b> down, we <b>might</b> buy two.</span></td></tr>
+        <tr><td>Order</td><td colspan="2">The if-clause can come first (+ comma) or second (no comma): <span class="eg" style="display:inline">If I have time, I'll help. · I'll help if I have time.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2">No <i>will</i> in the if-clause: <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">If I will save money, …</span> → <b>If I save money, …</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · unless</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Meaning</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><span class="fml f-pos">unless = if … not</span></td><td><span class="eg"><b>Unless</b> you set a budget, you'll spend too much. = <b>If</b> you <b>don't</b> set a budget, you'll spend too much.</span></td></tr>
+        <tr><td>Verb after unless</td><td><span class="eg">present simple, usually <b>positive</b>: <b>Unless</b> it <b>rains</b>, we'll walk to the market.</span></td></tr>
+        <tr><td>Watch out</td><td>Do not use two negatives: <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">Unless you don't hurry, …</span> → <b>Unless you hurry, …</b> · no <i>will</i>: <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">Unless it will rain</span> → <b>Unless it rains</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · Time clauses about the future: when · as soon as · before · after · until</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Word</th><th>Meaning</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>when</td><td><span class="fml f-pos">at the time that</span></td><td><span class="eg">I'll buy a laptop <b>when</b> I <b>get</b> my first salary.</span></td></tr>
+        <tr><td>as soon as</td><td><span class="fml f-pos">immediately after</span></td><td><span class="eg">I'll pay you back <b>as soon as</b> the bank <b>opens</b>.</span></td></tr>
+        <tr><td>before / after</td><td><span class="fml f-q">earlier / later than</span></td><td><span class="eg"><b>Before</b> you <b>sign</b> the contract, read it carefully.</span><span class="eg"><b>After</b> I <b>pay</b> the rent, I'll have 2 million left.</span></td></tr>
+        <tr><td>until</td><td><span class="fml f-q">up to the time when</span></td><td><span class="eg">I won't buy new clothes <b>until</b> I <b>finish</b> paying my debt.</span></td></tr>
+        <tr><td>Rule</td><td colspan="2"><span class="fml f-neg">time word + present simple (or present perfect), main clause + will</span> <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">when I will get my salary</span> → <b>when I get my salary</b> · <span class="eg" style="display:inline">as soon as I <b>have saved</b> enough</span></td></tr>
+        <tr><td>if or when?</td><td colspan="2"><b>if</b> = maybe it will happen · <b>when</b> = I am sure it will happen: <span class="eg" style="display:inline"><b>If</b> I get the job, I'll move. · <b>When</b> I get home, I'll call you.</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review:</b> quantifiers <span class="eg" style="display:inline"><b>much / little / less</b> money · <b>many / few / fewer</b> bills</span> · comparisons <span class="eg" style="display:inline">cheaper <b>than</b> · <b>the most</b> expensive · <b>as</b> cheap <b>as</b></span> · relative clauses <span class="eg" style="display:inline">a loan <b>which</b> has a low interest rate · people <b>who</b> save regularly</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Write the correct verb form</h3>
+    <p class="lead">Complete Minh's email about his budget. Use the verb and form in brackets. Remember: after <b>if, unless, when, as soon as, until</b> use the <b>present simple</b>, not <i>will</i>. Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Spending and saving</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Money and young people</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your class of 30 students has a fixed fund of <b>6 million dong</b> for a one-day trip. The basic plan is transport 2.5 million, food 2 million and activities 1.5 million. You can spend more on <b>one</b> area, but the total must not go over 6 million. Choose the area, and explain what will happen if you choose each option.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>spend more on transport</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M7 3v5a5 5 0 0 0 10 0V3"/></svg>spend more on food</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" transform="translate(0 2)"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>spend more on activities</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">easy credit and 'buy now, pay later'</div>
+        <div class="center">Young people and money</div>
+        <div class="br">the rising cost of living</div>
+        <div class="br">learning to manage money</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · The envelope method makes a comeback</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Borrowing has never been so easy</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Should money lessons start at school?</button>
+      <button data-r="4" aria-pressed="false">Part 4 · How a small café survived a difficult year</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Semi-formal letter · budget proposal</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · reply to a request</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Problem and solution</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Opinion</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Semi-formal letter · proposing a budget · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your class is organising a small end-of-term event. The class representative has asked students to suggest how the class fund should be spent.</p><p>Write a letter to the class representative. In your letter, you should: <b>propose</b> a budget for the event; <b>give</b> conditional plans in case more or fewer people attend; <b>explain</b> one opportunity cost of your plan (what the class will give up by choosing it).</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Thanh, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Semi-formal greeting and ending (Dear + first name / Best regards).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>A clear budget: total + main items with amounts that add up.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>A plan if more people come and a plan if fewer people come.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>One opportunity cost explained (what we give up).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>First conditional (If …, we will …) and unless / as soon as used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Polite, friendly but organised tone.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Money vocabulary: budget, afford, spend, save, cash, expense.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · semi-formal letter · about 150 words</div>
+            <div class="letter">
+              <p>Dear Thanh,</p>
+              <p>I am writing to suggest a <b>budget</b> for our end-of-term party, which will be held on 20 December.</p>
+              <p>Our class fund is 3 million dong, and I expect about 30 people. I suggest we <b>spend</b> 1.5 million on food and drinks, 1 million on renting the hall, and 500,000 on decorations and small prizes.</p>
+              <p><b>If more than 35 people come</b>, we <b>will need</b> more food, so we could ask each extra guest to contribute 30,000 in <b>cash</b>. <b>If fewer than 25 people come</b>, we <b>will save</b> about 300,000 on food, and we can keep that money for next term. <b>Unless</b> we know the numbers early, we cannot order food, so please ask everyone to reply by Friday.</p>
+              <p>One cost of this plan is that we <b>will</b> not <b>be able to afford</b> a professional photographer, but I think a good party is more important.</p>
+              <p>Best regards,<br>Mai Anh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · replying to a request · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Phong.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>I really need your help. My laptop has just stopped working, and I've got three assignments due next month. A new one costs about ten million dong, and I've only got two million in savings. Could you lend me five million? I'll pay you back as soon as I can. What do you think?</p><p>Phong</p></div><p>Write an email to Phong. In your email, you should: <b>respond</b> to Phong's problem; <b>say</b> whether you can lend the money and explain why; <b>suggest</b> other ways to solve the problem.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Phong, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Informal greeting and ending (Hi Phong / Take care).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>I showed sympathy for Phong's problem.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>A clear answer about lending, with a reason.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>At least two other practical suggestions.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>First conditional and a time clause (if / when / as soon as / until).</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Money vocabulary: lend, borrow, afford, savings, instalment.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Friendly tone; short forms are fine.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Advice language (why don't you …? you could …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 145 words</div>
+            <div class="letter">
+              <p>Hi Phong,</p>
+              <p>Oh no, I'm so sorry to hear about your laptop, especially with three assignments coming up!</p>
+              <p>I'd really like to help, but I'm afraid I can't <b>lend</b> you five million right now. I've just paid my rent and my tuition fee, so I've only got enough left for food until the end of the month. I hope you understand.</p>
+              <p>But I've got a few ideas. First, why don't you take the laptop to a repair shop before you buy a new one? <b>If</b> it's only the battery or the screen, the repair <b>will cost</b> much less. Second, you could look for a good second-hand laptop. With your two million in <b>savings</b>, you might find one that's fine for assignments. And <b>until</b> you <b>sort</b> it out, you're welcome to use my laptop in the evenings.</p>
+              <p>Let me know what happens.</p>
+              <p>Take care,<br>Hieu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · problem and solution · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">In many cities, the rising cost of living makes it difficult for young workers to make ends meet. What problems does this cause, and what solutions can you suggest?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In many large cities, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and says the essay will discuss problems and solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1: two or three problems, each explained.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2: two or three solutions, each linked to a problem.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Each point has an example or a result.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion sums up problems and solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: one problem is, as a result, another issue, one solution would be, in addition.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>First conditional and unless used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · problem–solution essay · about 275 words</div>
+            <div class="letter">
+              <p>In many large cities, rent, food and transport have become much more expensive, while salaries for young workers have not risen at the same speed. As a result, many of them struggle to <b>make ends meet</b>. This essay will discuss the main problems this causes and suggest some possible solutions.</p>
+              <p><b>The most serious problem is</b> that young people cannot <b>save</b>. When rent and <b>bills</b> take most of their <b>income</b>, there is nothing left for an <b>emergency fund</b>, so a single unexpected <b>expense</b>, such as a medical <b>bill</b>, can push them into <b>debt</b>. <b>Another issue is</b> stress. Worrying about money every month affects people's health, sleep and performance at work. <b>Finally</b>, some talented young people leave the city or give up further study because they simply cannot <b>afford</b> to stay, which is a loss for the whole society.</p>
+              <p><b>There are several ways</b> to reduce these problems. <b>One solution would be</b> for governments and employers to provide more affordable housing for young workers. <b>If</b> rent <b>falls</b> to a reasonable level, young people <b>will have</b> more money for food, transport and <b>savings</b>. <b>In addition</b>, companies could help by offering transport allowances or flexible working, so that staff can live further from the city centre where housing is cheaper. <b>Last but not least</b>, young people themselves need better <b>financial literacy</b>. <b>Unless</b> they learn to make a <b>budget</b> and avoid expensive loans, even a higher salary will not solve the problem.</p>
+              <p><b>In conclusion</b>, the rising <b>cost of living</b> leaves many young workers unable to save, stressed and sometimes forced to leave the city. Affordable housing, support from employers and better money skills can together make life in the city more manageable.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · opinion (agree or disagree) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people think that money management should be taught as a compulsory subject in secondary schools. To what extent do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="These days, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the topic and states my opinion clearly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 and Body 2: two main reasons for my opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 3 (or within a body): the opposite view and my answer to it.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Each reason has an example or a result.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion repeats my opinion, with no new idea.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: firstly, moreover, for example, admittedly, however, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Conditionals and time clauses used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion essay · about 275 words</div>
+            <div class="letter">
+              <p>These days, young people make financial decisions much earlier than their parents did, from paying by phone to buying in <b>instalments</b>. For this reason, some people believe that money management should be a compulsory subject in secondary schools. I strongly agree with this view.</p>
+              <p><b>Firstly</b>, money skills are essential for everyday life. Every adult has to make a <b>budget</b>, pay <b>bills</b> and decide how much to <b>save</b>, yet many students leave school without knowing how <b>interest</b> on a loan works. <b>If</b> schools <b>teach</b> these basics, students <b>will make</b> fewer expensive mistakes when they start earning their own <b>income</b>. <b>For example</b>, a student who understands interest is less likely to take a high-cost loan to buy a new phone.</p>
+              <p><b>Moreover</b>, not every family can teach these skills at home. Some parents are too busy, and others have never learned to manage money themselves. A compulsory subject would give every student the same basic <b>financial literacy</b>, whatever their background. This is especially important because the <b>cost of living</b> is rising and mistakes are becoming more expensive.</p>
+              <p><b>Admittedly</b>, the school timetable is already full, and adding a new subject is not easy. <b>However</b>, money management does not need many hours. It could be taught in one lesson a fortnight, or combined with maths, where students can practise calculations with real examples such as rent, <b>savings</b> and <b>debt</b>. <b>When</b> students <b>see</b> why they need the numbers, they often become more interested in maths too.</p>
+              <p><b>In conclusion</b>, I firmly believe that money management should be compulsory in secondary schools. It prepares students for real life, gives everyone an equal chance and can be added without taking too much time from other subjects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep10-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"wallet": "<path d=\"M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M3 7l12-4v4\"/><circle cx=\"16\" cy=\"13.5\" r=\"1.5\"/>", "minus": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12h8\"/>", "pie": "<path d=\"M12 3v9h9a9 9 0 1 1-9-9z\"/><path d=\"M15 3.5A9 9 0 0 1 20.5 9H15z\"/>", "piggy": "<path d=\"M5 11a7 6 0 0 1 13-2h2v4h-2a7 6 0 0 1-3 4v3h-3v-2H9v2H6v-3a6 6 0 0 1-1-6z\"/><path d=\"M10 6h4\"/><circle cx=\"15\" cy=\"11\" r=\".8\"/>", "coins": "<ellipse cx=\"9\" cy=\"7\" rx=\"6\" ry=\"3\"/><path d=\"M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7\"/><path d=\"M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3\"/>", "handin": "<path d=\"M2 15h4l5 2 6-1 4-3-2-1-5 2\"/><path d=\"M14 4v6M11 7l3 3 3-3\"/>", "handout": "<path d=\"M2 15h4l5 2 6-1 4-3-2-1-5 2\"/><path d=\"M14 10V4M11 7l3-3 3 3\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "bill": "<path d=\"M6 2h12v20l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 7h6M9 11h6M9 15h3\"/>", "cash": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 9v.01M18 15v.01\"/>", "chain": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>", "percent": "<path d=\"M19 5L5 19\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>", "bank": "<path d=\"M3 10l9-6 9 6\"/><path d=\"M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2\"/>", "book": "<path d=\"M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z\"/><path d=\"M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z\"/>", "umbrella": "<path d=\"M3 12a9 9 0 0 1 18 0z\"/><path d=\"M12 12v7a2 2 0 0 1-4 0\"/>", "cart": "<path d=\"M3 4h2l2 11h11l2-8H6\"/><circle cx=\"9\" cy=\"19\" r=\"1.5\"/><circle cx=\"17\" cy=\"19\" r=\"1.5\"/>", "balance": "<path d=\"M12 3v18M5 21h14\"/><path d=\"M5 7h14\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z\"/>", "drop2": "<path d=\"M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z\"/>", "weight": "<path d=\"M7 8h10l3 12H4z\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/>", "fork": "<path d=\"M12 3v18M7 3v5a5 5 0 0 0 10 0V3\"/>", "landmark": "<path d=\"M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M3 10l9-7 9 7\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "bus": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 11h16M8 18v3M16 18v3\"/><circle cx=\"8\" cy=\"14.5\" r=\"1\"/><circle cx=\"16\" cy=\"14.5\" r=\"1\"/>", "ticket": "<path d=\"M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z\" transform=\"translate(0 2)\"/><path d=\"M13 6v2M13 11v2M13 16v2\"/>"});
+const SETS=[{"words": [["income", "n", "thu nhập", "monthly income", "wallet"], ["expense", "n", "khoản chi", "daily expenses", "minus"], ["budget", "n v", "ngân sách hoặc lập ngân sách", "set a budget", "pie"], ["save", "v", "tiết kiệm", "save regularly", "piggy"], ["spend", "v", "chi tiêu", "spend money on books", "coins"], ["borrow", "v", "vay mượn", "borrow money from a friend", "handin"], ["lend", "v", "cho vay mượn", "lend money to someone", "handout"], ["afford", "v", "có khả năng chi trả", "afford a ticket", "check"], ["bill", "n", "hóa đơn cần trả", "pay a bill", "bill"], ["cash", "n", "tiền mặt", "pay in cash", "cash"]], "gaps": [{"s": "My monthly ___ from my part-time job is about three million dong.", "a": ["income"]}, {"s": "Rent is my biggest ___; it takes almost half of my money.", "a": ["expense"]}, {"s": "We set a ___ of 500,000 dong for the party and didn't spend more.", "a": ["budget"]}, {"s": "If you ___ 50,000 dong every day, you will have 1.5 million at the end of the month.", "a": ["save"]}, {"s": "Students often ___ a lot of money on coffee and snacks.", "a": ["spend"]}, {"s": "Can I ___ 100,000 dong from you? I left my wallet at home.", "a": ["borrow"]}, {"s": "My brother agreed to ___ me some money until I get paid.", "a": ["lend"]}, {"s": "I can't ___ a new laptop this year, so I'll repair my old one.", "a": ["afford"]}, {"s": "The electricity ___ was much higher this month because of the air conditioner.", "a": ["bill"]}, {"s": "Some small shops don't accept cards, so you need to pay in ___.", "a": ["cash"]}]}, {"words": [["debt", "n", "khoản nợ", "repay a debt", "chain"], ["interest", "n", "tiền lãi", "an interest rate", "percent"], ["savings", "n pl", "tiền tiết kiệm", "use personal savings", "bank"], ["instalment", "n", "khoản trả góp", "pay in instalments", "calendar"], ["financial literacy", "n phr", "hiểu biết tài chính", "improve financial literacy", "book"], ["emergency fund", "n phr", "quỹ dự phòng", "build an emergency fund", "umbrella"], ["cost of living", "n phr", "chi phí sinh hoạt", "a rising cost of living", "cart"], ["make ends meet", "v phr", "trang trải đủ sống", "struggle to make ends meet", "balance"]], "gaps": [{"s": "It took him three years to repay his ___ to the bank.", "a": ["debt"]}, {"s": "If you borrow money from a bank, you have to pay ___ on it.", "a": ["interest"]}, {"s": "She used her personal ___ to start a small coffee shop.", "a": ["savings"]}, {"s": "I'm paying for my new phone in twelve monthly ___.", "a": ["instalments"]}, {"s": "Schools should help young people improve their ___, for example how to make a budget.", "a": ["financial literacy"], "wide": true}, {"s": "Experts say you should build an ___ that covers three to six months of expenses.", "a": ["emergency fund"], "wide": true}, {"s": "The ___ in big cities has risen sharply, especially rent and food.", "a": ["cost of living"], "wide": true}, {"s": "With rent so high, many young workers struggle to ___.", "a": ["make ends meet"], "wide": true}]}, {"words": [["disposable income", "n phr", "thu nhập sau thuế", "household disposable income", "wallet"], ["liquidity", "n", "khả năng nhanh chóng có tiền để chi trả", "maintain liquidity", "drop2"], ["indebtedness", "n", "tình trạng mắc nợ", "household indebtedness", "weight"], ["opportunity cost", "n phr", "giá trị của phương án tốt nhất bị bỏ qua", "consider the opportunity cost", "fork"], ["fiscal", "adj", "thuộc ngân sách nhà nước", "fiscal policy", "landmark"], ["prudence", "n", "sự thận trọng", "financial prudence", "eye"]], "gaps": [{"s": "When taxes rise, household ___ falls, so families have less to spend.", "a": ["disposable income"], "wide": true}, {"s": "Small businesses need enough ___ to pay their staff even when customers pay late.", "a": ["liquidity"]}, {"s": "Rising household ___ worries economists, because many families now owe more than they earn in a year.", "a": ["indebtedness"]}, {"s": "The ___ of taking an unpaid internship is the salary you could have earned elsewhere.", "a": ["opportunity cost"], "wide": true}, {"s": "The government announced a new ___ policy to reduce public spending.", "a": ["fiscal"]}, {"s": "Financial ___ means not spending money you don't have.", "a": ["prudence"]}]}];
+const IPA={"income": "/ˈɪnkʌm/", "expense": "/ɪkˈspens/", "budget": "/ˈbʌdʒɪt/", "save": "/seɪv/", "spend": "/spend/", "borrow": "/ˈbɒrəʊ/", "lend": "/lend/", "afford": "/əˈfɔːd/", "bill": "/bɪl/", "cash": "/kæʃ/", "debt": "/det/", "interest": "/ˈɪntrəst/", "savings": "/ˈseɪvɪŋz/", "instalment": "/ɪnˈstɔːlmənt/", "financial literacy": "/faɪˌnænʃl ˈlɪtərəsi/", "emergency fund": "/iˈmɜːdʒənsi fʌnd/", "cost of living": "/ˌkɒst əv ˈlɪvɪŋ/", "make ends meet": "/ˌmeɪk endz ˈmiːt/", "disposable income": "/dɪˌspəʊzəbl ˈɪnkʌm/", "liquidity": "/lɪˈkwɪdəti/", "indebtedness": "/ɪnˈdetɪdnəs/", "opportunity cost": "/ˌɒpəˈtjuːnəti kɒst/", "fiscal": "/ˈfɪskl/", "prudence": "/ˈpruːdns/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "If you heat ice, it ____.", "o": ["will melt", "melts", "melted", "would melt"], "a": "B", "e": "Zero conditional (a general truth): <b>If + present simple, present simple</b>."}, {"q": "If I save 200,000 dong a week, I ____ enough for a new bike by summer.", "o": ["have", "had", "would have", "will have"], "a": "D", "e": "First conditional (a real future possibility): <b>If + present simple, will + verb</b>."}, {"q": "If she ____ the bill today, the electricity company will charge extra.", "o": ["didn't pay", "won't pay", "doesn't pay", "not pay"], "a": "C", "e": "After <b>if</b>, use the present simple, not <i>will</i>: <b>doesn't pay</b>."}, {"q": "You won't be able to afford the trip ____ you start saving now.", "o": ["unless", "if", "when", "as soon as"], "a": "A", "e": "<b>unless</b> = if … not: <i>You won't afford it if you don't start saving.</i>"}, {"q": "Choose the sentence with the same meaning: 'Unless you have cash, you can't buy anything at the market.'", "o": ["If you have cash, you can't buy anything.", "If you don't have cash, you can buy anything.", "If you don't have cash, you can't buy anything.", "When you have cash, you can't buy anything."], "a": "C", "e": "<b>Unless you have</b> = <b>If you don't have</b>."}, {"q": "I'll pay you back as soon as I ____ my salary.", "o": ["will get", "am going to get", "got", "get"], "a": "D", "e": "Time clause about the future: <b>as soon as + present simple</b>, not <i>will</i>."}, {"q": "Don't buy anything else ____ you have paid all your bills.", "o": ["until", "unless", "if", "when"], "a": "A", "e": "<b>until</b> = up to the time when: <i>Don't buy anything else until you have paid all your bills.</i>"}, {"q": "When the interest rate ____, people usually borrow less.", "o": ["will rise", "rises", "rose", "is going to rise"], "a": "B", "e": "Zero conditional with <b>when</b> for something that is generally true: <b>when + present simple</b>."}, {"q": "Before you ____ a loan, read the contract carefully.", "o": ["will take", "took", "take", "taking"], "a": "C", "e": "Time clause: <b>before + present simple</b>, imperative in the main clause."}, {"q": "If we spend ____ money on eating out, we will have ____ savings at the end of the month.", "o": ["less / more", "fewer / more", "less / many", "fewer / much"], "a": "A", "e": "Review · quantifiers: <b>less</b> + uncountable (money); <b>more</b> savings."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Hi Lan, I've finally made a budget for next term. If I", "spend · present simple", "spend", ["spend"], "If-clause in a first conditional: <b>present simple</b> (I spend)."], ["less than 1.5 million dong a month on food, I", "save · will", "will save", ["will save", "'ll save"], "Main clause of a first conditional: <b>will + verb</b>."], ["about 400,000 dong. I", "put · will", "will put", ["will put", "'ll put"], "Main clause of a first conditional: <b>will put</b>."], ["that money into my emergency fund every month unless something unexpected", "happen · present simple", "happens", ["happens"], "<b>unless</b> (= if … not) + present simple; third person singular: <b>happens</b>."], ["– that's the plan. I", "pay · will", "will pay", ["will pay", "'ll pay"], "Main clause about the future: <b>will pay</b>."], ["the rent for the whole term as soon as my scholarship", "arrive · present simple", "arrives", ["arrives"], "Time clause about the future: <b>as soon as + present simple</b> (not <i>will arrive</i>)."], ["and then I won't have to worry about it. Of course, if you", "eat · present simple", "eat", ["eat"], "Zero conditional (a general truth): <b>if + present simple</b>."], ["out every day, money", "disappear · present simple", "disappears", ["disappears"], "Zero conditional, main clause: <b>present simple</b>, not <i>will</i>, because it is always true."], ["very quickly – that's just a fact! So I", "not buy · will", "won't buy", ["won't buy", "will not buy"], "Negative future: <b>won't (will not) buy</b>."], ["any new clothes until the term", "finish · present simple", "finishes", ["finishes", "ends"], "Time clause with <b>until</b>: present simple, <b>finishes</b>."]];
+$("#gConj").innerHTML="<p><i>Email · Minh's budget plan for next term</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+". I'll tell you if my plan works!</p><p style='margin-top:6px'><i>Minh</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Bank announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good morning, customers. Please note that our branch will close at twelve o'clock this Saturday because of system maintenance. The cash machines outside will still work, but you won't be able to pay bills or open new accounts until Monday morning."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will customers NOT be able to do on Saturday afternoon?",
+    "o": [
+     "Use the cash machines.",
+     "Withdraw cash.",
+     "Pay bills at the branch.",
+     "Check their balance outside."
+    ],
+    "a": "C",
+    "e": "<i>you won't be able to pay bills or open new accounts until Monday morning.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Message from a flatmate",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Tuan, it's Long. The electricity bill came today. It's 900,000 dong this month, which is more than usual because of the air conditioner. There are three of us, so that's 300,000 each. Can you pay me back when you get home? I've already paid it online."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How much does Tuan need to pay Long?",
+    "o": [
+     "900,000 dong.",
+     "450,000 dong.",
+     "300,000 dong.",
+     "200,000 dong."
+    ],
+    "a": "C",
+    "e": "<i>There are three of us, so that's 300,000 each.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Shop advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Need a new laptop for your studies? At TechHome, you can pay in twelve monthly instalments with zero per cent interest. All you need is your student card and an ID card. The offer ends on the thirty-first of this month, so don't wait!"
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is special about the instalment offer?",
+    "o": [
+     "It is only for teachers.",
+     "It lasts for two years.",
+     "There is no interest.",
+     "No ID is needed."
+    ],
+    "a": "C",
+    "e": "<i>twelve monthly instalments with zero per cent interest.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Voicemail from a mother",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi, sweetheart, it's Mum. I've sent you two million for your rent, but please don't spend it on anything else. If you need more money for books, tell me before you buy them, and we'll talk about it. Call me tonight if you can."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the mother ask her child to do before buying books?",
+    "o": [
+     "Use the rent money.",
+     "Borrow from a friend.",
+     "Tell her first.",
+     "Buy second-hand ones."
+    ],
+    "a": "C",
+    "e": "<i>If you need more money for books, tell me before you buy them.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Radio money tip",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Here's today's money tip. If you get paid once a month, decide how much you'll save on the same day your salary arrives. Move that amount into a separate account straight away. If you wait until the end of the month, there's usually nothing left to save."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When does the speaker advise moving money into savings?",
+    "o": [
+     "At the end of the month.",
+     "When there is money left.",
+     "Every Sunday.",
+     "On the day the salary arrives."
+    ],
+    "a": "D",
+    "e": "<i>decide how much you'll save on the same day your salary arrives. Move that amount into a separate account straight away.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Café notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, everyone. Just to let you know, our card machine isn't working this morning. We can only accept cash or bank transfers by phone until the technician arrives. There's a cash machine across the road, next to the pharmacy. We're sorry for the inconvenience."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why can't customers pay by card?",
+    "o": [
+     "The café only accepts cash.",
+     "The internet is down.",
+     "The bank is closed.",
+     "The card machine is broken."
+    ],
+    "a": "D",
+    "e": "<i>our card machine isn't working this morning.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Message from a club leader",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi everyone, it's Hanh from the photography club. The club trip will cost 350,000 dong per person, including the bus and lunch. Please pay by Friday. Unless we have at least fifteen people, we'll have to cancel the trip, so please tell your friends."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will happen if fewer than fifteen people join?",
+    "o": [
+     "The price will go up.",
+     "The trip will be moved to Friday.",
+     "Lunch will not be included.",
+     "The trip will be cancelled."
+    ],
+    "a": "D",
+    "e": "<i>Unless we have at least fifteen people, we'll have to cancel the trip.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Phone bank security warning",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This is an important message from Green River Bank. We will never ask for your password or the code we send to your phone. If someone calls you and asks for this information, end the call immediately and contact us using the number on the back of your card."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should customers do if someone asks for their password by phone?",
+    "o": [
+     "Give it if the caller says they are from the bank.",
+     "End the call and contact the bank.",
+     "Send the code by text.",
+     "Change their card."
+    ],
+    "a": "B",
+    "e": "<i>end the call immediately and contact us using the number on the back of your card.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Planning a monthly budget",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Linh",
+      "Nam, can you help me? I never have any money left at the end of the month."
+     ],
+     [
+      "Nam",
+      "Sure. Let's start with your income. How much do you get each month?"
+     ],
+     [
+      "Linh",
+      "Four million from my part-time job, and my parents give me one million."
+     ],
+     [
+      "Nam",
+      "So five million. And your main expenses?"
+     ],
+     [
+      "Linh",
+      "Rent is two million. Food is about one and a half. Transport is three hundred thousand."
+     ],
+     [
+      "Nam",
+      "That's three point eight million, so you should have one point two left. Where does it go?"
+     ],
+     [
+      "Linh",
+      "Hmm. Coffee, online shopping, going out with friends… I don't really know."
+     ],
+     [
+      "Nam",
+      "That's the problem. If you don't write it down, you can't control it. Try a spending app for one month."
+     ],
+     [
+      "Linh",
+      "OK. And should I save something?"
+     ],
+     [
+      "Nam",
+      "Definitely. Start with five hundred thousand a month. Move it to a savings account as soon as you get paid, and spend only what's left."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is Linh's total monthly income?",
+     "o": [
+      "Four million dong.",
+      "Five million dong.",
+      "One million dong.",
+      "Three point eight million dong."
+     ],
+     "a": "B",
+     "e": "<i>Four million from my part-time job, and my parents give me one million. — So five million.</i>"
+    },
+    {
+     "q": "How much does Linh spend on her main expenses?",
+     "o": [
+      "Two million dong.",
+      "One point two million dong.",
+      "Three point eight million dong.",
+      "Five million dong."
+     ],
+     "a": "C",
+     "e": "<i>That's three point eight million</i> (2 + 1.5 + 0.3)."
+    },
+    {
+     "q": "What does Nam say is Linh's main problem?",
+     "o": [
+      "Her rent is too high.",
+      "She lends money to friends.",
+      "Her income is too low.",
+      "She doesn't record her small expenses."
+     ],
+     "a": "D",
+     "e": "<i>If you don't write it down, you can't control it.</i>"
+    },
+    {
+     "q": "What does Nam advise about saving?",
+     "o": [
+      "Save whatever is left at the end of the month.",
+      "Save half her income.",
+      "Move 500,000 to savings as soon as she gets paid.",
+      "Ask her parents for more money."
+     ],
+     "a": "C",
+     "e": "<i>Start with five hundred thousand a month. Move it to a savings account as soon as you get paid.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Buying a motorbike",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Salesperson",
+      "This model costs thirty million dong. You can pay the full price now, or pay in instalments."
+     ],
+     [
+      "Customer",
+      "How do the instalments work?"
+     ],
+     [
+      "Salesperson",
+      "You pay six million today, and then two million a month for twelve months."
+     ],
+     [
+      "Customer",
+      "So that's thirty million altogether? The same price?"
+     ],
+     [
+      "Salesperson",
+      "Not quite. Six plus twenty-four makes thirty, yes, but there's also a service fee of one point five million at the start."
+     ],
+     [
+      "Customer",
+      "So it's actually more expensive. What happens if I miss a payment?"
+     ],
+     [
+      "Salesperson",
+      "If a payment is more than ten days late, there's a late fee of two hundred thousand."
+     ],
+     [
+      "Customer",
+      "I see. I've got about twenty million in savings. If I pay that now, could I pay the rest later?"
+     ],
+     [
+      "Salesperson",
+      "I'm afraid not. It's either the full price or the instalment plan."
+     ],
+     [
+      "Customer",
+      "Then I think I'll wait a few months until I've saved the full amount. I don't want any debt."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How much is the monthly payment on the instalment plan?",
+     "o": [
+      "Six million dong.",
+      "Two million dong.",
+      "One point five million dong.",
+      "Thirty million dong."
+     ],
+     "a": "B",
+     "e": "<i>two million a month for twelve months.</i>"
+    },
+    {
+     "q": "Why is the instalment plan more expensive?",
+     "o": [
+      "The interest is very high.",
+      "There is a service fee.",
+      "The motorbike costs more.",
+      "There is a delivery charge."
+     ],
+     "a": "B",
+     "e": "<i>there's also a service fee of one point five million at the start.</i>"
+    },
+    {
+     "q": "What happens if a payment is more than ten days late?",
+     "o": [
+      "The plan is cancelled.",
+      "There is a fee of 200,000 dong.",
+      "The motorbike is taken back.",
+      "Interest doubles."
+     ],
+     "a": "B",
+     "e": "<i>If a payment is more than ten days late, there's a late fee of two hundred thousand.</i>"
+    },
+    {
+     "q": "What does the customer decide?",
+     "o": [
+      "To wait until the full price has been saved.",
+      "To pay twenty million now.",
+      "To pay in instalments.",
+      "To borrow from a bank."
+     ],
+     "a": "A",
+     "e": "<i>I'll wait a few months until I've saved the full amount. I don't want any debt.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Opening a savings account",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Bank clerk",
+      "Good afternoon. How can I help?"
+     ],
+     [
+      "Student",
+      "Hi. I'd like to open a savings account. I'm a student, and I want to start an emergency fund."
+     ],
+     [
+      "Bank clerk",
+      "Great idea. We have two options. The flexible account pays two per cent interest a year, and you can take money out at any time."
+     ],
+     [
+      "Student",
+      "And the other one?"
+     ],
+     [
+      "Bank clerk",
+      "The fixed account pays five per cent, but you have to leave the money there for twelve months. If you take it out early, you lose the interest."
+     ],
+     [
+      "Student",
+      "Hmm. An emergency fund needs to be available quickly, doesn't it?"
+     ],
+     [
+      "Bank clerk",
+      "Exactly. That's why most people keep their emergency fund in a flexible account and use a fixed account for long-term savings."
+     ],
+     [
+      "Student",
+      "Then I'll take the flexible account. What do I need?"
+     ],
+     [
+      "Bank clerk",
+      "Just your ID card and a minimum deposit of one hundred thousand dong. It takes about ten minutes."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the student want to open an account?",
+     "o": [
+      "To get a loan.",
+      "To receive her salary.",
+      "To pay rent.",
+      "To start an emergency fund."
+     ],
+     "a": "D",
+     "e": "<i>I want to start an emergency fund.</i>"
+    },
+    {
+     "q": "What is the main advantage of the flexible account?",
+     "o": [
+      "It pays higher interest.",
+      "Money can be taken out at any time.",
+      "It has no minimum deposit.",
+      "It is only for students."
+     ],
+     "a": "B",
+     "e": "<i>you can take money out at any time.</i>"
+    },
+    {
+     "q": "What happens if money is taken out of the fixed account early?",
+     "o": [
+      "There is no change.",
+      "The interest is lost.",
+      "The account is closed.",
+      "A fee of 100,000 is charged."
+     ],
+     "a": "B",
+     "e": "<i>If you take it out early, you lose the interest.</i>"
+    },
+    {
+     "q": "What does the student need to open the account?",
+     "o": [
+      "A passport and a salary slip.",
+      "An ID card and a deposit of 100,000 dong.",
+      "A student card only.",
+      "A letter from a parent."
+     ],
+     "a": "B",
+     "e": "<i>Just your ID card and a minimum deposit of one hundred thousand dong.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · The 50-30-20 budget",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good afternoon, everyone. Many people say they would like to make a budget, but they don't know where to start. Today I'll explain a simple method called the fifty-thirty-twenty rule. The idea is to divide your income after tax into three parts. Fifty per cent goes on needs: things you must pay for, such as rent, food, transport and bills. Thirty per cent goes on wants: eating out, entertainment, new clothes and holidays. And the last twenty per cent goes into savings or paying back debts. Let's take an example. If your monthly income is eight million dong, four million is for needs, two point four million for wants, and one point six million for savings. Of course, the rule is not perfect. In big cities, where rent is high, needs can easily take sixty or even seventy per cent of a young person's income. If that happens, don't give up. Reduce your wants first, and try to save at least ten per cent. The most important thing is not the exact numbers, but the habit. When you know where your money goes, you make better decisions."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does the 'fifty' in the rule refer to?",
+     "o": [
+      "Savings.",
+      "Wants.",
+      "Needs.",
+      "Debts."
+     ],
+     "a": "C",
+     "e": "<i>Fifty per cent goes on needs.</i>"
+    },
+    {
+     "q": "Which of these is an example of a 'want'?",
+     "o": [
+      "Eating out.",
+      "Electricity bills.",
+      "Rent.",
+      "Transport to work."
+     ],
+     "a": "A",
+     "e": "<i>Thirty per cent goes on wants: eating out, entertainment, new clothes and holidays.</i>"
+    },
+    {
+     "q": "With an income of eight million dong, how much should go into savings?",
+     "o": [
+      "One point six million.",
+      "Two point four million.",
+      "Four million.",
+      "Eight hundred thousand."
+     ],
+     "a": "A",
+     "e": "<i>one point six million for savings</i> (20% of 8 million)."
+    },
+    {
+     "q": "What problem with the rule does the speaker mention?",
+     "o": [
+      "It is too complicated.",
+      "Banks don't accept it.",
+      "It doesn't include debts.",
+      "Needs can take more than 50% in big cities."
+     ],
+     "a": "D",
+     "e": "<i>In big cities, where rent is high, needs can easily take sixty or even seventy per cent.</i>"
+    },
+    {
+     "q": "What does the speaker say is the most important thing?",
+     "o": [
+      "Following the exact numbers.",
+      "Earning more money.",
+      "The habit of knowing where your money goes.",
+      "Never eating out."
+     ],
+     "a": "C",
+     "e": "<i>The most important thing is not the exact numbers, but the habit.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · The real cost of 'buy now, pay later'",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello. Tonight's topic is a service that has become very popular with young shoppers: 'buy now, pay later'. When you buy something online, the website offers to split the price into, for example, four payments over six weeks. Often there is no interest, so it seems like a perfect deal. So what's the problem? The first is that it makes spending feel painless. Research on shopping behaviour suggests that people tend to spend more when they don't pay the full price immediately. A 1.2 million dong jacket feels cheaper when the screen shows 300,000. The second problem is late fees. The service is usually free only if you pay on time. If you miss a payment, a fee is added, and if you use several services at once, it becomes difficult to remember all the dates. Third, these small debts can add up. Someone who has five or six plans running at the same time may owe several million dong without realising it. My advice is simple. Before you click 'pay later', ask yourself: could I afford this today? If the answer is no, you probably can't afford it in six weeks either."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does 'buy now, pay later' do?",
+     "o": [
+      "It gives a discount on the price.",
+      "It splits the price into several payments.",
+      "It lets you return items for free.",
+      "It gives you cash back."
+     ],
+     "a": "B",
+     "e": "<i>the website offers to split the price into, for example, four payments over six weeks.</i>"
+    },
+    {
+     "q": "According to research mentioned, what tends to happen when people don't pay the full price immediately?",
+     "o": [
+      "They spend more.",
+      "They spend less.",
+      "They save more.",
+      "They return more items."
+     ],
+     "a": "A",
+     "e": "<i>people tend to spend more when they don't pay the full price immediately.</i>"
+    },
+    {
+     "q": "Why does the jacket 'feel cheaper'?",
+     "o": [
+      "The screen shows only one payment of 300,000.",
+      "It is on sale.",
+      "It is second-hand.",
+      "Delivery is free."
+     ],
+     "a": "A",
+     "e": "<i>A 1.2 million dong jacket feels cheaper when the screen shows 300,000.</i>"
+    },
+    {
+     "q": "When is the service usually free?",
+     "o": [
+      "Always.",
+      "Only for students.",
+      "Only for the first purchase.",
+      "Only if you pay on time."
+     ],
+     "a": "D",
+     "e": "<i>The service is usually free only if you pay on time.</i>"
+    },
+    {
+     "q": "What question does the speaker suggest asking?",
+     "o": [
+      "Is this on sale?",
+      "How many payments are there?",
+      "Could I afford this today?",
+      "Is there free delivery?"
+     ],
+     "a": "C",
+     "e": "<i>ask yourself: could I afford this today?</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Why everyone needs an emergency fund",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning. Imagine your motorbike breaks down on the way to work, and the repair costs three million dong. Or you lose your part-time job, or you need to travel home suddenly because a relative is ill. What will you do? For many people, the answer is to borrow, often from a credit card or a lending app with high interest. That's why financial advisers recommend an emergency fund. An emergency fund is money that you keep only for unexpected problems. It is not for holidays, new phones or sales. Most advisers suggest that it should cover three to six months of essential expenses, such as rent, food and bills. That sounds like a lot, and for a young person it is. So start small. A first target of one month's expenses is realistic. If you save ten per cent of your income, you'll reach it in less than a year. Where should you keep it? Not under your bed, and not in an account you use every day. A separate savings account that you can access quickly is best, because the money is safe but still available. And if you ever use it, don't feel guilty. That's what it's for. Just start rebuilding it as soon as you can."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Which of these is given as an example of an emergency?",
+     "o": [
+      "A motorbike repair.",
+      "A sale on new phones.",
+      "A holiday.",
+      "A birthday party."
+     ],
+     "a": "A",
+     "e": "<i>Imagine your motorbike breaks down … and the repair costs three million dong.</i>"
+    },
+    {
+     "q": "Why do many people borrow when an emergency happens?",
+     "o": [
+      "They want to buy something new.",
+      "Banks encourage them.",
+      "Interest rates are low.",
+      "They have no emergency fund."
+     ],
+     "a": "D",
+     "e": "Without savings, <i>the answer is to borrow</i>; <i>That's why financial advisers recommend an emergency fund.</i>"
+    },
+    {
+     "q": "How much should an emergency fund cover, according to most advisers?",
+     "o": [
+      "One week of expenses.",
+      "The cost of a holiday.",
+      "One year of income.",
+      "Three to six months of essential expenses."
+     ],
+     "a": "D",
+     "e": "<i>it should cover three to six months of essential expenses.</i>"
+    },
+    {
+     "q": "What first target does the speaker suggest?",
+     "o": [
+      "One month's expenses.",
+      "Six months' expenses.",
+      "Ten million dong.",
+      "Half of your income."
+     ],
+     "a": "A",
+     "e": "<i>A first target of one month's expenses is realistic.</i>"
+    },
+    {
+     "q": "Where does the speaker recommend keeping the fund?",
+     "o": [
+      "In a separate savings account with quick access.",
+      "In an everyday account.",
+      "At home in cash.",
+      "In a fixed account for five years."
+     ],
+     "a": "A",
+     "e": "<i>A separate savings account that you can access quickly is best.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What do you usually spend most of your money on?",["most of my money", "rent", "food", "transport", "expense", "the rest"],[["Answer", "I spend most of my money on …"], ["Detail", "It's my biggest expense because …"], ["The rest", "The rest goes on …"]],"<p>I spend most of my money on rent and food. Rent is my biggest <b>expense</b>, because I share a small flat near my university, and it takes about forty per cent of my monthly <b>income</b>. The rest goes on transport, phone <b>bills</b> and, to be honest, quite a lot of coffee.</p>")+
+ sq("Q2","Is it easy for you to save money?",["not very easy", "save", "a budget", "if I …, I …", "as soon as", "a savings account"],[["Answer", "Not very easy, but …"], ["Method", "What I do is …"], ["Condition", "If I …, I …"]],"<p>It's not very easy, but I try. What I do is move 300,000 dong into a separate <b>savings</b> account <b>as soon as</b> I get paid. If I keep the money in my normal account, I spend it without noticing. I also have a simple <b>budget</b> on my phone, so I know how much I can spend each week.</p>")+
+ sq("Q3","Do you prefer paying in cash or by card?",["it depends", "cash", "by card", "track", "small shops", "unless"],[["Answer", "It depends on …"], ["Card", "I usually pay by card / phone because …"], ["Cash", "But I keep some cash in case …"]],"<p>It depends on where I am. In supermarkets and cafés, I usually pay by phone, because it's fast and I can track my spending easily. But I always keep a little <b>cash</b> in my wallet, because many small shops and street sellers don't accept cards. <b>Unless</b> I have cash, I can't buy breakfast near my house!</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Did your parents teach you about money when you were a child?",["pocket money", "save up", "taught me", "financial literacy", "when I wanted …"],[["Answer", "Yes, a little. / Not really."], ["Example", "When I was …, they …"], ["Result", "Now I …"]],"<p>Yes, a little. When I was about ten, my parents gave me a small amount of pocket money every week. When I wanted something expensive, like a football, I had to save up for it. That taught me to wait and plan. But nobody taught me about bank loans or <b>interest</b>, so I think my <b>financial literacy</b> still has some gaps.</p>")+
+ sq("Q5","Do you think it is a good idea to lend money to friends?",["it depends on", "lend", "pay back", "trust", "a small amount", "friendship"],[["Answer", "It depends on …"], ["Yes", "If it's a small amount, …"], ["Risk", "But if …, it can …"]],"<p>It depends on the friend and the amount. If it's a small amount, like money for lunch, I'm happy to <b>lend</b> it, and I don't worry if they forget to pay me back. But if a friend wants to <b>borrow</b> a large sum, I'm more careful, because money problems can damage a friendship. My rule is: only lend what you can afford to lose.</p>")+
+ sq("Q6","What would you like to save money for in the future?",["save for", "a motorbike", "travel", "when I …, I'll …", "emergency fund", "afford"],[["Answer", "I'd like to save for …"], ["Plan", "When I …, I'll …"], ["Also", "I also want to …"]],"<p>I'd like to save for a trip to Japan. When I graduate and get a full-time job, I'll put aside a little every month, so I can <b>afford</b> it in about two years. I also want to build an <b>emergency fund</b>, because if my motorbike breaks down or I get ill, I don't want to borrow money from my parents.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which area would you spend more on, and why?",["fixed budget", "if we …, we will …", "unless", "afford", "spend … on", "save", "cut", "packed lunch", "entrance ticket", "go over the budget", "all in all"],[["Choose", "In my opinion, we should spend more on …"], ["Plan", "If we spend … on activities, we will …"], ["Balance the budget", "To stay within 6 million, we will cut … / save … by …"], ["Check total", "That makes … + … + … = 6 million."], ["Reject option 1", "If we spend more on transport, … , but …"], ["Reject option 2", "If we spend more on food, …, but …"], ["Conclude", "All in all, …"]],"<p>In my opinion, we should spend more on <b>activities</b>, because that's what students will remember. If we raise the activities <b>budget</b> to 2.5 million, we <b>will be able to afford</b> a guided tour and entrance tickets to the craft village for everyone.</p><p>To stay within our fixed budget, we will have to <b>save</b> 1 million somewhere else. If everyone brings a packed lunch and we only buy fruit and drinks, food <b>will cost</b> about 1.5 million instead of 2. And if we book a larger coach for the whole class instead of two small ones, transport <b>will cost</b> 2 million. That makes 2 + 1.5 + 2.5, exactly 6 million.</p><p>If we spend more on transport, the journey will be more comfortable, but we won't have enough money left for interesting activities. If we spend more on food, we'll have a great lunch, but it won't be very different from a normal day. <b>Unless</b> the trip includes something special to do, students will get bored.</p><p>All in all, spending more on activities gives the best value, and we won't go over the budget.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["make ends meet", "cost of living", "debt", "instalment", "interest", "financial literacy", "budget", "emergency fund", "in my view", "overall"],[["Opening", "Today I'd like to talk about young people and money. In my view, …"], ["Point 1", "First of all, it has never been easier to borrow money. …"], ["Example 1", "For example, if you …, you …"], ["Point 2", "Second, the cost of living is rising. …"], ["Example 2", "A friend of mine …"], ["Solution", "So what can be done? …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about young people and money. In my view, managing money is harder for young people today than it was for their parents, but it is also a skill that can be learned.</p><p>First of all, it has never been easier to borrow money. Many apps let you buy a phone or clothes and pay in small <b>instalments</b>. It looks harmless, but if you miss a payment, you usually pay extra fees or <b>interest</b>, and small <b>debts</b> can grow quickly.</p><p>Second, the <b>cost of living</b> is rising, especially rent in big cities. A friend of mine works full-time in Ho Chi Minh City, but after paying rent and <b>bills</b>, she has very little left, and some months she struggles to <b>make ends meet</b>.</p><p>So what can be done? I think schools should teach <b>financial literacy</b>: how to make a <b>budget</b>, how interest works and why you need an <b>emergency fund</b>. If young people learn these things early, they will make fewer expensive mistakes.</p><p>Overall, I believe that young people are not worse with money than older generations; they simply face more temptations and higher costs, so they need better skills.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Is it better to rent or to buy a home?",["it depends on", "flexible", "a loan", "interest", "in the long term", "afford"],[["Answer", "It depends on …"], ["Rent", "Renting is …"], ["Buy", "Buying is …, but …"], ["Opinion", "For young people, …"]],"<p>It depends on a person's age and situation. Renting is more flexible: if you change jobs, you can move easily. Buying is a good investment in the long term, but most people need a big loan, and they will pay <b>interest</b> for many years. For young people, I think renting is more sensible until they have stable jobs and enough <b>savings</b>.</p>")+
+ sq("F2","Should children receive pocket money?",["yes, I think so", "responsibility", "save up", "make mistakes", "as long as"],[["Answer", "Yes, I think so."], ["Reason", "If children have a little money, they …"], ["Condition", "As long as …"]],"<p>Yes, I think so. If children have a little money of their own, they learn to make choices: they can spend it now or <b>save</b> it for something bigger. They will also make small mistakes, which is much better than making big mistakes as adults. As long as the amount is small and parents talk to them about it, pocket money is a good way to learn responsibility.</p>")+
+ sq("F3","Will cash disappear in the future?",["probably", "cashless", "convenient", "older people", "unless", "technology fails"],[["Answer", "I think it will become less common, but …"], ["Reason", "Paying by phone is …"], ["Problem", "However, …"], ["Conclude", "So …"]],"<p>I think <b>cash</b> will become much less common, but it won't disappear completely in the near future. Paying by phone is fast and convenient, and young people in cities hardly use cash now. However, many older people and people in rural areas still prefer cash, and <b>unless</b> we have cash, we can't pay for anything when the internet or the electricity goes down. So I think both will exist side by side for a long time.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + purpose", ["Dear + first name,", "suggest a budget for the party (date)"], ["I am writing to suggest a budget for …"]], ["Paragraph 1", "The budget", ["class fund 3 million; about 30 people", "food 1.5 m · hall 1 m · decorations 0.5 m"], ["Our class fund is …", "I suggest we spend … on …"]], ["Paragraph 2", "Conditional plans", ["more than 35 → extra food, small contribution", "fewer than 25 → save on food, keep for next term", "need numbers by Friday"], ["If more than … come, we will …", "If fewer than …, we will …", "Unless we know …, we cannot …"]], ["Paragraph 3", "Opportunity cost", ["what we give up: a professional photographer", "why it is worth it"], ["One cost of this plan is that we will not be able to afford …"]], ["Closing", "Ending", ["Best regards, + name"], ["Best regards,"]]]);
+outline($("#w3Outline"),[["Opening", "Greeting + sympathy", ["sorry about the laptop", "bad timing with assignments"], ["Oh no, I'm so sorry to hear about …"]], ["Paragraph 1", "Answer + reason", ["can't lend 5 million now", "just paid rent and fees"], ["I'd really like to help, but I'm afraid I can't …", "I've just …, so …"]], ["Paragraph 2", "Other solutions", ["repair shop first: if it's the battery, cheaper", "second-hand laptop with his savings", "use my laptop until then"], ["Why don't you …?", "If …, it will …", "You could …", "Until you …, you're welcome to …"]], ["Closing", "Friendly ending", ["let me know", "Take care, + name"], ["Let me know …", "Take care,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + outline", ["rent, food, transport more expensive; salaries not rising as fast", "young workers struggle to make ends meet", "essay: problems + solutions"], ["In many large cities, …", "As a result, …", "This essay will discuss …"]], ["Body 1", "Problems", ["no savings → one unexpected expense → debt", "stress: health, sleep, work", "talented people leave the city"], ["The most serious problem is that …", "Another issue is …", "Finally, …"]], ["Body 2", "Solutions", ["affordable housing (If rent falls, they will …)", "employers: transport allowances, flexible work", "financial literacy (Unless …)"], ["One solution would be …", "In addition, …", "Last but not least, …"]], ["Conclusion", "Sum up", ["problems: no savings, stress, leaving", "solutions: housing, employers, money skills"], ["In conclusion, …"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + your opinion", ["young people make money decisions earlier", "I strongly agree"], ["These days, …", "For this reason, some people believe …", "I strongly agree …"]], ["Body 1", "Reason 1: essential life skill", ["budget, bills, saving; interest", "If schools teach …, students will …", "example: high-cost phone loan"], ["Firstly, …", "If …, … will …", "For example, …"]], ["Body 2", "Reason 2: equal chance", ["not every family can teach it", "same basic knowledge for all", "rising cost of living"], ["Moreover, …", "A compulsory subject would …"]], ["Body 3", "Opposite view + answer", ["timetable is full", "one lesson a fortnight / combine with maths", "When students see why …"], ["Admittedly, …", "However, …"]], ["Conclusion", "Repeat your opinion", ["real life, equal chance, little time needed"], ["In conclusion, I firmly believe …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "438 words · 10 questions · 15 minutes", "title": "The envelope method makes a comeback", "paras": ["When Ms Hoa started her first job as a nurse in Can Tho, she earned more money than ever before, yet by the third week of every month her bank account was almost empty. She paid her bills on time and rarely bought anything expensive, but small payments by phone kept adding up. 'I wasn't spending a lot at once,' she remembers. 'I was spending a little all the time.'", "Her solution came from her grandmother, who had raised five children on a small income. On the day her salary arrived, the grandmother used to divide the cash into envelopes labelled 'rent', 'food', 'school' and 'emergencies'. When an envelope was empty, spending in that category stopped until the next month. If she needed more for food, she had to take it from another envelope, which forced her to decide what was really important.", "Ms Hoa decided to try the same method. She now withdraws most of her monthly income in cash and divides it into six envelopes. Only her rent and electricity bill are paid by bank transfer. 'The first month was difficult,' she admits. 'I realised I had been spending almost a million dong a month on drinks and snacks.' By the third month, she had saved enough to start an emergency fund for the first time in her life.", "Financial advisers say the method works because it makes money visible. When people pay with a card or a phone, the money leaves their account without any physical feeling of loss. Watching notes disappear from an envelope, on the other hand, makes every purchase feel real. Some studies of consumer behaviour have suggested that people tend to spend less when they pay in cash, although the size of the effect varies.", "The method also has clear disadvantages. Carrying large amounts of cash can be risky, and many online services cannot be paid for in cash at all. Cash also earns no interest while it sits in a drawer. For these reasons, a number of banking apps now offer 'digital envelopes': separate spaces inside one account, each with its own name and limit. Users can see how much is left in each category before they buy something.", "Whether paper or digital, the idea behind the envelopes is the same: every dong is given a job before the month begins. Ms Hoa says the biggest change is not in her bank balance but in her mind. 'I used to worry about money all the time,' she says. 'Now, unless something unexpected happens, I know exactly how much I can spend, and I don't feel guilty when I spend it.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to become a nurse.", "Why cash will soon disappear.", "A traditional budgeting method and how it helps people control spending.", "How banks calculate interest."], "a": "C", "e": "The passage describes the envelope method, why it works, its disadvantages and digital versions.", "p": [2, 4, 6]}, {"t": "Detail", "q": "Why was Ms Hoa's account almost empty by the third week of each month?", "o": ["She bought expensive things.", "Many small phone payments added up.", "She paid her bills late.", "Her salary was very low."], "a": "B", "e": "Paragraph 1: <i>small payments by phone kept adding up.</i>", "p": [1]}, {"t": "Detail", "q": "What happened when one of the grandmother's envelopes was empty?", "o": ["She borrowed money from a neighbour.", "She used a credit card.", "Spending in that category stopped until the next month.", "She asked her children for money."], "a": "C", "e": "Paragraph 2: <i>When an envelope was empty, spending in that category stopped until the next month.</i>", "p": [2]}, {"t": "Inference", "q": "Why did taking money from another envelope help the grandmother?", "o": ["It made her decide what was really important.", "It earned more interest.", "It was faster.", "It reduced her rent."], "a": "A", "e": "Paragraph 2: <i>which forced her to decide what was really important.</i>", "p": [2]}, {"t": "Detail", "q": "Which payments does Ms Hoa still make by bank transfer?", "o": ["Food and transport.", "Drinks and snacks.", "Rent and electricity.", "All her expenses."], "a": "C", "e": "Paragraph 3: <i>Only her rent and electricity bill are paid by bank transfer.</i>", "p": [3]}, {"t": "Detail", "q": "What did Ms Hoa discover in the first month?", "o": ["Her salary had been cut.", "Her rent was too high.", "She had lost an envelope.", "She was spending almost a million dong a month on drinks and snacks."], "a": "D", "e": "Paragraph 3: <i>I realised I had been spending almost a million dong a month on drinks and snacks.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'visible' is closest in meaning to ____.", "o": ["easy to see", "easy to spend", "expensive", "hidden"], "a": "A", "e": "<i>it makes money visible</i> = people can see the money and how it disappears.", "p": [4]}, {"t": "Attitude", "q": "How does the writer present the research on paying in cash?", "o": ["As proof that cash always reduces spending.", "As research done by banks.", "As completely wrong.", "As suggestive, with an effect that varies."], "a": "D", "e": "Paragraph 4: <i>Some studies … have suggested … although the size of the effect varies.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'each' in 'each with its own name and limit' refers to ____.", "o": ["each user", "each bank", "each separate space in the account", "each purchase"], "a": "C", "e": "<i>separate spaces inside one account, <b>each</b> with its own name and limit.</i>", "p": [5]}, {"t": "Detail", "q": "According to the last paragraph, what is the biggest change for Ms Hoa?", "o": ["She has a higher salary.", "She worries less about money.", "She no longer uses a bank.", "She spends nothing on herself."], "a": "B", "e": "Paragraph 6: <i>the biggest change is not in her bank balance but in her mind … I used to worry about money all the time</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "421 words · 10 questions · 15 minutes", "title": "Borrowing has never been so easy", "paras": ["A generation ago, borrowing money usually meant a visit to a bank, a pile of forms and a careful interview about your income. Today, a young person can buy a new phone, a pair of trainers or even a holiday with a few taps on a screen and pay for it later in small instalments. For many people, especially students and young workers, this kind of easy credit has become a normal part of shopping, and it is changing the way they think about money.", "The appeal is easy to understand. A phone that costs nine million dong may be impossible to afford in one payment, but three million a month for three months seems manageable. Many 'buy now, pay later' services charge no interest at all if every payment is made on time, and they approve customers in seconds without the long checks that banks require.", "Yet consumer organisations in several countries have warned that the convenience hides real risks. The services earn money partly from fees charged to shops and partly from late fees charged to customers. A missed payment can lead to an extra charge, and in some cases the customer's record is shared with lenders, which may make it harder to borrow later for larger needs, such as a home.", "The bigger danger, experts say, is that small debts are easy to forget. Nguyen Quang, a 23-year-old delivery driver, discovered this the hard way. 'I had five different plans for clothes, headphones and a new phone,' he says. 'Each payment was small, so I never thought about the total. Then one month my income dropped, and I realised I owed more than my monthly salary.' It took him almost a year to clear the debt.", "Supporters of the services argue that they are simply a tool, and that a tool is only dangerous if it is used badly. For people who plan carefully, they say, paying in instalments without interest can be cheaper than using a credit card. Some providers have also introduced spending limits for new customers and send reminders before each payment is due.", "Most financial advisers agree on one simple rule: if you cannot afford something today, think carefully before agreeing to pay for it tomorrow. They suggest keeping a list of every instalment plan, never having more than one or two at a time, and using them only for things that are genuinely needed. Easy credit, they say, is not free money. It is still debt, and it still has to be repaid."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The benefits and risks of easy credit such as 'buy now, pay later'.", "How to open a bank account.", "Why young people earn less than before.", "How shops set their prices."], "a": "A", "e": "The passage explains the appeal of easy credit, its risks, a personal example and advice.", "p": [1, 3, 6]}, {"t": "Detail", "q": "How was borrowing different a generation ago?", "o": ["It was free.", "It was done online.", "It required a bank visit, forms and an interview.", "It was only for shops."], "a": "C", "e": "Paragraph 1: <i>borrowing money usually meant a visit to a bank, a pile of forms and a careful interview about your income.</i>", "p": [1]}, {"t": "Detail", "q": "According to paragraph 2, when do many services charge no interest?", "o": ["When the customer is a student.", "When the shop agrees.", "If the item is cheap.", "If every payment is made on time."], "a": "D", "e": "Paragraph 2: <i>charge no interest at all if every payment is made on time.</i>", "p": [2]}, {"t": "Detail", "q": "How do the services earn money?", "o": ["From fees charged to shops and late fees charged to customers.", "From government support.", "From selling phones.", "From high interest on every purchase."], "a": "A", "e": "Paragraph 3: <i>partly from fees charged to shops and partly from late fees charged to customers.</i>", "p": [3]}, {"t": "Inference", "q": "Why might a missed payment cause problems in the future?", "o": ["The shop may close.", "The customer will lose their job.", "The product will stop working.", "It may make borrowing for larger needs harder later."], "a": "D", "e": "Paragraph 3: <i>the customer's record is shared with lenders, which may make it harder to borrow later for larger needs.</i>", "p": [3]}, {"t": "Detail", "q": "Why did Nguyen Quang not notice how much he owed?", "o": ["He never checked his salary.", "His friend paid for him.", "The shop did not send bills.", "Each payment was small, so he never thought about the total."], "a": "D", "e": "Paragraph 4: <i>Each payment was small, so I never thought about the total.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 4, 'clear the debt' is closest in meaning to ____.", "o": ["borrow more money", "forget about the money", "pay back all the money owed", "explain the debt"], "a": "C", "e": "<i>It took him almost a year to clear the debt</i> = to pay it all back.", "p": [4]}, {"t": "Detail", "q": "What do supporters of the services argue?", "o": ["They should replace banks.", "They are only dangerous if used badly.", "They are always cheaper than saving.", "They should be used for every purchase."], "a": "B", "e": "Paragraph 5: <i>a tool is only dangerous if it is used badly.</i>", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'they' in 'For people who plan carefully, they say' refers to ____.", "o": ["the customers", "the supporters of the services", "the providers' reminders", "the credit cards"], "a": "B", "e": "<i>Supporters of the services argue … For people who plan carefully, <b>they</b> say …</i>", "p": [5]}, {"t": "Purpose", "q": "Why does the writer end with 'It is still debt, and it still has to be repaid'?", "o": ["To stress that easy credit is not free money.", "To advertise a lending app.", "To explain how interest is calculated.", "To praise young borrowers."], "a": "A", "e": "Paragraph 6: <i>Easy credit, they say, is not free money.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "426 words · 10 questions · 15 minutes", "title": "Should money lessons start at school?", "paras": ["Most secondary school students can solve complicated equations, but far fewer can explain how interest on a loan works or how to plan a monthly budget. Teachers, parents and employers have long pointed out this gap, and in recent years a growing number of schools around the world have begun to include financial literacy in their timetables. The idea is simple: if young people understand money before they start earning it, they will manage it better as adults.", "At Hoa Sen Secondary School, Year 10 students now spend one lesson a fortnight on money. In one activity, each student receives an imaginary monthly salary and a list of expenses. They must pay rent, buy food and decide how much to save. Halfway through the term, the teacher announces surprise events: a broken phone, a medical bill, or a friend who wants to borrow money. Students who have built an emergency fund can cope; those who have spent everything must borrow and pay interest.", "The lessons have proved surprisingly popular. 'It's the only maths class where I know exactly why I need the numbers,' says Thu, one of the students. Teachers report that discussions often continue at home, as students ask their parents about electricity bills or the cost of living. Some parents admit that they learned something too, for example how much interest they were really paying on their own loans.", "Supporters argue that money skills are as important as reading and writing. Young people are making financial decisions earlier than ever, from mobile payments to instalment plans, and mistakes made at eighteen can affect a person for years. If students learn the basics early, supporters say, they are less likely to fall into debt and more likely to save regularly.", "Critics accept that the goal is a good one but raise practical concerns. The school timetable is already full, and adding a new subject means taking time from others. Many teachers have never been trained to teach about money, and some worry that lessons could become outdated quickly as financial products change. Others point out that knowledge alone does not always change behaviour: people who understand interest perfectly may still buy things they cannot afford.", "Perhaps the most sensible view is that schools cannot solve the problem alone. Lessons can give students a clear framework and the confidence to ask questions, but habits are formed at home, through pocket money, family conversations and small mistakes. When schools and families work together, young people have the best chance of learning to make ends meet without stress."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Teaching financial literacy in schools, with its benefits and concerns.", "How to solve equations.", "Why students should get part-time jobs.", "How to choose a bank."], "a": "A", "e": "The passage describes a school programme, supporters' arguments and critics' concerns.", "p": [1, 4, 5, 6]}, {"t": "Detail", "q": "According to paragraph 1, what can far fewer students do?", "o": ["Solve equations.", "Use mobile phones.", "Explain loan interest or plan a monthly budget.", "Read and write."], "a": "C", "e": "Paragraph 1: <i>far fewer can explain how interest on a loan works or how to plan a monthly budget.</i>", "p": [1]}, {"t": "Detail", "q": "What do students receive at the start of the activity?", "o": ["An imaginary salary and a list of expenses.", "Real money.", "A bank card.", "A loan from the teacher."], "a": "A", "e": "Paragraph 2: <i>each student receives an imaginary monthly salary and a list of expenses.</i>", "p": [2]}, {"t": "Inference", "q": "What is the purpose of the 'surprise events'?", "o": ["To test students' maths speed.", "To punish students.", "To make the lesson longer.", "To show why an emergency fund is useful."], "a": "D", "e": "Paragraph 2: <i>Students who have built an emergency fund can cope; those who have spent everything must borrow and pay interest.</i>", "p": [2]}, {"t": "Detail", "q": "Why does Thu like the lessons?", "o": ["Thu knows exactly why the numbers are needed.", "They are easy.", "There is no homework.", "She can use her phone."], "a": "A", "e": "Paragraph 3: <i>It's the only maths class where I know exactly why I need the numbers.</i>", "p": [3]}, {"t": "Detail", "q": "What do teachers report about the lessons?", "o": ["Students forget them quickly.", "Discussions often continue at home.", "Parents complain about them.", "Students prefer traditional maths."], "a": "B", "e": "Paragraph 3: <i>Teachers report that discussions often continue at home.</i>", "p": [3]}, {"t": "Detail", "q": "Which argument do supporters make?", "o": ["Money skills are as important as reading and writing.", "Students should stop using mobile payments.", "Banks should teach in schools.", "Mistakes at eighteen do not matter."], "a": "A", "e": "Paragraph 4: <i>Supporters argue that money skills are as important as reading and writing.</i>", "p": [4]}, {"t": "Detail", "q": "Which of these is NOT a concern raised by critics?", "o": ["The timetable is already full.", "Students find the lessons boring.", "Lessons could become outdated.", "Many teachers are not trained."], "a": "B", "e": "Paragraph 5 mentions the full timetable, untrained teachers, outdated lessons and knowledge not changing behaviour. Boredom is not mentioned; paragraph 3 says the lessons are popular.", "p": [3, 5]}, {"t": "Vocabulary", "q": "In paragraph 6, 'framework' is closest in meaning to ____.", "o": ["a building", "a picture frame", "a basic structure of ideas", "a set of rules for banks"], "a": "C", "e": "<i>Lessons can give students a clear framework</i> = a basic structure for understanding money.", "p": [6]}, {"t": "Attitude", "q": "What is the writer's view in the last paragraph?", "o": ["Schools alone can solve the problem.", "Schools and families should work together.", "Families should not talk about money.", "Money lessons are a waste of time."], "a": "B", "e": "Paragraph 6: <i>schools cannot solve the problem alone … When schools and families work together, young people have the best chance.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "426 words · 10 questions · 15 minutes", "title": "How a small café survived a difficult year", "paras": ["Mr Duc opened his small café near a university in Hue five years ago with his own savings and a loan from his brother. For the first three years, business was steady. Students came every day, the café made a small profit, and Mr Duc slowly paid back the money he had borrowed. Then, within a few months, almost everything that could go wrong did.", "First, the university closed its nearby building for repairs, and the number of customers fell by almost half. At the same time, the cost of living was rising: coffee beans, milk and electricity all became more expensive. The landlord also announced that the rent would increase at the end of the year. 'For the first time, I did not know whether I could make ends meet,' Mr Duc says.", "What saved the café was a decision he had made two years earlier. After a friend's restaurant closed because of a single bad month, Mr Duc started putting ten per cent of the café's income into a separate account every week. He called it his emergency fund and promised himself that he would never touch it unless the business was in real danger. By the time the problems began, the fund covered about four months of essential expenses.", "The fund gave him time to adapt instead of panicking. He did not need to borrow money at high interest, and he could keep paying his two employees while he looked for new customers. He started selling coffee through delivery apps, introduced a cheaper breakfast menu for office workers, and offered a discount to customers who brought their own cups. Not every idea worked, but each month he compared his income and expenses carefully and dropped the ideas that cost more than they earned.", "By the end of the year, the university building had reopened, and the café's income was back to its earlier level. Mr Duc had used almost all of his emergency fund, but he had no new debt. His employees still had their jobs, and several of the new office customers had become regulars. The delivery service, which he had almost given up, was now bringing in steady extra income.", "Asked what advice he would give to other small business owners, Mr Duc does not hesitate. 'Save when business is good, because you cannot save when it is bad,' he says. 'If you wait until there is a problem, it is already too late.' He has now started rebuilding the fund, and this time his target is six months of expenses."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to make good coffee.", "How an emergency fund helped a small café survive a difficult period.", "Why universities close buildings.", "How to borrow money from family."], "a": "B", "e": "The passage tells how Mr Duc's emergency fund gave him time to adapt and survive.", "p": [3, 4, 5]}, {"t": "Detail", "q": "How did Mr Duc pay for opening the café?", "o": ["With his own savings and a loan from his brother.", "With a bank loan only.", "With government money.", "With money from investors."], "a": "A", "e": "Paragraph 1: <i>with his own savings and a loan from his brother.</i>", "p": [1]}, {"t": "Detail", "q": "Why did the number of customers fall by almost half?", "o": ["Prices went up.", "The nearby university building closed for repairs.", "A new café opened.", "The café closed for a month."], "a": "B", "e": "Paragraph 2: <i>the university closed its nearby building for repairs, and the number of customers fell by almost half.</i>", "p": [2]}, {"t": "Detail", "q": "Which of these is NOT mentioned as becoming more expensive?", "o": ["Coffee beans.", "Milk.", "Electricity.", "Cups."], "a": "D", "e": "Paragraph 2 lists coffee beans, milk and electricity (and later the rent). Cups are not mentioned.", "p": [2]}, {"t": "Detail", "q": "What made Mr Duc start an emergency fund?", "o": ["He read a book about money.", "His bank told him to.", "His employees asked him to.", "A friend's restaurant closed after one bad month."], "a": "D", "e": "Paragraph 3: <i>After a friend's restaurant closed because of a single bad month, Mr Duc started putting ten per cent … into a separate account.</i>", "p": [3]}, {"t": "Reference", "q": "In paragraph 3, 'it' in 'never touch it' refers to ____.", "o": ["the café", "the restaurant", "the emergency fund", "the business"], "a": "C", "e": "<i>He called it his emergency fund and promised himself that he would never touch <b>it</b> …</i>", "p": [3]}, {"t": "Inference", "q": "Why was the emergency fund important in paragraph 4?", "o": ["It allowed him to close the café.", "It meant he could adapt without borrowing at high interest.", "It paid for a holiday.", "It let him buy a new building."], "a": "B", "e": "Paragraph 4: <i>The fund gave him time to adapt … He did not need to borrow money at high interest.</i>", "p": [4]}, {"t": "Detail", "q": "What did Mr Duc do with ideas that did not work?", "o": ["He dropped those that cost more than they earned.", "He continued them anyway.", "He asked his brother for advice.", "He gave them to his employees."], "a": "A", "e": "Paragraph 4: <i>dropped the ideas that cost more than they earned.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 5, 'regulars' is closest in meaning to ____.", "o": ["rules", "employees", "new products", "customers who come often"], "a": "D", "e": "<i>several of the new office customers had become regulars</i> = customers who come often.", "p": [5]}, {"t": "Detail", "q": "What is Mr Duc's new target for the fund?", "o": ["Four months of expenses.", "Ten per cent of the rent.", "Six months of expenses.", "One year of income."], "a": "C", "e": "Paragraph 6: <i>this time his target is six months of expenses.</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep10-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep10-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep10-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep10-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "His ____ went up when he got a promotion at work.", "o": ["debt", "expense", "income", "bill"], "a": "C", "e": "<b>income</b>: money you receive, e.g. from work."}, {"q": "Food, rent and transport are my main monthly ____.", "o": ["savings", "incomes", "expenses", "interests"], "a": "C", "e": "<b>expenses</b>: money you spend regularly."}, {"q": "Our class has a small ____ for the end-of-year party, so we must spend carefully.", "o": ["debt", "cash", "instalment", "budget"], "a": "D", "e": "<b>budget</b>: the amount of money you plan to spend."}, {"q": "I'm trying to ____ money for a trip to Da Lat next summer.", "o": ["spend", "lend", "afford", "save"], "a": "D", "e": "<b>save</b> money for something."}, {"q": "How much do you usually ____ on transport each week?", "o": ["spend", "save", "lend", "borrow"], "a": "A", "e": "<b>spend</b> money <b>on</b> something."}, {"q": "I had to ____ some money from my sister to pay the rent.", "o": ["lend", "afford", "borrow", "spend"], "a": "C", "e": "<b>borrow</b> money <b>from</b> someone (you receive it)."}, {"q": "Could you ____ me your calculator for a minute?", "o": ["borrow", "lend", "save", "afford"], "a": "B", "e": "<b>lend</b> someone something (you give it for a short time)."}, {"q": "Many students can't ____ to live in the city centre.", "o": ["save", "lend", "afford", "spend"], "a": "C", "e": "<b>can't afford</b> (to do) something = don't have enough money."}, {"q": "Don't forget to pay the water ____ before Friday.", "o": ["cash", "income", "bill", "budget"], "a": "C", "e": "pay a <b>bill</b>."}, {"q": "The taxi driver only accepted ____, so I had to find an ATM.", "o": ["budget", "debt", "interest", "cash"], "a": "D", "e": "<b>cash</b>: notes and coins."}, {"q": "After losing his job, he was in ____ for two years.", "o": ["savings", "debt", "income", "budget"], "a": "B", "e": "be <b>in debt</b> = owe money."}, {"q": "The bank charges 12% ____ a year on this loan.", "o": ["income", "interest", "expense", "cash"], "a": "B", "e": "<b>interest</b>: extra money paid on borrowed money."}, {"q": "They used all their ____ to buy a small apartment.", "o": ["bills", "savings", "debts", "expenses"], "a": "B", "e": "<b>savings</b>: money you have saved."}, {"q": "You can pay for the motorbike in twelve monthly ____.", "o": ["instalments", "budgets", "interests", "incomes"], "a": "A", "e": "pay <b>in instalments</b>: pay part of the price regularly."}, {"q": "Knowing how to budget, save and avoid debt is part of ____.", "o": ["cost of living", "financial literacy", "an emergency fund", "a bill"], "a": "B", "e": "<b>financial literacy</b>: knowledge about managing money."}, {"q": "When her motorbike broke down, she paid for the repair from her ____.", "o": ["cost of living", "emergency fund", "income tax", "instalment"], "a": "B", "e": "<b>emergency fund</b>: money kept for unexpected problems."}, {"q": "The ____ in Ha Noi has gone up: rent, food and petrol are all more expensive.", "o": ["financial literacy", "emergency fund", "cost of living", "interest"], "a": "C", "e": "<b>cost of living</b>: how much basic things cost."}, {"q": "With two children and one salary, the family finds it hard to ____.", "o": ["make ends meet", "lend money", "pay in cash", "set a budget"], "a": "A", "e": "<b>make ends meet</b>: have just enough money to live."}, {"q": "If you ____ more than you earn, you will soon be in debt.", "o": ["spend", "save", "lend", "afford"], "a": "A", "e": "<b>spend</b> more than you earn."}, {"q": "Write down every ____, even small ones like a cup of coffee.", "o": ["expense", "income", "savings", "interest"], "a": "A", "e": "Track every <b>expense</b>."}, {"q": "It's not a good idea to ____ money to people you don't know well.", "o": ["borrow", "afford", "lend", "save"], "a": "C", "e": "<b>lend</b> money <b>to</b> someone."}, {"q": "A rising ____ means that the same salary buys less than before.", "o": ["cost of living", "savings", "emergency fund", "income"], "a": "A", "e": "When the <b>cost of living</b> rises, money buys less."}, {"q": "Credit cards make it easy to get into ____.", "o": ["savings", "budget", "income", "debt"], "a": "D", "e": "get into <b>debt</b>."}, {"q": "Keep your ____ in a separate account so that you don't spend it by accident.", "o": ["savings", "bills", "expenses", "debts"], "a": "A", "e": "Keep <b>savings</b> separate."}, {"q": "We can't ____ a holiday abroad this year, so we're going to the beach near home.", "o": ["spend", "borrow", "lend", "afford"], "a": "D", "e": "<b>can't afford</b> something."}, {"q": "If you don't water plants, they ____.", "o": ["die", "will die", "died", "would die"], "a": "A", "e": "Zero conditional (always true): present simple + present simple."}, {"q": "If it rains tomorrow, we ____ the picnic.", "o": ["will cancel", "cancel", "cancelled", "would cancel"], "a": "A", "e": "First conditional: <b>will + verb</b> in the main clause."}, {"q": "If he ____ harder, he will pass the exam.", "o": ["will study", "studies", "studied", "study"], "a": "B", "e": "If-clause: present simple, third person: <b>studies</b>."}, {"q": "I won't lend you any more money ____ you pay back what you owe me.", "o": ["when", "if", "unless", "while"], "a": "C", "e": "<b>unless</b> = if … not."}, {"q": "Unless we ____ now, we'll miss the bus.", "o": ["don't leave", "won't leave", "leave", "left"], "a": "C", "e": "<b>unless</b> already has a negative meaning, so use a positive verb: <b>leave</b>."}, {"q": "I'll call you when I ____ home.", "o": ["will get", "get", "got", "getting"], "a": "B", "e": "Time clause about the future: <b>when + present simple</b>."}, {"q": "She will buy a car as soon as she ____ enough money.", "o": ["save", "will save", "saved", "saves"], "a": "D", "e": "<b>as soon as + present simple</b>."}, {"q": "Wait here ____ I come back.", "o": ["unless", "until", "if", "as long"], "a": "B", "e": "<b>until</b> = up to the time when."}, {"q": "After you ____ the form, give it to the receptionist.", "o": ["complete", "will complete", "completed", "completing"], "a": "A", "e": "<b>after + present simple</b> for a future action."}, {"q": "Choose the correct sentence.", "o": ["If I will have time, I'll help you.", "If I have time, I'll help you.", "If I have time, I help you tomorrow.", "If I had time, I'll help you."], "a": "B", "e": "Never use <i>will</i> in the if-clause: <b>If I have time, I'll help you.</b>"}, {"q": "Choose the correct sentence.", "o": ["Unless you don't hurry, you'll be late.", "Unless you will hurry, you'll be late.", "Unless you hurry, you'll be late.", "Unless you hurry, you were late."], "a": "C", "e": "<b>Unless you hurry</b> = If you don't hurry."}, {"q": "What happens if you ____ a credit card bill late?", "o": ["paid", "will pay", "pay", "paying"], "a": "C", "e": "Zero conditional question: <b>if + present simple</b>."}, {"q": "If you mix red and yellow, you ____ orange.", "o": ["will get", "would get", "got", "get"], "a": "D", "e": "Zero conditional for a fact: present simple."}, {"q": "We'll start the meeting when everyone ____.", "o": ["arrived", "will arrive", "arrives", "arrive"], "a": "C", "e": "<b>when + present simple</b>; <i>everyone</i> takes a singular verb."}, {"q": "If the shop ____ open, we'll go to the supermarket instead.", "o": ["won't be", "isn't", "wasn't", "not"], "a": "B", "e": "If-clause: present simple, <b>isn't</b>."}, {"q": "I'll lend you the money ____ you promise to pay me back next week.", "o": ["unless", "before", "until", "if"], "a": "D", "e": "Condition: <b>if</b> you promise."}, {"q": "Before she ____ a big purchase, she always compares prices.", "o": ["will make", "makes", "made", "make"], "a": "B", "e": "Habit: <b>before + present simple</b>."}, {"q": "There are ____ cheap flats in the city centre these days.", "o": ["little", "few", "much", "a little"], "a": "B", "e": "Review · quantifiers: <b>few</b> + plural countable noun."}, {"q": "I have ____ money left, so I can't go out tonight.", "o": ["few", "a few", "many", "little"], "a": "D", "e": "Review · quantifiers: <b>little</b> + uncountable noun (money)."}, {"q": "Cooking at home is much ____ than eating out.", "o": ["cheap", "cheapest", "cheaper", "more cheap"], "a": "C", "e": "Review · comparisons: <b>cheaper than</b>."}, {"q": "This is the ____ expensive phone in the shop.", "o": ["most", "more", "much", "many"], "a": "A", "e": "Review · superlative: <b>the most expensive</b>."}, {"q": "The bank ____ gave me the loan charges a low interest rate.", "o": ["which", "who", "where", "whose"], "a": "A", "e": "Review · relative clauses: things → <b>which / that</b>."}, {"q": "People ____ spend more than they earn often get into debt.", "o": ["who", "which", "whose", "where"], "a": "A", "e": "Review · relative clauses: people → <b>who</b>."}, {"q": "How ____ money do you spend on rent each month?", "o": ["many", "few", "much", "a lot"], "a": "C", "e": "Review · quantifiers: <b>how much</b> + uncountable."}, {"q": "If you leave your card at home, you ____ pay in cash.", "o": ["would have to", "have had to", "had to", "will have to"], "a": "D", "e": "First conditional: <b>will have to</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep10-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
