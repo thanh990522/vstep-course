@@ -9,5 +9,6 @@ window.LESSONS={
   7:"units/unit-07-food-and-drink.html",
   8:"units/unit-08-clothes.html",
   9:"units/unit-09-shopping.html",
-  10:"units/unit-10-money.html"
+  10:"units/unit-10-money.html",
+  11:"units/unit-11-work.html"
 };

@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 11 · Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 11</span><h1><span class="hl">Work</span></h1><span class="vi-t">Công việc</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Future forms · obligation · be expected to</h2><p class="lead">Talk about career plans, work arrangements and the rules of a job. Choose the right future form for a <b>plan</b>, an <b>arrangement</b>, a <b>prediction</b> or a <b>timetable</b>, and the right verb for what is <b>necessary</b>, <b>not necessary</b> or <b>not allowed</b>. Review: present simple, first conditional and the passive.</p></div>
+
+  <div class="box">
+    <h3>1 · Future forms</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Form</th><th>Use</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>will + verb</td><td><span class="fml f-pos">decision at the moment of speaking · offer · promise</span><span class="fml f-pos">prediction based on opinion (I think, probably)</span></td>
+          <td><span class="eg">The printer isn't working? I<b>'ll call</b> the technician.</span><span class="eg">I think you<b>'ll get</b> the job.</span></td></tr>
+        <tr><td>be going to + verb</td><td><span class="fml f-q">plan or intention decided before now</span><span class="fml f-q">prediction from what we can see now</span></td>
+          <td><span class="eg">I<b>'m going to apply</b> for a master's degree next year.</span><span class="eg">Look at the queue! We<b>'re going to be</b> late.</span></td></tr>
+        <tr><td>present continuous</td><td><span class="fml f-pos">fixed arrangement (time, place, other people)</span></td>
+          <td><span class="eg">I<b>'m meeting</b> the manager at 3 p.m. tomorrow.</span></td></tr>
+        <tr><td>present simple</td><td><span class="fml f-q">timetables and schedules</span></td>
+          <td><span class="eg">The training <b>starts</b> at 8.30 on Monday.</span><span class="eg">My shift <b>finishes</b> at 10 p.m.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2">No <i>will</i> after <i>if / when / as soon as</i> (Unit 10): <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">When I will finish my degree, …</span> → <b>When I finish my degree, I'll look for a job.</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I'm going apply</span> → <b>I'm going to apply</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Obligation: have to · must · don't have to · mustn't</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Meaning</th><th>Verbs</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>necessary (a rule or another person decides)</td><td><span class="fml f-pos">have to / has to + verb</span></td><td><span class="eg">Nurses <b>have to</b> work at night.</span><span class="eg">She <b>has to</b> wear a uniform.</span></td></tr>
+        <tr><td>necessary (the speaker's own feeling · written rules)</td><td><span class="fml f-pos">must + verb</span></td><td><span class="eg">I <b>must</b> finish this report today.</span><span class="eg">Visitors <b>must</b> sign in at reception.</span></td></tr>
+        <tr><td>not necessary (you can choose)</td><td><span class="fml f-q">don't / doesn't have to · don't need to</span></td><td><span class="eg">You <b>don't have to</b> wear a tie on Fridays.</span></td></tr>
+        <tr><td>not allowed</td><td><span class="fml f-neg">mustn't · can't</span></td><td><span class="eg">You <b>mustn't</b> share your password.</span></td></tr>
+        <tr><td>past and future</td><td><span class="fml f-q">had to · will have to</span></td><td><span class="eg">I <b>had to</b> work late yesterday.</span><span class="eg">You<b>'ll have to</b> take a test.</span></td></tr>
+        <tr><td>questions</td><td><span class="fml f-q">Do / Does … have to …?</span></td><td><span class="eg"><b>Do</b> we <b>have to</b> work on Saturdays?</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><b>mustn't</b> ≠ <b>don't have to</b>: <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">You mustn't come to the meeting if you're busy.</span> → <b>You don't have to come …</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I musted work late.</span> → <b>I had to work late.</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">He have to</span> → <b>He has to</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · be expected to · be required to · be allowed to</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Form</th><th>Meaning</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>be expected to + verb</td><td><span class="fml f-pos">what an employer, a rule or other people think you should do (formal)</span></td>
+          <td><span class="eg">Employees <b>are expected to arrive</b> ten minutes before their shift.</span><span class="eg">Interns <b>are not expected to work</b> at weekends.</span></td></tr>
+        <tr><td>be required to + verb</td><td><span class="fml f-neg">an official rule (stronger)</span></td>
+          <td><span class="eg">All staff <b>are required to complete</b> safety training.</span></td></tr>
+        <tr><td>be allowed to + verb</td><td><span class="fml f-q">permission</span></td>
+          <td><span class="eg">We <b>are allowed to work</b> from home on Fridays.</span><span class="eg">Staff <b>are not allowed to use</b> their phones at the counter.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">Staff are expected arrive on time.</span> → <b>are expected to arrive</b> · <i>Staff <b>expect</b> to finish early</i> means <i>they think</i> they will finish early – a different meaning.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review:</b> present simple for jobs and routines <span class="eg" style="display:inline">She <b>works</b> in a bank. · The shop <b>opens</b> at 9.</span> · first conditional <span class="eg" style="display:inline">If you <b>meet</b> the deadline, you<b>'ll get</b> a bonus.</span> · passive <span class="eg" style="display:inline">Applicants <b>are interviewed</b> by two managers. · The new staff <b>were trained</b> last week.</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Future forms and obligation: write the correct form</h3>
+    <p class="lead">Complete the manager's welcome email. Use the verb and the form in brackets (present simple, present continuous, be going to, will, have to, must not, be expected to). Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Your work or studies</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Part-time jobs</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A university graduate has received three job offers: a job with a higher <b>salary</b> but long hours, a training role with lower pay, and a flexible temporary job. Compare the options and explain which one you would recommend.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/></svg>a higher salary, long hours</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg>a training role, lower pay</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>a flexible temporary job</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">working from home</div>
+        <div class="center">The future of work</div>
+        <div class="br">long hours and stress</div>
+        <div class="br">learning new skills throughout life</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · More than a CV: how hiring is changing</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Life on the night shift</button>
+      <button data-r="3" aria-pressed="false">Part 3 · What really keeps people happy at work?</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Balancing lectures and a part-time job</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Formal letter · job application</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · advice</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Two-part question</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Advantages outweigh disadvantages?</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal letter · applying for a part-time job · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have seen this advertisement on the website of an English language centre.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>PART-TIME RECEPTIONIST WANTED</b></p><p>Bright Future English Centre is looking for a friendly, organised receptionist for 15 hours a week (evenings and weekends). Duties: welcoming students and parents, answering the phone, helping with enrolment. Experience with customers is an advantage. Full training will be provided.</p><p>Please apply by email to Ms Lan Pham, Centre Manager.</p></div><p>Write an email to apply for the job. In your email, you should: <b>explain</b> your relevant experience; <b>say</b> when you are available to work; <b>describe</b> what you hope to learn from the job.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Ms Pham, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and ending (Dear Ms Pham / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The purpose and the job are clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Relevant experience, with one present perfect sentence (I have worked …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Clear availability: days and times.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>At least two future forms (will / be going to / present continuous).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Learning goals: what I want to learn and why.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Formal tone; no short forms or slang.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Work vocabulary: apply, experience, skill, shift, flexible, colleague.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter of application · about 150 words</div>
+            <div class="letter">
+              <p>Dear Ms Pham,</p>
+              <p>I am writing to <b>apply</b> for the position of part-time receptionist, which was advertised on your website.</p>
+              <p>I am a second-year tourism student, and I <b>have worked</b> as a volunteer at my university's information desk for over a year. In this role, I welcome visitors, answer phone calls and help students fill in forms, so I am confident with customers and simple office tasks.</p>
+              <p>I am available on Monday, Wednesday and Friday evenings from 6 p.m., and all day on Saturdays. My exams finish on 10 June, so from then I <b>will be</b> able to work extra <b>shifts</b>.</p>
+              <p>Through this job, I would like to improve my communication <b>skills</b> and learn how an education business works. Next year, I <b>am going to</b> do an internship in hotel management, so this <b>experience</b> will be very useful.</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours sincerely,<br>Do Minh Chau</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · describing a job and giving advice · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Lan.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>Guess what? I've got the weekend job at Sunflower Café, where you work! I'm starting next Saturday, and I'm a bit nervous. What is a typical shift like? Are there any rules I should know about? And have you got any tips for my first day?</p><p>Lan</p></div><p>Write an email to Lan. In your email, you should: <b>respond</b> to the news; <b>describe</b> a typical shift and the rules staff have to follow; <b>give</b> some advice for the first day.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Lan, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Informal greeting and ending (Hi Lan / See you soon).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>I responded to the news at the start.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>A typical shift described in order (we start …, then …, after lunch …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Rules with have to / don't have to / mustn't / be expected to.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>At least two pieces of advice for the first day.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Future forms (we're going to work together, I'll show you …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Friendly tone; short forms are fine.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Work vocabulary: shift, colleague, customer, manager.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 145 words</div>
+            <div class="letter">
+              <p>Hi Lan,</p>
+              <p>That's fantastic news! I'm so happy we're going to work together.</p>
+              <p>A typical <b>shift</b> is quite busy. We start at 7 a.m., and the first job is to clean the tables and prepare the coffee machine. From eight to eleven, there are lots of customers, so you'll take orders and serve drinks. After lunch it's quieter, and we usually clean up and get ready for the afternoon <b>shift</b>.</p>
+              <p>There are a few rules. We <b>have to</b> wear the café's green apron, but we <b>don't have to</b> wear black trousers; jeans are fine. We <b>mustn't</b> use our phones behind the counter, and everyone <b>is expected to</b> arrive ten minutes early.</p>
+              <p>My advice? Ask questions whenever you're not sure, and write down the drink recipes. Don't worry about mistakes: everyone makes them at first!</p>
+              <p>I'm working on Saturday too, so I'll show you everything.</p>
+              <p>See you soon,<br>Thao</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · two-part question (reasons + evaluation) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Nowadays, many young people change jobs several times in the first few years of their working life. Why do you think this happens? Is it a positive or a negative development?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In the past, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and mentions both questions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1 answers question 1: two or three reasons.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2 answers question 2 with a clear view (positive, negative or both).</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Each point has an example or a result.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion answers both questions briefly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: one reason is, another factor, finally, on the positive side, however.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Future forms and obligation (will, have to, be expected to) used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question essay · about 300 words</div>
+            <div class="letter">
+              <p>In the past, many people stayed with one <b>employer</b> for most of their working lives. Today, however, it is common for young people to change jobs several times in their twenties. This essay will explain why this happens and argue that it is mostly a positive development, as long as it is not taken too far.</p>
+              <p><b>There are several reasons</b> for this trend. <b>One reason is</b> that young people today want more than a <b>salary</b>. If a job offers no <b>professional development</b> or no chance of <b>promotion</b>, they are more likely to look for something better. <b>Another factor is</b> <b>work-life balance</b>. Young employees who <b>are expected to</b> work long hours with a heavy <b>workload</b> may leave for a company with <b>flexible</b> hours. <b>Finally</b>, it is simply easier to find jobs than before. Online job websites mean that new opportunities are only a click away, and many companies actively look for candidates with a few years of <b>experience</b>.</p>
+              <p><b>On the positive side</b>, changing jobs allows young people to gain a wide range of <b>skills</b> and discover what kind of work really suits them. Someone who has worked in sales, marketing and customer service <b>will have</b> a better understanding of how a business works. Moving to a new company can also lead to a higher <b>salary</b> faster than waiting for a pay rise. <b>However</b>, there are risks. People who change jobs too often may never develop deep knowledge of one field, and some <b>employers</b> worry that they will leave again soon. Each move also means starting again with new <b>colleagues</b> and new systems.</p>
+              <p><b>In conclusion</b>, young people change jobs because they want development, a better balance and new opportunities, and technology makes moving easy. In my view, this is generally positive, but young workers should stay long enough in each job to learn something valuable.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · do the advantages outweigh the disadvantages? · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">More and more companies now allow their employees to work from home for part of the week. Do the advantages of this trend outweigh the disadvantages?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="In recent years, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the topic and states my opinion (the advantages outweigh … or not).</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1: the main advantages, explained.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2: the main disadvantages, explained (+ how they can be reduced).</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>My opinion is clear and repeated in the conclusion.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Each point has an example or a result.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: the main advantage, in addition, on the other hand, admittedly, overall.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Obligation, be expected to and the first conditional used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages–disadvantages opinion essay · about 285 words</div>
+            <div class="letter">
+              <p>In recent years, a growing number of companies have started allowing their staff to work from home for one or two days a week. Although this arrangement has some drawbacks, I believe that its advantages clearly outweigh its disadvantages.</p>
+              <p><b>The main advantage</b> is a better <b>work-life balance</b>. Employees who do not <b>have to</b> travel to the office every day save time and money. <b>For example</b>, a worker who spends an hour in traffic each way saves four hours a week by working from home twice a week. This time can be used to rest, exercise or be with family. <b>In addition</b>, many people concentrate better at home, away from noisy offices and constant interruptions, so they can meet <b>deadlines</b> more easily. Companies benefit too: if staff are happier, they are less likely to leave, which reduces the cost of <b>recruitment</b>.</p>
+              <p><b>On the other hand</b>, working from home does not suit everyone. Some employees feel lonely without their <b>colleagues</b>, and new staff may find it harder to learn when they cannot simply ask the person at the next desk. There is also a risk that work and home life become mixed: people may feel that they <b>are expected to</b> answer emails late at night. <b>Admittedly</b>, these problems are real, but they can be reduced. Companies can ask everyone to come to the office on the same days for meetings and training, and managers can make it clear that employees <b>don't have to</b> reply to messages after working hours.</p>
+              <p><b>Overall</b>, I am convinced that the benefits of working from home for part of the week are greater than the drawbacks. If companies plan it carefully, it <b>will make</b> employees happier and more productive without damaging teamwork.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep11-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"send": "<path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4z\"/>", "chat": "<path d=\"M3 5h12v8H8l-4 3v-3H3z\"/><path d=\"M15 9h6v8h-1v3l-4-3h-5v-4\"/>", "cash": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 9v.01M18 15v.01\"/>", "moon": "<path d=\"M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z\"/>", "tool": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z\"/>", "office": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3\"/>", "idcard": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"11\" r=\"2\"/><path d=\"M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M14 10h4M14 13h3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-5-5\"/><circle cx=\"11\" cy=\"9.5\" r=\"2\"/><path d=\"M7.5 14.5c.8-1.5 2-2 3.5-2s2.7.5 3.5 2\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "layers": "<path d=\"M3 8l9-4 9 4-9 4z\"/><path d=\"M3 12l9 4 9-4\"/><path d=\"M3 16l9 4 9-4\"/>", "grad": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5\"/><path d=\"M22 9v6\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01M15 9h.01\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l3 3M15 8l2 2\"/>", "wallet": "<path d=\"M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M3 7l12-4v4\"/><circle cx=\"16\" cy=\"13.5\" r=\"1.5\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "magnet": "<path d=\"M5 3v9a7 7 0 0 0 14 0V3h-5v9a2 2 0 0 1-4 0V3z\"/><path d=\"M5 7h5M14 7h5\"/>", "battery": "<rect x=\"2\" y=\"7\" width=\"18\" height=\"10\" rx=\"2\"/><path d=\"M22 11v2\"/><path d=\"M5 10v4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>"});
+const SETS=[{"words": [["apply", "v", "ứng tuyển", "apply for a position", "send"], ["interview", "n v", "phỏng vấn", "attend an interview", "chat"], ["salary", "n", "lương cố định", "an annual salary", "cash"], ["colleague", "n", "đồng nghiệp", "work with colleagues", "users"], ["shift", "n", "ca làm việc", "work a night shift", "moon"], ["deadline", "n", "hạn chót", "meet a deadline", "hourglass"], ["experience", "n", "kinh nghiệm", "gain work experience", "star"], ["skill", "n", "kỹ năng", "develop a skill", "tool"], ["employer", "n", "người sử dụng lao động", "a local employer", "office"], ["employee", "n", "nhân viên", "train new employees", "idcard"]], "gaps": [{"s": "She decided to ___ for a position as a sales assistant at the new shopping centre.", "a": ["apply"]}, {"s": "I have an ___ with the manager at 10 a.m. tomorrow, so I need to prepare some answers.", "a": ["interview"]}, {"s": "The job offers an annual ___ of 180 million dong, plus a bonus at the end of the year.", "a": ["salary"]}, {"s": "I get on well with all my ___; we often have lunch together.", "a": ["colleagues"]}, {"s": "Nurses often work a night ___ and sleep during the day.", "a": ["shift"]}, {"s": "We worked late every evening to meet the ___ for the project.", "a": ["deadline"]}, {"s": "Volunteering is a good way to gain work ___ before you graduate.", "a": ["experience"]}, {"s": "Communication is an important ___ in almost every job.", "a": ["skill"]}, {"s": "The factory is the biggest local ___ in our town; it has more than 2,000 workers.", "a": ["employer"]}, {"s": "The company trains all new ___ for two weeks before they start work.", "a": ["employees"]}]}, {"words": [["recruitment", "n", "tuyển dụng", "a recruitment process", "search"], ["promotion", "n", "sự thăng chức", "earn a promotion", "trend"], ["workload", "n", "khối lượng công việc", "manage a heavy workload", "layers"], ["flexible", "adj", "linh hoạt", "flexible working hours", "adapt"], ["qualification", "n", "bằng cấp hoặc năng lực chứng nhận", "a relevant qualification", "grad"], ["job satisfaction", "n phr", "mức hài lòng với công việc", "improve job satisfaction", "smile"], ["work-life balance", "n phr", "cân bằng việc và đời sống", "maintain work-life balance", "scales"], ["professional development", "n phr", "phát triển chuyên môn", "ongoing professional development", "sprout"]], "gaps": [{"s": "The ___ process includes an online test, two interviews and a trial day.", "a": ["recruitment"]}, {"s": "After three years of hard work, she earned a ___ to team leader.", "a": ["promotion"]}, {"s": "With two colleagues on holiday, my ___ is very heavy this month.", "a": ["workload"]}, {"s": "The company offers ___ working hours, so parents can start late and finish late.", "a": ["flexible"]}, {"s": "A teaching ___ is required for this job.", "a": ["qualification"]}, {"s": "Being thanked for good work can improve ___ more than a small pay rise.", "a": ["job satisfaction"], "wide": true}, {"s": "He stopped checking work emails at the weekend to maintain a healthy ___.", "a": ["work-life balance"], "wide": true}, {"s": "The company pays for courses and workshops as part of its staff's ongoing ___.", "a": ["professional development"], "wide": true}]}, {"words": [["autonomy", "n", "quyền tự chủ", "workplace autonomy", "key"], ["remuneration", "n", "thù lao", "a remuneration package", "wallet"], ["precarious", "adj", "bấp bênh", "precarious employment", "alert"], ["occupational", "adj", "thuộc nghề nghiệp", "occupational training", "briefcase"], ["retention", "n", "sự giữ chân", "staff retention", "magnet"], ["burnout", "n", "trạng thái kiệt sức kéo dài do công việc", "the risk of burnout", "battery"]], "gaps": [{"s": "Employees who have more ___ can decide how and when to do their tasks.", "a": ["autonomy"]}, {"s": "The ___ package includes a salary, health insurance and a yearly bonus.", "a": ["remuneration"]}, {"s": "Many delivery drivers have ___ jobs with no fixed income and no sick pay.", "a": ["precarious"]}, {"s": "The hospital offers ___ training for newly qualified nurses.", "a": ["occupational"]}, {"s": "Fair pay and good managers help with staff ___, so fewer people leave.", "a": ["retention"]}, {"s": "Working twelve hours a day for months without a break increases the risk of ___.", "a": ["burnout"]}]}];
+const IPA={"apply": "/əˈplaɪ/", "interview": "/ˈɪntəvjuː/", "salary": "/ˈsæləri/", "colleague": "/ˈkɒliːɡ/", "shift": "/ʃɪft/", "deadline": "/ˈdedlaɪn/", "experience": "/ɪkˈspɪəriəns/", "skill": "/skɪl/", "employer": "/ɪmˈplɔɪə(r)/", "employee": "/ɪmˈplɔɪiː/", "recruitment": "/rɪˈkruːtmənt/", "promotion": "/prəˈməʊʃn/", "workload": "/ˈwɜːkləʊd/", "flexible": "/ˈfleksəbl/", "qualification": "/ˌkwɒlɪfɪˈkeɪʃn/", "job satisfaction": "/ˌdʒɒb sætɪsˈfækʃn/", "work-life balance": "/ˌwɜːk laɪf ˈbæləns/", "professional development": "/prəˌfeʃənl dɪˈveləpmənt/", "autonomy": "/ɔːˈtɒnəmi/", "remuneration": "/rɪˌmjuːnəˈreɪʃn/", "precarious": "/prɪˈkeəriəs/", "occupational": "/ˌɒkjuˈpeɪʃənl/", "retention": "/rɪˈtenʃn/", "burnout": "/ˈbɜːnaʊt/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Look at those dark clouds! It ____.", "o": ["will rain", "is going to rain", "rains", "rained"], "a": "B", "e": "Prediction based on what we can see now: <b>be going to</b>."}, {"q": "A: We've run out of paper for the printer. B: Don't worry, I ____ some from the storeroom.", "o": ["have got", "get", "got", "'ll get"], "a": "D", "e": "Decision or offer at the moment of speaking: <b>will</b> ('ll get)."}, {"q": "I've already decided: I ____ for a master's degree next year.", "o": ["will apply", "applied", "am going to apply", "would apply"], "a": "C", "e": "A plan or intention decided before now: <b>be going to</b>."}, {"q": "I ____ the new manager at 3 p.m. tomorrow. We arranged it last week.", "o": ["am meeting", "met", "meet", "have met"], "a": "A", "e": "A fixed arrangement with a time: <b>present continuous</b>."}, {"q": "According to the schedule, my first shift ____ at 6 a.m. on Monday.", "o": ["is start", "start", "starts", "starting"], "a": "C", "e": "Timetables and schedules: <b>present simple</b> (starts)."}, {"q": "In this job, you ____ wear a uniform. It's a company rule.", "o": ["can't", "don't have to", "mustn't", "have to"], "a": "D", "e": "Obligation from a rule: <b>have to</b> (or <i>must</i>)."}, {"q": "You ____ come to the office on Fridays; you can work from home if you like.", "o": ["don't have to", "mustn't", "have to", "must"], "a": "A", "e": "<b>don't have to</b> = it is not necessary (you can choose)."}, {"q": "Employees ____ share customers' personal information with anyone. It's strictly forbidden.", "o": ["don't have to", "mustn't", "needn't", "have to"], "a": "B", "e": "<b>mustn't</b> = it is not allowed (prohibition)."}, {"q": "All staff ____ arrive ten minutes before their shift starts.", "o": ["are expecting", "expect to", "are expected to", "expected"], "a": "C", "e": "<b>be expected to + verb</b>: what an employer or a rule requires."}, {"q": "Last year I ____ work every Saturday, but now I have weekends off.", "o": ["had to", "have to", "must", "must have"], "a": "A", "e": "Past obligation: <b>had to</b> (<i>must</i> has no past form)."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Hi Khanh, welcome to Lotus Bookshop! Your first shift", "start · present simple (timetable)", "starts", ["starts"], "Timetables and schedules: <b>present simple</b>; third person singular: <b>starts</b>."], ["at 8 a.m. next Monday. On that day, I", "meet · present continuous (arrangement)", "am meeting", ["am meeting", "'m meeting"], "A fixed arrangement: <b>present continuous</b> (I am meeting)."], ["you at the staff entrance at 7.45. Our deputy manager, Mr Son,", "show · be going to (plan)", "is going to show", ["is going to show", "'s going to show"], "A plan decided before now: <b>be going to</b> (is going to show)."], ["you how the till works. All employees", "arrive · be expected to", "are expected to arrive", ["are expected to arrive"], "<b>be expected to + verb</b>; plural subject → <b>are expected to arrive</b>."], ["ten minutes before their shift starts. You", "wear · have to", "have to wear", ["have to wear"], "Obligation from a rule: <b>have to + verb</b>."], ["the green shirt that we will give you, but you", "wear · not have to", "don't have to wear", ["don't have to wear", "do not have to wear"], "Not necessary: <b>don't have to</b>."], ["formal trousers – jeans are fine. However, you", "use · must not", "mustn't use", ["mustn't use", "must not use"], "Not allowed: <b>mustn't (must not) + verb</b>."], ["your phone on the shop floor. Next week will be busy, because a famous author", "visit · present continuous (arrangement)", "is visiting", ["is visiting", "'s visiting"], "An arranged event: <b>present continuous</b> (is visiting)."], ["the shop on Saturday to sign books. I think it", "be · will (prediction)", "will be", ["will be", "'ll be", "it'll be"], "Prediction with <i>I think</i>: <b>will</b>."], ["very crowded, but don't worry: new employees", "work · not be expected to", "are not expected to work", ["are not expected to work", "aren't expected to work"], "Negative: <b>are not (aren't) expected to + verb</b>."]];
+$("#gConj").innerHTML="<p><i>Email · Welcome to the team</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" on the till alone during their first month. See you on Monday!</p><p style='margin-top:6px'><i>Ha Nguyen, Store Manager</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Job fair announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Welcome to the City Job Fair. Employers from more than sixty companies are here today. If you would like a free CV check, please go to Room 3 on the second floor. CV checks are available until two o'clock. The talk on interview skills starts at eleven in the main hall."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where can visitors get their CV checked?",
+    "o": [
+     "In the main hall.",
+     "At the entrance.",
+     "In Room 3 on the second floor.",
+     "In Room 2 on the third floor."
+    ],
+    "a": "C",
+    "e": "<i>If you would like a free CV check, please go to Room 3 on the second floor.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail from a hotel",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Thu from Green Leaf Hotel, calling for Mr Bao. I'm afraid we need to change the time of your interview on Thursday. Instead of ten a.m., could you come at two p.m.? The address is the same. Please bring your ID card and a copy of your certificate, and call me back to confirm."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When is the interview now?",
+    "o": [
+     "At 10 a.m. on Thursday.",
+     "At 10 a.m. on Friday.",
+     "At 2 p.m. on Thursday.",
+     "At 2 p.m. on Friday."
+    ],
+    "a": "C",
+    "e": "<i>I'm afraid we need to change the time of your interview on Thursday. Instead of ten a.m., could you come at two p.m.?</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Message from a supermarket manager",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Linh, it's Mr Tung from the supermarket. Hoa is ill, so I need someone to work her shift tomorrow morning, from six to twelve. You'll be paid one and a half times your normal rate. If you can do it, please send me a text by eight o'clock tonight."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the manager want Linh to do?",
+    "o": [
+     "Come to a meeting at eight.",
+     "Visit Hoa in hospital.",
+     "Work an extra shift tomorrow morning.",
+     "Change shifts permanently."
+    ],
+    "a": "C",
+    "e": "<i>I need someone to work her shift tomorrow morning, from six to twelve.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Radio job advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Do you enjoy working with people? Sunny Water Park is looking for summer staff aged eighteen or over. No experience is necessary, because full training will be provided. Staff are expected to work at least three days a week, including weekends. Apply online before the twentieth of May."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What are the summer staff expected to do?",
+    "o": [
+     "Have previous experience.",
+     "Be under eighteen.",
+     "Work at least three days a week, including weekends.",
+     "Pay for their training."
+    ],
+    "a": "C",
+    "e": "<i>Staff are expected to work at least three days a week, including weekends.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Office announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, all staff. There will be a fire drill at ten thirty this morning. When you hear the alarm, please leave the building by the nearest stairs. You mustn't use the lifts. Meet your team leader in the car park, where your names will be checked."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What are staff not allowed to do during the fire drill?",
+    "o": [
+     "Use the stairs.",
+     "Speak to their team leader.",
+     "Go to the car park.",
+     "Use the lifts."
+    ],
+    "a": "D",
+    "e": "<i>You mustn't use the lifts.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Message from a colleague",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Nam, it's Vy. Good news about the sales report: the client has given us an extra week, so the new deadline is next Friday, not this Friday. I'm going to finish the charts over the weekend, so could you check the figures on Monday?"
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is Vy going to do at the weekend?",
+    "o": [
+     "Check the figures.",
+     "Write a new report.",
+     "Meet the client.",
+     "Finish the charts."
+    ],
+    "a": "D",
+    "e": "<i>I'm going to finish the charts over the weekend.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Training reminder",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This is a reminder about tomorrow's customer service training. It starts at nine sharp in Meeting Room B. You don't have to bring a laptop, because all the materials will be printed. However, please bring a notebook and your staff ID card."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What do participants NOT need to bring?",
+    "o": [
+     "A notebook.",
+     "A notebook and their ID card.",
+     "Their staff ID card.",
+     "A laptop."
+    ],
+    "a": "D",
+    "e": "<i>You don't have to bring a laptop, because all the materials will be printed.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Career tip on the radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Here's today's career tip. When you write a CV, don't send the same one to every employer. Read the job advertisement carefully and change your CV so that it shows the skills and experience that the employer is looking for. And keep it short: for a young person, one page is usually enough."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the speaker advise?",
+    "o": [
+     "Send the same CV to every employer.",
+     "Change your CV for each job you apply for.",
+     "Write a CV of at least three pages.",
+     "Leave out your skills."
+    ],
+    "a": "B",
+    "e": "<i>Read the job advertisement carefully and change your CV so that it shows the skills and experience that the employer is looking for.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · A job interview at a café",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Manager",
+      "Thanks for coming in. So, why do you want to work at Bamboo Café?"
+     ],
+     [
+      "Applicant",
+      "I love coffee, and I've worked in a small restaurant before, so I'm used to busy places. I was a waiter there for eight months."
+     ],
+     [
+      "Manager",
+      "Good. This job involves serving customers and making drinks. Have you ever used a coffee machine like ours?"
+     ],
+     [
+      "Applicant",
+      "Not this kind, but I learn quickly."
+     ],
+     [
+      "Manager",
+      "That's fine. All new staff are trained for the first two weeks. What about your availability? We need someone for weekends."
+     ],
+     [
+      "Applicant",
+      "I can work every Saturday and Sunday. During the week, I have classes until four, so I could only work in the evenings."
+     ],
+     [
+      "Manager",
+      "Weekends are perfect. You'd work from seven a.m. to two p.m. Staff are expected to wear a black shirt, and you mustn't use your phone behind the counter."
+     ],
+     [
+      "Applicant",
+      "No problem. And when will I hear from you?"
+     ],
+     [
+      "Manager",
+      "I'm interviewing two more people tomorrow, so I'll call you on Friday."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How long did the applicant work as a waiter?",
+     "o": [
+      "Two weeks.",
+      "Eight months.",
+      "One year.",
+      "Two years."
+     ],
+     "a": "B",
+     "e": "<i>I was a waiter there for eight months.</i>"
+    },
+    {
+     "q": "What happens to all new staff during their first two weeks?",
+     "o": [
+      "They work alone.",
+      "They only make coffee.",
+      "They are trained.",
+      "They work evenings only."
+     ],
+     "a": "C",
+     "e": "<i>All new staff are trained for the first two weeks.</i>"
+    },
+    {
+     "q": "When would the applicant work if offered the job?",
+     "o": [
+      "On weekday evenings.",
+      "Only on Fridays.",
+      "Every day until four.",
+      "On Saturdays and Sundays from 7 a.m. to 2 p.m."
+     ],
+     "a": "D",
+     "e": "<i>Weekends are perfect. You'd work from seven a.m. to two p.m.</i>"
+    },
+    {
+     "q": "When will the manager contact the applicant?",
+     "o": [
+      "Tomorrow.",
+      "Next week.",
+      "On Friday.",
+      "This evening."
+     ],
+     "a": "C",
+     "e": "<i>I'm interviewing two more people tomorrow, so I'll call you on Friday.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A new deadline",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Hai",
+      "Mai, have you seen the email from the client? They want the website finished by the end of this month instead of next month."
+     ],
+     [
+      "Mai",
+      "Oh no. That's a whole month earlier. We'll never finish all the pages in time."
+     ],
+     [
+      "Hai",
+      "We don't have to do everything at once. The client says the online shop is the most important part. The blog pages can wait."
+     ],
+     [
+      "Mai",
+      "OK, that helps. So, what's the plan?"
+     ],
+     [
+      "Hai",
+      "I'm going to work on the shop pages, and you're good at design, so could you do the product photos?"
+     ],
+     [
+      "Mai",
+      "Sure. But I'm on holiday from the fifteenth to the twentieth. I booked it months ago."
+     ],
+     [
+      "Hai",
+      "Right. Then we'll have to ask Duc to help with the photos while you're away."
+     ],
+     [
+      "Mai",
+      "Good idea. I'll speak to Duc this afternoon. Should we tell our manager?"
+     ],
+     [
+      "Hai",
+      "Yes. I'm meeting the manager at four today, so I'll explain the new deadline then."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What has the client changed?",
+     "o": [
+      "The price of the project.",
+      "The deadline, which is now earlier.",
+      "The design of the shop.",
+      "The number of pages."
+     ],
+     "a": "B",
+     "e": "<i>They want the website finished by the end of this month instead of next month.</i>"
+    },
+    {
+     "q": "Which part of the website does the client say is the most important?",
+     "o": [
+      "The blog pages.",
+      "The online shop.",
+      "The product photos.",
+      "The contact page."
+     ],
+     "a": "B",
+     "e": "<i>The client says the online shop is the most important part.</i>"
+    },
+    {
+     "q": "Why can't Mai do all the product photos?",
+     "o": [
+      "Taking photos is not one of Mai's skills.",
+      "Mai has a holiday booked during that time.",
+      "Mai is ill.",
+      "Mai is busy with the blog."
+     ],
+     "a": "B",
+     "e": "<i>I'm on holiday from the fifteenth to the twentieth. I booked it months ago.</i>"
+    },
+    {
+     "q": "When will Hai explain the new deadline to the manager?",
+     "o": [
+      "At four o'clock today.",
+      "Tomorrow morning.",
+      "On the fifteenth.",
+      "Next week."
+     ],
+     "a": "A",
+     "e": "<i>I'm meeting the manager at four today, so I'll explain the new deadline then.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Talking to a careers adviser",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Adviser",
+      "So, Tam, you're graduating in June. Have you decided what you're going to do?"
+     ],
+     [
+      "Tam",
+      "Not really. I've had two offers. One is a sales job in a big company with a good salary. The other is a trainee position at a small design studio."
+     ],
+     [
+      "Adviser",
+      "What's the difference in pay?"
+     ],
+     [
+      "Tam",
+      "The sales job pays about twelve million a month. The trainee job pays eight million at first, but it goes up after a year if I pass the training."
+     ],
+     [
+      "Adviser",
+      "And what do you enjoy doing?"
+     ],
+     [
+      "Tam",
+      "Design, definitely. I studied graphic design, and I love it. But twelve million is a lot of money."
+     ],
+     [
+      "Adviser",
+      "That's true. But think about the next five years, not just the first one. If you take a job you don't enjoy, you might want to leave quickly. Job satisfaction matters."
+     ],
+     [
+      "Tam",
+      "So you think I should take the trainee job?"
+     ],
+     [
+      "Adviser",
+      "I think you should find out more first. Ask the studio what kind of training they offer and whether trainees usually get a permanent contract."
+     ],
+     [
+      "Tam",
+      "That's a good idea. I'll call them tomorrow."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What did Tam study?",
+     "o": [
+      "Sales.",
+      "Economics.",
+      "Business.",
+      "Graphic design."
+     ],
+     "a": "D",
+     "e": "<i>I studied graphic design, and I love it.</i>"
+    },
+    {
+     "q": "How much does the trainee job pay at first?",
+     "o": [
+      "Twelve million dong a month.",
+      "Eight million dong a month.",
+      "Ten million dong a month.",
+      "Four million dong a month."
+     ],
+     "a": "B",
+     "e": "<i>The trainee job pays eight million at first.</i>"
+    },
+    {
+     "q": "What is the adviser's main point?",
+     "o": [
+      "Money is the most important thing.",
+      "Tam should think about the long term and job satisfaction.",
+      "Tam should take the sales job.",
+      "Tam should continue studying."
+     ],
+     "a": "B",
+     "e": "<i>think about the next five years, not just the first one … Job satisfaction matters.</i>"
+    },
+    {
+     "q": "What will Tam do tomorrow?",
+     "o": [
+      "Accept the sales job.",
+      "Call the design studio for more information.",
+      "Visit the adviser again.",
+      "Start the training."
+     ],
+     "a": "B",
+     "e": "<i>Ask the studio what kind of training they offer … — That's a good idea. I'll call them tomorrow.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Preparing for a job interview",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone. Many of you will have your first job interviews soon, so today I'd like to share some practical advice. First, find out about the company before the interview. Read its website and recent news, and think about why you want to work there. Interviewers often ask, 'What do you know about us?', and a good answer shows that you are serious about the job. Second, prepare examples. Instead of saying 'I'm hard-working', describe a situation where you showed it: perhaps you met a difficult deadline at university or solved a problem in a part-time job. Specific examples are much more convincing than general adjectives. Third, think about practical details. Plan your journey and aim to arrive about ten minutes early. Dress a little more formally than the staff usually do, and turn off your phone before you go in. During the interview, listen carefully to each question, and don't be afraid to take a few seconds to think. At the end, you'll usually be asked if you have any questions. Always have one or two ready, for example about training or what a typical day looks like. Finally, after the interview, send a short email to thank the interviewer. It takes two minutes, and many candidates forget to do it."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why should candidates find out about the company?",
+     "o": [
+      "To ask for a higher salary.",
+      "To avoid difficult questions.",
+      "To show that they are serious about the job.",
+      "To meet the staff."
+     ],
+     "a": "C",
+     "e": "<i>a good answer shows that you are serious about the job.</i>"
+    },
+    {
+     "q": "What does the speaker say about examples?",
+     "o": [
+      "Specific examples are more convincing than general adjectives.",
+      "They are less important than adjectives.",
+      "Candidates should only talk about university.",
+      "Examples should be very long."
+     ],
+     "a": "A",
+     "e": "<i>Specific examples are much more convincing than general adjectives.</i>"
+    },
+    {
+     "q": "How early should candidates aim to arrive?",
+     "o": [
+      "About ten minutes early.",
+      "Half an hour early.",
+      "Exactly on time.",
+      "An hour early."
+     ],
+     "a": "A",
+     "e": "<i>aim to arrive about ten minutes early.</i>"
+    },
+    {
+     "q": "What should candidates do at the end of the interview?",
+     "o": [
+      "Leave immediately.",
+      "Check their phone.",
+      "Ask about the salary.",
+      "Have one or two questions ready."
+     ],
+     "a": "D",
+     "e": "<i>Always have one or two ready, for example about training or what a typical day looks like.</i>"
+    },
+    {
+     "q": "What do many candidates forget to do?",
+     "o": [
+      "Turn off their phone.",
+      "Plan their journey.",
+      "Send a thank-you email.",
+      "Read the website."
+     ],
+     "a": "C",
+     "e": "<i>send a short email to thank the interviewer. It takes two minutes, and many candidates forget to do it.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · What I look for when I hire young people",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello. My name is Ngoc, and I've worked in recruitment for a large hotel group for fifteen years. Today I'd like to tell you what I look for when I hire young people. Many candidates believe that qualifications are the most important thing. Of course, a relevant qualification helps, but in my experience, it's rarely what makes the final decision. When two candidates have similar qualifications, the one with better communication skills usually gets the job. In a hotel, our employees talk to guests all day, so they have to be clear, polite and patient. The second thing I look for is attitude. I want people who are willing to learn. Every new employee makes mistakes. What matters is how they respond: do they make excuses, or do they ask how to do it better next time? Third, reliability. If an employee is late for a shift, a colleague has to work longer, and guests may have to wait. So I always ask candidates about times when they have had to manage their time, for example studying and working at the same time. Finally, I value experience of any kind, even if it's not in our industry. Volunteering, part-time work or organising a university event all show that a person can work in a team and take responsibility. So my advice is: don't worry if your CV looks short. Think about what you have done and what you have learned from it."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the speaker's job?",
+     "o": [
+      "A hotel receptionist.",
+      "A recruiter for a hotel group.",
+      "A university lecturer.",
+      "A chef."
+     ],
+     "a": "B",
+     "e": "<i>I've worked in recruitment for a large hotel group for fifteen years.</i>"
+    },
+    {
+     "q": "What usually decides between two candidates with similar qualifications?",
+     "o": [
+      "Better communication skills.",
+      "Their age.",
+      "Their university.",
+      "The salary they ask for."
+     ],
+     "a": "A",
+     "e": "<i>the one with better communication skills usually gets the job.</i>"
+    },
+    {
+     "q": "What does the speaker say about mistakes?",
+     "o": [
+      "How people respond to their mistakes is what matters.",
+      "New employees never make mistakes.",
+      "One mistake means losing the job.",
+      "Only managers make mistakes."
+     ],
+     "a": "A",
+     "e": "<i>Every new employee makes mistakes. What matters is how they respond.</i>"
+    },
+    {
+     "q": "Why is reliability important, according to the speaker?",
+     "o": [
+      "Shifts are very short.",
+      "Hotels close early.",
+      "Guests prefer young staff.",
+      "A late employee makes colleagues work longer and guests wait."
+     ],
+     "a": "D",
+     "e": "<i>If an employee is late for a shift, a colleague has to work longer, and guests may have to wait.</i>"
+    },
+    {
+     "q": "What kind of experience does the speaker value?",
+     "o": [
+      "Only experience in hotels.",
+      "Only experience abroad.",
+      "Experience of any kind, such as volunteering or part-time work.",
+      "Only management experience."
+     ],
+     "a": "C",
+     "e": "<i>I value experience of any kind, even if it's not in our industry. Volunteering, part-time work or organising a university event</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Staying healthy on night shifts",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good evening. In many jobs, from hospitals to factories and delivery companies, someone has to work while the rest of us are asleep. Tonight I'd like to give some practical advice to people who work night shifts. The main challenge is sleep. Our bodies are used to being awake in the day and sleeping at night, so sleeping during the day is not easy. To make it easier, keep your bedroom as dark and quiet as possible. Thick curtains help, and so do earplugs. Try to go to bed at the same time after each shift, and tell your family or flatmates when you are sleeping, so that they don't disturb you. Food is the second issue. A heavy meal in the middle of the night can make you feel tired and uncomfortable. Many night workers find it better to eat a normal meal before the shift and have light snacks during it. And be careful with coffee: if you drink it near the end of your shift, you may not be able to sleep when you get home. Third, don't forget your social life. Night workers often feel isolated, because their free time is different from everyone else's. Plan time with friends and family in advance, and protect it. Finally, employers have responsibilities too. Good employers plan shifts fairly, give enough rest time between them and listen when employees say they are exhausted. If you are going to work nights for a long time, it's worth asking about these things before you accept the job."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why is sleeping during the day difficult?",
+     "o": [
+      "Our bodies are used to sleeping at night.",
+      "Bedrooms are too cold.",
+      "Night workers drink too much water.",
+      "Employers don't allow it."
+     ],
+     "a": "A",
+     "e": "<i>Our bodies are used to being awake in the day and sleeping at night, so sleeping during the day is not easy.</i>"
+    },
+    {
+     "q": "What advice is given about the bedroom?",
+     "o": [
+      "Use it as an office.",
+      "Leave the window open.",
+      "Keep a light on.",
+      "Keep it as dark and quiet as possible."
+     ],
+     "a": "D",
+     "e": "<i>keep your bedroom as dark and quiet as possible.</i>"
+    },
+    {
+     "q": "Why should night workers be careful with coffee near the end of a shift?",
+     "o": [
+      "It is expensive.",
+      "It is not allowed at work.",
+      "It makes them hungry.",
+      "They may not be able to sleep at home."
+     ],
+     "a": "D",
+     "e": "<i>if you drink it near the end of your shift, you may not be able to sleep when you get home.</i>"
+    },
+    {
+     "q": "Why do night workers often feel isolated?",
+     "o": [
+      "Their free time is different from other people's.",
+      "They always work alone.",
+      "They live far from work.",
+      "They don't like their colleagues."
+     ],
+     "a": "A",
+     "e": "<i>Night workers often feel isolated, because their free time is different from everyone else's.</i>"
+    },
+    {
+     "q": "What do good employers do, according to the speaker?",
+     "o": [
+      "They plan shifts fairly and give enough rest time.",
+      "They pay night workers twice as much.",
+      "They ban coffee at work.",
+      "They let workers choose their colleagues."
+     ],
+     "a": "A",
+     "e": "<i>Good employers plan shifts fairly, give enough rest time between them and listen when employees say they are exhausted.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Do you work, or are you a student?",["a third-year student", "major in", "part-time", "at the weekend", "after I graduate", "I'm going to"],[["Answer", "I'm a … student / I work as …"], ["Detail", "I also … / My job involves …"], ["Future", "After I graduate, I'm going to …"]],"<p>I'm a third-year student. I major in accounting at a university in Ha Noi, and I also work part-time in a bookshop on Saturdays. After I graduate next year, I'm going to look for a job in a bank, because I enjoy working with numbers and I'd like a stable <b>salary</b>.</p>")+
+ sq("Q2","What do you like most about your job or your studies?",["what I like most is", "colleagues", "classmates", "useful skills", "the only thing I don't like", "deadlines"],[["Answer", "What I like most is …"], ["Reason", "That's because …"], ["Contrast", "The only thing I don't like is …"]],"<p>What I like most is the people. My classmates are friendly, and at the bookshop my <b>colleagues</b> always help me when it's busy. I'm also learning useful <b>skills</b>, like how to talk to customers politely. The only thing I don't like is the <b>deadlines</b>: at the end of each term, we have to hand in three or four assignments in the same week.</p>")+
+ sq("Q3","What job would you like to do in the future?",["I'd like to become", "an internship", "I'm going to", "I think it will be", "challenging", "experience"],[["Answer", "I'd like to become …"], ["Plan", "Next year, I'm going to …"], ["Prediction", "I think it will be … but …"]],"<p>I'd like to become an auditor in an international company. Next summer, I'm going to do an internship at an accounting firm to get some real <b>experience</b>. I think the job will be challenging, because auditors often have to travel and work long hours, but I'll learn a lot, and the chances of <b>promotion</b> are good.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Have you ever had a part-time job?",["yes, I have", "worked as", "evening shifts", "had to", "the pay", "I learned"],[["Answer", "Yes, I have. / No, never."], ["Story", "Last … I worked as …"], ["Duties", "I had to …"], ["Result", "I learned …"]],"<p>Yes, I have. Last summer I worked as a waiter in a seafood restaurant near the beach. I had to work evening <b>shifts</b>, from five until eleven, and on Saturdays it was extremely busy. The pay wasn't very high, but I learned to stay calm when lots of customers were waiting, and I made some good friends.</p>")+
+ sq("Q5","Do you think students should have part-time jobs?",["yes, as long as", "experience", "if they work too many hours", "will suffer", "a few hours a week"],[["Answer", "Yes, as long as …"], ["Benefit", "A part-time job gives students …"], ["Condition", "But if they work too many hours, …"]],"<p>Yes, as long as it doesn't affect their studies. A part-time job gives students some money of their own and real work <b>experience</b>, which <b>employers</b> like to see on a CV. But if they work too many hours, their grades will suffer. I think about ten to fifteen hours a week is enough.</p>")+
+ sq("Q6","What skills can young people learn from part-time work?",["communication", "time management", "teamwork", "deal with", "for example", "responsibility"],[["Answer", "They can learn several skills."], ["Skill 1", "First, … For example, …"], ["Skill 2", "Also, …"]],"<p>They can learn several important <b>skills</b>. First, communication: in a café or a shop, you have to deal with all kinds of customers, including difficult ones. Second, time management, because you have to balance work, classes and assignments. Also, they learn teamwork and responsibility: if you're late for a <b>shift</b>, a <b>colleague</b> has to work harder.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which job would you recommend, and why?",["the best option", "professional development", "promotion", "salary", "workload", "long hours", "work-life balance", "be expected to", "temporary", "a stable income", "in the long run", "all things considered"],[["Choose", "In my opinion, the best option for a new graduate is …"], ["Reason 1", "First, … will …"], ["Reason 2", "Second, in two or three years, …"], ["Reject option 1", "The well-paid job sounds attractive, but …"], ["Reject option 3", "The flexible job …, but when the contract ends, …"], ["Conclude", "All things considered, …"]],"<p>In my opinion, the best option for a new graduate is <b>the training role</b>, even though the pay is lower. First, a graduate who takes this job will receive proper training and <b>professional development</b>, so they'll learn the <b>skills</b> that the industry really needs.</p><p>Second, in two or three years, they will probably be able to earn a <b>promotion</b> and a much better <b>salary</b>. A low salary at the beginning is an investment in the future.</p><p>The well-paid job sounds attractive, but employees there <b>are expected to</b> work very long hours. With such a heavy <b>workload</b>, a young person will have no time to learn new things and no <b>work-life balance</b>. The flexible temporary job is convenient, but there is no stable income, and when the contract ends, they will have to look for another job.</p><p>All things considered, the training role is the best choice in the long run.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["flexible", "work-life balance", "colleagues", "workload", "deadline", "professional development", "qualification", "will", "have to", "in my view", "overall"],[["Opening", "Today I'd like to talk about the future of work. In my view, …"], ["Point 1", "First of all, more people are going to work from home. …"], ["Example 1", "For example, …"], ["Point 2", "Second, workers will have to keep learning new skills. …"], ["Example 2", "My father / A friend of mine …"], ["Problem", "However, … long hours and stress …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about the future of work. In my view, jobs are going to change a lot in the next twenty years, and workers will need to be more <b>flexible</b> than ever.</p><p>First of all, more people are going to work from home for at least part of the week. For example, my cousin works for a software company, and she only goes to the office twice a week. She saves two hours of travel every day, which gives her a better <b>work-life balance</b>. However, she sometimes feels lonely without her <b>colleagues</b>.</p><p>Second, workers will have to keep learning new skills. A <b>qualification</b> from university will not be enough for a whole career, because technology changes so quickly. That's why <b>professional development</b>, such as short online courses, will become a normal part of every job.</p><p>The danger is that people will never stop working. If employees <b>are expected to</b> answer emails at night, their <b>workload</b> becomes endless and stress increases. Companies will have to set clear limits.</p><p>Overall, I believe that the future of work will offer more freedom, but only if both workers and employers learn to manage it well.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Is a high salary the most important thing when choosing a job?",["not necessarily", "job satisfaction", "colleagues", "the work itself", "in the long run", "of course"],[["Answer", "Not necessarily."], ["Salary", "Of course, salary matters because …"], ["Other factors", "But …"], ["Opinion", "In the long run, …"]],"<p>Not necessarily. Of course, <b>salary</b> matters, because everyone has bills to pay. But if you hate your job or your <b>colleagues</b>, a high salary won't make you happy for long. <b>Job satisfaction</b> comes from interesting work, a good team and the chance to learn. In the long run, I think people who enjoy their work also tend to do it better.</p>")+
+ sq("F2","Should companies allow employees to choose their working hours?",["to some extent", "flexible hours", "parents", "deadlines", "core hours", "teamwork"],[["Answer", "To some extent, yes."], ["Benefit", "Flexible hours help …"], ["Limit", "However, …"], ["Suggestion", "A good solution is …"]],"<p>To some extent, yes. <b>Flexible</b> hours help employees with young children or long journeys, and people often work better when they can choose their best time of day. However, teams still have to meet, and some jobs, like nursing or teaching, need fixed times. A good solution is to have core hours, for example from ten to three, when everyone has to be available, and let people choose the rest.</p>")+
+ sq("F3","Do you think machines will replace many jobs in the future?",["some jobs", "routine tasks", "new jobs", "skills", "I don't think", "people will have to"],[["Answer", "I think some jobs will change, but …"], ["Example", "For example, …"], ["New jobs", "At the same time, …"], ["Conclude", "So people will have to …"]],"<p>I think machines will take over some routine tasks, but I don't think they will replace most workers. For example, many factories already use robots for heavy or repetitive work, and some customer service questions are now answered automatically. At the same time, new jobs are being created, for example in maintaining and programming these machines. So people will have to keep learning new <b>skills</b> to stay employable.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + purpose", ["Dear Ms Pham, (the name is in the advertisement)", "apply for the part-time receptionist job"], ["I am writing to apply for the position of …, which was advertised …"]], ["Paragraph 1", "Relevant experience", ["who you are", "volunteer at the information desk for over a year (present perfect)", "what you do there"], ["I am a … student, and I have worked as … for …", "In this role, I …"]], ["Paragraph 2", "Availability", ["days and times", "after the exams: extra shifts"], ["I am available on …", "My exams finish on …, so from then I will be able to …"]], ["Paragraph 3", "Learning goals", ["communication skills, how the business works", "future plan: internship next year"], ["Through this job, I would like to …", "Next year, I am going to …"]], ["Closing", "Formal ending", ["look forward to a reply", "Yours sincerely, + full name (because you know the name)"], ["I look forward to hearing from you.", "Yours sincerely,"]]]);
+outline($("#w3Outline"),[["Opening", "Greeting + respond to the news", ["fantastic news", "we're going to work together"], ["That's fantastic news!", "I'm so happy we're going to …"]], ["Paragraph 1", "A typical shift", ["7 a.m.: clean tables, prepare the coffee machine", "8–11: busy, take orders, serve drinks", "after lunch: quieter, clean up"], ["A typical shift is …", "We start at …, and the first job is …", "After lunch, …"]], ["Paragraph 2", "Rules", ["have to: green apron", "don't have to: black trousers", "mustn't: phones behind the counter", "expected to arrive 10 minutes early"], ["We have to …, but we don't have to …", "We mustn't …", "everyone is expected to …"]], ["Paragraph 3", "Advice for day one", ["ask questions", "write down recipes", "mistakes are normal"], ["My advice? …", "Don't worry about …"]], ["Closing", "Friendly ending", ["I'm working on Saturday too: I'll show you", "See you soon, + name"], ["I'm working … too, so I'll …", "See you soon,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + both questions + short answer", ["past: one employer for life · today: several jobs in their twenties", "essay: why + mostly positive (if not too often)"], ["In the past, …", "Today, however, …", "This essay will explain … and argue that …"]], ["Body 1", "Question 1: reasons", ["want development and promotion, not only salary", "work-life balance: long hours → flexible company", "easier to find jobs online"], ["One reason is that …", "Another factor is …", "Finally, …"]], ["Body 2", "Question 2: positive or negative?", ["positive: wide range of skills, find the right job, higher salary sooner", "negative: no deep knowledge, employers' worries, starting again"], ["On the positive side, …", "However, there are risks. …"]], ["Conclusion", "Answer both questions briefly", ["reasons: development, balance, opportunities", "mostly positive, but stay long enough to learn"], ["In conclusion, …", "In my view, …"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + your opinion", ["more companies allow 1–2 days a week at home", "advantages clearly outweigh disadvantages"], ["In recent years, …", "Although …, I believe that …"]], ["Body 1", "Advantages", ["work-life balance: no daily travel (1 hour each way × 2 days = 4 hours a week)", "better concentration → meet deadlines", "happier staff stay → lower recruitment costs"], ["The main advantage is …", "For example, …", "In addition, …", "Companies benefit too: …"]], ["Body 2", "Disadvantages + how to reduce them", ["loneliness; harder for new staff to learn", "work and home mixed: expected to answer emails at night", "solutions: shared office days; clear rules"], ["On the other hand, …", "There is also a risk that …", "Admittedly, …, but …"]], ["Conclusion", "Repeat your opinion", ["benefits greater than drawbacks", "If companies plan carefully, it will …"], ["Overall, I am convinced that …", "If …, it will …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "423 words · 10 questions · 15 minutes", "title": "More than a CV: how hiring is changing", "paras": ["For many years, applying for a job followed a familiar pattern. Candidates sent a CV and a covering letter, a small number were invited to an interview, and the employer made a decision based mainly on qualifications and a conversation of thirty minutes or so. In many companies, that pattern is now changing. Employers say they want to see not only what candidates know, but also how they behave in real situations.", "At Sao Mai Logistics, a delivery company in Da Nang, the recruitment process for warehouse supervisors now has four stages. Candidates first complete an online form with a few short questions about how they would deal with typical situations, such as a late delivery or a disagreement between colleagues. Those who are selected then attend a group exercise, in which they must plan a week of deliveries together. Only after that do they meet the managers for an interview, and the final stage is a paid trial shift.", "'A CV tells us what someone has studied,' explains Ms Phuong, the company's head of human resources. 'It doesn't tell us how they work with other people or how they react under pressure. The group exercise shows that much more clearly.' Since the company changed its process three years ago, she says, fewer new employees have left in their first six months.", "Video interviews have also become common, especially for the first round. They save time and travel costs for both sides, and they allow employers to meet candidates who live in other cities. Some candidates find them uncomfortable, however, because it is harder to build a connection through a screen, and technical problems can interrupt the conversation at the worst possible moment. Experts advise candidates to test their camera and internet connection the day before.", "Not everyone welcomes these changes. Critics point out that long recruitment processes can be stressful and time-consuming, particularly for people who already have a job and cannot easily take time off. Unpaid trial days have also been criticised in some countries as a way of getting free work from candidates. For this reason, careful employers either pay for trial shifts or keep them very short.", "For job seekers, the message is clear: qualifications still matter, but they are only the starting point. Candidates who can show real examples of teamwork, problem-solving and reliability, whether from previous jobs, volunteering or university projects, will have an advantage. As Ms Phuong puts it, 'We are not looking for perfect people. We are looking for people who are willing to learn.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to write a covering letter.", "Why delivery companies are growing.", "How the process of choosing new employees is changing.", "How to become a warehouse supervisor."], "a": "C", "e": "The passage describes new recruitment methods (group exercises, trial shifts, video interviews), their criticisms and advice for job seekers.", "p": [1, 2, 6]}, {"t": "Detail", "q": "According to paragraph 1, what were hiring decisions traditionally based on?", "o": ["A group exercise and a trial shift.", "Mainly qualifications and a short conversation.", "Online tests only.", "Recommendations from colleagues."], "a": "B", "e": "Paragraph 1: <i>the employer made a decision based mainly on qualifications and a conversation of thirty minutes or so.</i>", "p": [1]}, {"t": "Detail", "q": "How many stages does the recruitment process at Sao Mai Logistics have?", "o": ["Two.", "Three.", "Four.", "Five."], "a": "C", "e": "Paragraph 2: <i>the recruitment process for warehouse supervisors now has four stages.</i>", "p": [2]}, {"t": "Detail", "q": "What do candidates do in the group exercise?", "o": ["Plan a week of deliveries together.", "Interview each other.", "Drive delivery vans.", "Write their CVs."], "a": "A", "e": "Paragraph 2: <i>they must plan a week of deliveries together.</i>", "p": [2]}, {"t": "Inference", "q": "Why does Ms Phuong value the group exercise?", "o": ["It is cheaper than an interview.", "It replaces the trial shift.", "It shows how candidates work with others and react under pressure.", "It checks candidates' qualifications."], "a": "C", "e": "Paragraph 3: <i>It doesn't tell us how they work with other people or how they react under pressure. The group exercise shows that much more clearly.</i>", "p": [3]}, {"t": "Detail", "q": "What change has the company noticed since it introduced the new process?", "o": ["More people apply.", "Interviews are shorter.", "Salaries have risen.", "Fewer new employees leave in their first six months."], "a": "D", "e": "Paragraph 3: <i>fewer new employees have left in their first six months.</i>", "p": [3]}, {"t": "Detail", "q": "Which disadvantage of video interviews is mentioned in paragraph 4?", "o": ["It is harder to build a connection through a screen.", "They cost more than face-to-face interviews.", "Employers cannot meet people from other cities.", "They take much longer."], "a": "A", "e": "Paragraph 4: <i>it is harder to build a connection through a screen.</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 5, 'time-consuming' is closest in meaning to ____.", "o": ["lasting only a short time", "saving time", "happening on time", "taking a lot of time"], "a": "D", "e": "<i>long recruitment processes can be stressful and time-consuming</i> = they take a lot of time.", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'them' in 'keep them very short' refers to ____.", "o": ["candidates", "countries", "trial shifts", "employers"], "a": "C", "e": "<i>careful employers either pay for trial shifts or keep <b>them</b> very short.</i>", "p": [5]}, {"t": "Purpose", "q": "What does Ms Phuong's final comment suggest?", "o": ["Companies want employees with no weaknesses.", "A willingness to learn matters more than being perfect.", "Qualifications are useless.", "Only experienced people are hired."], "a": "B", "e": "Paragraph 6: <i>We are not looking for perfect people. We are looking for people who are willing to learn.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "437 words · 10 questions · 15 minutes", "title": "Life on the night shift", "paras": ["At ten o'clock at night, when most people in Bien Hoa are getting ready for bed, Mr Kien is starting his working day. For the past six years, he has worked night shifts at a factory that makes parts for motorbikes. His shift runs from 10 p.m. to 6 a.m., five nights a week, while the machines keep running around the clock. The factory employs around four hundred people, and about a quarter of them work at night.", "He chose the night shift for practical reasons. Night workers at the factory receive higher pay, and because he is free during the day, he can take his children to school and collect them in the afternoon. 'My salary is about thirty per cent higher than on the day shift,' he says. 'For my family, that makes a big difference.'", "However, the job has a cost. Sleeping during the day has never been easy for him. His home is on a busy street, and even with thick curtains and earplugs, he rarely sleeps more than five hours. On his days off, he tries to stay awake during the day so that he can spend time with his family, but this means his body never fully adjusts to one routine. 'I feel tired most of the time,' he admits.", "Mr Kien's experience is common. Our bodies follow a natural daily rhythm, which makes us feel sleepy at night and more alert during the day. Night workers have to work against this rhythm, and many report problems with sleep, tiredness and concentration. Health experts generally advise night workers to keep a regular sleep schedule, eat light meals during the shift and avoid caffeine in the last few hours before bed.", "Employers also have a role to play. At Mr Kien's factory, the managers introduced several changes after employees complained about exhaustion. Night workers now have a thirty-minute break in the middle of every shift, and no one is allowed to work more than five night shifts in a row. The factory canteen, which used to close at nine in the evening, now stays open all night and serves hot meals. Managers also check that every worker has at least two days off each week.", "Mr Kien says he does not plan to work nights forever. Next year, he is going to apply for a supervisor position on the day shift, which will pay slightly less but will let him sleep at normal hours. 'The extra money has helped us a lot,' he says. 'But I'm forty-two now. I want to see my children in the evenings, not only in the mornings.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The benefits and difficulties of working night shifts.", "How motorbike parts are made.", "Why factories should close at night.", "How to find a job in Bien Hoa."], "a": "A", "e": "The passage describes why Mr Kien works nights, the costs for his health and family, and how employers can help.", "p": [1, 2, 3, 6]}, {"t": "Detail", "q": "How long has Mr Kien worked night shifts?", "o": ["Two years.", "Five years.", "Six years.", "Ten years."], "a": "C", "e": "Paragraph 1: <i>For the past six years, he has worked night shifts.</i>", "p": [1]}, {"t": "Detail", "q": "Why did Mr Kien choose the night shift?", "o": ["He could not find a day job.", "He prefers working alone.", "His manager told him to.", "Higher pay and being free during the day."], "a": "D", "e": "Paragraph 2: <i>Night workers at the factory receive higher pay, and because he is free during the day, he can take his children to school.</i>", "p": [2]}, {"t": "Detail", "q": "Why is it difficult for Mr Kien to sleep?", "o": ["His home is on a busy street.", "He drinks too much coffee.", "His children are noisy at night.", "He has two jobs."], "a": "A", "e": "Paragraph 3: <i>His home is on a busy street, and even with thick curtains and earplugs, he rarely sleeps more than five hours.</i>", "p": [3]}, {"t": "Inference", "q": "Why does Mr Kien's body 'never fully adjust to one routine'?", "o": ["He eats too late.", "He sleeps too much.", "He works a different shift every week.", "He changes his sleeping pattern on his days off."], "a": "D", "e": "Paragraph 3: <i>On his days off, he tries to stay awake during the day … this means his body never fully adjusts to one routine.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'alert' is closest in meaning to ____.", "o": ["sleepy", "worried", "hungry", "awake and able to think quickly"], "a": "D", "e": "<i>sleepy at night and more alert during the day</i>: the opposite of sleepy, i.e. awake and quick to react.", "p": [4]}, {"t": "Detail", "q": "Which piece of advice do health experts give night workers?", "o": ["Eat a large meal during the shift.", "Drink coffee just before bed.", "Keep a regular sleep schedule.", "Sleep only on days off."], "a": "C", "e": "Paragraph 4: <i>advise night workers to keep a regular sleep schedule, eat light meals during the shift and avoid caffeine.</i>", "p": [4]}, {"t": "Detail", "q": "What change did the factory make after employees complained?", "o": ["It closed at night.", "It introduced a thirty-minute break in every night shift.", "It raised night pay by thirty per cent.", "It stopped the machines at midnight."], "a": "B", "e": "Paragraph 5: <i>Night workers now have a thirty-minute break in the middle of every shift.</i>", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'which' in 'The factory canteen, which used to close at nine' refers to ____.", "o": ["the factory", "the canteen", "the break", "the hot meals"], "a": "B", "e": "<i>The factory canteen, <b>which</b> used to close at nine in the evening, now stays open all night.</i>", "p": [5]}, {"t": "Detail", "q": "What is Mr Kien going to do next year?", "o": ["Apply for a supervisor position on the day shift.", "Retire.", "Move to another factory.", "Work more night shifts."], "a": "A", "e": "Paragraph 6: <i>Next year, he is going to apply for a supervisor position on the day shift.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "445 words · 10 questions · 15 minutes", "title": "What really keeps people happy at work?", "paras": ["Ask people what would make them happier at work, and many will give the same answer: more money. A higher salary is certainly important, especially when the cost of living is rising. Yet research on job satisfaction suggests that the relationship between pay and happiness at work is more complicated than it first appears. After all, most of us know someone who earns a good salary but still dreads Monday mornings.", "In the late 1950s, the American psychologist Frederick Herzberg asked about two hundred engineers and accountants to describe times when they had felt especially good or especially bad about their jobs. When people described bad experiences, they often mentioned things like pay, company rules, working conditions and their relationship with their managers. But when they described good experiences, they talked about something different: achieving something difficult, being recognised for their work, having responsibility and the chance to grow. The results were published in 1959 in a book called 'The Motivation to Work'.", "From these interviews, Herzberg developed what is often called the two-factor theory. In simple terms, it says that some factors, such as fair pay and safe conditions, prevent people from feeling dissatisfied, but they do not on their own make people feel motivated. Real motivation, he argued, comes mainly from the work itself: interesting tasks, recognition and opportunities for development.", "The theory has also been criticised. Some researchers have pointed out that people naturally tend to give themselves credit for good experiences and to blame their surroundings for bad ones, which could explain part of Herzberg's results. Others argue that for workers on low incomes, pay can be a powerful motivator in itself, because it decides whether a family can make ends meet.", "Even so, many modern employers have taken the main idea seriously. Alongside competitive salaries, they offer professional development programmes, clear paths to promotion and flexible working hours. Some managers also make a point of thanking employees for good work in public, which costs nothing but can make a real difference to how people feel about their jobs. Others give employees more freedom to decide how to organise their own work.", "For employees, the lesson may be to look beyond the salary when comparing jobs. A well-paid job with no chance to learn and a heavy workload may look attractive at first, but it may not keep a person satisfied for long. Asking about training, responsibility and how success is recognised during an interview can reveal a lot about whether a job will be a good fit. In the end, the best job is usually one that pays fairly and gives people a reason to care about what they do."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["What affects job satisfaction apart from pay.", "How to ask for a pay rise.", "The life of Frederick Herzberg.", "Why engineers earn more than accountants."], "a": "A", "e": "The passage explains Herzberg's two-factor theory, its criticisms and what it means for employers and employees.", "p": [1, 3, 6]}, {"t": "Detail", "q": "According to paragraph 1, what answer do many people give?", "o": ["More holidays.", "Better colleagues.", "More money.", "Shorter hours."], "a": "C", "e": "Paragraph 1: <i>many will give the same answer: more money.</i>", "p": [1]}, {"t": "Detail", "q": "Who took part in Herzberg's study?", "o": ["About two hundred engineers and accountants.", "Factory workers.", "Managers of large companies.", "University students."], "a": "A", "e": "Paragraph 2: <i>asked about two hundred engineers and accountants.</i>", "p": [2]}, {"t": "Detail", "q": "What did people mention when they described good experiences?", "o": ["Pay and company rules.", "Their relationship with their managers.", "Working conditions.", "Achievement, recognition, responsibility and the chance to grow."], "a": "D", "e": "Paragraph 2: <i>achieving something difficult, being recognised for their work, having responsibility and the chance to grow.</i>", "p": [2]}, {"t": "Detail", "q": "According to the two-factor theory, what do fair pay and safe conditions do?", "o": ["They prevent people from feeling dissatisfied.", "They create real motivation.", "They have no effect at all.", "They make tasks more interesting."], "a": "A", "e": "Paragraph 3: <i>some factors, such as fair pay and safe conditions, prevent people from feeling dissatisfied.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 3, 'motivated' is closest in meaning to ____.", "o": ["well paid", "wanting to work hard", "tired", "confused"], "a": "B", "e": "<i>they do not on their own make people feel motivated</i> = make people want to work hard.", "p": [3]}, {"t": "Detail", "q": "Which criticism of the theory is mentioned in paragraph 4?", "o": ["People may credit themselves for good experiences and blame their surroundings for bad ones.", "It is too recent.", "It only studied women.", "It ignored working conditions."], "a": "A", "e": "Paragraph 4: <i>people naturally tend to give themselves credit for good experiences and to blame their surroundings for bad ones.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'because it decides whether a family can make ends meet' refers to ____.", "o": ["the theory", "pay", "the family", "motivation"], "a": "B", "e": "<i>pay can be a powerful motivator in itself, because <b>it</b> decides whether a family can make ends meet.</i>", "p": [4]}, {"t": "Detail", "q": "What do some managers do that 'costs nothing'?", "o": ["Offer flexible hours.", "Give promotions.", "Thank employees for good work in public.", "Raise salaries."], "a": "C", "e": "Paragraph 5: <i>thanking employees for good work in public, which costs nothing.</i>", "p": [5]}, {"t": "Attitude", "q": "What does the writer suggest employees should do?", "o": ["Always choose the highest salary.", "Look beyond the salary when comparing jobs.", "Avoid jobs that include training.", "Never ask questions in an interview."], "a": "B", "e": "Paragraph 6: <i>the lesson may be to look beyond the salary when comparing jobs.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "431 words · 10 questions · 15 minutes", "title": "Balancing lectures and a part-time job", "paras": ["For many university students, a part-time job is not a choice but a necessity. Tuition fees, rent and the rising cost of living mean that a monthly allowance from parents is often not enough. Even students who could manage without working often take a job to gain experience before they graduate. In some families, the money a student earns also helps younger brothers and sisters.", "Linh, a second-year business student in Ho Chi Minh City, works around fifteen hours a week as a receptionist at a language centre. 'At first, I only wanted the money,' Linh says. 'But I've learned much more than I expected. I deal with parents, teachers and students every day, so my communication skills have improved a lot. When I apply for jobs after graduation, I'll have real examples to talk about in interviews.'", "Employers often value this kind of experience. A student who has worked in a café or a shop has usually learned to arrive on time, follow instructions, work under pressure and deal politely with difficult customers. These are skills that are hard to show with a degree certificate alone. For a young person with no full-time experience, a part-time job can make a CV much stronger.", "However, working while studying has risks. The biggest is time. A student who works twenty or thirty hours a week may have little energy left for lectures, assignments and revision. Many students admit that they have missed classes because they were too tired after a late shift, and some see their grades fall as a result. Sleep and social life are often the first things to suffer. Money can also become a trap: once students get used to having their own income, some find it hard to cut their hours, even before important exams.", "The key, according to student advisers, is balance. They suggest that students choose jobs with flexible hours, tell their employer about exam periods well in advance and set a maximum number of working hours each week. Linh's employer, for example, allows staff to swap shifts and does not give students any shifts during the two weeks of final exams. 'That's the main reason I can keep this job,' Linh explains.", "Universities can also help. Some run job centres on campus that advertise positions designed around students' timetables, such as working in the library or helping at university events. These jobs usually pay less than work outside, but they save travel time, and the employer understands that studies come first. In the end, a part-time job should support a student's education, not replace it."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to choose a university.", "The benefits and risks of working part-time while studying.", "Why students should never work.", "How language centres recruit staff."], "a": "B", "e": "The passage covers why students work, what they gain, the risks and how to keep a balance.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "According to paragraph 1, why do some students work even if they could manage without it?", "o": ["To gain experience before they graduate.", "To pay their tuition fees.", "Because their parents ask them to.", "To avoid lectures."], "a": "A", "e": "Paragraph 1: <i>Even students who could manage without working often take a job to gain experience before they graduate.</i>", "p": [1]}, {"t": "Detail", "q": "How many hours a week does Linh work?", "o": ["Around five.", "Around fifteen.", "Around twenty.", "Around thirty."], "a": "B", "e": "Paragraph 2: <i>works around fifteen hours a week as a receptionist.</i>", "p": [2]}, {"t": "Detail", "q": "Which skill has improved most for Linh?", "o": ["Writing.", "Driving.", "Computer skills.", "Communication."], "a": "D", "e": "Paragraph 2: <i>my communication skills have improved a lot.</i>", "p": [2]}, {"t": "Inference", "q": "Why does Linh think the job will help after graduation?", "o": ["The language centre will offer a full-time job.", "The centre gives certificates.", "The salary is very high.", "There will be real examples to talk about in interviews."], "a": "D", "e": "Paragraph 2: <i>When I apply for jobs after graduation, I'll have real examples to talk about in interviews.</i>", "p": [2]}, {"t": "Detail", "q": "Which skill is NOT mentioned in paragraph 3?", "o": ["Arriving on time.", "Following instructions.", "Speaking a foreign language.", "Working under pressure."], "a": "C", "e": "Paragraph 3 mentions arriving on time, following instructions, working under pressure and dealing politely with customers. A foreign language is not mentioned.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'suffer' is closest in meaning to ____.", "o": ["become better", "become worse", "stay the same", "become more expensive"], "a": "B", "e": "<i>Sleep and social life are often the first things to suffer</i> = to become worse.", "p": [4]}, {"t": "Detail", "q": "What do student advisers suggest?", "o": ["Telling employers about exam periods well in advance.", "Working as many hours as possible.", "Leaving university for a year.", "Working only at night."], "a": "A", "e": "Paragraph 5: <i>tell their employer about exam periods well in advance.</i>", "p": [5]}, {"t": "Detail", "q": "What does Linh's employer do during final exams?", "o": ["Pays students extra.", "Gives students extra shifts.", "Closes the centre.", "Gives students no shifts for those two weeks."], "a": "D", "e": "Paragraph 5: <i>does not give students any shifts during the two weeks of final exams.</i>", "p": [5]}, {"t": "Purpose", "q": "What is the main point of the last paragraph?", "o": ["Jobs on campus pay more than jobs outside.", "Universities should stop students from working.", "A part-time job should support a student's education, not replace it.", "Library jobs are boring."], "a": "C", "e": "Paragraph 6: <i>a part-time job should support a student's education, not replace it.</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep11-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep11-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep11-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep11-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Over 200 people ____ for the job, but only five were invited to an interview.", "o": ["promoted", "employed", "applied", "recruited"], "a": "C", "e": "<b>apply</b> (for a job): ask formally for a job."}, {"q": "The ____ lasted forty minutes, and they asked me about my experience.", "o": ["shift", "salary", "interview", "deadline"], "a": "C", "e": "<b>interview</b>: a formal meeting to decide whether to give someone a job."}, {"q": "Doctors usually earn a higher ____ than shop assistants.", "o": ["qualification", "workload", "colleague", "salary"], "a": "D", "e": "<b>salary</b>: the fixed money paid for a job, usually monthly or yearly."}, {"q": "My ____ helped me finish the report when I was ill.", "o": ["deadlines", "employers", "salaries", "colleagues"], "a": "D", "e": "<b>colleague</b>: a person you work with."}, {"q": "Factory workers here work in three eight-hour ____ a day.", "o": ["shifts", "skills", "promotions", "deadlines"], "a": "A", "e": "<b>shift</b>: a fixed period of work, e.g. a night shift."}, {"q": "The ____ for this report is Friday at 5 p.m., so please don't be late.", "o": ["interview", "salary", "deadline", "employee"], "a": "C", "e": "<b>deadline</b>: the time by which something must be finished."}, {"q": "We are looking for someone with at least two years' ____ in sales.", "o": ["employer", "experience", "shift", "deadline"], "a": "B", "e": "<b>experience</b>: knowledge and skill gained by doing a job."}, {"q": "Speaking a foreign language is a useful ____ in the tourism industry.", "o": ["shift", "salary", "skill", "colleague"], "a": "C", "e": "<b>skill</b>: an ability to do something well."}, {"q": "My ____ pays for my bus ticket to work every month.", "o": ["colleague", "employee", "employer", "interview"], "a": "C", "e": "<b>employer</b>: the person or company that gives you a job."}, {"q": "The company has 300 ____, and most of them work in the factory.", "o": ["salaries", "employers", "interviews", "employees"], "a": "D", "e": "<b>employee</b>: a person who works for a company."}, {"q": "The company is changing its ____ process: all candidates will now do an online test first.", "o": ["promotion", "recruitment", "workload", "salary"], "a": "B", "e": "<b>recruitment</b>: the process of finding and choosing new staff."}, {"q": "After five years in the same position, he finally got a ____ to manager.", "o": ["deadline", "promotion", "recruitment", "shift"], "a": "B", "e": "<b>promotion</b>: a move to a higher position."}, {"q": "Teachers often have a heavy ____: lessons, marking and meetings.", "o": ["qualification", "workload", "promotion", "skill"], "a": "B", "e": "<b>workload</b>: the amount of work a person has to do."}, {"q": "The job has ____ hours, so I can start at 7 or at 10.", "o": ["flexible", "heavy", "annual", "professional"], "a": "A", "e": "<b>flexible</b>: able to change easily."}, {"q": "You need a nursing ____ to work in a hospital.", "o": ["workload", "qualification", "colleague", "shift"], "a": "B", "e": "<b>qualification</b>: a certificate that shows you have the right training."}, {"q": "Many people say that ____ is more important to them than a high salary.", "o": ["recruitment", "job satisfaction", "workload", "a deadline"], "a": "B", "e": "<b>job satisfaction</b>: how happy a person is with their job."}, {"q": "Working late every night is bad for your ____; you need time for family and friends.", "o": ["recruitment", "promotion", "work-life balance", "qualification"], "a": "C", "e": "<b>work-life balance</b>: a healthy division of time between work and private life."}, {"q": "Our company offers free English courses as part of ____.", "o": ["professional development", "work-life balance", "recruitment", "a deadline"], "a": "A", "e": "<b>professional development</b>: learning that improves your work skills."}, {"q": "If you want to ____ for this job, send your CV by email.", "o": ["apply", "employ", "promote", "earn"], "a": "A", "e": "<b>apply for</b> a job."}, {"q": "I can't come to the party; I'm working the night ____ on Saturday.", "o": ["shift", "skill", "salary", "employer"], "a": "A", "e": "work the night <b>shift</b>."}, {"q": "She was offered the job because she had the right ____ and a lot of experience.", "o": ["shifts", "workloads", "qualifications", "deadlines"], "a": "C", "e": "the right <b>qualifications</b>."}, {"q": "The manager is very friendly, and my ____ are helpful, so I enjoy going to work.", "o": ["colleagues", "salaries", "deadlines", "promotions"], "a": "A", "e": "<b>colleagues</b>: the people you work with."}, {"q": "If we miss the ____, the customer will not pay for the project.", "o": ["skill", "interview", "colleague", "deadline"], "a": "D", "e": "miss a <b>deadline</b>."}, {"q": "As a new ____, you will receive two weeks of training.", "o": ["employee", "employer", "salary", "recruitment"], "a": "A", "e": "a new <b>employee</b>."}, {"q": "As a student, I need a ____ job that fits around my classes.", "o": ["professional", "heavy", "full", "flexible"], "a": "D", "e": "a <b>flexible</b> job: the hours can change."}, {"q": "A: I've lost my pen. B: Don't worry, I ____ you mine.", "o": ["'ll lend", "lend", "lent", "have lent"], "a": "A", "e": "Offer or decision at the moment of speaking: <b>will</b>."}, {"q": "Look at the traffic! We ____ be late for the interview.", "o": ["are going to", "will to", "are", "going to"], "a": "A", "e": "Prediction from present evidence: <b>be going to</b>."}, {"q": "She has decided to change careers. She ____ train as a nurse.", "o": ["would", "is going to", "goes to", "is go to"], "a": "B", "e": "A plan already decided: <b>be going to</b>."}, {"q": "I ____ lunch with a client at 1 p.m. tomorrow; it's all arranged.", "o": ["had", "have", "am having", "having"], "a": "C", "e": "Fixed arrangement: <b>present continuous</b>."}, {"q": "The job fair ____ at 9 a.m. on Saturday and closes at 5 p.m.", "o": ["will opening", "is open to", "opens", "open"], "a": "C", "e": "Timetable / schedule: <b>present simple</b>."}, {"q": "I think robots ____ many factory jobs in the future.", "o": ["are doing", "will do", "do", "did"], "a": "B", "e": "Prediction based on opinion (<i>I think</i>): <b>will</b>."}, {"q": "In my job, I ____ wear a uniform every day. It's the rule.", "o": ["has to", "don't have to", "mustn't", "have to"], "a": "D", "e": "Obligation from a rule: <b>have to</b> (<i>has to</i> is for he / she / it)."}, {"q": "You ____ smoke anywhere in the building. It's against the law.", "o": ["don't have to", "mustn't", "needn't", "have to"], "a": "B", "e": "Not allowed: <b>mustn't</b>."}, {"q": "Tomorrow is a public holiday, so we ____ go to work.", "o": ["don't have to", "mustn't", "have to", "must"], "a": "A", "e": "Not necessary: <b>don't have to</b>."}, {"q": "When I was a waiter, I ____ work until midnight.", "o": ["must", "had to", "have to", "must to"], "a": "B", "e": "Past obligation: <b>had to</b>."}, {"q": "Next month, she ____ travel to Singapore for a training course.", "o": ["had to", "must to", "will have to", "have to"], "a": "C", "e": "Future obligation: <b>will have to</b>."}, {"q": "Staff ____ to wear their name badges at all times.", "o": ["are expecting", "expect", "are expected", "expected"], "a": "C", "e": "<b>be expected to</b> + verb."}, {"q": "New employees ____ to work alone during their first week.", "o": ["are not expecting", "do not expect", "not expected", "are not expected"], "a": "D", "e": "Negative: <b>are not expected to</b> + verb."}, {"q": "Choose the correct sentence.", "o": ["You haven't to pay for the training; it's free.", "You mustn't pay for the training; it's free.", "You don't have to pay for the training; it's free.", "You don't must pay for the training; it's free."], "a": "C", "e": "<b>don't have to</b> = not necessary."}, {"q": "Do we ____ wear a suit to the interview?", "o": ["must to", "have to", "has to", "having to"], "a": "B", "e": "Question form: <b>Do … have to …?</b>"}, {"q": "Choose the correct sentence.", "o": ["I'm going start my new job next Monday.", "I going to start my new job next Monday.", "I'm go to start my new job next Monday.", "I'm going to start my new job next Monday."], "a": "D", "e": "<b>am / is / are + going to + verb</b>."}, {"q": "The office ____ at 8 a.m. every day.", "o": ["is opening", "opens", "open", "will opens"], "a": "B", "e": "Review · present simple for routines: <b>opens</b>."}, {"q": "My sister ____ in a bank, but she wants to change jobs.", "o": ["work", "works", "is work", "working"], "a": "B", "e": "Review · present simple for a permanent situation: <b>works</b>."}, {"q": "If you ____ the deadline, the client will be unhappy.", "o": ["missing", "will miss", "missed", "miss"], "a": "D", "e": "Review · first conditional: <b>If + present simple</b>."}, {"q": "If she gets the promotion, she ____ a higher salary.", "o": ["earned", "earns", "will earn", "would earn"], "a": "C", "e": "Review · first conditional: <b>will + verb</b> in the main clause."}, {"q": "All candidates ____ by two managers.", "o": ["are interviewed", "interview", "are interviewing", "interviewed"], "a": "A", "e": "Review · present simple passive: <b>are interviewed</b>."}, {"q": "The new employees ____ by Mr Son last week.", "o": ["were trained", "trained", "are trained", "were train"], "a": "A", "e": "Review · past simple passive: <b>were trained</b> (+ by)."}, {"q": "Unless you ____ your CV by Friday, you won't be considered for the job.", "o": ["send", "will send", "don't send", "sent"], "a": "A", "e": "Review · <b>unless</b> + present simple (positive verb)."}, {"q": "Which sentence means 'The company requires employees to arrive on time'?", "o": ["Employees expect arriving on time.", "Employees are expected arrive on time.", "Employees are expected to arrive on time.", "Employees are expecting to arrive on time."], "a": "C", "e": "<b>be expected to</b> + verb = it is required of them. <i>are expecting to</i> means they think it will happen."}, {"q": "I can't meet you this Friday. I ____ an extra shift; I agreed to it yesterday.", "o": ["have worked", "work", "worked", "am working"], "a": "D", "e": "A fixed arrangement: <b>present continuous</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep11-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
