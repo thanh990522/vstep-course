@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 12 · Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 12</span><h1><span class="hl">Education</span></h1><span class="vi-t">Giáo dục</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Gerunds and infinitives · verb patterns</h2><p class="lead">Talk about study goals and learning methods with the right verb pattern: <b>verb + -ing</b>, <b>verb + to-infinitive</b>, <b>verb + object + infinitive</b>, and verbs whose meaning <b>changes</b> with the form. Review: obligation (Unit 11) and the present perfect (Unit 4).</p></div>
+
+  <div class="box">
+    <h3>1 · Verb + -ing (gerund)</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Pattern</th><th>When</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>verb + -ing</td><td><span class="fml f-pos">enjoy · avoid · finish · mind · practise · suggest · consider · keep · give up · can't stand · spend (time)</span></td>
+          <td><span class="eg">I <b>enjoy reading</b> in English.</span><span class="eg">You should <b>avoid starting</b> new topics the night before an exam.</span><span class="eg">I <b>spend</b> an hour a day <b>revising</b>.</span></td></tr>
+        <tr><td>preposition + -ing</td><td><span class="fml f-q">in · at · of · about · by · before · after · without · instead of · look forward to</span></td>
+          <td><span class="eg">I'm <b>interested in learning</b> Japanese.</span><span class="eg">You learn a lot <b>by teaching</b> others.</span><span class="eg">I'm <b>looking forward to getting</b> my results.</span></td></tr>
+        <tr><td>-ing as the subject</td><td><span class="fml f-pos">the activity is the subject of the sentence</span></td>
+          <td><span class="eg"><b>Revising</b> a little every day works better than studying all night.</span></td></tr>
+        <tr><td>fixed expressions</td><td><span class="fml f-q">it's worth · it's no use · there's no point (in)</span></td>
+          <td><span class="eg"><b>It's worth checking</b> your answers twice.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I suggest to make a timetable.</span> → <b>I suggest making a timetable.</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I'm looking forward to see you.</span> → <b>I'm looking forward to seeing you.</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Verb + to-infinitive · verb + object + infinitive</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Pattern</th><th>When</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>verb + to-infinitive</td><td><span class="fml f-pos">want · decide · plan · hope · agree · refuse · manage · learn · need · promise · afford · would like</span></td>
+          <td><span class="eg">I've <b>decided to take</b> a VSTEP preparation course.</span><span class="eg">We <b>managed to finish</b> the project on time.</span></td></tr>
+        <tr><td>verb + object + to-infinitive</td><td><span class="fml f-q">advise · encourage · allow · ask · tell · want · expect · remind · teach</span></td>
+          <td><span class="eg">My teacher <b>encouraged me to join</b> the debate club.</span><span class="eg">Parents <b>want their children to do</b> well at school.</span></td></tr>
+        <tr><td>make / let + object + infinitive (no <i>to</i>)</td><td><span class="fml f-neg">make = force · let = allow</span><span class="fml f-q">help + object + (to) infinitive</span></td>
+          <td><span class="eg">The teacher <b>made us rewrite</b> the essay.</span><span class="eg">Our teacher <b>lets us use</b> dictionaries.</span><span class="eg">Flashcards <b>help me (to) remember</b> new words.</span></td></tr>
+        <tr><td>adjective + to-infinitive · purpose</td><td><span class="fml f-pos">it's important / easy / difficult to … · to = in order to</span></td>
+          <td><span class="eg">It's <b>important to get</b> enough sleep.</span><span class="eg">I went to the library <b>to borrow</b> a book.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">The teacher made us to rewrite it.</span> → <b>made us rewrite it</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I went there for borrow a book.</span> → <b>to borrow a book</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">My teacher suggested me to revise.</span> → <b>My teacher advised me to revise.</b> / <b>My teacher suggested revising.</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · -ing or to-infinitive: does the meaning change?</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Verb</th><th>+ -ing</th><th>+ to-infinitive</th></tr></thead>
+      <tbody>
+        <tr><td>remember</td><td><span class="fml f-q">a memory of the past</span><span class="eg">I <b>remember taking</b> my first exam.</span></td>
+          <td><span class="fml f-pos">don't forget a task</span><span class="eg"><b>Remember to bring</b> your ID card.</span></td></tr>
+        <tr><td>forget</td><td><span class="fml f-q">(never) forget a past event</span><span class="eg">I'll never <b>forget meeting</b> my first teacher.</span></td>
+          <td><span class="fml f-pos">not remember to do something</span><span class="eg">I <b>forgot to submit</b> my assignment.</span></td></tr>
+        <tr><td>stop</td><td><span class="fml f-q">no longer do something</span><span class="eg">I <b>stopped using</b> my phone at night.</span></td>
+          <td><span class="fml f-pos">stop in order to do something</span><span class="eg">We <b>stopped to have</b> a short break.</span></td></tr>
+        <tr><td>try</td><td><span class="fml f-q">do something as an experiment</span><span class="eg"><b>Try reading</b> the text aloud.</span></td>
+          <td><span class="fml f-pos">make an effort</span><span class="eg">I <b>tried to concentrate</b>, but it was too noisy.</span></td></tr>
+        <tr><td>like · love · prefer · start · begin · continue</td><td colspan="2"><span class="fml f-q">little or no change in meaning</span><span class="eg">I <b>started learning</b> / <b>started to learn</b> English at the age of six.</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review:</b> obligation (Unit 11) <span class="eg" style="display:inline">Students <b>have to</b> attend 80% of lessons. · You <b>mustn't</b> use your phone in the exam. · You <b>don't have to</b> buy the book.</span> · present perfect (Unit 4) <span class="eg" style="display:inline">I <b>have studied</b> English for eight years. · <b>Have</b> you ever <b>taken</b> an online course? · I <b>haven't finished</b> my assignment yet.</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Verb patterns: write the correct form</h3>
+    <p class="lead">Complete the student's blog post. Put the verb in brackets into the correct form: <b>-ing</b>, <b>to + verb</b> or the <b>infinitive without to</b>. Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Your studies</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Learning English</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A student is struggling in one subject. Three kinds of support are available: extra lectures, guided practice with <b>feedback</b>, or independent reading. Choose the best support, and explain when your choice helps and when another option is needed.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="10" y="3" width="11" height="9" rx="1"/><path d="M13 6h5M13 9h3"/><circle cx="5.5" cy="8" r="2.5"/><path d="M2 21v-3.5a4 4 0 0 1 4-4h2.5l3-2.5"/><path d="M8 21v-4"/></svg>extra lectures</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h12v8H8l-4 3v-3H3z"/><path d="M15 9h6v8h-1v3l-4-3h-5v-4"/></svg>guided practice with feedback</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z"/><path d="M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z"/></svg>independent reading</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">online courses and videos</div>
+        <div class="center">Learning outside the classroom</div>
+        <div class="br">school trips and projects</div>
+        <div class="br">clubs and volunteering</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Why rereading is not enough</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Learning by doing: a school project that changed the canteen</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Studying online: freedom and its challenges</button>
+      <button data-r="4" aria-pressed="false">Part 4 · A different path: choosing vocational training</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Informal email · advice</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal letter · enquiry</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Opinion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Discussion</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal email · advising a friend about study habits · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received an email from your friend Minh.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi,</p><p>I need your help! I've got a biology exam in three weeks, and I'm really worried. Every evening, I read my notes three or four times, and everything seems clear. But when our teacher asks questions in class, I can't answer them. What am I doing wrong? What should I do?</p><p>Minh</p></div><p>Write an email to Minh. In your email, you should: <b>explain</b> why rereading notes may not be working; <b>suggest</b> a study routine for the next three weeks; <b>tell</b> Minh how to check progress.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi Minh, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Informal greeting and ending (Hi Minh / Good luck! / Best wishes).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>I showed sympathy and explained why rereading doesn't work.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>A clear study routine (after each lesson / every day / at the weekend).</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>At least three verb patterns (stop + -ing, try + -ing, it's worth + -ing, remember to …, spend time + -ing).</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>A way to check progress (past exam questions, explaining a topic).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Friendly tone; short forms are fine.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Linkers: first, then, also, finally.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Study vocabulary: revise, concentrate, retain, progress, feedback.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email of advice · about 150 words</div>
+            <div class="letter">
+              <p>Hi Minh,</p>
+              <p>Don't worry, you're not the only one! I had exactly the same problem last year. Rereading makes your notes look familiar, but it doesn't train you to find the answers in your head.</p>
+              <p>Here's what I suggest. First, <b>stop reading</b> your notes again and again. After each lesson, close your notebook and <b>try writing</b> down everything you can remember. Then check what you missed. It's also <b>worth making</b> flashcards with a question on one side and the answer on the other. <b>Spend</b> twenty minutes a day <b>testing</b> yourself, and <b>remember to mix</b> old and new topics.</p>
+              <p>To check your <b>progress</b>, ask your teacher for some past exam questions and answer them without looking at your notes. You could also explain a topic to your little brother. If you can explain it clearly, you really know it!</p>
+              <p>Good luck, and let me know how it goes!</p>
+              <p>Best wishes,<br>Hoa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal email · asking for information about a course · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have seen this advertisement in a local newspaper.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>EVENING COURSE: ACADEMIC WRITING FOR UNIVERSITY</b></p><p>Improve your essays, reports and presentations in English. 10 weeks · evening classes · small groups · certificate on completion. Places are limited.</p><p>For more information, please contact Mr Paul Evans, Course Coordinator, City Language Centre.</p></div><p>Write an email to Mr Evans. In your email, you should: <b>explain</b> why you are interested in the course; <b>ask</b> about the timetable and the size of the classes; <b>ask</b> about the tuition fee and how students are assessed.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Mr Evans, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Formal greeting and ending (Dear Mr Evans / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>The reason for writing is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>I explained why I am interested in the course.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>All the questions are asked: timetable, class size, fee, assessment.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Polite indirect questions (I would like to know whether … / Could you tell me how …?).</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Verb patterns used correctly (I am planning to apply …, I find it difficult to …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Formal tone; no short forms.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Education vocabulary: course, tuition fee, assessment, assignment, attend.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter of enquiry · about 160 words</div>
+            <div class="letter">
+              <p>Dear Mr Evans,</p>
+              <p>I am writing to ask for more information about the evening <b>course</b> in academic writing, which was advertised in a local newspaper last week.</p>
+              <p>I am a third-year economics student, and I am planning to apply for a master's programme abroad next year. Although my spoken English is quite good, I find it difficult to write long essays and reports, so I believe this course would be very useful for me.</p>
+              <p>First, I would like to know which evenings the classes take place and how many students there are in each group. I would also be grateful if you could tell me how much the <b>tuition fee</b> is and whether it includes the course materials. Finally, could you explain how students are assessed? In particular, I would like to know whether there is a final exam or whether the certificate is based on <b>assignments</b> during the course.</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours sincerely,<br>Pham Thu Trang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · opinion (to what extent do you agree or disagree?) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that schools should spend less time making students learn facts by heart and more time teaching them how to think critically. To what extent do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In many schools, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and gives my opinion clearly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Each body paragraph has one main reason.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Each reason has an example or a result.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>I mention the other side (some facts must be learned) and answer it.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion repeats my opinion in new words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: firstly, moreover, for instance, admittedly, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Gerunds and infinitives used correctly (Being able to … will help, encourage students to …).</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion essay · about 285 words</div>
+            <div class="letter">
+              <p>In many schools, students spend a large part of their time learning facts <b>by heart</b> for tests. Some people argue that schools should reduce this and focus more on teaching students to think critically. I largely agree with this view, although I believe that some basic knowledge still has to be memorised.</p>
+              <p><b>Firstly</b>, facts that are only memorised are quickly forgotten. Many students can repeat dates or formulas the day before an exam, but they <b>retain</b> very little a few weeks later. In contrast, when students are encouraged to ask why something happened or how a formula works, they understand it more deeply and remember it for longer. <b>For instance</b>, discussing the causes of a historical event is far more memorable than memorising a list of dates.</p>
+              <p><b>Moreover</b>, <b>critical thinking</b> is essential in today's world. Young people are surrounded by information online, and much of it is unreliable or even false. Being able to compare sources, check evidence and form their own opinions will help them in their studies, at work and as citizens. A fact can be found on a phone in seconds, but the ability to judge information cannot.</p>
+              <p><b>Admittedly</b>, students cannot think critically about a <b>subject</b> they know nothing about. They need to learn some basics, such as multiplication tables, key vocabulary or important scientific terms. However, this does not mean that the whole <b>curriculum</b> should be based on memorisation. Schools can teach essential facts and then ask students to use them in projects, debates and problem-solving tasks.</p>
+              <p><b>In conclusion</b>, I agree that schools should spend less time on learning facts by heart and more time on developing critical thinking, as long as students still learn the basic knowledge they need.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · discuss both views and give your opinion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people think that university education should be free for all students. Others believe that students should pay tuition fees for their studies. Discuss both views and give your own opinion.</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Higher education …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction presents both views and says what the essay will do.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 explains view 1 with reasons and examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 explains view 2 with reasons and examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>My own opinion is clear and explained.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion summarises both views and my opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: on the one hand, on the other hand, moreover, in my view, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Verb patterns used correctly (afford to study, prevent … from studying, it is reasonable for … to …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion essay · about 290 words</div>
+            <div class="letter">
+              <p>Higher education can change a person's life, but it is also expensive. Some people believe that university should be free for every student, while others think that students should pay <b>tuition fees</b>. This essay will discuss both views before explaining why I support a middle way.</p>
+              <p><b>On the one hand</b>, supporters of free university education argue that it gives everyone the same chance. If students have to pay high fees, talented young people from poor families may not be able to <b>afford to study</b>, while richer students with lower marks can. Free education allows a country to use the abilities of all its young people. <b>In addition</b>, society as a whole benefits from well-educated doctors, teachers and engineers, so it seems fair for the government to pay for their training.</p>
+              <p><b>On the other hand</b>, many people believe that students should pay at least part of the cost. Universities need money for good teachers, libraries and laboratories, and governments have many other priorities, such as hospitals and roads. <b>Moreover</b>, graduates often earn higher salaries than people without a degree, so it is reasonable for them to contribute. Some also argue that students who pay fees take their studies more seriously.</p>
+              <p><b>In my view</b>, the best solution is a combination of both ideas. Students should pay reasonable fees, but the government should offer scholarships to students with excellent <b>academic performance</b> and low-interest loans to those who cannot pay immediately. In this way, universities receive the money they need, and no talented student is prevented from studying because of their family's income.</p>
+              <p><b>In conclusion</b>, both views have strong arguments. Although free education is a fair ideal, I believe that affordable fees combined with financial support for poorer students are a more practical approach.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep12-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"book": "<path d=\"M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z\"/><path d=\"M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2\"/>", "doc": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M15 2v5h5\"/><path d=\"M9 12h7M9 16h5\"/>", "notebook": "<rect x=\"6\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M3 7h5M3 12h5M3 17h5\"/><path d=\"M11 8h6M11 12h6M11 16h4\"/>", "usercheck": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21c0-4 3-6 7-6s7 2 7 6\"/><path d=\"M16 11l2 2 4-4\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "chat": "<path d=\"M3 5h12v8H8l-4 3v-3H3z\"/><path d=\"M15 9h6v8h-1v3l-4-3h-5v-4\"/>", "grad": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5\"/><path d=\"M22 9v6\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12\"/><path d=\"M4 6h.01M4 12h.01M4 18h.01\"/>", "lens": "<circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"M21 21l-6-6\"/><path d=\"M8 8.5a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.2v.5M10 14h.01\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>", "cash": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 9v.01M18 15v.01\"/>", "flag": "<path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 17v-5M13 17V8M18 17V5\"/>", "pin": "<path d=\"M9 3h6l-1 6 3 3H7l3-3z\"/><path d=\"M12 12v9\"/>", "teacher": "<rect x=\"10\" y=\"3\" width=\"11\" height=\"9\" rx=\"1\"/><path d=\"M13 6h5M13 9h3\"/><circle cx=\"5.5\" cy=\"8\" r=\"2.5\"/><path d=\"M2 21v-3.5a4 4 0 0 1 4-4h2.5l3-2.5\"/><path d=\"M8 21v-4\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "steps": "<path d=\"M3 21h4v-4h4v-4h4V9h4V5h2\"/>", "transfer": "<path d=\"M4 8h15l-4-4\"/><path d=\"M20 16H5l4 4\"/>", "repeat": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11V9a3 3 0 0 1 3-3h15\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v2a3 3 0 0 1-3 3H3\"/>"});
+const SETS=[{"words": [["subject", "n", "môn học", "a school subject", "book"], ["course", "n", "khóa học", "take a course", "calendar"], ["assignment", "n", "bài được giao", "submit an assignment", "doc"], ["revise", "v", "ôn tập", "revise for an exam", "notebook"], ["attend", "v", "tham dự", "attend a lesson", "usercheck"], ["concentrate", "v", "tập trung", "concentrate on a task", "target"], ["progress", "n", "sự tiến bộ", "make progress", "trend"], ["feedback", "n", "phản hồi", "receive feedback", "chat"], ["qualification", "n", "bằng cấp", "gain a qualification", "grad"], ["learn by heart", "v phr", "học thuộc lòng", "learn a poem by heart", "heart"]], "gaps": [{"s": "Maths was my favourite ___ at school, but I found history quite boring.", "a": ["subject"]}, {"s": "I'm taking a six-week ___ in photography at the community centre.", "a": ["course"]}, {"s": "Students must submit the ___ online before midnight on Friday.", "a": ["assignment"]}, {"s": "I can't go out this weekend; I need to ___ for my history exam on Monday.", "a": ["revise"]}, {"s": "All students are expected to ___ at least 80% of their lessons.", "a": ["attend"]}, {"s": "It's hard to ___ on my homework when my phone keeps making noises.", "a": ["concentrate"]}, {"s": "Your English is much better now. You've made great ___ this term.", "a": ["progress"]}, {"s": "Our teacher gives us detailed ___ on every essay, so we know how to improve.", "a": ["feedback"]}, {"s": "My aunt studied in the evenings for three years to gain a ___ in accounting.", "a": ["qualification"]}, {"s": "It took me a whole week to learn the poem ___ for the school concert.", "a": ["by heart"]}]}, {"words": [["curriculum", "n", "chương trình học", "a balanced curriculum", "list"], ["assessment", "n", "đánh giá", "continuous assessment", "clipboard"], ["critical thinking", "n phr", "tư duy phản biện", "develop critical thinking", "lens"], ["self-directed", "adj", "tự định hướng", "self-directed learning", "compass"], ["tuition fee", "n phr", "học phí", "pay tuition fees", "cash"], ["learning outcome", "n phr", "kết quả học tập dự kiến", "define learning outcomes", "flag"], ["academic performance", "n phr", "kết quả học tập", "improve academic performance", "chart"], ["retain", "v", "ghi nhớ duy trì", "retain information", "pin"]], "gaps": [{"s": "The new ___ includes more science and practical skills, and less memorising of facts.", "a": ["curriculum"]}, {"s": "There is no final exam in this course: ___ is based on projects and class work.", "a": ["assessment"]}, {"s": "Debating different opinions in class helps students develop ___.", "a": ["critical thinking"], "wide": true}, {"s": "Online courses require a lot of ___ learning, because no teacher checks your work every day.", "a": ["self-directed"], "wide": true}, {"s": "Many university students take part-time jobs to help pay their ___.", "a": ["tuition fees"], "wide": true}, {"s": "At the start of each unit, the teacher explains the ___, so we know what we should be able to do by the end.", "a": ["learning outcomes"], "wide": true}, {"s": "Research suggests that getting enough sleep can improve students' ___.", "a": ["academic performance"], "wide": true}, {"s": "Students ___ information better when they test themselves instead of just rereading their notes.", "a": ["retain"]}]}, {"words": [["pedagogy", "n", "lý luận và thực hành dạy học", "effective pedagogy", "teacher"], ["metacognition", "n", "nhận thức về quá trình tư duy học tập", "develop metacognition", "cycle"], ["scaffolding", "n", "sự hỗ trợ có cấu trúc từng bước", "provide scaffolding", "steps"], ["equitable", "adj", "công bằng có xét nhu cầu", "equitable access", "scales"], ["transferable", "adj", "áp dụng được sang bối cảnh khác", "transferable skills", "transfer"], ["rote learning", "n phr", "học thuộc máy móc", "rely on rote learning", "repeat"]], "gaps": [{"s": "Teacher training courses focus on ___: how to plan lessons and how to help students learn.", "a": ["pedagogy"]}, {"s": "Students who think about how they learn, and which strategies work for them, are developing ___.", "a": ["metacognition"], "wide": true}, {"s": "The teacher provides ___ at first, such as examples and sentence starters, and then slowly removes it.", "a": ["scaffolding"]}, {"s": "The government wants to give every child ___ access to education, including children in remote areas.", "a": ["equitable"]}, {"s": "Teamwork and communication are ___ skills that you can use in almost any job.", "a": ["transferable"]}, {"s": "Relying on ___ may help you pass a test, but you often forget the facts a week later.", "a": ["rote learning"], "wide": true}]}];
+const IPA={"subject": "/ˈsʌbdʒɪkt/", "course": "/kɔːs/", "assignment": "/əˈsaɪnmənt/", "revise": "/rɪˈvaɪz/", "attend": "/əˈtend/", "concentrate": "/ˈkɒnsntreɪt/", "progress": "/ˈprəʊɡres/", "feedback": "/ˈfiːdbæk/", "qualification": "/ˌkwɒlɪfɪˈkeɪʃn/", "learn by heart": "/ˌlɜːn baɪ ˈhɑːt/", "curriculum": "/kəˈrɪkjələm/", "assessment": "/əˈsesmənt/", "critical thinking": "/ˌkrɪtɪkl ˈθɪŋkɪŋ/", "self-directed": "/ˌself dəˈrektɪd/", "tuition fee": "/tjuˈɪʃn fiː/", "learning outcome": "/ˈlɜːnɪŋ ˌaʊtkʌm/", "academic performance": "/ˌækəˌdemɪk pəˈfɔːməns/", "retain": "/rɪˈteɪn/", "pedagogy": "/ˈpedəɡɒdʒi/", "metacognition": "/ˌmetəkɒɡˈnɪʃn/", "scaffolding": "/ˈskæfəldɪŋ/", "equitable": "/ˈekwɪtəbl/", "transferable": "/trænsˈfɜːrəbl/", "rote learning": "/ˌrəʊt ˈlɜːnɪŋ/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "I really enjoy ____ new languages, especially when I can practise with native speakers.", "o": ["to learn", "learning", "learn", "learned"], "a": "B", "e": "<b>enjoy + -ing</b>: I enjoy learning."}, {"q": "Before the exam, we decided ____ a study group and meet every Tuesday.", "o": ["formed", "forming", "form", "to form"], "a": "D", "e": "<b>decide + to-infinitive</b>: we decided to form."}, {"q": "Would you mind ____ your notes with me? I missed yesterday's lesson.", "o": ["share", "to share", "sharing", "shared"], "a": "C", "e": "<b>mind + -ing</b>: Would you mind sharing …?"}, {"q": "My parents always encouraged me ____ a second foreign language.", "o": ["to learn", "learning", "learn", "learned"], "a": "A", "e": "<b>encourage + object + to-infinitive</b>: encouraged me to learn."}, {"q": "The teacher made us ____ the whole essay again because it was too short.", "o": ["rewriting", "to rewrite", "rewrite", "rewrote"], "a": "C", "e": "<b>make + object + bare infinitive</b> (no <i>to</i>): made us rewrite."}, {"q": "I'm interested in ____ an online course in graphic design.", "o": ["took", "to take", "take", "taking"], "a": "D", "e": "After a preposition (<i>in</i>): <b>-ing</b>."}, {"q": "____ for twenty minutes every day is better than studying for five hours the night before an exam.", "o": ["Revising", "Revise", "Revised", "Revises"], "a": "A", "e": "A gerund (<b>-ing</b>) can be the subject of a sentence: <i>Revising … is better …</i>"}, {"q": "I clearly remember ____ my first English teacher. I was so nervous that I couldn't say a word!", "o": ["to meet", "meeting", "meet", "met"], "a": "B", "e": "<b>remember + -ing</b> = have a memory of something in the past."}, {"q": "Please remember ____ your assignment before Friday, or you will lose marks.", "o": ["submit", "submitting", "to submit", "submitted"], "a": "C", "e": "<b>remember + to-infinitive</b> = not forget to do something in the future."}, {"q": "On the way to the exam, we stopped ____ some water at a small shop.", "o": ["to buy", "buying", "buy", "bought"], "a": "A", "e": "<b>stop + to-infinitive</b> = stop in order to do something. <i>stopped buying</i> would mean 'no longer bought'."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Last year, I spent hours", "read", "reading", ["reading"], "<b>spend time + -ing</b>: I spent hours reading."], ["my notes again and again, but in tests I still couldn't answer the questions. My teacher, Ms Hoa, encouraged me", "test", "to test", ["to test"], "<b>encourage + object + to-infinitive</b>: encouraged me to test."], ["myself instead. At first, I refused", "change", "to change", ["to change"], "<b>refuse + to-infinitive</b>."], ["my habits, because rereading felt easy and comfortable. But in the end, I agreed", "try", "to try", ["to try"], "<b>agree + to-infinitive</b>."], ["the new method for a month. Now, after every lesson, I close my book and practise", "write", "writing", ["writing"], "<b>practise + -ing</b>."], ["down everything I can remember. Ms Hoa also makes me", "explain", "explain", ["explain"], "<b>make + object + bare infinitive</b> (no <i>to</i>): makes me explain."], ["each new grammar rule to a classmate. It's amazing how much you learn by", "teach", "teaching", ["teaching"], "After a preposition (<i>by</i>): <b>-ing</b>."], ["someone else! I've also stopped", "study", "studying", ["studying"], "<b>stop + -ing</b> = no longer do something. (<i>stopped to study</i> would mean 'stopped in order to study'.)"], ["late at night, and I try", "go", "to go", ["to go"], "<b>try + to-infinitive</b> = make an effort to do something that is not easy."], ["to bed before eleven, although it isn't always easy. My marks have improved a lot, and for the first time, I'm looking forward to", "take", "taking", ["taking"], "<b>look forward to + -ing</b>: here <i>to</i> is a preposition, so the verb takes <b>-ing</b>."]];
+$("#gConj").innerHTML="<p><i>Blog post · How I learned to study smarter</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" the final exam next month!</p><p style='margin-top:6px'><i>Posted by Quynh, Grade 11</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Library announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, please. The library will close at five o'clock today, two hours earlier than usual, because of a staff meeting. If your books are due today, you can return them tomorrow without paying a fine. The self-study room on the ground floor will stay open until nine p.m. as normal."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What can students do if their books are due today?",
+    "o": [
+     "Return them before five o'clock only.",
+     "Pay a small fine.",
+     "Return them tomorrow without paying a fine.",
+     "Leave them in the self-study room."
+    ],
+    "a": "C",
+    "e": "<i>If your books are due today, you can return them tomorrow without paying a fine.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Message from a teacher",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, class, this is Ms Thu. Just a reminder that your history assignment is due next Monday, not Friday as I said in class. Please print it and hand it in at the start of the lesson. Don't send it by email, because I'm going to mark the papers by hand."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How should students hand in their assignment?",
+    "o": [
+     "By email before Friday.",
+     "Online through the school website.",
+     "On paper at the start of Monday's lesson.",
+     "At the school office on Friday."
+    ],
+    "a": "C",
+    "e": "<i>your history assignment is due next Monday, not Friday as I said in class. Please print it and hand it in at the start of the lesson.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Radio advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Want to improve your English before you study abroad? Sky English Centre is starting a new eight-week course in academic writing on the third of March. Classes take place on Tuesday and Thursday evenings, and there are no more than twelve students in each class. Register before the end of February and get ten per cent off the tuition fee."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What do students get if they register before the end of February?",
+    "o": [
+     "A free book.",
+     "An extra class each week.",
+     "Ten per cent off the tuition fee.",
+     "A place in a smaller class."
+    ],
+    "a": "C",
+    "e": "<i>Register before the end of February and get ten per cent off the tuition fee.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Exam instructions",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good morning. Before we start, please listen carefully. You have ninety minutes for this exam. You mustn't use dictionaries or mobile phones, so please put them in your bag now. You may use a pencil for notes, but write your final answers in pen. If you finish early, you can leave after the first hour."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When can students leave if they finish early?",
+    "o": [
+     "After thirty minutes.",
+     "At any time.",
+     "After the first hour.",
+     "Only at the end of the exam."
+    ],
+    "a": "C",
+    "e": "<i>If you finish early, you can leave after the first hour.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Voicemail from a classmate",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Tuan, it's Nga. I'm calling about our group presentation. Hai can't come on Wednesday, so we've decided to meet on Thursday afternoon instead, at three o'clock in the library café. Could you bring your laptop? Mine isn't working. See you then!"
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why has the group changed the day of the meeting?",
+    "o": [
+     "Nga's laptop isn't working.",
+     "Tuan has a class on Wednesday.",
+     "The library is closed on Wednesday.",
+     "Hai can't come on Wednesday."
+    ],
+    "a": "D",
+    "e": "<i>Hai can't come on Wednesday, so we've decided to meet on Thursday afternoon instead</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Campus radio news",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "And now some campus news. From next semester, first-year students will be able to choose one subject from any faculty, not only from their own. For example, an engineering student will be able to take a course in music or a foreign language. The university hopes this will encourage students to develop a wider range of skills."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will first-year students be able to do from next semester?",
+    "o": [
+     "Change to a different faculty.",
+     "Skip their final exams.",
+     "Study music for free.",
+     "Choose one subject from any faculty."
+    ],
+    "a": "D",
+    "e": "<i>first-year students will be able to choose one subject from any faculty, not only from their own.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Study tip on the radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Here's today's study tip. When you finish a chapter, close the book and try to write down the three most important ideas without looking. If you can't, don't read the whole chapter again. Just go back to the parts you missed. It takes less time, and you'll remember more."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the speaker advise students to do after finishing a chapter?",
+    "o": [
+     "Read the whole chapter again.",
+     "Move on to the next chapter immediately.",
+     "Copy the chapter into a notebook.",
+     "Write down the main ideas without looking at the book."
+    ],
+    "a": "D",
+    "e": "<i>close the book and try to write down the three most important ideas without looking.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · School announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good afternoon, students. This year's science fair will take place on Saturday the twelfth of April in the sports hall. Every class is expected to prepare one project. Parents are welcome to attend, and the best three projects will represent our school at the city competition in May."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will happen to the best three projects?",
+    "o": [
+     "They will be shown on TV.",
+     "They will represent the school at the city competition.",
+     "They will win money for the school.",
+     "They will be displayed in the library."
+    ],
+    "a": "B",
+    "e": "<i>the best three projects will represent our school at the city competition in May.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Choosing a course",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Receptionist",
+      "Good morning, Sky English Centre. How can I help you?"
+     ],
+     [
+      "Student",
+      "Hi. I'm interested in your VSTEP preparation course. I need a B1 certificate to graduate next year."
+     ],
+     [
+      "Receptionist",
+      "Great. We have two options. The intensive course is four weeks long, with classes every weekday morning. The regular course lasts twelve weeks, with classes on Monday and Wednesday evenings."
+     ],
+     [
+      "Student",
+      "I have lectures in the mornings, so the evening classes would be better for me."
+     ],
+     [
+      "Receptionist",
+      "Then the regular course is the right one. Before you join, you'll have to take a short placement test, so that we can put you in the right group."
+     ],
+     [
+      "Student",
+      "Do I have to pay for the test?"
+     ],
+     [
+      "Receptionist",
+      "No, the test is free. It takes about forty-five minutes, and you can do it any day this week."
+     ],
+     [
+      "Student",
+      "And how much is the course?"
+     ],
+     [
+      "Receptionist",
+      "Four and a half million dong, including all the materials. You can pay it all at once or in two parts."
+     ],
+     [
+      "Student",
+      "OK. Can I come and take the test tomorrow?"
+     ],
+     [
+      "Receptionist",
+      "Of course. Come at any time between nine and five, and bring your ID card."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the student need a certificate?",
+     "o": [
+      "To get a job abroad.",
+      "To graduate next year.",
+      "To teach English.",
+      "To join the intensive course."
+     ],
+     "a": "B",
+     "e": "<i>I need a B1 certificate to graduate next year.</i>"
+    },
+    {
+     "q": "Why is the regular course better for the student?",
+     "o": [
+      "It is cheaper.",
+      "It is shorter.",
+      "The student has lectures in the mornings.",
+      "It has smaller classes."
+     ],
+     "a": "C",
+     "e": "<i>I have lectures in the mornings, so the evening classes would be better for me.</i>"
+    },
+    {
+     "q": "What is true about the placement test?",
+     "o": [
+      "It costs extra.",
+      "It lasts two hours.",
+      "It can only be taken on Mondays.",
+      "It is free and takes about forty-five minutes."
+     ],
+     "a": "D",
+     "e": "<i>No, the test is free. It takes about forty-five minutes</i>"
+    },
+    {
+     "q": "What is included in the price of the course?",
+     "o": [
+      "Extra speaking classes.",
+      "A trip abroad.",
+      "All the materials.",
+      "The exam fee."
+     ],
+     "a": "C",
+     "e": "<i>Four and a half million dong, including all the materials.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Feedback on an essay",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Bao",
+      "Ms Hanh, do you have a minute? It's about my essay. I only got six out of ten, and I don't understand why."
+     ],
+     [
+      "Ms Hanh",
+      "Of course. Your ideas are actually very good, Bao. The problem is organisation. You've put three different ideas into one long paragraph, so it's hard to follow."
+     ],
+     [
+      "Bao",
+      "So I should write more paragraphs?"
+     ],
+     [
+      "Ms Hanh",
+      "Yes. Each paragraph should have one main idea, and the first sentence should tell the reader what that idea is."
+     ],
+     [
+      "Bao",
+      "OK. What about my grammar?"
+     ],
+     [
+      "Ms Hanh",
+      "It's mostly fine. You just need to check your verb patterns. For example, you wrote 'I enjoy to read'. It should be 'I enjoy reading'."
+     ],
+     [
+      "Bao",
+      "Oh, I always forget that one. Can I rewrite the essay?"
+     ],
+     [
+      "Ms Hanh",
+      "Yes, you can hand in a new version by next Friday. I'll mark it again, and if it's better, I'll change your mark."
+     ],
+     [
+      "Bao",
+      "Thank you! I'll start working on it tonight."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What mark did Bao get for the essay?",
+     "o": [
+      "Four out of ten.",
+      "Six out of ten.",
+      "Eight out of ten.",
+      "Ten out of ten."
+     ],
+     "a": "B",
+     "e": "<i>I only got six out of ten</i>"
+    },
+    {
+     "q": "What is the main problem with Bao's essay?",
+     "o": [
+      "The ideas are weak.",
+      "The organisation of the ideas.",
+      "It is too short.",
+      "There are too many spelling mistakes."
+     ],
+     "a": "B",
+     "e": "<i>Your ideas are actually very good, Bao. The problem is organisation.</i>"
+    },
+    {
+     "q": "What grammar mistake does Ms Hanh mention?",
+     "o": [
+      "A wrong past tense.",
+      "A wrong verb form after 'enjoy'.",
+      "A missing article.",
+      "A wrong preposition."
+     ],
+     "a": "B",
+     "e": "<i>you wrote 'I enjoy to read'. It should be 'I enjoy reading'.</i>"
+    },
+    {
+     "q": "What can Bao do by next Friday?",
+     "o": [
+      "Hand in a new version of the essay.",
+      "Take the test again.",
+      "Choose a new topic.",
+      "Ask a classmate to check the essay."
+     ],
+     "a": "A",
+     "e": "<i>you can hand in a new version by next Friday.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Online or face-to-face?",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Quan",
+      "Vy, I'm thinking of doing a course in data analysis. There's an online one and a face-to-face one at the university. Which do you think is better?"
+     ],
+     [
+      "Vy",
+      "What's the difference in price?"
+     ],
+     [
+      "Quan",
+      "The online course costs about half as much, and I can study whenever I want."
+     ],
+     [
+      "Vy",
+      "That sounds good, but be honest: are you good at organising your own time? I signed up for an online course last year and gave up after three weeks."
+     ],
+     [
+      "Quan",
+      "Really? Why?"
+     ],
+     [
+      "Vy",
+      "There were no fixed classes, so I kept putting it off. Nobody noticed if I didn't do the exercises."
+     ],
+     [
+      "Quan",
+      "Hmm. The face-to-face course has classes on Saturday mornings, and there's a group project every month."
+     ],
+     [
+      "Vy",
+      "Then you'd get feedback from a real teacher, and you could ask questions immediately. And if you need a certificate for your job, check which one is better recognised."
+     ],
+     [
+      "Quan",
+      "Good point. My manager wants me to get a recognised qualification. I'll ask the university about it."
+     ],
+     [
+      "Vy",
+      "And ask whether you can visit a class before you decide."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is one advantage of the online course?",
+     "o": [
+      "It has a group project every month.",
+      "It has classes on Saturday mornings.",
+      "It gives a better certificate.",
+      "It is cheaper, and Quan can study at any time."
+     ],
+     "a": "D",
+     "e": "<i>The online course costs about half as much, and I can study whenever I want.</i>"
+    },
+    {
+     "q": "Why did Vy give up an online course last year?",
+     "o": [
+      "It was too expensive.",
+      "There were no fixed classes, so it was easy to put off studying.",
+      "The teacher was not helpful.",
+      "The exercises were too difficult."
+     ],
+     "a": "B",
+     "e": "<i>There were no fixed classes, so I kept putting it off.</i>"
+    },
+    {
+     "q": "According to Vy, what is an advantage of the face-to-face course?",
+     "o": [
+      "Lower fees.",
+      "Feedback from a real teacher.",
+      "Shorter classes.",
+      "No homework."
+     ],
+     "a": "B",
+     "e": "<i>Then you'd get feedback from a real teacher, and you could ask questions immediately.</i>"
+    },
+    {
+     "q": "Why does Quan need a recognised qualification?",
+     "o": [
+      "Quan wants to teach data analysis.",
+      "Quan's manager wants it.",
+      "The university requires it.",
+      "Quan plans to study abroad."
+     ],
+     "a": "B",
+     "e": "<i>My manager wants me to get a recognised qualification.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Taking useful notes in lectures",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good afternoon, everyone. Many first-year students tell me that they write down almost everything the lecturer says, but when they look at their notes a week later, they can't understand them. So today I'd like to talk about taking notes that you can actually use. First, don't try to write every word. Nobody can write as fast as a lecturer speaks, and if you're busy writing, you stop thinking. Listen for the main ideas instead, and write them in short phrases, using abbreviations and symbols. Second, leave space. Divide each page into two columns. Use the wide column on the right for notes during the lecture, and keep the narrow column on the left empty. After the lecture, use that column to write questions about the main points. Third, review your notes within twenty-four hours. This is the step most students skip, but it's the most important. Cover the right-hand column, look at your questions and try to answer them from memory. Anything you can't answer is something you need to study again. Finally, some students ask me whether they should type their notes on a laptop. Typing is faster, but students who type often copy the lecturer's words without thinking about them. If you use a laptop, make sure you write in your own words. Good notes are not a copy of the lecture. They're a tool to help you think, remember and revise."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What problem do many first-year students have?",
+     "o": [
+      "They miss too many lectures.",
+      "They write too little.",
+      "They can't understand their notes later.",
+      "They lose their notebooks."
+     ],
+     "a": "C",
+     "e": "<i>when they look at their notes a week later, they can't understand them.</i>"
+    },
+    {
+     "q": "Why shouldn't students try to write every word?",
+     "o": [
+      "If they are busy writing, they stop thinking.",
+      "Lecturers don't allow it.",
+      "It uses too much paper.",
+      "The lecture is recorded."
+     ],
+     "a": "A",
+     "e": "<i>if you're busy writing, you stop thinking.</i>"
+    },
+    {
+     "q": "What should students use the narrow left-hand column for?",
+     "o": [
+      "Writing questions about the main points after the lecture.",
+      "Drawing pictures.",
+      "Copying the lecturer's slides.",
+      "Writing new words."
+     ],
+     "a": "A",
+     "e": "<i>After the lecture, use that column to write questions about the main points.</i>"
+    },
+    {
+     "q": "Which step does the speaker say is the most important?",
+     "o": [
+      "Asking the lecturer for slides.",
+      "Typing the notes.",
+      "Sitting at the front.",
+      "Reviewing the notes within twenty-four hours."
+     ],
+     "a": "D",
+     "e": "<i>review your notes within twenty-four hours. This is the step most students skip, but it's the most important.</i>"
+    },
+    {
+     "q": "What does the speaker say about typing notes on a laptop?",
+     "o": [
+      "It is always better than writing by hand.",
+      "It is not allowed in lectures.",
+      "Students who type often copy the lecturer's words without thinking.",
+      "It is too slow."
+     ],
+     "a": "C",
+     "e": "<i>students who type often copy the lecturer's words without thinking about them.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · What surprised me about studying abroad",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, everyone. My name is Hieu, and last year I finished a one-year master's course at a university abroad. Today I'd like to tell you about the biggest differences I noticed, and how I dealt with them. The first surprise was how little time we spent in class. I had only about ten hours of lectures and seminars a week. The rest of the time, we were expected to read and prepare on our own. At first, I didn't know where to start, so I made a weekly timetable and treated studying like a full-time job. The second difference was the seminars. At home, I was used to listening and taking notes, but in seminars the tutors expected everyone to give opinions and question the readings. For the first month, I hardly said a word, because I was afraid of making mistakes in English. Then a tutor told me that a simple question was better than silence. After that, I tried to say at least one thing in every seminar, and it slowly became easier. Third, the assessment was very different. There were almost no final exams. Instead, we wrote long essays and gave presentations during the term, so I had to work steadily instead of revising at the last minute. We also had to show where every idea came from, and copying from a source without saying so was treated very seriously. My advice if you're planning to study abroad is simple: practise speaking and writing in English before you go, and don't be afraid to ask for help. Most universities offer free support for international students, but you have to ask for it."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How many hours of lectures and seminars did Hieu have each week?",
+     "o": [
+      "About five.",
+      "About ten.",
+      "About twenty.",
+      "About forty."
+     ],
+     "a": "B",
+     "e": "<i>I had only about ten hours of lectures and seminars a week.</i>"
+    },
+    {
+     "q": "What did Hieu do to manage the time for independent study?",
+     "o": [
+      "Made a weekly timetable.",
+      "Joined a study group.",
+      "Found a part-time job.",
+      "Asked a tutor for a plan."
+     ],
+     "a": "A",
+     "e": "<i>so I made a weekly timetable and treated studying like a full-time job.</i>"
+    },
+    {
+     "q": "Why did Hieu hardly speak in seminars at first?",
+     "o": [
+      "Hieu was afraid of making mistakes in English.",
+      "The seminars were too short.",
+      "The tutors did not ask questions.",
+      "Hieu had not done the reading."
+     ],
+     "a": "A",
+     "e": "<i>I was afraid of making mistakes in English.</i>"
+    },
+    {
+     "q": "How were students mainly assessed?",
+     "o": [
+      "By final exams.",
+      "Through weekly tests.",
+      "By attendance only.",
+      "Through essays and presentations during the term."
+     ],
+     "a": "D",
+     "e": "<i>Instead, we wrote long essays and gave presentations during the term</i>"
+    },
+    {
+     "q": "What is Hieu's advice for people planning to study abroad?",
+     "o": [
+      "Choose a cheap university.",
+      "Avoid seminars.",
+      "Practise speaking and writing in English before going, and ask for help.",
+      "Study alone as much as possible."
+     ],
+     "a": "C",
+     "e": "<i>practise speaking and writing in English before you go, and don't be afraid to ask for help.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Sleep and learning",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone. Exam season is coming, and I know many of you are planning to study late into the night. Today I'd like to explain why that may not be a good idea. Sleep is not wasted time. While we sleep, the brain sorts and stores the information we took in during the day. That is why a student who studies until three in the morning may remember less than a classmate who studies for fewer hours and goes to bed on time. Sleep also affects concentration. After a short night, it's harder to pay attention in class, and simple mistakes become more common. Health experts generally recommend that teenagers get between eight and ten hours of sleep a night, but many students get much less. So what can you do? First, plan your revision so that you don't need to stay up late before an exam. Second, stop using your phone or laptop at least half an hour before bed. Messages and videos keep your brain active, and it takes longer to fall asleep. Third, try to go to bed and get up at about the same time every day, even at weekends. Finally, if you feel sleepy in the afternoon, a short nap of fifteen or twenty minutes can help, but avoid long naps late in the day, because they can make it harder to sleep at night. Remember: the night before an exam, a good sleep will do more for your marks than an extra hour of revision."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "According to the speaker, what happens while we sleep?",
+     "o": [
+      "The brain sorts and stores information.",
+      "The brain stops working.",
+      "We forget what we learned.",
+      "We become more stressed."
+     ],
+     "a": "A",
+     "e": "<i>While we sleep, the brain sorts and stores the information we took in during the day.</i>"
+    },
+    {
+     "q": "How much sleep do health experts recommend for teenagers?",
+     "o": [
+      "Six to seven hours a night.",
+      "Five hours plus a nap.",
+      "At least twelve hours a night.",
+      "Between eight and ten hours a night."
+     ],
+     "a": "D",
+     "e": "<i>between eight and ten hours of sleep a night</i>"
+    },
+    {
+     "q": "Why should students stop using their phones before bed?",
+     "o": [
+      "Phones are expensive to charge.",
+      "It hurts their eyes.",
+      "Parents do not allow it.",
+      "Messages and videos keep the brain active."
+     ],
+     "a": "D",
+     "e": "<i>Messages and videos keep your brain active, and it takes longer to fall asleep.</i>"
+    },
+    {
+     "q": "What does the speaker say about naps?",
+     "o": [
+      "A short nap can help, but long naps late in the day should be avoided.",
+      "Naps are always bad.",
+      "Students should sleep for two hours after lunch.",
+      "Naps are only useful before exams."
+     ],
+     "a": "A",
+     "e": "<i>a short nap of fifteen or twenty minutes can help, but avoid long naps late in the day</i>"
+    },
+    {
+     "q": "What is the speaker's main message?",
+     "o": [
+      "Good sleep helps learning, especially before an exam.",
+      "Students should study all night before exams.",
+      "Students should never study in the evening.",
+      "Exams should start later in the day."
+     ],
+     "a": "A",
+     "e": "<i>the night before an exam, a good sleep will do more for your marks than an extra hour of revision.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What was your favourite subject at school? Why?",["my favourite subject was", "I enjoyed learning about", "the teacher made us", "learn by heart", "boring", "interesting"],[["Answer", "My favourite subject was …"], ["Reason", "I enjoyed … -ing …"], ["Teacher", "Our teacher made us … / encouraged us to …"], ["Contrast", "I didn't like …"]],"<p>My favourite <b>subject</b> was geography. I enjoyed learning about different countries and the way people live there. Our teacher made us draw maps and give short presentations, so the lessons were never boring. I didn't like subjects where we just had to learn long lists of facts <b>by heart</b>, because I usually forgot them a week after the test.</p>")+
+ sq("Q2","How do you usually prepare for an important exam?",["I start revising", "make a timetable", "instead of reading", "try to", "avoid studying late", "past exam questions"],[["Answer", "I usually start … -ing … before the exam."], ["Steps", "First, … Instead of … -ing, I …"], ["The night before", "I avoid … -ing … and try to …"]],"<p>I usually start <b>revising</b> about two weeks before the exam. First, I make a timetable so that I have time for every topic. Instead of just reading my notes, I try to answer past exam questions, because that shows me what I really know. The night before the exam, I avoid studying late, and I try to get at least seven hours of sleep.</p>")+
+ sq("Q3","Do you prefer studying alone or with other people?",["it depends on", "concentrate", "prefer working alone", "revise", "test each other", "helps me remember"],[["Answer", "It depends on …"], ["Alone", "When I need to …, I prefer … -ing …"], ["Together", "But when I …, I like …"], ["Reason", "… helps me (to) …"]],"<p>It depends on the task. When I need to <b>concentrate</b>, for example when I'm writing an essay, I prefer working alone in a quiet place. But when I <b>revise</b> for exams, I like studying with one or two friends. We test each other and explain difficult points, and teaching someone else really helps me remember things.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","How long have you studied English, and why are you learning it?",["I have studied English for", "since", "at first", "I need it for", "qualification", "I'd like to"],[["Answer", "I have studied English for … / since …"], ["Then", "At first, I …"], ["Now", "Now I need it for …, and I'd like to …"]],"<p>I've studied English for about ten years, since I was in Grade 3. At first, I only learned it because it was a school <b>subject</b>, but now I need it for my job. I'd like to get a VSTEP certificate this year, because it's a useful <b>qualification</b> and my company expects us to read documents in English.</p>")+
+ sq("Q5","What do you find most difficult about learning English?",["the most difficult thing is", "concentrate on", "keep up with", "I've made progress", "since I started"],[["Answer", "For me, the most difficult thing is …"], ["Why", "That's because …"], ["Progress", "I've made … progress since I started … -ing …"]],"<p>For me, the most difficult thing is listening. People speak so fast that I can't keep up with them, and when I try to <b>concentrate</b> on every word, I miss the main idea. Grammar used to be hard too, but I've made a lot of <b>progress</b> since I started doing a few exercises every day.</p>")+
+ sq("Q6","What do you do to improve your English outside the classroom?",["I try to", "I enjoy watching", "I've stopped translating", "a vocabulary notebook", "retain", "it helps me"],[["Answer", "I try to … every day."], ["Habit 1", "I enjoy … -ing …"], ["Change", "I've stopped … -ing …; instead, …"], ["Habit 2", "I also …, because it helps me …"]],"<p>I try to use English every day, even for ten minutes. I enjoy watching short videos with English subtitles, and I've stopped translating every new word into Vietnamese; instead, I try to guess the meaning from the context. I also keep a vocabulary notebook and use new words in my own sentences, because it helps me <b>retain</b> them.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which kind of support would you choose, and why?",["the best support", "guided practice", "feedback", "make mistakes", "progress", "concentrate", "retain", "self-directed", "it depends on", "however", "once", "to sum up"],[["Choose", "In my opinion, the best support for a struggling learner is …"], ["Why it helps", "First, … Second, …"], ["Option 1", "Extra lectures can help when …, but …"], ["Option 3", "Independent reading works for …, but …"], ["When another option is needed", "However, if …, it's better to …"], ["Conclude", "To sum up, …"]],"<p>In my opinion, the best support for a struggling learner is <b>guided practice with feedback</b>. First, a student who is struggling usually doesn't need more information; they need to use what they have already learned. When they practise with a teacher or a tutor, they can make mistakes, receive <b>feedback</b> immediately and try again. Second, small successes help them feel more confident, so they start making real <b>progress</b>.</p><p>Extra lectures can help when the student has missed the basics, for example after being ill for several weeks. But a learner who is already lost may find it hard to <b>concentrate</b> on another long lecture and won't <b>retain</b> much of it. Independent reading works well for <b>self-directed</b> learners who are motivated and organised, but a struggling learner often doesn't know what to read or how to check their understanding.</p><p>However, guided practice is not always the answer. If the student has a big gap in basic knowledge, it's better to explain the topic again first and then start practising. And once the student has caught up, independent reading can help them go further on their own.</p><p>To sum up, I would choose guided practice with feedback, but the best support really depends on why the learner is struggling.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["self-directed", "critical thinking", "progress", "curriculum", "practical", "teamwork", "encourage … to", "help … (to)", "in my view", "overall"],[["Opening", "Today I'd like to talk about learning outside the classroom. In my view, …"], ["Point 1", "First of all, online courses and videos …"], ["Example 1", "For example, …"], ["Point 2", "Second, school trips and projects …"], ["Example 2", "When I was in Grade …, …"], ["Problem", "However, …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about learning outside the classroom. In my view, some of the most useful things we learn don't come from textbooks, and schools should encourage students to learn in different ways.</p><p>First of all, online courses and videos make it possible to learn almost anything, at any time. For example, my brother learned to edit videos from free online lessons, and now he earns money from it. This kind of <b>self-directed</b> learning also teaches people to plan their own time, which is a skill they will need all their lives.</p><p>Second, school trips and projects help students see why their lessons matter. When I was in Grade 10, our class visited a water treatment plant and then did a project on pollution in a local river. I still remember most of what I learned, because we had to ask questions, collect information and present our own ideas. That's real <b>critical thinking</b>.</p><p>However, learning outside the classroom has some problems. Online courses require a lot of motivation, and many people stop after a few lessons. School trips also cost money, so not every family can afford them.</p><p>Overall, I believe that learning outside the classroom should be part of every student's education, but it works best when teachers guide it.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Do you think exams are the best way to assess students?",["not really", "assessment", "under pressure", "learn by heart", "projects", "a combination of"],[["Answer", "Not really. / To some extent."], ["Exams", "Exams are useful because …, but …"], ["Alternative", "Continuous assessment, such as …, shows …"], ["Opinion", "I think the best system is a combination of …"]],"<p>Not really. Exams are useful because they are fair and easy to organise: everyone answers the same questions under the same conditions. But some students panic under pressure, and many simply learn facts <b>by heart</b> the night before and forget them a week later. Continuous <b>assessment</b>, such as projects and presentations, shows what students can actually do over a longer period. I think the best system is a combination of both.</p>")+
+ sq("F2","What makes a good teacher?",["patient", "explain clearly", "feedback", "encourage students to", "progress", "used to"],[["Answer", "In my opinion, a good teacher …"], ["Quality 1", "First, …"], ["Quality 2", "A good teacher also encourages students to …"], ["Example", "My best teacher used to …"]],"<p>In my opinion, a good teacher is someone who cares about every student, not only the best ones. First, a good teacher explains things clearly and is patient when students don't understand the first time. A good teacher also gives useful <b>feedback</b> and encourages students to ask questions instead of being afraid of making mistakes. My best teacher at secondary school used to stay after class to help us, and I made more <b>progress</b> that year than in any other.</p>")+
+ sq("F3","Should schools teach practical life skills, such as cooking or managing money?",["definitely", "curriculum", "subjects", "manage money", "plan a budget", "of course"],[["Answer", "Yes, definitely. / To some extent."], ["Reason", "Many young people leave school without knowing how to …"], ["Example", "For example, …"], ["Balance", "Of course, schools can't stop teaching …, but …"]],"<p>Yes, definitely. Many young people leave school without knowing how to cook a simple meal or plan a monthly budget, so they have to learn these things the hard way. For example, if the <b>curriculum</b> included a few lessons on managing money, students would be less likely to spend their first salary in a week. Of course, schools can't stop teaching academic <b>subjects</b>, but one or two hours a week of practical skills would make a big difference.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + sympathy + the reason", ["you're not the only one", "rereading → the notes look familiar, but you can't find the answers"], ["Don't worry, you're not the only one!", "Rereading makes …, but it doesn't …"]], ["Paragraph 1", "A study routine (3+ verb patterns)", ["stop rereading", "close the notebook, write down what you remember, check", "flashcards; 20 minutes a day; mix old and new topics"], ["First, stop … -ing …", "Try … -ing …", "It's worth … -ing …", "Remember to …"]], ["Paragraph 2", "How to check progress", ["past exam questions without notes", "explain a topic to someone"], ["To check your progress, …", "If you can …, you …"]], ["Closing", "Friendly ending", ["good luck", "let me know how it goes", "Best wishes, + name"], ["Good luck, and let me know …", "Best wishes,"]]]);
+outline($("#w3Outline"),[["Opening", "Greeting + reason for writing", ["Dear Mr Evans, (the name is in the advertisement)", "ask for information about the evening course"], ["I am writing to ask for more information about …, which was advertised …"]], ["Paragraph 1", "Why you are interested", ["third-year student; planning to apply for a master's programme abroad", "spoken English is good; long essays and reports are difficult"], ["I am planning to …", "Although …, I find it difficult to …"]], ["Paragraph 2", "Your questions (indirect)", ["which evenings; how many students in each group", "the tuition fee; materials included?", "assessment: a final exam or assignments?"], ["I would like to know which / how many …", "I would be grateful if you could tell me …", "Could you explain how …?"]], ["Closing", "Formal ending", ["look forward to a reply", "Yours sincerely, + full name (because you know the name)"], ["I look forward to hearing from you.", "Yours sincerely,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + your opinion", ["students spend a lot of time memorising facts for tests", "largely agree; but some basics must still be memorised"], ["In many schools, …", "Some people argue that …", "I largely agree with this view, although …"]], ["Body 1", "Reason 1: memorised facts are quickly forgotten", ["repeat before the exam → forget a few weeks later", "asking why / how → deeper understanding, longer memory", "example: causes of a historical event vs a list of dates"], ["Firstly, …", "In contrast, when students are encouraged to …", "For instance, …"]], ["Body 2", "Reason 2: critical thinking is essential today", ["lots of online information, often unreliable", "compare sources, check evidence, form opinions", "a fact is found in seconds; judgement cannot be looked up"], ["Moreover, …", "Being able to … will help them …"]], ["Body 3", "The other side + your answer", ["some basics are needed: times tables, vocabulary, scientific terms", "teach the essentials, then use them in projects and debates"], ["Admittedly, …", "However, this does not mean that …"]], ["Conclusion", "Repeat your opinion", ["agree, as long as basic knowledge is still learned"], ["In conclusion, I agree that …, as long as …"]]]);
+outline($("#w4Outline"),[["Introduction", "Topic + both views + your plan", ["higher education changes lives but is expensive", "view 1: free for everyone · view 2: students pay fees", "discuss both + support a middle way"], ["Some people believe that …, while others think that …", "This essay will discuss both views before …"]], ["Body 1", "View 1: university should be free", ["the same chance for everyone; talented students from poor families", "society benefits from well-educated doctors, teachers, engineers"], ["On the one hand, supporters of … argue that …", "In addition, …"]], ["Body 2", "View 2: students should pay fees", ["universities need money; governments have other priorities", "graduates often earn more → should contribute", "paying → take studies more seriously"], ["On the other hand, many people believe that …", "Moreover, …", "Some also argue that …"]], ["Body 3", "Your opinion", ["reasonable fees + scholarships + low-interest loans", "universities get money; no talented student is excluded"], ["In my view, the best solution is …", "In this way, …"]], ["Conclusion", "Summarise + restate your view", ["both views have strong arguments", "affordable fees + financial support = more practical"], ["In conclusion, …", "Although …, I believe that …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "459 words · 10 questions · 15 minutes", "title": "Why rereading is not enough", "paras": ["Before an important exam, many students do the same thing: they read their notes and textbooks again and again, often highlighting the sentences that seem most important. It feels productive, because the more times you read a page, the more familiar it looks. Unfortunately, familiarity is not the same as knowledge. Recognising an idea when you see it on a page is very different from being able to explain it or use it to answer a question.", "Thao, a second-year nursing student in Hue, learned this the hard way. Before the first anatomy test of the year, Thao read the lecture notes three times and felt completely ready. 'Every page looked familiar,' Thao remembers. 'But when I saw the questions, my mind went blank. I knew I had read the answers, but I couldn't find them in my head.'", "Research helps to explain this experience. In a well-known study published in 2006, the American psychologists Henry Roediger and Jeffrey Karpicke asked university students to read short texts on scientific topics. Some students then read the texts again, while others tried to write down as much as they could remember without looking. When the students were tested five minutes later, those who had reread the texts did slightly better. But two days or a week later, the students who had practised remembering the information recalled much more. Interestingly, students who had only reread expected to remember more, which was the opposite of what really happened.", "Psychologists call this kind of practice 'retrieval practice'. When you try to recall a piece of information, your brain has to search for it, and this effort makes it easier to find next time. Rereading, by contrast, puts the information in front of your eyes without making your brain work very hard. Research also shows that several short practice sessions spread over a few days work better than one long session.", "Fortunately, retrieval practice is simple. Students can make flashcards with a question on one side and the answer on the other, close the book and write a short summary from memory, explain a topic to a friend, or answer questions from past exams. The important thing is to check the answers afterwards and spend more time on the points that were wrong. Twenty minutes of this practice a day for a week usually works far better than three hours of reading the night before an exam.", "Thao now studies very differently. After each lecture, Thao closes the notebook and writes down the key points from memory, then checks what is missing. Thao's marks have improved a lot. 'It's harder than rereading, and at first it feels slower,' Thao says. 'But the effort is the point. If it feels easy, you probably aren't learning much.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to highlight a textbook.", "How nursing students prepare for anatomy tests.", "Why testing yourself is more effective than rereading.", "Why exams should be easier."], "a": "C", "e": "The passage explains why rereading gives a false feeling of knowledge, describes research on retrieval practice and gives practical methods.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "According to paragraph 1, why does rereading feel productive?", "o": ["Teachers recommend it.", "The page looks more familiar each time.", "It takes very little time.", "It helps students write faster."], "a": "B", "e": "Paragraph 1: <i>the more times you read a page, the more familiar it looks.</i>", "p": [1]}, {"t": "Vocabulary", "q": "In paragraph 1, 'familiar' is closest in meaning to ____.", "o": ["very important", "difficult to read", "easy to recognise", "completely new"], "a": "C", "e": "<i>the more familiar it looks</i>: something familiar is something you recognise because you have seen it before.", "p": [1]}, {"t": "Detail", "q": "What happened when Thao saw the questions in the first anatomy test?", "o": ["Thao could not remember the answers.", "Thao answered them all quickly.", "Thao found the questions too easy.", "Thao left the exam early."], "a": "A", "e": "Paragraph 2: <i>my mind went blank. I knew I had read the answers, but I couldn't find them in my head.</i>", "p": [2]}, {"t": "Detail", "q": "In the 2006 study, what did some students do instead of reading the texts again?", "o": ["They discussed the texts in groups.", "They highlighted the texts.", "They wrote down as much as they could remember without looking.", "They listened to a lecture."], "a": "C", "e": "Paragraph 3: <i>others tried to write down as much as they could remember without looking.</i>", "p": [3]}, {"t": "Detail", "q": "Which students did better when they were tested five minutes later?", "o": ["The students who had not read the texts.", "The students who had practised remembering.", "Both groups did equally well.", "The students who had reread the texts."], "a": "D", "e": "Paragraph 3: <i>When the students were tested five minutes later, those who had reread the texts did slightly better.</i>", "p": [3]}, {"t": "Inference", "q": "What does paragraph 3 suggest about students' confidence?", "o": ["It is not always a good guide to how much they will remember.", "It always shows how much they have learned.", "It is higher after retrieval practice.", "It has no effect on their marks."], "a": "A", "e": "Paragraph 3: <i>students who had only reread expected to remember more, which was the opposite of what really happened.</i> Feeling confident did not mean remembering more.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'your brain has to search for it' refers to ____.", "o": ["your brain", "retrieval practice", "this effort", "a piece of information"], "a": "D", "e": "<i>When you try to recall <b>a piece of information</b>, your brain has to search for <b>it</b></i>.", "p": [4]}, {"t": "Detail", "q": "Which method is NOT mentioned in paragraph 5?", "o": ["Making flashcards.", "Explaining a topic to a friend.", "Listening to recordings of lectures.", "Answering questions from past exams."], "a": "C", "e": "Paragraph 5 mentions flashcards, a summary from memory, explaining a topic to a friend and past exam questions. Recordings of lectures are not mentioned.", "p": [5]}, {"t": "Inference", "q": "What does Thao mean by 'the effort is the point'?", "o": ["Studying should always be enjoyable.", "The difficulty of the method is what makes it work.", "Students should study for longer hours.", "Easy methods are the most effective."], "a": "B", "e": "Paragraph 6: <i>But the effort is the point. If it feels easy, you probably aren't learning much.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "425 words · 10 questions · 15 minutes", "title": "Learning by doing: a school project that changed the canteen", "paras": ["Last spring, the Grade 8 students at Riverside Secondary School, in a small town in the Mekong Delta, were given an unusual task. Instead of following the textbook for six weeks, they had to answer one real question: how could their school reduce the amount of plastic waste produced by its canteen?", "The students worked in groups of five, and the project combined several subjects. In maths, they counted every plastic bag, cup and straw that the canteen used in one week and turned the numbers into charts. In science, they researched how plastic affects rivers and soil. In literature, they interviewed the canteen staff and wrote a formal proposal to the head teacher. Teachers acted mainly as guides, giving short lessons when students needed new knowledge and asking questions to push their thinking further.", "The results surprised everyone. After the students presented their proposal at a school assembly, the canteen replaced plastic straws with paper ones and began charging a small amount for plastic bags. Within two months, the school's plastic waste had fallen by about a third. 'When students see that their work can change something real, they care about it,' says Ms Ngan, the science teacher who organised the project.", "The idea behind the project is not new. More than a hundred years ago, the American philosopher John Dewey argued that children learn best by doing rather than by listening. Today, this approach is often called project-based learning. Studies suggest that it works best when projects are carefully planned and when teachers make sure that students also learn the key knowledge of each subject, not just complete an interesting activity.", "The approach also has challenges. Projects take a lot of time, and teachers often worry that they will not be able to cover the whole curriculum. Assessment is another problem: in group work, it can be difficult to give each student a fair mark. Some parents at Riverside were also worried at first that the project would hurt their children's exam results. To deal with these concerns, the school asked each student to keep a learning diary, gave a short individual test on the key knowledge, and invited parents to the final presentations.", "The school now plans to run one project each term in every grade. For many students, the difference is clear. 'In normal lessons, I learn things because they will be in the test,' says Khoa, one of the Grade 8 students. 'In the project, I learned things because we needed them. I think that's why I still remember them.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["A school project that shows the benefits and challenges of learning by doing.", "How to reduce plastic waste at home.", "The life of John Dewey.", "Why canteens should stop selling food."], "a": "A", "e": "The passage describes the Riverside project, its results, the idea behind it and its challenges.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "What question did the students have to answer?", "o": ["How to improve their exam results.", "How to build a new canteen.", "How the school could reduce plastic waste from its canteen.", "Why rivers in the Mekong Delta are polluted."], "a": "C", "e": "Paragraph 1: <i>how could their school reduce the amount of plastic waste produced by its canteen?</i>", "p": [1]}, {"t": "Detail", "q": "What did the students do in their maths lessons?", "o": ["They calculated the cost of the canteen's food.", "They interviewed the canteen staff.", "They wrote a proposal.", "They counted the plastic items used in one week and made charts."], "a": "D", "e": "Paragraph 2: <i>they counted every plastic bag, cup and straw that the canteen used in one week and turned the numbers into charts.</i>", "p": [2]}, {"t": "Detail", "q": "What was the teachers' role in the project?", "o": ["They acted mainly as guides.", "They gave long lectures every day.", "They did the research for the students.", "They only marked the final test."], "a": "A", "e": "Paragraph 2: <i>Teachers acted mainly as guides, giving short lessons when students needed new knowledge</i>", "p": [2]}, {"t": "Detail", "q": "What happened within two months of the students' presentation?", "o": ["The canteen closed.", "The students won a national prize.", "All plastic bags were banned in the town.", "The school's plastic waste fell by about a third."], "a": "D", "e": "Paragraph 3: <i>Within two months, the school's plastic waste had fallen by about a third.</i>", "p": [3]}, {"t": "Inference", "q": "What does Ms Ngan's comment in paragraph 3 suggest?", "o": ["Students prefer easy tasks.", "Teachers should choose all the topics.", "Projects should not be marked.", "Real results make students more motivated."], "a": "D", "e": "Paragraph 3: <i>When students see that their work can change something real, they care about it</i>", "p": [3]}, {"t": "Detail", "q": "According to paragraph 4, when does project-based learning work best?", "o": ["When there is no teacher.", "When projects last a whole year.", "When projects are carefully planned and students also learn the key knowledge.", "When students work alone."], "a": "C", "e": "Paragraph 4: <i>it works best when projects are carefully planned and when teachers make sure that students also learn the key knowledge of each subject</i>", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 5, 'concerns' is closest in meaning to ____.", "o": ["lessons", "worries", "results", "rules"], "a": "B", "e": "<i>To deal with these concerns</i>: the concerns are the worries described before: time, fair marks and exam results.", "p": [5]}, {"t": "Detail", "q": "Which of the following did the school NOT do to deal with the challenges?", "o": ["Ask each student to keep a learning diary.", "Cancel the end-of-year exams.", "Invite parents to the final presentations.", "Give a short individual test."], "a": "B", "e": "Paragraph 5: the school used <i>a learning diary</i>, <i>a short individual test</i> and invited parents. Cancelling exams is not mentioned.", "p": [5]}, {"t": "Purpose", "q": "Why does the writer include Khoa's words at the end?", "o": ["To show how the project made learning more meaningful and memorable.", "To show that projects are too difficult.", "To complain about tests.", "To describe a typical lesson."], "a": "A", "e": "Paragraph 6: <i>In the project, I learned things because we needed them. I think that's why I still remember them.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "459 words · 10 questions · 15 minutes", "title": "Studying online: freedom and its challenges", "paras": ["Twenty years ago, if you wanted to take a course at a famous university, you had to live near it, pass its entrance exams and pay its fees. Today, anyone with an internet connection can join an online course taught by experts from the other side of the world, often for free or for a small fee. You can study late at night, during your lunch break or on the bus, and you can stop a video and watch it again as many times as you need.", "For Mr Tran Quoc Dung, a forty-year-old accountant in Hai Phong, this flexibility changed his career. Over two years, he completed three online courses in data analysis, studying for an hour every morning before work. 'I couldn't afford to stop working and go back to university,' he says. 'Online courses let me learn new skills without giving up my job.' Last year, he was promoted to a new position in which he analyses data for the whole company.", "However, Mr Dung's success is not typical. Studies of large free online courses have found that only a small proportion of the people who sign up actually finish. Some of them only wanted to watch a few lessons, but many simply lose motivation. Without fixed class times, a teacher who notices when you are absent, or classmates to study with, it is easy to put off studying until tomorrow, and then the day after.", "Successful online learners usually have strong skills in self-directed learning. They set clear goals, plan their time and check their own progress. Mr Dung, for example, studied at the same time every day, from half past five to half past six in the morning. He wrote his weekly goals on a whiteboard in his kitchen, and he joined an online study group with learners from four different countries. 'If I missed a session, someone in the group would message me to ask where I was,' he explains.", "Course designers are also trying to keep learners on track. Many courses now divide lessons into short videos of five to ten minutes, each followed by a quick quiz. Others set weekly deadlines, use discussion forums where learners can help each other, or arrange for tutors to give feedback on assignments. Some learners say that paying for a certificate makes them take a course more seriously.", "Online learning, then, is not easier than traditional learning; it is simply more flexible. It suits people who are organised, motivated and clear about why they are studying. For learners who need more structure, a mix of online study and regular face-to-face classes may be a better choice. Before signing up, it is worth asking yourself an honest question: will I really study when nobody is checking?"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The advantages of online courses and the skills learners need to complete them.", "Why universities are becoming more expensive.", "How to become an accountant.", "Why online courses should be free."], "a": "A", "e": "The passage describes the freedom of online learning, the problem of learners not finishing and the skills and course designs that help.", "p": [1, 3, 4, 6]}, {"t": "Detail", "q": "According to paragraph 1, what is one advantage of online courses?", "o": ["They always give a university degree.", "They are taught only by local teachers.", "Learners can study at any time and watch videos again.", "They require an entrance exam."], "a": "C", "e": "Paragraph 1: <i>You can study late at night, during your lunch break or on the bus, and you can stop a video and watch it again</i>", "p": [1]}, {"t": "Detail", "q": "Why did Mr Dung choose online courses?", "o": ["He could not afford to stop working.", "His company paid for them.", "He did not like his university.", "He wanted to move abroad."], "a": "A", "e": "Paragraph 2: <i>I couldn't afford to stop working and go back to university</i>", "p": [2]}, {"t": "Detail", "q": "What happened to Mr Dung last year?", "o": ["He lost his job.", "He became a teacher.", "He started a university degree.", "He was promoted to a new position."], "a": "D", "e": "Paragraph 2: <i>Last year, he was promoted to a new position in which he analyses data for the whole company.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'put off' is closest in meaning to ____.", "o": ["delay", "finish", "enjoy", "explain"], "a": "A", "e": "<i>it is easy to put off studying until tomorrow, and then the day after</i>: to put something off means to delay it.", "p": [3]}, {"t": "Detail", "q": "According to paragraph 3, why do many people not finish online courses?", "o": ["The courses are too expensive.", "They lose motivation without fixed classes, teachers or classmates.", "The videos are too long.", "The certificates are not recognised."], "a": "B", "e": "Paragraph 3: <i>many simply lose motivation. Without fixed class times, a teacher who notices when you are absent, or classmates to study with</i>", "p": [3]}, {"t": "Detail", "q": "How did Mr Dung's study group help him?", "o": ["Members contacted him when he missed a session.", "Members did his assignments.", "Members paid for his courses.", "Members taught him accounting."], "a": "A", "e": "Paragraph 4: <i>If I missed a session, someone in the group would message me to ask where I was</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'They' in 'They set clear goals' refers to ____.", "o": ["course designers", "successful online learners", "teachers", "classmates"], "a": "B", "e": "<i><b>Successful online learners</b> usually have strong skills in self-directed learning. <b>They</b> set clear goals</i>.", "p": [4]}, {"t": "Detail", "q": "Which of the following is NOT mentioned in paragraph 5 as a way to keep learners on track?", "o": ["Short videos followed by quizzes.", "Weekly deadlines.", "Free laptops for learners.", "Discussion forums."], "a": "C", "e": "Paragraph 5 mentions short videos with quizzes, weekly deadlines, discussion forums and feedback from tutors. Free laptops are not mentioned.", "p": [5]}, {"t": "Attitude", "q": "What is the writer's conclusion about online learning?", "o": ["It is easier than traditional learning.", "It is more flexible, but it suits organised and motivated learners.", "It will soon replace all universities.", "It is only useful for accountants."], "a": "B", "e": "Paragraph 6: <i>Online learning, then, is not easier than traditional learning; it is simply more flexible. It suits people who are organised, motivated and clear about why they are studying.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "421 words · 10 questions · 15 minutes", "title": "A different path: choosing vocational training", "paras": ["In many families, going to university is seen as the only route to a successful life. Students who choose a different path are sometimes treated as if they have failed. Yet some young people are deliberately choosing vocational training instead, and they are finding that it can lead to good jobs and satisfying careers.", "Khanh, twenty, is one of them. Khanh's exam results were good enough for several universities, but Khanh chose a two-year course in industrial electrics at a vocational college in Binh Duong. 'I've always enjoyed fixing things with my hands,' Khanh explains. 'I didn't want to spend four years sitting in lecture halls.' The tuition fees were also much lower than at a private university, and the course was shorter, so Khanh could start earning sooner. At first, Khanh's parents were disappointed. 'My mother cried when I told her,' Khanh admits.", "The course is very different from a typical university degree. Students spend about two thirds of their time in workshops, installing and repairing real equipment, and every student completes a three-month internship at a local factory. Many of the teachers have worked in industry for years, so they can explain not only how things work but also what employers expect. Classes are small, usually around twenty students, which means teachers can give each student plenty of feedback.", "There are clear advantages. Skilled technicians are in high demand in the industrial parks around the college, and the college says that most of its graduates find a job within six months. Vocational training does not have to be the end of a person's education, either. Some graduates later continue their studies at university part-time, often with their employer's support, after they have gained a qualification and some work experience.", "However, this path also has its difficulties. Some jobs are physically demanding, and starting salaries can be modest. Without further training, it may be harder to move into management later on. Not all colleges are equally good, so students need to choose carefully, looking for colleges with modern equipment and strong links with employers. And the attitude that vocational training is a second-class choice has not disappeared.", "In the end, there is no single right path. The best choice depends on a person's interests, abilities and circumstances. Khanh now works as a maintenance technician at an electronics factory, and Khanh's parents have changed their minds. 'I'm not against university,' Khanh says. 'I just wanted to choose a path that suits me, not one that other people expected me to follow.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Why universities are better than colleges.", "The benefits and difficulties of choosing vocational training.", "How to fix electrical equipment.", "Why tuition fees are rising."], "a": "B", "e": "The passage uses Khanh's story to describe vocational training: the course, its advantages and its difficulties.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "According to paragraph 1, how are students who do not go to university sometimes treated?", "o": ["As if they have failed.", "As if they are very rich.", "As if they are lazy.", "As if they are too young."], "a": "A", "e": "Paragraph 1: <i>Students who choose a different path are sometimes treated as if they have failed.</i>", "p": [1]}, {"t": "Detail", "q": "Which is NOT a reason why Khanh chose the vocational course?", "o": ["Khanh enjoys fixing things.", "Khanh's exam results were too low for university.", "Khanh could start earning sooner.", "The tuition fees were lower."], "a": "B", "e": "Paragraph 2: Khanh's results <i>were good enough for several universities</i>. The other three reasons are all given.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'disappointed' is closest in meaning to ____.", "o": ["angry with the college", "very proud", "surprised and happy", "sad because something was not as they had hoped"], "a": "D", "e": "<i>At first, Khanh's parents were disappointed. … My mother cried when I told her</i>: they were sad because they had hoped for something different.", "p": [2]}, {"t": "Detail", "q": "How much of their time do students spend in workshops?", "o": ["About a quarter.", "About half.", "All of it.", "About two thirds."], "a": "D", "e": "Paragraph 3: <i>Students spend about two thirds of their time in workshops</i>", "p": [3]}, {"t": "Inference", "q": "Why is it useful that many teachers have worked in industry?", "o": ["They give fewer tests.", "They are paid less.", "They can explain what employers expect.", "They do not need qualifications."], "a": "C", "e": "Paragraph 3: <i>Many of the teachers have worked in industry for years, so they can explain not only how things work but also what employers expect.</i>", "p": [3]}, {"t": "Reference", "q": "In paragraph 3, 'which' in 'which means teachers can give each student plenty of feedback' refers to ____.", "o": ["the internship", "the small classes", "the workshops", "the factory"], "a": "B", "e": "<i><b>Classes are small</b>, usually around twenty students, <b>which</b> means teachers can give each student plenty of feedback.</i>", "p": [3]}, {"t": "Detail", "q": "According to paragraph 4, what do some graduates do later?", "o": ["Continue their studies at university part-time.", "Open their own colleges.", "Move abroad.", "Stop working."], "a": "A", "e": "Paragraph 4: <i>Some graduates later continue their studies at university part-time</i>", "p": [4]}, {"t": "Detail", "q": "Which difficulty is mentioned in paragraph 5?", "o": ["Courses are too long.", "Students cannot do internships.", "There are no jobs for technicians.", "Some jobs are physically demanding."], "a": "D", "e": "Paragraph 5: <i>Some jobs are physically demanding, and starting salaries can be modest.</i>", "p": [5]}, {"t": "Attitude", "q": "What is Khanh's attitude towards university?", "o": ["Khanh thinks university is a waste of time.", "Khanh regrets not going to university.", "Khanh has nothing against university but wanted a more suitable path.", "Khanh thinks everyone should do vocational training."], "a": "C", "e": "Paragraph 6: <i>I'm not against university … I just wanted to choose a path that suits me, not one that other people expected me to follow.</i>", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep12-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep12-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep12-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep12-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "At secondary school, we study about twelve different ____, including maths, literature and history.", "o": ["qualifications", "assignments", "subjects", "assessments"], "a": "C", "e": "<b>subject</b>: an area of knowledge studied at school, e.g. maths or history."}, {"q": "My brother is taking an evening ____ in web design at the city college.", "o": ["assessment", "subject", "course", "progress"], "a": "C", "e": "take a <b>course</b>: a series of lessons on a subject."}, {"q": "Our history teacher gave us a long written ____ to finish over the holiday.", "o": ["progress", "qualification", "curriculum", "assignment"], "a": "D", "e": "<b>assignment</b>: a piece of work given to students."}, {"q": "I always ____ with a friend before exams; we ask each other questions.", "o": ["submit", "attend", "retain", "revise"], "a": "D", "e": "<b>revise</b>: study again what you have learned, before an exam."}, {"q": "More than three hundred people ____ the free talk about studying abroad.", "o": ["attended", "revised", "retained", "concentrated"], "a": "A", "e": "<b>attend</b>: be present at a lesson, talk or event."}, {"q": "Please turn off the music. I can't ____ on my reading.", "o": ["revise", "attend", "concentrate", "retain"], "a": "C", "e": "<b>concentrate on</b> something: give all your attention to it."}, {"q": "Lan has made a lot of ____ in speaking since joining the English club.", "o": ["feedback", "progress", "assignment", "subject"], "a": "B", "e": "make <b>progress</b>: improve over time."}, {"q": "After the presentation, our classmates gave us ____ on what went well and what we could improve.", "o": ["a curriculum", "progress", "feedback", "a qualification"], "a": "C", "e": "<b>feedback</b>: comments on how well you have done something."}, {"q": "You need a teaching ____ to work in a state school.", "o": ["feedback", "subject", "qualification", "progress"], "a": "C", "e": "<b>qualification</b>: an official certificate that shows you have the right training."}, {"q": "Actors have to learn their lines ____ before the first performance.", "o": ["on heart", "by mind", "by memory", "by heart"], "a": "D", "e": "<b>learn something by heart</b>: learn it so well that you can say it without reading."}, {"q": "Our school is changing its ____: from next year, all students will study basic computer programming.", "o": ["assessment", "curriculum", "progress", "qualification"], "a": "B", "e": "<b>curriculum</b>: all the subjects and content taught in a school or course."}, {"q": "In this course, there is no final exam; ____ is based on three projects.", "o": ["a tuition fee", "assessment", "a subject", "attendance"], "a": "B", "e": "<b>assessment</b>: the way students' work is judged and marked."}, {"q": "Instead of just accepting what they read online, students should question it. This is called ____.", "o": ["self-directed learning", "critical thinking", "learning by heart", "revising"], "a": "B", "e": "<b>critical thinking</b>: thinking carefully about information before you accept it."}, {"q": "In ____ learning, students decide what to study and plan their own time.", "o": ["self-directed", "critical", "academic", "continuous"], "a": "A", "e": "<b>self-directed</b> learning: learning that the learner controls and plans."}, {"q": "This private university charges higher ____ than most state universities.", "o": ["learning outcomes", "tuition fees", "subjects", "assignments"], "a": "B", "e": "<b>tuition fee</b>: money paid for teaching at a school or university."}, {"q": "One ____ of this unit is that students can write a formal email of enquiry.", "o": ["tuition fee", "learning outcome", "subject", "attendance"], "a": "B", "e": "<b>learning outcome</b>: what students should be able to do at the end of a course or unit."}, {"q": "My ____ has improved a lot this year: I now get good marks in most subjects.", "o": ["curriculum", "tuition fees", "academic performance", "qualification"], "a": "C", "e": "<b>academic performance</b>: how well a student does in tests and schoolwork."}, {"q": "It is easier to ____ new words if you use them in sentences of your own.", "o": ["retain", "attend", "concentrate", "submit"], "a": "A", "e": "<b>retain</b>: keep something, e.g. information, in your memory."}, {"q": "Students who do not ____ at least 80% of classes cannot take the final exam.", "o": ["attend", "revise", "retain", "concentrate"], "a": "A", "e": "<b>attend</b> classes."}, {"q": "The teacher's ____ on my essay was very useful: it showed me where my paragraphs were unclear.", "o": ["feedback", "curriculum", "progress", "attendance"], "a": "A", "e": "<b>feedback on</b> a piece of work."}, {"q": "I don't have the right ____ for the job, so I'm going to do a one-year diploma.", "o": ["assignments", "subjects", "qualifications", "tuition fees"], "a": "C", "e": "the right <b>qualifications</b> for a job."}, {"q": "I didn't do very well in my first test, but I'm making steady ____.", "o": ["progress", "feedback", "assessment", "subject"], "a": "A", "e": "make steady <b>progress</b>."}, {"q": "A good ____ should include arts and sports, not only exam subjects.", "o": ["qualification", "assignment", "tuition fee", "curriculum"], "a": "D", "e": "a balanced <b>curriculum</b>."}, {"q": "Many families have to save for years to pay university ____.", "o": ["tuition fees", "assignments", "assessments", "learning outcomes"], "a": "A", "e": "pay <b>tuition fees</b>."}, {"q": "The teacher has given us an ____ to do at home: a 300-word essay about our town.", "o": ["interview", "attendance", "outcome", "assignment"], "a": "D", "e": "an <b>assignment</b>: a task the teacher gives students to do."}, {"q": "I enjoy ____ to podcasts on the way to school.", "o": ["listening", "to listen", "listen", "listened"], "a": "A", "e": "<b>enjoy + -ing</b>."}, {"q": "Mai has decided ____ economics at university.", "o": ["to study", "studying", "study", "studied"], "a": "A", "e": "<b>decide + to-infinitive</b>."}, {"q": "You should avoid ____ new topics the night before an exam.", "o": ["to start", "starting", "start", "started"], "a": "B", "e": "<b>avoid + -ing</b>."}, {"q": "We can't afford ____ the tuition fees at that private school.", "o": ["pay", "paying", "to pay", "paid"], "a": "C", "e": "<b>afford + to-infinitive</b>."}, {"q": "My teacher suggested ____ a vocabulary notebook.", "o": ["keep", "to keep", "keeping", "me to keep"], "a": "C", "e": "<b>suggest + -ing</b> (not <i>suggest to do</i> / <i>suggest me to do</i>)."}, {"q": "Our teacher doesn't let us ____ dictionaries during tests.", "o": ["to use", "use", "using", "used"], "a": "B", "e": "<b>let + object + bare infinitive</b>."}, {"q": "The librarian asked us ____ quietly.", "o": ["spoke", "speak", "speaking", "to speak"], "a": "D", "e": "<b>ask + object + to-infinitive</b>."}, {"q": "I'm not very good at ____ presentations in front of the class.", "o": ["to give", "giving", "give", "gave"], "a": "B", "e": "After a preposition (<i>at</i>): <b>-ing</b>."}, {"q": "I'm looking forward to ____ my exam results.", "o": ["getting", "get", "to get", "got"], "a": "A", "e": "<b>look forward to + -ing</b>."}, {"q": "It's important ____ enough sleep before an exam.", "o": ["getting", "to get", "get", "got"], "a": "B", "e": "<b>It's + adjective + to-infinitive</b>."}, {"q": "Nam went to the library ____ some books for the history project.", "o": ["borrowing", "for borrow", "to borrow", "for borrowing"], "a": "C", "e": "Purpose: <b>to-infinitive</b> (<i>to borrow</i> = in order to borrow)."}, {"q": "Choose the correct sentence.", "o": ["I forgot bring my calculator, so I couldn't finish the test.", "I forgot bringing my calculator, so I couldn't finish the test.", "I forgot to bring my calculator, so I couldn't finish the test.", "I forgot brought my calculator, so I couldn't finish the test."], "a": "C", "e": "<b>forget + to-infinitive</b> = not remember to do something."}, {"q": "If you don't understand a new word, try ____ it in a sentence of your own.", "o": ["uses", "use", "used", "using"], "a": "D", "e": "<b>try + -ing</b> = do something as an experiment to see if it helps."}, {"q": "My grandfather stopped ____ when he was sixty, but he still reads every day.", "o": ["work", "to work", "working", "worked"], "a": "C", "e": "<b>stop + -ing</b> = no longer do something."}, {"q": "Choose the correct sentence.", "o": ["The course helped me improving my writing.", "The course helped me to improve my writing.", "The course helped me for improve my writing.", "The course helped me improved my writing."], "a": "B", "e": "<b>help + object + (to) infinitive</b>: helped me (to) improve."}, {"q": "Choose the correct sentence.", "o": ["To learning a language takes time and patience.", "Learn a language takes time and patience.", "Learned a language takes time and patience.", "Learning a language takes time and patience."], "a": "D", "e": "A gerund (<b>-ing</b>) as the subject: <i>Learning a language takes …</i>"}, {"q": "It's worth ____ your answers again before you hand in the test.", "o": ["to check", "checking", "check", "checked"], "a": "B", "e": "<b>It's worth + -ing</b>."}, {"q": "Students ____ wear a uniform at my school. It's a rule.", "o": ["don't have to", "have to", "mustn't", "has to"], "a": "B", "e": "Review · Unit 11: obligation from a rule: <b>have to</b>."}, {"q": "You ____ use your phone during the exam. If you do, you will fail.", "o": ["have to", "don't have to", "needn't", "mustn't"], "a": "D", "e": "Review · Unit 11: not allowed: <b>mustn't</b>."}, {"q": "You ____ buy the textbook. The library has plenty of copies.", "o": ["have to", "mustn't", "don't have to", "must"], "a": "C", "e": "Review · Unit 11: not necessary: <b>don't have to</b>."}, {"q": "Last year, we ____ take an exam in nine subjects.", "o": ["had to", "must", "have to", "must to"], "a": "A", "e": "Review · Unit 11: past obligation: <b>had to</b>."}, {"q": "I ____ English since I was six years old.", "o": ["have studied", "study", "studied", "am studying"], "a": "A", "e": "Review · Unit 4: present perfect with <b>since</b>."}, {"q": "____ you ever taken an online course?", "o": ["Have", "Did", "Do", "Are"], "a": "A", "e": "Review · Unit 4: experience: <b>Have you ever + past participle</b>?"}, {"q": "I have already ____ the assignment, so I'm free tonight.", "o": ["finishing", "finish", "finished", "to finish"], "a": "C", "e": "Review · Unit 4: <b>has already + past participle</b>."}, {"q": "We ____ our final exams yet. They start next week.", "o": ["aren't taking", "didn't take", "don't take", "haven't taken"], "a": "D", "e": "Review · Unit 4: present perfect negative with <b>yet</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep12-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
