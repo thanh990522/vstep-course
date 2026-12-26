@@ -8,6 +8,7 @@ Khóa luyện thi VSTEP dạng web tĩnh (HTML thuần, không cần build).
 index.html                  Trang chủ: đủ 21 unit theo 3 giai đoạn (unit có bài thì vào học được)
 syllabus.html               Đề cương 21 unit: mục tiêu, ngữ pháp, 24 từ vựng, số buổi
 data/syllabus.js            Dữ liệu 21 unit, sinh tự động từ sheet "Syllabus 21 unit"
+data/Syllabus_VSTEP_21_unit.xlsx  File Excel đề cương gốc (đủ 7 sheet)
 data/lessons.js             Danh sách unit đã có bài học (sửa tay)
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
 units/                      Các bài học (Unit 1–13)
@@ -54,15 +55,16 @@ Thẻ unit đó trên trang chủ và trang đề cương sẽ tự chuyển t�
 
 ## Cập nhật đề cương
 
-Khi sửa file Excel, chạy lại:
+File Excel gốc nằm ở `data/Syllabus_VSTEP_21_unit.xlsx`. Khi sửa file này, chạy lại:
 
 ```bash
 pip install openpyxl
-python3 tools/build_syllabus.py đường/dẫn/Syllabus_VSTEP_21_unit.xlsx
+python3 tools/build_syllabus.py data/Syllabus_VSTEP_21_unit.xlsx
 ```
 
 Script chỉ đọc sheet "Syllabus 21 unit" và lấy: giai đoạn, chủ đề, mục tiêu, ngữ pháp (kèm ôn nối tiếp),
-từ vựng 3 set, số buổi. Ký hiệu ✔ ✎ ◆ được bỏ đi. File Excel gốc không nằm trong repo.
+từ vựng 3 set, số buổi. Ký hiệu ✔ ✎ ◆ được bỏ đi. Các trang web chỉ dùng sheet này.
+Lưu ý: repo đang công khai nên ai cũng tải được cả file Excel, kể cả các sheet không hiển thị trên web.
 
 ## Xem trực tuyến
 
