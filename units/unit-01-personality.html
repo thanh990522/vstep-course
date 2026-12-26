@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VSTEP Bài 01 Tính cách</title>
+<title>VSTEP Unit 1 · Personality</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -332,6 +332,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -497,21 +501,22 @@ ul.frames li + li{margin-top:4px}
 <!-- ================= WRITING ================= -->
 <section class="pane" id="p-write" hidden>
   <div class="row" style="justify-content:space-between">
-    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
     <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
-      <button data-w="1" aria-pressed="true">Task 1 · Letter</button>
-      <button data-w="2" aria-pressed="false">Task 2 · Essay</button>
+      <button data-w="1" aria-pressed="true">Task 1A · Informal letter · describing a colleague</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal letter · recommendation</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Opinion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Advantages and disadvantages</button>
     </div>
   </div>
 
-  <!-- TASK 1 -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1 · Informal letter · 120–150 words</span>
-      <div class="taskq">Write 120–150 words to a friend describing a new colleague. Give two examples of their behaviour, distinguish a usual trait from a temporary action, and explain how you work together.</div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal letter · describing a new colleague · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>A new colleague joined your team at work last month, and you want to tell a friend about this person.</p><p>Write a letter to your friend. In your letter, you should: <b>describe</b> your new colleague and give two examples of their behaviour; <b>distinguish</b> a usual trait from a temporary action; <b>explain</b> how you work together.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -520,11 +525,11 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w1Txt" placeholder="Hi …," aria-label="Your letter"></textarea>
-          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi …," aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
-              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words (aim for 120–150).</span></label>
               <label class="check"><input type="checkbox" id="w1k2"><span>Friendly greeting, opening and sign-off.</span></label>
               <label class="check"><input type="checkbox" id="w1k3"><span>Two examples of behaviour.</span></label>
               <label class="check"><input type="checkbox" id="w1k4"><span>A usual trait and a temporary action.</span></label>
@@ -555,17 +560,64 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
-
-  <!-- TASK 2 -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2 · Opinion essay · 250+ words</span>
-      <div class="taskq">Some people believe that a person's personality is mainly shaped by their family. Do you agree or disagree? Write at least 250 words.</div>
-    </div>
-    <div class="cols2">
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal letter · recommending someone for a volunteer role · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your local library is starting a reading club for teenagers. You have seen this notice on the library's website.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>VOLUNTEER WANTED: READING CLUB LEADER</b></p><p>We are looking for a friendly and reliable volunteer to lead our Saturday reading club for teenagers aged 13 to 16. If you know someone who would be suitable, please write to Ms Pham Thu Ha, Library Manager, and tell us why.</p></div><p>Write a letter to Ms Ha recommending someone you know. In your letter, you should: <b>say</b> who you are recommending and how you know this person; <b>describe</b> two of their personality traits, with examples; <b>explain</b> what this person is doing at the moment that makes them a good choice.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
       <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Ms Ha, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Formal greeting and ending (Dear Ms Ha / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>The purpose is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>I said how I know the person.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Two personality traits, each with an example.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>What the person is doing at the moment (present continuous).</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Present simple for habits and traits (always arrives, never forgets).</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Formal tone; no short forms.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>At least 4 words from this unit (reliable, patient, considerate, open-minded …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter of recommendation · about 155 words</div>
+            <div class="letter">
+              <p>Dear Ms Ha,</p>
+              <p>I am writing to recommend Ms Le Minh Chau for the position of reading club leader, which was advertised on the library's website. I have known her for six years, as we were classmates at secondary school.</p>
+              <p>Ms Chau is one of the most <b>reliable</b> people I know. She always <b>arrives</b> on time, and she never <b>forgets</b> a promise. She is also extremely <b>patient</b> with young people. For example, she <b>spends</b> every Sunday morning helping her neighbours' children with their homework, and she never <b>gets</b> angry when they make mistakes.</p>
+              <p>At the moment, she <b>is studying</b> to become an English teacher, and she <b>is taking</b> a course in children's literature, so she <b>is reading</b> many books that would be suitable for teenagers.</p>
+              <p>I am sure that she would make an excellent club leader. Please do not hesitate to contact me if you need any further information.</p>
+              <p>Yours sincerely,<br>Nguyen Hoang Nam</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · opinion (agree or disagree?) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that a person's personality is mainly shaped by their family. Do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -574,8 +626,8 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="It is often said that…" aria-label="Your essay"></textarea>
-          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="It is often said that…" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
               <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
@@ -596,17 +648,64 @@ ul.frames li + li{margin-top:4px}
         <div class="box">
           <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
           <div id="w2Model" hidden>
-            <div class="lab" style="margin-bottom:6px">B1+ · opinion · about 270 words</div>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion essay · about 280 words</div>
             <div class="letter">
               <p>It is often said that our family has the biggest influence on the kind of person we become. I mostly agree with this view because children learn their first values and habits at home, although friends and school also play a role.</p>
-              <p><b>One important reason is that</b> children copy the behaviour of their parents. <b>Since</b> young children spend most of their time at home, they watch how their parents speak, solve problems and treat other people. <b>For example</b>, if parents are <b>patient</b> and <b>honest</b> with each other, their children are more likely to become patient and honest too. <b>In contrast</b>, children who often see their parents argue may find it harder to control their feelings.</p>
-              <p><b>Another reason is that</b> families teach children their first values and habits. Parents usually decide what is right and wrong at home, and they encourage good habits such as being <b>hard-working</b> or <b>considerate</b>. <b>For instance</b>, a child who helps with the housework every day may become more responsible and <b>reliable</b>. These early lessons often stay with people when they grow up. <b>Of course</b>, friends, teachers and personal experiences can also change a person's character, especially during the teenage years.</p>
+              <p><b>One important reason is that</b> children copy the behaviour of their parents. <b>Since</b> young children spend most of their time at home, they watch how their parents speak, solve problems and treat other people. <b>For example</b>, if parents are <b>patient</b> and <b>honest</b> with each other, their children are more likely to become patient and honest too. <b>In contrast</b>, children who often see their parents argue may find it harder to control their feelings. Even small daily habits, such as saying thank you or sharing food, are usually learned by watching family members.</p>
+              <p><b>Another reason is that</b> families teach children their first values and habits. Parents usually decide what is right and wrong at home, and they encourage good habits such as being <b>hard-working</b> or <b>considerate</b>. <b>For instance</b>, a child who helps with the housework every day may become more responsible and <b>reliable</b>. These early lessons often stay with people when they grow up. <b>Of course</b>, friends, teachers and personal experiences can also change a person's character, especially during the teenage years. A <b>shy</b> child, for example, may become more <b>confident</b> after joining a sports team or making new friends at school.</p>
               <p><b>In conclusion</b>, I believe that family is the main influence on a person's personality because children copy their parents and learn their first values at home. However, it is also true that other people and experiences help to shape who we are.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many companies now ask job applicants to take a personality test before an interview. What are the advantages and disadvantages of this practice?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Nowadays, many companies …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the topic and says that the essay will discuss both sides.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 explains at least two advantages, with examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 explains at least two disadvantages, with examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>The conclusion sums up both sides and may give a short opinion.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>No new idea in the conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: one major advantage, in addition, however, another drawback, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Present simple for general facts (Tests save time. People often change …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages essay · about 285 words</div>
+            <div class="letter">
+              <p>Nowadays, many companies ask job applicants to complete a personality test before they invite them to an interview. This practice has some clear advantages for employers, but it also has several disadvantages.</p>
+              <p><b>One major advantage</b> is that personality tests help companies find people who suit a particular job. A sales position, for example, usually needs someone who is <b>sociable</b> and <b>confident</b>, while an accountant needs to be careful and <b>reliable</b>. A test can show these qualities more quickly than a CV. <b>In addition</b>, tests can save time. When hundreds of people apply for the same position, a short online test helps managers decide which candidates to interview, so the selection process becomes faster and cheaper. Some companies also use the results to plan training for new employees.</p>
+              <p><b>However</b>, these tests also have serious drawbacks. <b>The main problem</b> is that applicants may not answer <b>honestly</b>. Many people simply choose the answers that they think the employer wants, so the results do not always show their real personality. <b>Another drawback</b> is that a test can be unfair to some candidates. A <b>shy</b> person might get a low score for teamwork or leadership, even though they are <b>hard-working</b>, <b>considerate</b> and very good at the job. Some applicants also feel uncomfortable answering personal questions about their feelings and private life. <b>Moreover</b>, personality is not fixed: many people become more confident and <b>adaptable</b> as they gain experience.</p>
+              <p><b>In conclusion</b>, personality tests can help employers choose suitable candidates and save time, but they are not always accurate or fair. In my opinion, companies should use them only as one part of the selection process, together with interviews and information about each applicant's experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -1121,19 +1220,10 @@ let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+
 
 /* writing outlines: [[paragraph, purpose, keywords[], frames[]], ...] */
 function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
-outline($("#w1Outline"),[
- ["Opening","Greet + say why you are writing",["ask how your friend is","new colleague: Huong, joined last month"],["Hi Linh,","How are things?","I'm writing to tell you about…"]],
- ["Paragraph 1","Usual trait + two examples",["trait: reliable","example 1: checks every detail → few mistakes","example 2: considerate → asks quiet members' opinions"],["one of the most … people","tends to + V","For example, whenever…"]],
- ["Paragraph 2","Temporary action",["now: unusually quiet","reason: preparing a presentation","you: help her practise"],["At the moment, though,","is being + adj","I'm trying to…"]],
- ["Paragraph 3","How you work together",["share tasks fairly","you: clients · she: planning"],["We get on well because…","while"]],
- ["Closing","End in a friendly way",["hope you meet her","ask for news"],["Write back soon!","Best wishes,"]]
-]);
-outline($("#w2Outline"),[
- ["Introduction","Paraphrase + position",["family = biggest influence on who we become","mostly agree: first values and habits come from home","but: friends and school also matter"],["It is often said that…","I mostly agree … because …, although …"]],
- ["Body 1","Reason 1: children copy their parents",["young children spend most time at home","watch how parents speak, solve problems","e.g. patient, honest parents → patient, honest children","contrast: parents often argue → children less calm"],["One important reason is that…","Since…","For example, if…","In contrast,"]],
- ["Body 2","Reason 2: family teaches values and habits",["parents decide right and wrong","encourage habits: hard-working, considerate","e.g. housework every day → responsible, reliable","balance: friends, teachers also shape character"],["Another reason is that…","For instance,","Of course,"]],
- ["Conclusion","Restate + summarise",["family = main influence (copy parents + first values)","other people and experiences also matter"],["In conclusion, I believe that…","However, it is also true that…"]]
-]);
+outline($("#w1Outline"),[["Opening", "Greet + say why you are writing", ["ask how your friend is", "new colleague: Huong, joined last month"], ["Hi Linh,", "How are things?", "I'm writing to tell you about…"]], ["Paragraph 1", "Usual trait + two examples", ["trait: reliable", "example 1: checks every detail → few mistakes", "example 2: considerate → asks quiet members' opinions"], ["one of the most … people", "tends to + V", "For example, whenever…"]], ["Paragraph 2", "Temporary action", ["now: unusually quiet", "reason: preparing a presentation", "you: help her practise"], ["At the moment, though,", "is being + adj", "I'm trying to…"]], ["Paragraph 3", "How you work together", ["share tasks fairly", "you: clients · she: planning"], ["We get on well because…", "while"]], ["Closing", "End in a friendly way", ["hope you meet her", "ask for news"], ["Write back soon!", "Best wishes,"]]]);
+outline($("#w3Outline"),[["Opening", "Reason for writing + how you know the person", ["recommend Ms Le Minh Chau as reading club leader", "classmates for six years"], ["I am writing to recommend … for the position of …", "I have known her for … as …"]], ["Paragraph 1", "Two traits + examples (present simple)", ["reliable: always on time, never forgets a promise", "patient: helps neighbours' children every Sunday, never gets angry"], ["… is one of the most … people I know.", "For example, she …"]], ["Paragraph 2", "What the person is doing now (present continuous)", ["studying to become an English teacher", "taking a course in children's literature → reading books for teenagers"], ["At the moment, she is …", "…, so she is …"]], ["Closing", "Recommendation + formal ending", ["an excellent club leader", "contact me for more information", "Yours sincerely, + full name"], ["I am sure that she would make …", "Please do not hesitate to contact me …"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + position", ["family = biggest influence on who we become", "mostly agree: first values and habits come from home", "but: friends and school also matter"], ["It is often said that…", "I mostly agree … because …, although …"]], ["Body 1", "Reason 1: children copy their parents", ["young children spend most time at home", "watch how parents speak, solve problems", "e.g. patient, honest parents → patient, honest children", "contrast: parents often argue → children less calm", "small habits (saying thank you, sharing) are learned at home"], ["One important reason is that…", "Since…", "For example, if…", "In contrast,"]], ["Body 2", "Reason 2: family teaches values and habits", ["parents decide right and wrong", "encourage habits: hard-working, considerate", "e.g. housework every day → responsible, reliable", "balance: friends, teachers also shape character", "e.g. a shy child → more confident after joining a team"], ["Another reason is that…", "For instance,", "Of course,"]], ["Conclusion", "Restate + summarise", ["family = main influence (copy parents + first values)", "other people and experiences also matter"], ["In conclusion, I believe that…", "However, it is also true that…"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + plan", ["companies ask applicants to take a personality test", "some advantages, several disadvantages"], ["Nowadays, many companies …", "This practice has some clear advantages …, but it also has several disadvantages."]], ["Body 1", "Advantages", ["find people who suit the job: sales → sociable, confident; accountant → careful, reliable", "save time: many applicants → a short online test decides who to interview", "results help to plan training"], ["One major advantage is that …", "…, for example, …, while …", "In addition, …"]], ["Body 2", "Disadvantages", ["applicants may not answer honestly → results are not accurate", "unfair: a shy person may get a low score but be hard-working and good at the job", "personal questions feel uncomfortable", "personality changes with experience"], ["However, these tests also have serious drawbacks.", "The main problem is that …", "Another drawback is that …", "Moreover, …"]], ["Conclusion", "Sum up + short opinion", ["help to choose and save time, but not always accurate or fair", "use them as only one part of the selection process"], ["In conclusion, …, but …", "In my opinion, companies should …"]]]);
 
 /* ================= READING ================= */
 function exam(host,cfg){
@@ -1177,7 +1267,7 @@ exam($("#exam1"),{id:"ra",part:"Part 1",meta:"478 words · 10 questions · 15 mi
  {t:"Detail",q:"Which responsibility was given to Minh?",o:["Replacing damaged books.","Weekly reading coordination.","Keeping all attendance records.","Public events."],a:"D",e:"Paragraph 5 clearly gives Minh <i>public events</i>.",p:[5]},
  {t:"Detail",q:"Which issue remained after the change?",o:["Neither volunteer accepted the plan.","Attendance was uneven.","The Friday meetings were cancelled.","Parents refused to give feedback."],a:"B",e:"Paragraph 5: <i>attendance still varied</i>.",p:[5]},
  {t:"Attitude",q:"What is the author's attitude towards An's final approach?",o:["Supportive but aware of its limits.","Certain that it guarantees success.","Completely dismissive.","Concerned only with its financial cost."],a:"A",e:"The change is described positively, but paragraphs 4–5 still mention its limits.",p:[4,5]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 490 words · 10 questions · 15 minutes",title:"Learning to speak up",
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"445 words · 10 questions · 15 minutes",title:"Learning to speak up",
  paras:[
 "When Thu joined a software company as a junior engineer, her manager described her as \"technically excellent but very quiet\". In meetings, she rarely shared her opinions, even when she had noticed a problem in the team's plan. She was not unfriendly; she simply felt uncomfortable speaking in front of more experienced colleagues. After six months, she realised that her silence was beginning to affect her work. Other people received credit for ideas she had suggested privately.",
 "The company offered a mentoring scheme, and Thu was paired with Duc, a senior developer known for his calm and patient manner. At their first meeting, Thu expected him to give her a list of public-speaking tips. Instead, Duc asked her to describe a recent meeting in detail. He wanted to understand exactly when she had decided to stay silent and why. Thu discovered that she usually had something to say but waited until she felt completely certain. By then, the discussion had often moved on.",
@@ -1196,7 +1286,7 @@ exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 490 words · 10 questions ·
  {t:"Detail",q:"What change did the team leader make?",o:["He cancelled long meetings.","He asked Thu to lead the meetings.","He stopped people from asking questions.","He gave everyone a short turn to comment at the end."],a:"D",e:"Paragraph 4: <i>give everyone a short turn to comment at the end of each discussion</i>.",p:[4]},
  {t:"Detail",q:"Which is TRUE about Thu three months later?",o:["She had become the most talkative person in the room.","She stopped asking questions.","She still listened closely and thought carefully.","She had left the mentoring scheme."],a:"C",e:"Paragraph 5: <i>she still listened closely and thought carefully before acting</i>.",p:[5]},
  {t:"Attitude",q:"What is Thu's view of personality in the last paragraph?",o:["It must be replaced in order to succeed.","People can learn specific skills without becoming someone else.","Talkative people always make better leaders.","It can never be changed in any way."],a:"B",e:"Paragraph 6: <i>the aim is not to become someone else</i>; quiet people can learn particular skills.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 560 words · 10 questions · 15 minutes",title:"The person behind the profile",
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"477 words · 10 questions · 15 minutes",title:"The person behind the profile",
  paras:[
 "When Quynh, a university student in Da Nang, was looking for a flatmate, she received messages from twelve people in two days. She had no time to meet them all, so she did what many people now do: she looked at their social media profiles. Within an hour she had made a shortlist of three. One applicant posted photos of mountain trips and charity events; another shared mostly jokes; a third had almost no posts at all. Quynh decided that the first person seemed generous and sociable, the second immature, and the third probably unfriendly.",
 "Her choice turned out to be a poor one. The adventurous applicant, Vy, was pleasant but rarely at home, and she often forgot to pay her share of the bills on time. Several months later, Quynh met the applicant with the empty profile at a friend's party. He was warm, funny and, as Quynh later heard from a mutual friend, extremely reliable. He simply did not enjoy posting online.",
@@ -1215,7 +1305,7 @@ exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 560 words · 10 questions ·
  {t:"Detail",q:"According to paragraph 4, what is the main problem with judging people from profiles?",o:["Profiles contain no useful information.","Most people fake their behaviour online.","We interpret limited information too confidently.","Photos are usually edited."],a:"C",e:"Paragraph 4: <i>The problem lies less in the information itself than in the confidence with which we interpret it.</i>",p:[4]},
  {t:"Detail",q:"What do many career advisers recommend to employers?",o:["Never interviewing candidates in person.","Deciding in advance exactly what they are looking for.","Asking candidates to delete old posts.","Hiring only candidates with many followers."],a:"B",e:"Paragraph 5: <i>decide in advance exactly what they are looking for … rather than forming a general impression</i>.",p:[5]},
  {t:"Inference",q:"How does Quynh choose flatmates now?",o:["She only chooses people she already knows.","She refuses to look at profiles.","She chooses the person with the most interesting life.","She asks every applicant the same practical questions."],a:"D",e:"Paragraph 6: <i>asked each of them the same questions about bills, cleaning and noise</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions · 15 minutes",title:"Testing for personality",
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"492 words · 10 questions · 15 minutes",title:"Testing for personality",
  paras:[
 "Many large companies now ask job applicants to complete a personality questionnaire before an interview. Typically, applicants read statements such as \"I enjoy meeting new people\" or \"I like to plan my work carefully\" and indicate how strongly they agree. The results are then compared with a profile that the employer considers suitable for the role. Supporters argue that this approach makes recruitment more objective; critics reply that it simply replaces one kind of guesswork with another.",
 "The case in favour rests on consistency. Interviewers, however experienced, are influenced by factors that have little to do with ability: a firm handshake, a shared hometown or a candidate's confident manner. A questionnaire asks every applicant the same questions in the same way. In theory, at least, a shy candidate who would struggle to make a strong impression in a twenty-minute conversation has an equal chance to show that she is careful, cooperative and calm under pressure.",
@@ -1237,68 +1327,15 @@ exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions ·
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
-seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
-[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
   const el=$("#"+t);el.value=store.get("vstep01-"+t)||"";
   const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
   el.addEventListener("input",()=>{store.set("vstep01-"+t,el.value);upd();});upd();});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep01-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep01-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[
- /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
- {q:"The new recruit enjoys meeting people and chatting at events. She is ____.",o:["sociable","stubborn","insensitive","isolated"],a:"A",e:"<b>sociable</b>: enjoys being with and talking to other people."},
- {q:"Refusing to change an opinion despite clear evidence can be ____.",o:["adaptable","empathetic","generous","stubborn"],a:"D",e:"<b>stubborn</b>: refusing to change your mind even when there are good reasons."},
- {q:"My colleague always keeps her promises and finishes her work on time. She is very ____.",o:["selfish","reliable","shy","stubborn"],a:"B",e:"<b>reliable</b>: you can trust someone to do what they say."},
- {q:"He waited calmly for an hour without complaining. He was very ____.",o:["ambitious","sensitive","patient","generous"],a:"C",e:"<b>patient</b>: able to wait or deal with problems calmly."},
- {q:"Lan feels nervous and goes red when she meets new people. She is quite ____.",o:["confident","sociable","honest","shy"],a:"D",e:"<b>shy</b>: nervous and uncomfortable with new people."},
- {q:"Which word has the opposite meaning to 'selfish'?",o:["generous","stubborn","sensitive","ambitious"],a:"A",e:"<b>generous</b> people give and share; <i>selfish</i> people think only of themselves."},
- {q:"I'd like an ____ answer, even if it is not what I want to hear.",o:["honesty","honest","honestly","honour"],a:"B",e:"An adjective is needed before the noun <i>answer</i> → <b>honest</b>."},
- {q:"My grandmother is always ____ to animals and never hurts them.",o:["kindness","kindly","kind","kinder than"],a:"C",e:"After <i>is</i> we need an adjective: <b>kind</b> to someone."},
- {q:"Thanks to his ____ attitude, he finished the project two days early.",o:["lazy","hard-working","shy","selfish"],a:"B",e:"<b>hard-working</b>: putting a lot of effort into work."},
- {q:"____ people only think about what they want and ignore other people's needs.",o:["Generous","Considerate","Patient","Selfish"],a:"D",e:"<b>Selfish</b>: caring only about yourself."},
- {q:"He is very ____ with his time: he often helps his neighbours for free.",o:["generous","stubborn","shy","sensitive"],a:"A",e:"<b>generous with</b> time or money: happy to give it to others."},
- {q:"A ____ person feels sure about their own abilities.",o:["shy","sensitive","confident","stubborn"],a:"C",e:"<b>confident</b>: sure of yourself and your abilities."},
- {q:"An ____ person is willing to listen to new and different ideas.",o:["stubborn","open-minded","selfish","ambitious"],a:"B",e:"<b>open-minded</b>: willing to consider new ideas."},
- {q:"My roommate is very ____: she always keeps quiet when I am sleeping.",o:["considerate","ambitious","stubborn","confident"],a:"A",e:"<b>considerate</b>: thinking about other people's feelings and needs."},
- {q:"Hoa is very ____. She wants to run her own company before she is thirty.",o:["shy","patient","sensitive","ambitious"],a:"D",e:"<b>ambitious</b>: having a strong wish to be successful."},
- {q:"Be careful what you say to Tuan. He is very ____ to criticism.",o:["sensitive","sensible","generous","reliable"],a:"A",e:"<b>sensitive to</b> criticism: easily upset by it. (<i>Sensible</i> means having good judgement.)"},
- {q:"Our new manager is very ____: she changes her plans quickly when things go wrong.",o:["stubborn","selfish","adaptable","shy"],a:"C",e:"<b>adaptable</b>: able to change to suit new situations."},
- {q:"Praising children for their effort can help them build their ____.",o:["selfishness","self-esteem","stubbornness","self-service"],a:"B",e:"<b>build self-esteem</b>: increase the feeling of confidence in yourself."},
- {q:"I wore a suit to the interview because I wanted to ____ a good impression.",o:["do","take","have","make"],a:"D",e:"The collocation is <b>make a good impression</b>."},
- {q:"Which word is closest in meaning to 'considerate'?",o:["thoughtful","careless","talkative","lazy"],a:"A",e:"<b>thoughtful</b> and <i>considerate</i> both mean thinking about others."},
- {q:"Which word describes the opposite of an open-minded person?",o:["generous","narrow-minded","hard-working","reliable"],a:"B",e:"<b>narrow-minded</b>: unwilling to accept new or different ideas."},
- {q:"Her ____ helped the team stay calm during the crisis.",o:["patient","patiently","patience","impatient"],a:"C",e:"After <i>her</i> we need a noun: <b>patience</b>."},
- {q:"I admire his ____: he always tells the truth.",o:["honest","honestly","dishonest","honesty"],a:"D",e:"After <i>his</i> we need a noun: <b>honesty</b>."},
- {q:"The ____ of the volunteers surprised everyone: they gave all their free time to the project.",o:["generosity","generous","generously","generate"],a:"A",e:"After <i>the</i> we need a noun: <b>generosity</b>."},
- {q:"Thu showed great ____ when she gave a speech to five hundred people.",o:["confident","confidently","confidence","confide"],a:"C",e:"After <i>great</i> we need a noun: <b>confidence</b>."},
- /* ---- Part B · Grammar ---- */
- {q:"Nam normally ____ the team with its weekly report.",o:["helping","helps","is help","help"],a:"B",e:"<b>helps</b>: <i>normally</i> + a habit → present simple, third person."},
- {q:"Listen! Our normally quiet colleague ____ a joke.",o:["is telling","tell","has tell","tells"],a:"A",e:"<b>is telling</b>: <i>Listen!</i> marks an action happening now."},
- {q:"Why ____ she always arrive early?",o:["do","does","has","is"],a:"B",e:"<b>does</b>: a present simple question with <i>she</i> uses does + V."},
- {q:"His ____ makes people trust him.",o:["dishonest","honesty","honestly","honest"],a:"B",e:"<b>honesty</b>: after <i>his</i> we need a noun for a quality."},
- {q:"Today he ____ unusually rude; this is not typical of him.",o:["does being","be","has being","is being"],a:"D",e:"<b>is being</b>: it stresses temporary behaviour."},
- {q:"She tends ____ before judging a person.",o:["listened","listen","to listen","listening"],a:"C",e:"<b>to listen</b>: tend to + V."},
- {q:"My brother usually ____ in an office, but this month he ____ from home.",o:["works / is working","is working / works","works / works","is working / is working"],a:"A",e:"<i>usually</i> → present simple <b>works</b>; <i>this month</i> (temporary) → <b>is working</b>."},
- {q:"I ____ what you mean.",o:["am understanding","understanding","understands","understand"],a:"D",e:"<i>Understand</i> is a state verb → present simple <b>understand</b>."},
- {q:"Look! The children ____ their toys with the new boy.",o:["share","are sharing","shares","is sharing"],a:"B",e:"<i>Look!</i> → an action happening now; plural subject → <b>are sharing</b>."},
- {q:"She ____ late for meetings; she is very reliable.",o:["never arrives","is never arriving","never arrive","doesn't never arrive"],a:"A",e:"A habit with <i>never</i> → <b>never arrives</b> (she → -s; no double negative)."},
- {q:"____ your sister often help you with your homework?",o:["Is","Do","Does","Are"],a:"C",e:"Present simple question, singular subject → <b>Does</b> + S + V."},
- {q:"At the moment, we ____ for a new team leader.",o:["look","looks","are looking","have look"],a:"C",e:"<i>At the moment</i> → present continuous <b>are looking</b>."},
- {q:"He ____ to be shy when he meets new people.",o:["tend","tends","is tend","tending"],a:"B",e:"Singular subject + general truth → <b>tends</b> (tend to + V)."},
- {q:"This soup ____ delicious.",o:["is tasting","taste","tasting","tastes"],a:"D",e:"<i>Taste</i> meaning 'have a flavour' is a state verb → <b>tastes</b>."},
- {q:"I ____ a very interesting book about personality these days.",o:["am reading","read","reads","am read"],a:"A",e:"<i>these days</i> → a temporary activity in progress → <b>am reading</b>."},
- {q:"Why ____ you ____ so impatient today? You are usually very calm.",o:["do / be","are / being","are / be","do / being"],a:"B",e:"Temporary behaviour → <b>are you being</b> + adjective."},
- {q:"Kind people ____ about other people's feelings.",o:["thinks","are thinking","think","thinking"],a:"C",e:"A general truth with a plural subject → <b>think</b>."},
- {q:"\"____ he like working in a team?\" – \"Yes, he does.\"",o:["Is","Does","Do","Has"],a:"B",e:"The short answer <i>Yes, he does</i> shows a present simple question → <b>Does</b>."},
- {q:"The Earth ____ around the Sun.",o:["is going","go","going","goes"],a:"D",e:"A scientific fact → present simple <b>goes</b>."},
- {q:"Please be quiet. The baby ____.",o:["is sleeping","sleeps","sleep","slept"],a:"A",e:"An action happening now → <b>is sleeping</b>."},
- {q:"She ____ a lot of friends because she is very sociable.",o:["is having","have","has","having"],a:"C",e:"<i>Have</i> meaning possess is a state verb → <b>has</b>."},
- {q:"My parents ____ in Da Nang, but they ____ with us in Saigon this week.",o:["are living / stay","live / are staying","live / stay","are living / are staying"],a:"B",e:"Permanent situation → <b>live</b>; temporary situation this week → <b>are staying</b>."},
- {q:"I ____ him because he often tells lies.",o:["am not believing","not believe","doesn't believe","don't believe"],a:"D",e:"<i>Believe</i> is a state verb → present simple negative <b>don't believe</b>."},
- {q:"She answered the interviewer's questions ____.",o:["confident","confidently","confidence","more confident"],a:"B",e:"An adverb describes how she answered → <b>confidently</b>."},
- {q:"Our teacher ____ us to be patient with each other.",o:["always tells","is always tell","always tell","always telling"],a:"A",e:"A habit → present simple with <i>always</i>: <b>always tells</b>."}
-];
+const TEST=[{"q": "The new recruit enjoys meeting people and chatting at events. She is ____.", "o": ["sociable", "stubborn", "insensitive", "isolated"], "a": "A", "e": "<b>sociable</b>: enjoys being with and talking to other people."}, {"q": "Refusing to change an opinion despite clear evidence can be ____.", "o": ["adaptable", "sociable", "generous", "stubborn"], "a": "D", "e": "<b>stubborn</b>: refusing to change your mind even when there are good reasons."}, {"q": "My colleague always keeps her promises and finishes her work on time. She is very ____.", "o": ["selfish", "reliable", "shy", "stubborn"], "a": "B", "e": "<b>reliable</b>: you can trust someone to do what they say."}, {"q": "He waited calmly for an hour without complaining. He was very ____.", "o": ["ambitious", "sensitive", "patient", "generous"], "a": "C", "e": "<b>patient</b>: able to wait or deal with problems calmly."}, {"q": "Lan feels nervous and goes red when she meets new people. She is quite ____.", "o": ["confident", "sociable", "honest", "shy"], "a": "D", "e": "<b>shy</b>: nervous and uncomfortable with new people."}, {"q": "Which word has the opposite meaning to 'selfish'?", "o": ["generous", "stubborn", "sensitive", "ambitious"], "a": "A", "e": "<b>generous</b> people give and share; <i>selfish</i> people think only of themselves."}, {"q": "I'd like an ____ answer, even if it is not what I want to hear.", "o": ["honesty", "honest", "honestly", "honour"], "a": "B", "e": "An adjective is needed before the noun <i>answer</i> → <b>honest</b>."}, {"q": "My grandmother is always ____ to animals and never hurts them.", "o": ["kindness", "kindly", "kind", "kinder than"], "a": "C", "e": "After <i>is</i> we need an adjective: <b>kind</b> to someone."}, {"q": "Thanks to his ____ attitude, he finished the project two days early.", "o": ["lazy", "hard-working", "shy", "selfish"], "a": "B", "e": "<b>hard-working</b>: putting a lot of effort into work."}, {"q": "____ people only think about what they want and ignore other people's needs.", "o": ["Generous", "Considerate", "Patient", "Selfish"], "a": "D", "e": "<b>Selfish</b>: caring only about yourself."}, {"q": "He is very ____ with his time: he often helps his neighbours for free.", "o": ["generous", "stubborn", "shy", "sensitive"], "a": "A", "e": "<b>generous with</b> time or money: happy to give it to others."}, {"q": "A ____ person feels sure about their own abilities.", "o": ["shy", "sensitive", "confident", "stubborn"], "a": "C", "e": "<b>confident</b>: sure of yourself and your abilities."}, {"q": "An ____ person is willing to listen to new and different ideas.", "o": ["stubborn", "open-minded", "selfish", "ambitious"], "a": "B", "e": "<b>open-minded</b>: willing to consider new ideas."}, {"q": "My roommate is very ____: she always keeps quiet when I am sleeping.", "o": ["considerate", "ambitious", "stubborn", "confident"], "a": "A", "e": "<b>considerate</b>: thinking about other people's feelings and needs."}, {"q": "Hoa is very ____. She wants to run her own company before she is thirty.", "o": ["shy", "patient", "sensitive", "ambitious"], "a": "D", "e": "<b>ambitious</b>: having a strong wish to be successful."}, {"q": "Be careful what you say to Tuan. He is very ____ to criticism.", "o": ["sensitive", "sensible", "generous", "reliable"], "a": "A", "e": "<b>sensitive to</b> criticism: easily upset by it. (<i>Sensible</i> means having good judgement.)"}, {"q": "Our new manager is very ____: she changes her plans quickly when things go wrong.", "o": ["stubborn", "selfish", "adaptable", "shy"], "a": "C", "e": "<b>adaptable</b>: able to change to suit new situations."}, {"q": "Praising children for their effort can help them build their ____.", "o": ["selfishness", "self-esteem", "stubbornness", "self-service"], "a": "B", "e": "<b>build self-esteem</b>: increase the feeling of confidence in yourself."}, {"q": "I wore a suit to the interview because I wanted to ____ a good impression.", "o": ["do", "take", "have", "make"], "a": "D", "e": "The collocation is <b>make a good impression</b>."}, {"q": "Which word is closest in meaning to 'considerate'?", "o": ["thoughtful", "careless", "talkative", "lazy"], "a": "A", "e": "<b>thoughtful</b> and <i>considerate</i> both mean thinking about others."}, {"q": "Which word describes the opposite of an open-minded person?", "o": ["generous", "narrow-minded", "hard-working", "reliable"], "a": "B", "e": "<b>narrow-minded</b>: unwilling to accept new or different ideas."}, {"q": "Her ____ helped the team stay calm during the crisis.", "o": ["patient", "patiently", "patience", "impatient"], "a": "C", "e": "After <i>her</i> we need a noun: <b>patience</b>."}, {"q": "I admire his ____: he always tells the truth.", "o": ["honest", "honestly", "dishonest", "honesty"], "a": "D", "e": "After <i>his</i> we need a noun: <b>honesty</b>."}, {"q": "The ____ of the volunteers surprised everyone: they gave all their free time to the project.", "o": ["generosity", "generous", "generously", "generate"], "a": "A", "e": "After <i>the</i> we need a noun: <b>generosity</b>."}, {"q": "Thu showed great ____ when she gave a speech to five hundred people.", "o": ["confident", "confidently", "confidence", "confide"], "a": "C", "e": "After <i>great</i> we need a noun: <b>confidence</b>."}, {"q": "Nam normally ____ the team with its weekly report.", "o": ["helping", "helps", "is help", "help"], "a": "B", "e": "<b>helps</b>: <i>normally</i> + a habit → present simple, third person."}, {"q": "Listen! Our normally quiet colleague ____ a joke.", "o": ["is telling", "tell", "has tell", "tells"], "a": "A", "e": "<b>is telling</b>: <i>Listen!</i> marks an action happening now."}, {"q": "Why ____ she always arrive early?", "o": ["do", "does", "has", "is"], "a": "B", "e": "<b>does</b>: a present simple question with <i>she</i> uses does + V."}, {"q": "His ____ makes people trust him.", "o": ["dishonest", "honesty", "honestly", "honest"], "a": "B", "e": "<b>honesty</b>: after <i>his</i> we need a noun for a quality."}, {"q": "Today he ____ unusually rude; this is not typical of him.", "o": ["does being", "be", "has being", "is being"], "a": "D", "e": "<b>is being</b>: it stresses temporary behaviour."}, {"q": "She tends ____ before judging a person.", "o": ["listened", "listen", "to listen", "listening"], "a": "C", "e": "<b>to listen</b>: tend to + V."}, {"q": "My brother usually ____ in an office, but this month he ____ from home.", "o": ["works / is working", "is working / works", "works / works", "is working / is working"], "a": "A", "e": "<i>usually</i> → present simple <b>works</b>; <i>this month</i> (temporary) → <b>is working</b>."}, {"q": "I ____ what you mean.", "o": ["am understanding", "understanding", "understands", "understand"], "a": "D", "e": "<i>Understand</i> is a state verb → present simple <b>understand</b>."}, {"q": "Look! The children ____ their toys with the new boy.", "o": ["share", "are sharing", "shares", "is sharing"], "a": "B", "e": "<i>Look!</i> → an action happening now; plural subject → <b>are sharing</b>."}, {"q": "She ____ late for meetings; she is very reliable.", "o": ["never arrives", "is never arriving", "never arrive", "doesn't never arrive"], "a": "A", "e": "A habit with <i>never</i> → <b>never arrives</b> (she → -s; no double negative)."}, {"q": "____ your sister often help you with your homework?", "o": ["Is", "Do", "Does", "Are"], "a": "C", "e": "Present simple question, singular subject → <b>Does</b> + S + V."}, {"q": "At the moment, we ____ for a new team leader.", "o": ["look", "looks", "are looking", "have look"], "a": "C", "e": "<i>At the moment</i> → present continuous <b>are looking</b>."}, {"q": "He ____ to be shy when he meets new people.", "o": ["tend", "tends", "is tend", "tending"], "a": "B", "e": "Singular subject + general truth → <b>tends</b> (tend to + V)."}, {"q": "This soup ____ delicious.", "o": ["is tasting", "taste", "tasting", "tastes"], "a": "D", "e": "<i>Taste</i> meaning 'have a flavour' is a state verb → <b>tastes</b>."}, {"q": "I ____ a very interesting book about personality these days.", "o": ["am reading", "read", "reads", "am read"], "a": "A", "e": "<i>these days</i> → a temporary activity in progress → <b>am reading</b>."}, {"q": "Why ____ you ____ so impatient today? You are usually very calm.", "o": ["do / be", "are / being", "are / be", "do / being"], "a": "B", "e": "Temporary behaviour → <b>are you being</b> + adjective."}, {"q": "Kind people ____ about other people's feelings.", "o": ["thinks", "are thinking", "think", "thinking"], "a": "C", "e": "A general truth with a plural subject → <b>think</b>."}, {"q": "\"____ he like working in a team?\" – \"Yes, he does.\"", "o": ["Is", "Does", "Do", "Has"], "a": "B", "e": "The short answer <i>Yes, he does</i> shows a present simple question → <b>Does</b>."}, {"q": "The Earth ____ around the Sun.", "o": ["is going", "go", "going", "goes"], "a": "D", "e": "A scientific fact → present simple <b>goes</b>."}, {"q": "Please be quiet. The baby ____.", "o": ["is sleeping", "sleeps", "sleep", "slept"], "a": "A", "e": "An action happening now → <b>is sleeping</b>."}, {"q": "She ____ a lot of friends because she is very sociable.", "o": ["is having", "have", "has", "having"], "a": "C", "e": "<i>Have</i> meaning possess is a state verb → <b>has</b>."}, {"q": "My parents ____ in Da Nang, but they ____ with us in Saigon this week.", "o": ["are living / stay", "live / are staying", "live / stay", "are living / are staying"], "a": "B", "e": "Permanent situation → <b>live</b>; temporary situation this week → <b>are staying</b>."}, {"q": "I ____ him because he often tells lies.", "o": ["am not believing", "not believe", "doesn't believe", "don't believe"], "a": "D", "e": "<i>Believe</i> is a state verb → present simple negative <b>don't believe</b>."}, {"q": "She answered the interviewer's questions ____.", "o": ["confident", "confidently", "confidence", "more confident"], "a": "B", "e": "An adverb describes how she answered → <b>confidently</b>."}, {"q": "Our teacher ____ us to be patient with each other.", "o": ["always tells", "is always tell", "always tell", "always telling"], "a": "A", "e": "A habit → present simple with <i>always</i>: <b>always tells</b>."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

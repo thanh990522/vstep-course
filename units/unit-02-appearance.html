@@ -338,6 +338,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -527,21 +531,22 @@ ul.frames li + li{margin-top:4px}
 <!-- ================= WRITING ================= -->
 <section class="pane" id="p-write" hidden>
   <div class="row" style="justify-content:space-between">
-    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
     <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
-      <button data-w="1" aria-pressed="true">Task 1 · Letter</button>
-      <button data-w="2" aria-pressed="false">Task 2 · Essay</button>
+      <button data-w="1" aria-pressed="true">Task 1A · Informal letter · advice</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal email · complaint and request</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Opinion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Causes and solutions</button>
     </div>
   </div>
 
-  <!-- TASK 1 -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1 · Informal letter · 120–150 words</span>
-      <div class="taskq">Write 120–150 words to a friend explaining why professional photographs should show people accurately. Include two comparisons and one example of a misleading first impression.</div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal letter · advising a friend about a profile photo · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received this message from your friend Minh.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi!</p><p>I'm applying for a few jobs, and I need a profile photo for my applications. Should I edit it with an app to make myself look better? What do you think?</p><p>Minh</p></div><p>Write a letter to Minh. In your letter, you should: <b>explain</b> why professional photographs should show people accurately; <b>include</b> two comparisons; <b>give</b> one example of a misleading first impression.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -550,11 +555,11 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your letter</h3>
-          <textarea id="w1Txt" placeholder="Hi …," aria-label="Your letter"></textarea>
-          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi Minh, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
-              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words (aim for 120–150).</span></label>
               <label class="check"><input type="checkbox" id="w1k2"><span>Friendly greeting, opening and sign-off.</span></label>
               <label class="check"><input type="checkbox" id="w1k3"><span>I explained why photos should be accurate.</span></label>
               <label class="check"><input type="checkbox" id="w1k4"><span>Two comparisons (taller than / not as … as / much more …).</span></label>
@@ -585,17 +590,65 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
-
-  <!-- TASK 2 -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2 · Opinion essay · 250+ words</span>
-      <div class="taskq">Some people believe that employers should not be allowed to ask job applicants for a photograph. Do you agree or disagree? Write at least 250 words.</div>
-    </div>
-    <div class="cols2">
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal email · complaining about an edited photo and making a request · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You had a portrait taken at a photo studio for your school's graduation yearbook. When you received the photo, you found that the studio had edited it so much that you hardly recognised yourself.</p><p>Write an email to the studio manager, Mr Quang. In your email, you should: <b>describe</b> the changes that the studio made to your photo; <b>explain</b> why the photo is not suitable for the yearbook; <b>ask</b> the studio to send a natural version or to take the photo again.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
       <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Mr Quang, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Formal greeting and ending (Dear Mr Quang / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>The reason for writing is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>I described at least two changes to the photo.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>I explained why the photo is not suitable.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>A clear, polite request (I would be grateful if … / Could I …?).</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Linking verbs and comparisons used correctly (looks much slimmer than, seems, has become).</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Adjectives in the right order (long curly black hair).</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Formal tone; no short forms.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal email of complaint · about 165 words</div>
+            <div class="letter">
+              <p>Dear Mr Quang,</p>
+              <p>I am writing about the graduation portrait that I had taken at your studio on 15 May for our school yearbook.</p>
+              <p>When I received the photo yesterday, I was very surprised. My face <b>looks</b> much <b>slimmer</b> than it really is, my skin <b>seems</b> unnaturally smooth, and even my long <b>curly</b> black hair has become completely <b>straight</b>. In fact, I look more like a model in an advertisement than a real student, and some of my classmates did not even <b>recognise</b> me.</p>
+              <p>Unfortunately, this photo is not suitable for the yearbook. A yearbook should help teachers and friends remember what we really looked like at eighteen, and a heavily edited picture gives a false <b>first impression</b>.</p>
+              <p>I would therefore be grateful if you could send me the original version without any changes. If that is not possible, could I come back to the studio to have the photo taken again?</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours sincerely,<br>Pham Thu Trang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · opinion (agree or disagree?) · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that employers should not be allowed to ask job applicants for a photograph. Do you agree or disagree?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -604,8 +657,8 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="In many countries, …" aria-label="Your essay"></textarea>
-          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In many countries, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
               <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
@@ -626,7 +679,7 @@ ul.frames li + li{margin-top:4px}
         <div class="box">
           <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
           <div id="w2Model" hidden>
-            <div class="lab" style="margin-bottom:6px">B1+ · opinion · about 290 words</div>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion essay · about 260 words</div>
             <div class="letter">
               <p>In many countries, job applicants are still asked to attach a photograph to their CV. I agree that employers should not be allowed to request photos, because they can lead to unfair decisions and they give little useful information about a candidate's ability.</p>
               <p><b>One important reason is that</b> photographs encourage <b>superficial</b> judgements. <b>Since</b> people form a <b>first impression</b> within seconds, an employer may decide that a candidate looks reliable or unprofessional before reading a single line of the application. <b>For example</b>, an applicant who is not smiling in a photo might be seen as unfriendly, even though his <b>facial expression</b> says nothing about how well he works. <b>In contrast</b>, a CV without a photo forces employers to focus on qualifications and experience.</p>
@@ -636,7 +689,54 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · causes and solutions · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many young people today are unhappy with the way they look. What are the causes of this problem, and what can be done to help them?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Today, a large number of young people …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction states the problem and says that the essay will discuss causes and solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 explains at least two causes, with examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 gives at least two solutions that match the causes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Each solution says who should act (schools, parents, companies).</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion sums up the causes and the solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: the main cause, another cause, in addition, first, finally, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Linking verbs used correctly (look slim, feel self-conscious, seem harmless).</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · causes and solutions essay · about 280 words</div>
+            <div class="letter">
+              <p>Today, a large number of teenagers and young adults are unhappy with their <b>appearance</b>. Many of them worry about their weight, their skin or their <b>height</b>, and some even avoid going out or being photographed. This essay will examine the main causes of this problem and suggest some solutions.</p>
+              <p><b>The main cause</b> is social media. Young people see hundreds of edited photos every day, in which everyone looks <b>slim</b>, <b>well-groomed</b> and perfect. As a result, they compare themselves with images that are not real and feel <b>self-conscious</b> about small differences. <b>Another cause</b> is advertising. Companies that sell cosmetics, clothes and diet products often suggest that people will be happier and more successful if they look a certain way. <b>In addition</b>, comments from friends and family can hurt. A joke about someone's weight or <b>complexion</b> may seem harmless, but it can stay in a young person's mind for years.</p>
+              <p>There are, however, several ways to tackle this problem. <b>First</b>, schools could teach students how photos are edited and how advertising works, so that they can judge images more critically. <b>Second</b>, parents and teachers should praise young people for their efforts, skills and kindness rather than for how they look. <b>Finally</b>, advertisers and social media companies could show clearly when a photo has been changed. Some countries already require labels on retouched advertising photos, and this reminds people that many pictures do not show real bodies.</p>
+              <p><b>In conclusion</b>, many young people have a negative <b>body image</b> because of social media, advertising and careless comments. If schools, families and companies work together, young people can learn to feel more confident about the way they look.</p>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -1769,19 +1869,10 @@ let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+
 
 /* writing outlines */
 function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
-outline($("#w1Outline"),[
- ["Opening","Reply to your friend",["friend asked: edit my profile photo?","your answer: not a good idea"],["Thanks for your message.","You asked whether…"]],
- ["Paragraph 1","Reason + comparison 1",["photo should help people recognise you","natural photo vs heavily edited photo","interviewer sees what you really look like"],["First of all,","much more useful than"]],
- ["Paragraph 2","Comparison 2",["expensive studio photo vs clear, simple photo","what matters: neat, well-groomed"],["Also,","not always as … as","What matters most is…"]],
- ["Paragraph 3","Misleading first impression",["cousin used an app to change his face","photo: much older, more serious","interview: manager didn't recognise him"],["Let me tell you what happened to…","looked much older","a poor first impression"]],
- ["Closing","Advice + friendly ending",["use a recent, natural photo","wish good luck"],["So my advice is to…","Good luck!","Best wishes,"]]
-]);
-outline($("#w2Outline"),[
- ["Introduction","Paraphrase + position",["many applicants still asked for photos","agree: employers should not ask","reasons: unfair decisions + little useful information"],["In many countries,…","I agree that … because … and …"]],
- ["Body 1","Reason 1: superficial judgements",["first impression in seconds","judge before reading the CV","e.g. no smile → seen as unfriendly","contrast: no photo → focus on qualifications"],["One important reason is that…","Since…","For example,","In contrast,"]],
- ["Body 2","Reason 2: photos don't show skills",["well-groomed ≠ teamwork, problem-solving","e.g. talented programmer, self-conscious on camera","balance: employers see candidates at the interview anyway"],["Another reason is that…","For instance,","Of course,"]],
- ["Conclusion","Restate + summarise",["photos → preconceived ideas, no real information","judge by ability, not looks"],["In conclusion, I believe that…","not by how they look"]]
-]);
+outline($("#w1Outline"),[["Opening", "Reply to your friend", ["friend asked: edit my profile photo?", "your answer: not a good idea"], ["Thanks for your message.", "You asked whether…"]], ["Paragraph 1", "Reason + comparison 1", ["photo should help people recognise you", "natural photo vs heavily edited photo", "interviewer sees what you really look like"], ["First of all,", "much more useful than"]], ["Paragraph 2", "Comparison 2", ["expensive studio photo vs clear, simple photo", "what matters: neat, well-groomed"], ["Also,", "not always as … as", "What matters most is…"]], ["Paragraph 3", "Misleading first impression", ["cousin used an app to change his face", "photo: much older, more serious", "interview: manager didn't recognise him"], ["Let me tell you what happened to…", "looked much older", "a poor first impression"]], ["Closing", "Advice + friendly ending", ["use a recent, natural photo", "wish good luck"], ["So my advice is to…", "Good luck!", "Best wishes,"]]]);
+outline($("#w3Outline"),[["Opening", "Reason for writing", ["the graduation portrait taken on 15 May for the yearbook"], ["I am writing about …"]], ["Paragraph 1", "What the studio changed", ["face much slimmer; skin unnaturally smooth; long curly black hair → straight", "looks like a model; classmates did not recognise me"], ["My face looks much … than …", "… seems …", "… has become …", "In fact, I look more like … than …"]], ["Paragraph 2", "Why it is not suitable", ["a yearbook should show what we really looked like", "an edited picture gives a false first impression"], ["Unfortunately, this photo is not suitable for …", "A yearbook should help …"]], ["Paragraph 3", "Request", ["send the original version without changes", "or take the photo again"], ["I would therefore be grateful if you could …", "If that is not possible, could I …?"]], ["Closing", "Formal ending", ["look forward to a reply", "Yours sincerely, + full name"], ["I look forward to hearing from you.", "Yours sincerely,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + position", ["many applicants still asked for photos", "agree: employers should not ask", "reasons: unfair decisions + little useful information"], ["In many countries,…", "I agree that … because … and …"]], ["Body 1", "Reason 1: superficial judgements", ["first impression in seconds", "judge before reading the CV", "e.g. no smile → seen as unfriendly", "contrast: no photo → focus on qualifications"], ["One important reason is that…", "Since…", "For example,", "In contrast,"]], ["Body 2", "Reason 2: photos don't show skills", ["well-groomed ≠ teamwork, problem-solving", "e.g. talented programmer, self-conscious on camera", "balance: employers see candidates at the interview anyway"], ["Another reason is that…", "For instance,", "Of course,"]], ["Conclusion", "Restate + summarise", ["photos → preconceived ideas, no real information", "judge by ability, not looks"], ["In conclusion, I believe that…", "not by how they look"]]]);
+outline($("#w4Outline"),[["Introduction", "State the problem + plan", ["many young people are unhappy with their appearance: weight, skin, height", "this essay: causes + solutions"], ["Today, a large number of …", "This essay will examine … and suggest …"]], ["Body 1", "Causes", ["social media: edited photos → compare themselves, feel self-conscious", "advertising: look a certain way → happier", "comments from friends and family"], ["The main cause is …", "As a result, …", "Another cause is …", "In addition, …"]], ["Body 2", "Solutions (match the causes)", ["schools: teach how photos are edited and how advertising works", "parents and teachers: praise efforts and skills, not looks", "label edited photos (some countries already do this)"], ["There are, however, several ways to tackle this problem.", "First, …, so that …", "Second, …", "Finally, …"]], ["Conclusion", "Sum up causes + solutions", ["social media, advertising, careless comments", "schools, families and companies together → more confident"], ["In conclusion, … because of …", "If …, young people can …"]]]);
 
 /* ================= READING ================= */
 function exam(host,cfg){
@@ -1825,7 +1916,7 @@ exam($("#exam1"),{id:"ra",part:"Part 1",meta:"482 words · 10 questions · 15 mi
  {t:"Detail",q:"What did the adviser recommend prioritising?",o:["Producing many different online identities.","Changing facial features.","Evidence supporting the application.","Buying the most expensive outfit."],a:"C",e:"Paragraph 5: <i>spending more time improving the evidence in the application than editing the image</i>.",p:[5]},
  {t:"Detail",q:"Which statement is supported by the final paragraph?",o:["Every student had to publish a photograph.","The centre stopped taking photographs.","All students had stopped worrying about appearance.","Students could choose whether to make their photograph public."],a:"D",e:"Paragraph 6: <i>Nobody was required to use a photograph publicly.</i>",p:[6]},
  {t:"Attitude",q:"The author's attitude towards the centre's changes is ____.",o:["Hostile and dismissive.","Positive but realistic.","Indifferent to student concerns.","Certain that all bias has disappeared."],a:"B",e:"Paragraphs 4 and 6 admit that bias and anxiety were not completely removed.",p:[4,6]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 520 words · 10 questions · 15 minutes",title:"A week without mirrors",
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"448 words · 10 questions · 15 minutes",title:"A week without mirrors",
  paras:[
 "When Ms Hoa, a teacher at a secondary school in Da Nang, asked her Grade 10 class how often they checked their appearance, most students guessed \"five or six times a day\". She then asked them to keep a simple record for two days. The real numbers were much higher. Several students had looked at their reflection or their phone camera more than thirty times a day, often without noticing. Some admitted that they checked their hair before every class and felt anxious if they could not.",
 "Ms Hoa suggested an experiment. For one week, volunteers would avoid mirrors and phone cameras as much as possible, except when safety or hygiene required it. They would also keep a short diary about how they felt. Twenty-two of the thirty-four students agreed to take part. The others preferred to act as a comparison group, and Ms Hoa made it clear that nobody would be judged for their decision.",
@@ -1844,7 +1935,7 @@ exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 520 words · 10 questions ·
  {t:"Inference",q:"Why did the students say the experiment could not prove very much?",o:["The diaries were lost.","The teacher changed the results.","It lasted only one week and involved only one class.","Nobody wrote anything in their diary."],a:"C",e:"Paragraph 5: <i>a single week in one class could not prove very much</i>.",p:[5]},
  {t:"Detail",q:"How did the project change the way the class talked about appearance?",o:["Students discussed why they felt pressure to look a certain way.","Students compared who looked the most attractive.","Students stopped talking about appearance completely.","Students asked the school to ban mirrors."],a:"A",e:"Paragraph 6: <i>students began to discuss why they felt pressure to look a certain way</i>.",p:[6]},
  {t:"Purpose",q:"According to the last paragraph, what was Ms Hoa's aim?",o:["To prove that mirrors are harmful.","To help students notice a habit and decide for themselves.","To stop students from using phones at school.","To make students look more attractive."],a:"B",e:"Paragraph 6: <i>to help students notice a habit and decide for themselves whether it was helping them</i>.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 540 words · 10 questions · 15 minutes",title:"What should we wear to work?",
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"454 words · 10 questions · 15 minutes",title:"What should we wear to work?",
  paras:[
 "For more than fifteen years, every employee at a medium-sized insurance company in Ho Chi Minh City wore the same thing: a white shirt, dark trousers or a dark skirt, and a name badge. The rule was simple, and few people questioned it. Then, two years ago, the company's new director announced that staff could choose their own clothes, as long as they looked \"neat and appropriate for the day's work\".",
 "The decision surprised many employees. Some were delighted. Thao, who works in the finance department, said that she had always felt uncomfortable in the stiff uniform shirt, especially during the hot season. \"Now I can wear something cooler and still look professional,\" she explained. Younger staff in particular welcomed the chance to show a little more of their personality through their clothes.",
@@ -1863,7 +1954,7 @@ exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 540 words · 10 questions ·
  {t:"Inference",q:"What does the customer feedback suggest?",o:["Customers wanted the uniform back.","Customers were much less satisfied.","Customers did not notice the staff.","Customers cared more about how they were treated than about staff clothes."],a:"D",e:"Paragraph 5: satisfaction stayed the same, <i>which suggested that customers cared more about how they were treated</i>.",p:[5]},
  {t:"Reference",q:"In paragraph 5, 'them' in 'let them continue wearing it' refers to ____.",o:["employees who preferred the old uniform","customers","managers","the company's directors"],a:"A",e:"<i>a small number of employees still preferred the old uniform, and the company decided to let them continue</i>.",p:[5]},
  {t:"Attitude",q:"According to the writer, what mattered most in this case?",o:["The colour of the clothes.","The cost of the new clothes.","Explaining the change clearly and giving guidance.","Copying the rules of other companies."],a:"C",e:"Paragraph 6: <i>the fact that the change was explained clearly and that employees were given guidance</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 590 words · 10 questions · 15 minutes",title:"The face we show online",
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"515 words · 10 questions · 15 minutes",title:"The face we show online",
  paras:[
 "Not long ago, changing the way a person looked in a photograph required expensive software and considerable skill. Today, a teenager with a smartphone can smooth their skin, enlarge their eyes or reshape their face in seconds, often without even opening a separate app. Many camera apps apply such changes automatically. As a result, the faces that fill our social media feeds are increasingly not quite the faces that people see in the mirror.",
 "Supporters of editing tools argue that they are simply the latest version of a very old practice. People have always presented themselves at their best: wearing their finest clothes for a portrait, choosing flattering light, or asking a photographer to take another picture. A filter that hides a spot or adds a little colour, they suggest, is no different in principle from make-up. Many users describe editing as a creative and enjoyable activity rather than a form of deception.",
@@ -1885,68 +1976,15 @@ exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 590 words · 10 questions ·
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
-seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
-[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
   const el=$("#"+t);el.value=store.get("vstep02-"+t)||"";
   const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
   el.addEventListener("input",()=>{store.set("vstep02-"+t,el.value);upd();});upd();});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep02-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep02-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[
- /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
- {q:"A smile unlike anyone else's can be described as ____.",o:["identical","distinctive","invisible","ordinary"],a:"B",e:"<b>distinctive</b>: having a feature that makes it easy to recognise."},
- {q:"Feeling embarrassed because people may judge your appearance means being ____.",o:["generous","reliable","self-conscious","open-minded"],a:"C",e:"<b>self-conscious</b>: embarrassed and too aware of yourself."},
- {q:"The way someone feels about their own body is their ____.",o:["body image","work schedule","bank balance","job title"],a:"A",e:"<b>body image</b>: how a person feels about their own body."},
- {q:"A person who is neat and carefully presented is ____.",o:["well-groomed","disorganised","careless","unwashed"],a:"A",e:"<b>well-groomed</b>: describes an appearance that is clean and carefully cared for."},
- {q:"In my opinion, a person's ____ is less important than their personality.",o:["height", "appearance", "beard", "expression"],a:"B",e:"<b>appearance</b>: the way someone looks."},
- {q:"My brother is of average ____: not very tall and not very short.",o:["weight", "size", "height", "shape"],a:"C",e:"<b>height</b>: how tall a person is."},
- {q:"She goes running every day, so she has a ____ figure.",o:["curly", "middle-aged", "slim", "straight"],a:"C",e:"<b>slim</b>: thin in an attractive way."},
- {q:"Her hair falls in small rings around her face. It is ____.",o:["straight", "bald", "short", "curly"],a:"D",e:"<b>curly</b>: having curls."},
- {q:"His hair has no waves or curls at all. It is completely ____.",o:["straight", "curly", "wavy", "rough"],a:"A",e:"<b>straight</b>: without curls."},
- {q:"My father decided to grow a ____, and now his chin is covered in hair.",o:["moustache", "beard", "fringe", "wrinkle"],a:"B",e:"<b>beard</b>: hair growing on the chin and cheeks."},
- {q:"My grandfather has a thick grey ____ above his upper lip.",o:["beard", "eyebrow", "moustache", "fringe"],a:"C",e:"<b>moustache</b>: hair above the upper lip."},
- {q:"A man who is about fifty years old can be described as ____.",o:["teenage", "elderly", "young", "middle-aged"],a:"D",e:"<b>middle-aged</b>: roughly between 40 and 60 years old."},
- {q:"Many people say I ____ my mother, especially when I smile.",o:["look like", "look", "seem", "look as"],a:"A",e:"<b>look like</b> + a person: be similar in appearance."},
- {q:"I hadn't seen my cousin for ten years, so I didn't ____ him at the airport.",o:["resemble", "recognise", "look", "notice like"],a:"B",e:"<b>recognise</b>: know someone because you have seen them before."},
- {q:"People often say that I ____ my father because we have the same nose.",o:["resemble like", "look", "resemble", "recognise"],a:"C",e:"<b>resemble</b> + object (no <i>like</i>): look similar to."},
- {q:"Drinking enough water can help you keep a clear ____.",o:["expression", "impression", "appearance", "complexion"],a:"D",e:"<b>complexion</b>: the natural colour and condition of the skin on your face."},
- {q:"It is hard to tell how he feels because his ____ rarely changes.",o:["facial expression", "body image", "complexion", "height"],a:"A",e:"<b>facial expression</b>: the look on someone's face that shows feelings."},
- {q:"People usually form a ____ within a few seconds of meeting someone.",o:["facial expression", "first impression", "complexion", "body image"],a:"B",e:"<b>first impression</b>: the opinion you form when you first meet someone."},
- {q:"Which word is closest in meaning to 'resemble'?",o:["recognise", "remember", "look similar to", "respect"],a:"C",e:"<b>resemble</b> = look similar to."},
- {q:"Which word is the opposite of 'well-groomed'?",o:["neat", "smart", "tidy", "untidy"],a:"D",e:"<b>untidy</b> is the opposite of well-groomed."},
- {q:"There is a strong ____ between the two brothers.",o:["resemblance", "resemble", "resembling", "resembled"],a:"A",e:"After <i>a strong</i> we need a noun: <b>resemblance</b>."},
- {q:"He is very ____ about his height, so he never stands at the front in photos.",o:["distinctive", "self-conscious", "well-groomed", "recognised"],a:"B",e:"<b>self-conscious about</b> something: worried about how others see it."},
- {q:"She made a good first ____ on the interviewers.",o:["expression", "complexion", "impression", "appearance"],a:"C",e:"The collocation is <b>make a good first impression</b>."},
- {q:"The singer has a very ____ voice; you can recognise it immediately.",o:["identical", "ordinary", "similar", "distinctive"],a:"D",e:"<b>distinctive</b>: easy to recognise because it is different."},
- {q:"Social media can damage teenagers' ____ when they compare themselves with edited photos.",o:["body image", "height", "first impression", "complexion"],a:"A",e:"<b>body image</b>: how someone feels about their own body."},
- /* ---- Part B · Grammar ---- */
- {q:"He looks ____ his grandfather.",o:["to","as","like","than"],a:"C",e:"<b>look like</b> + a person or thing."},
- {q:"This image is ____ than the original.",o:["sharpest","more sharper","most sharp","sharper"],a:"D",e:"The comparative of <i>sharp</i> is <b>sharper</b>."},
- {q:"She has ____ hair.",o:["brown long straight","long straight brown","brown straight long","straight brown long"],a:"B",e:"<b>long straight brown</b>: length → shape → colour."},
- {q:"The second portrait is not as ____ as the first.",o:["clear","clearly","clearest","clearer"],a:"A",e:"<b>as + base adjective + as</b>."},
- {q:"The jacket makes him look ____.",o:["professionalism","profession","professionally","professional"],a:"D",e:"<b>professional</b>: the linking verb <i>look</i> is followed by an adjective."},
- {q:"He usually ____ glasses, but today he is wearing contact lenses.",o:["wearing","wear","is wear","wears"],a:"D",e:"<b>wears</b>: a habit → present simple (review of Unit 1)."},
- {q:"You look ____ today. Are you OK?",o:["tiredly", "tired", "tiring", "tire"],a:"B",e:"<i>Look</i> (= seem) is a linking verb → adjective <b>tired</b>."},
- {q:"\"What ____ your new teacher look like?\" – \"She's tall, with short hair.\"",o:["does", "is", "do", "has"],a:"A",e:"<b>What does … look like?</b> asks about appearance."},
- {q:"\"What is your sister like?\" – \"____\"",o:["She's tall and slim.", "She's friendly and patient.", "She likes music.", "She looks like my mother."],a:"B",e:"<b>What is … like?</b> asks about personality."},
- {q:"My grandfather ____ a grey beard.",o:["is", "have", "has", "is having"],a:"C",e:"Physical features → <b>have / has</b>; he → <b>has</b>."},
- {q:"She ____ confident, but she is actually very shy.",o:["seems like", "is seeming", "seem", "seems"],a:"D",e:"<b>seem + adjective</b>; she → seems."},
- {q:"He doesn't ____ a moustache any more.",o:["have", "has", "having", "is"],a:"A",e:"<b>doesn't + base verb</b> → have."},
- {q:"She bought a ____ bag.",o:["leather small lovely", "lovely small leather", "small lovely leather", "lovely leather small"],a:"B",e:"Opinion → size → material: <b>lovely small leather</b>."},
- {q:"He has ____ eyes.",o:["blue big", "bigly blue", "big blue", "blue and big blue"],a:"C",e:"Size → colour: <b>big blue</b> eyes."},
- {q:"My hair is ____ than my sister's.",o:["more long", "longest", "the longer", "longer"],a:"D",e:"Short adjective → <b>longer than</b>."},
- {q:"He is ____ person in our family.",o:["the tallest", "taller", "the most tall", "tallest"],a:"A",e:"Superlative → <b>the tallest</b>."},
- {q:"She looks ____ older in this photo than in real life.",o:["very", "much", "most", "more"],a:"B",e:"<b>much / far / slightly</b> + comparative, not <i>very</i>."},
- {q:"A natural photo is ____ than a heavily edited one.",o:["honester", "most honest", "more honest", "the most honest"],a:"C",e:"<i>honest</i> takes <b>more honest</b>."},
- {q:"This photo is less ____ than that one.",o:["clearer", "clearest", "clearly", "clear"],a:"D",e:"<b>less + base adjective + than</b>."},
- {q:"My brother is ____ than me, although he is younger.",o:["taller", "more taller", "tallest", "the tallest"],a:"A",e:"Never <i>more taller</i> → <b>taller</b>."},
- {q:"Her eyes are ____ her mother's.",o:["like as", "the same as", "as like", "same like"],a:"B",e:"<b>the same as</b> + noun."},
- {q:"In this photo, he ____ a famous actor.",o:["looks", "looks as", "looks like", "is look"],a:"C",e:"<b>look like</b> + noun."},
- {q:"The twins look ____ that even their friends mix them up.",o:["such similar", "too similar", "similar enough", "so similar"],a:"D",e:"<b>so + adjective + that</b> (preview of Unit 6)."},
- {q:"She has ____ hair.",o:["short curly black", "curly short black", "black curly short", "short black curly"],a:"A",e:"Hair: length → shape → colour: <b>short curly black</b>."},
- {q:"Today she ____ a blue dress for the party.",o:["wears", "is wearing", "wear", "wearing"],a:"B",e:"An action happening now → <b>is wearing</b> (review of Unit 1)."}
-];
+const TEST=[{"q": "A smile unlike anyone else's can be described as ____.", "o": ["identical", "distinctive", "invisible", "ordinary"], "a": "B", "e": "<b>distinctive</b>: having a feature that makes it easy to recognise."}, {"q": "Feeling embarrassed because people may judge your appearance means being ____.", "o": ["generous", "reliable", "self-conscious", "open-minded"], "a": "C", "e": "<b>self-conscious</b>: embarrassed and too aware of yourself."}, {"q": "The way someone feels about their own body is their ____.", "o": ["job title", "work schedule", "bank balance", "body image"], "a": "D", "e": "<b>body image</b>: how a person feels about their own body."}, {"q": "A person who is neat and carefully presented is ____.", "o": ["unwashed", "disorganised", "careless", "well-groomed"], "a": "D", "e": "<b>well-groomed</b>: describes an appearance that is clean and carefully cared for."}, {"q": "In my opinion, a person's ____ is less important than their personality.", "o": ["height", "beard", "appearance", "expression"], "a": "C", "e": "<b>appearance</b>: the way someone looks."}, {"q": "My brother is of average ____: not very tall and not very short.", "o": ["weight", "size", "height", "shape"], "a": "C", "e": "<b>height</b>: how tall a person is."}, {"q": "She goes running every day, so she has a ____ figure.", "o": ["curly", "slim", "middle-aged", "straight"], "a": "B", "e": "<b>slim</b>: thin in an attractive way."}, {"q": "Her hair falls in small rings around her face. It is ____.", "o": ["straight", "curly", "short", "bald"], "a": "B", "e": "<b>curly</b>: having curls."}, {"q": "His hair has no waves or curls at all. It is completely ____.", "o": ["straight", "curly", "wavy", "rough"], "a": "A", "e": "<b>straight</b>: without curls."}, {"q": "My father decided to grow a ____, and now his chin is covered in hair.", "o": ["moustache", "fringe", "beard", "wrinkle"], "a": "C", "e": "<b>beard</b>: hair growing on the chin and cheeks."}, {"q": "My grandfather has a thick grey ____ above his upper lip.", "o": ["beard", "eyebrow", "moustache", "fringe"], "a": "C", "e": "<b>moustache</b>: hair above the upper lip."}, {"q": "A man who is about fifty years old can be described as ____.", "o": ["middle-aged", "elderly", "young", "teenage"], "a": "A", "e": "<b>middle-aged</b>: roughly between 40 and 60 years old."}, {"q": "Many people say I ____ my mother, especially when I smile.", "o": ["look as", "look", "seem", "look like"], "a": "D", "e": "<b>look like</b> + a person: be similar in appearance."}, {"q": "I hadn't seen my cousin for ten years, so I didn't ____ him at the airport.", "o": ["recognise", "resemble", "look", "notice like"], "a": "A", "e": "<b>recognise</b>: know someone because you have seen them before."}, {"q": "People often say that I ____ my father because we have the same nose.", "o": ["resemble like", "resemble", "look", "recognise"], "a": "B", "e": "<b>resemble</b> + object (no <i>like</i>): look similar to."}, {"q": "Drinking enough water can help you keep a clear ____.", "o": ["expression", "impression", "appearance", "complexion"], "a": "D", "e": "<b>complexion</b>: the natural colour and condition of the skin on your face."}, {"q": "It is hard to tell how he feels because his ____ rarely changes.", "o": ["complexion", "body image", "facial expression", "height"], "a": "C", "e": "<b>facial expression</b>: the look on someone's face that shows feelings."}, {"q": "People usually form a ____ within a few seconds of meeting someone.", "o": ["first impression", "facial expression", "complexion", "body image"], "a": "A", "e": "<b>first impression</b>: the opinion you form when you first meet someone."}, {"q": "Which word is closest in meaning to 'resemble'?", "o": ["look similar to", "remember", "recognise", "respect"], "a": "A", "e": "<b>resemble</b> = look similar to."}, {"q": "Which word is the opposite of 'well-groomed'?", "o": ["neat", "smart", "tidy", "untidy"], "a": "D", "e": "<b>untidy</b> is the opposite of well-groomed."}, {"q": "Since my uncle grew a beard, his ____ has changed so much that I almost didn't recognise him.", "o": ["appear", "appearance", "appeared", "apparent"], "a": "B", "e": "After <i>his</i> we need a noun: <b>appearance</b> (the way someone looks)."}, {"q": "He is very ____ about his height, so he never stands at the front in photos.", "o": ["distinctive", "self-conscious", "well-groomed", "recognised"], "a": "B", "e": "<b>self-conscious about</b> something: worried about how others see it."}, {"q": "She made a good first ____ on the interviewers.", "o": ["impression", "complexion", "expression", "appearance"], "a": "A", "e": "The collocation is <b>make a good first impression</b>."}, {"q": "The singer has a very ____ voice; you can recognise it immediately.", "o": ["identical", "ordinary", "similar", "distinctive"], "a": "D", "e": "<b>distinctive</b>: easy to recognise because it is different."}, {"q": "Social media can damage teenagers' ____ when they compare themselves with edited photos.", "o": ["first impression", "height", "body image", "complexion"], "a": "C", "e": "<b>body image</b>: how someone feels about their own body."}, {"q": "He looks ____ his grandfather.", "o": ["to", "as", "than", "like"], "a": "D", "e": "<b>look like</b> + a person or thing."}, {"q": "This image is ____ than the original.", "o": ["sharpest", "more sharper", "sharper", "most sharp"], "a": "C", "e": "The comparative of <i>sharp</i> is <b>sharper</b>."}, {"q": "She has ____ hair.", "o": ["brown long straight", "brown straight long", "long straight brown", "straight brown long"], "a": "C", "e": "<b>long straight brown</b>: length → shape → colour."}, {"q": "The second portrait is not as ____ as the first.", "o": ["clear", "clearly", "clearest", "clearer"], "a": "A", "e": "<b>as + base adjective + as</b>."}, {"q": "The jacket makes him look ____.", "o": ["professionalism", "profession", "professional", "professionally"], "a": "C", "e": "<b>professional</b>: the linking verb <i>look</i> is followed by an adjective."}, {"q": "He usually ____ glasses, but today he is wearing contact lenses.", "o": ["wearing", "wears", "is wear", "wear"], "a": "B", "e": "<b>wears</b>: a habit → present simple (review of Unit 1)."}, {"q": "You look ____ today. Are you OK?", "o": ["tiredly", "tire", "tiring", "tired"], "a": "D", "e": "<i>Look</i> (= seem) is a linking verb → adjective <b>tired</b>."}, {"q": "\"What ____ your new teacher look like?\" – \"She's tall, with short hair.\"", "o": ["does", "is", "do", "has"], "a": "A", "e": "<b>What does … look like?</b> asks about appearance."}, {"q": "\"What is your sister like?\" – \"____\"", "o": ["She's friendly and patient.", "She's tall and slim.", "She likes music.", "She looks like my mother."], "a": "A", "e": "<b>What is … like?</b> asks about personality."}, {"q": "My grandfather ____ a grey beard.", "o": ["is", "has", "have", "is having"], "a": "B", "e": "Physical features → <b>have / has</b>; he → <b>has</b>."}, {"q": "She ____ confident, but she is actually very shy.", "o": ["seems like", "is seeming", "seems", "seem"], "a": "C", "e": "<b>seem + adjective</b>; she → seems."}, {"q": "He doesn't ____ a moustache any more.", "o": ["has", "have", "having", "is"], "a": "B", "e": "<b>doesn't + base verb</b> → have."}, {"q": "She bought a ____ bag.", "o": ["leather small lovely", "lovely leather small", "small lovely leather", "lovely small leather"], "a": "D", "e": "Opinion → size → material: <b>lovely small leather</b>."}, {"q": "He has ____ eyes.", "o": ["blue big", "big blue", "bigly blue", "blue and big blue"], "a": "B", "e": "Size → colour: <b>big blue</b> eyes."}, {"q": "My hair is ____ than my sister's.", "o": ["more long", "longest", "longer", "the longer"], "a": "C", "e": "Short adjective → <b>longer than</b>."}, {"q": "He is ____ person in our family.", "o": ["the tallest", "taller", "the most tall", "tallest"], "a": "A", "e": "Superlative → <b>the tallest</b>."}, {"q": "She looks ____ older in this photo than in real life.", "o": ["very", "much", "most", "more"], "a": "B", "e": "<b>much / far / slightly</b> + comparative, not <i>very</i>."}, {"q": "A natural photo is ____ than a heavily edited one.", "o": ["honester", "most honest", "more honest", "the most honest"], "a": "C", "e": "<i>honest</i> takes <b>more honest</b>."}, {"q": "This photo is less ____ than that one.", "o": ["clearer", "clearest", "clearly", "clear"], "a": "D", "e": "<b>less + base adjective + than</b>."}, {"q": "My brother is ____ than me, although he is younger.", "o": ["taller", "more taller", "tallest", "the tallest"], "a": "A", "e": "Never <i>more taller</i> → <b>taller</b>."}, {"q": "Her eyes are ____ her mother's.", "o": ["like as", "same like", "as like", "the same as"], "a": "D", "e": "<b>the same as</b> + noun."}, {"q": "In this photo, he ____ a famous actor.", "o": ["looks", "looks like", "looks as", "is look"], "a": "B", "e": "<b>look like</b> + noun."}, {"q": "The twins look ____ that even their friends mix them up.", "o": ["so similar", "too similar", "similar enough", "such similar"], "a": "A", "e": "<b>so + adjective + that</b> (preview of Unit 6)."}, {"q": "She has ____ hair.", "o": ["black curly short", "curly short black", "short curly black", "short black curly"], "a": "C", "e": "Hair: length → shape → colour: <b>short curly black</b>."}, {"q": "Today she ____ a blue dress for the party.", "o": ["wears", "wearing", "wear", "is wearing"], "a": "D", "e": "An action happening now → <b>is wearing</b> (review of Unit 1)."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

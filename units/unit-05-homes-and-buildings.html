@@ -340,6 +340,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -527,21 +531,22 @@ ul.frames li + li{margin-top:4px}
 <!-- ================= WRITING ================= -->
 <section class="pane" id="p-write" hidden>
   <div class="row" style="justify-content:space-between">
-    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
     <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
-      <button data-w="1" aria-pressed="true">Task 1 · Formal enquiry email</button>
-      <button data-w="2" aria-pressed="false">Task 2 · Problem–solution essay</button>
+      <button data-w="1" aria-pressed="true">Task 1A · Formal email · enquiry</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · description and invitation</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Causes and solutions</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Discussion</button>
     </div>
   </div>
 
-  <!-- TASK 1 -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1 · Formal email · asking for information · 120–150 words</span>
-      <div class="taskq">Write a 120–150 word email to a landlord asking about a flat. Describe your needs and ask three specific questions about access, facilities and maintenance.</div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal email · asking a landlord for information · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You are looking for a flat to rent near your university. You have seen this advertisement online.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>FLAT TO RENT · NGUYEN TRAI STREET</b></p><p>Two-bedroom flat, available from the end of August. For more information or to arrange a viewing, please contact the owner, Mr Tuan.</p></div><p>Write an email to Mr Tuan. In your email, you should: <b>describe</b> your needs; <b>ask</b> three specific questions about access, facilities and maintenance.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -549,12 +554,12 @@ ul.frames li + li{margin-top:4px}
       </div>
       <div class="stack">
         <div class="box">
-          <h3>Your email</h3>
-          <textarea id="w1Txt" placeholder="Dear Mr / Ms …," aria-label="Your email"></textarea>
-          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Mr Tuan, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
-              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words (aim for 120–150).</span></label>
               <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and sign-off (Dear … / Yours sincerely).</span></label>
               <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first sentence.</span></label>
               <label class="check"><input type="checkbox" id="w1k4"><span>I described my needs.</span></label>
@@ -570,7 +575,7 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
         <div class="box">
-          <div class="row" style="justify-content:space-between"><h3>Sample email</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
           <div id="w1Model" hidden>
             <div class="lab" style="margin-bottom:6px">B1+ · formal · enquiry · about 150 words</div>
             <div class="letter">
@@ -585,17 +590,64 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
-
-  <!-- TASK 2 -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2 · Problem–solution essay · causes and solutions · 250+ words</span>
-      <div class="taskq">In many cities, young people find it very difficult to afford a place to live. What are the causes of this problem, and what solutions can you suggest? Write at least 250 words.</div>
-    </div>
-    <div class="cols2">
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · describing a new home and inviting a friend · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have just moved into a new flat. You have received this email from your friend Khanh.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi!</p><p>Congratulations on your new flat! What's it like? Is the neighbourhood nice? I'm free next weekend, so I'd love to come and see it. How do I find it?</p><p>Khanh</p></div><p>Write an email to Khanh. In your email, you should: <b>describe</b> your new flat; <b>say</b> what you like about the neighbourhood; <b>invite</b> Khanh to visit and explain how to find the building.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
       <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Khanh, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Informal greeting and ending (Hi Khanh / See you soon!).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>I replied to Khanh's message in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>A description of the flat (rooms, furniture, balcony).</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>What I like about the neighbourhood.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>An invitation + clear directions to the building.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>there is / there are and a / an / the used correctly.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Prepositions of place used correctly (next to, opposite, between, in front of).</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>At least 4 words from this unit (move in, floor, balcony, entrance …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 160 words</div>
+            <div class="letter">
+              <p>Hi Khanh,</p>
+              <p>Thanks for your message! Yes, I <b>moved in</b> last Saturday, and I love it.</p>
+              <p>The flat is on the fifth <b>floor</b> of an old building near the river. It isn't very <b>spacious</b>, but there are two bright rooms, a small kitchen and a <b>balcony</b> where I've put all my plants. There's a desk next to the window, so I can see the river while I study.</p>
+              <p>The <b>neighbourhood</b> is quiet and friendly. There's a market at the end of the street, and there are a few nice cafés opposite the park.</p>
+              <p>Of course you can come next weekend! Take bus number 32 and get off at the stop in front of the post office. Walk past the bank and turn left. My building is the yellow one between a bakery and a pharmacy. The <b>entrance</b> is at the back, next to the car park. Call me when you arrive, and I'll come down.</p>
+              <p>See you soon!<br>Mai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · causes and solutions · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">In many cities, young people find it very difficult to afford a place to live. What are the causes of this problem, and what solutions can you suggest?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -604,8 +656,8 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="In many large cities, …" aria-label="Your essay"></textarea>
-          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In many large cities, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
               <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
@@ -626,7 +678,7 @@ ul.frames li + li{margin-top:4px}
         <div class="box">
           <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
           <div id="w2Model" hidden>
-            <div class="lab" style="margin-bottom:6px">B1+ · problem–solution · about 270 words</div>
+            <div class="lab" style="margin-bottom:6px">B1+ · causes and solutions essay · about 275 words</div>
             <div class="letter">
               <p>In many large cities, young people spend a large part of their salary on rent, and buying a home seems almost impossible. This essay will explain the main causes of this problem and suggest some possible solutions.</p>
               <p><b>The main cause is</b> a <b>housing shortage</b>. Every year, thousands of young people move to cities for study and work, but new homes are not built quickly enough. <b>As a result</b>, landlords can charge high <b>rents</b>, and even small flats in the centre become expensive. <b>Another reason is that</b> salaries for young workers are often low compared with house prices. <b>For example</b>, a recent graduate in a big city may need to save for many years before he or she can buy even a small apartment. <b>In addition</b>, many new projects are luxury apartments, which do little to improve <b>affordability</b> for ordinary people.</p>
@@ -636,7 +688,55 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · discuss both views and give your opinion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Some people believe that it is better to rent a home, while others think that buying a home is a better choice. Discuss both views and give your own opinion.</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Whether to rent or buy a home …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction presents both views and says what the essay will do.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 explains view 1 with reasons and examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 explains view 2 with reasons and examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>My own opinion is clear and explained.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion summarises both views and my opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: on the one hand, on the other hand, in addition, moreover, in my opinion, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit (rent, landlord, maintenance, renovate …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Articles used correctly (a home, the landlord; no article for general ideas: Renting is …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion essay · about 285 words</div>
+            <div class="letter">
+              <p>Whether to rent or buy a home is one of the biggest financial decisions that people make. Some believe that renting is the better choice, while others think that buying a home is a wiser investment. This essay will discuss both views before giving my own opinion.</p>
+              <p><b>On the one hand</b>, renting has several advantages. Tenants do not need to save a large amount of money before they move, so they can live in a good <b>neighbourhood</b> even when they are young. Renting is also flexible. If someone finds a new job in another city, they can simply give notice to their <b>landlord</b> and move. <b>In addition</b>, the landlord is usually responsible for <b>maintenance</b>, so tenants do not have to pay for expensive repairs.</p>
+              <p><b>On the other hand</b>, many people believe that buying a home is better in the long term. Instead of paying <b>rent</b> to someone else every month, owners are paying for something that will belong to them. Owning a home also gives people security, because they cannot be asked to leave when a contract ends. <b>Moreover</b>, owners are free to <b>renovate</b> and decorate their home as they like, which is often not allowed in rented <b>accommodation</b>.</p>
+              <p><b>In my opinion</b>, both choices can be sensible, depending on a person's situation. For young people who are still building their careers, renting is usually more practical. However, once people have a stable job and want to settle down, buying a home is a good way to plan for the future.</p>
+              <p><b>In conclusion</b>, renting offers flexibility and lower costs at the start, while buying provides security and freedom. The right decision depends on each person's income, job and plans.</p>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -1775,18 +1875,10 @@ let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+
 
 /* writing outlines */
 function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
-outline($("#w1Outline"),[
- ["Opening","Formal greeting + purpose",["Dear Mr / Ms + surname,","purpose: ask about the flat you saw advertised"],["I am writing to ask for more information about…","that you advertised online"]],
- ["Paragraph 1","Who you are + your needs",["student, looking for accommodation for two","need: quiet, a desk in each bedroom","move-in date: end of August"],["I am looking for…","We need…","Ideally, we would like to…"]],
- ["Paragraph 2","Three questions",["access: which floor? a lift?","facilities: laundry room, parking?","maintenance: who repairs things?"],["I would be grateful if you could…","First, … is there …?","Second, are there any …?","Finally, could you tell me…?"]],
- ["Closing","Request a viewing + formal sign-off",["ask to arrange a viewing","polite ending"],["I would also like to arrange a viewing…","I look forward to hearing from you.","Yours sincerely,"]]
-]);
-outline($("#w2Outline"),[
- ["Introduction","Paraphrase the problem + outline",["young people spend much of their salary on rent","buying a home seems impossible","this essay: causes + solutions"],["In many large cities,…","This essay will explain … and suggest…"]],
- ["Body 1","Causes",["housing shortage: many people move to cities, not enough new homes → high rents","low salaries vs high house prices (e.g. graduates save for years)","new projects = luxury apartments"],["The main cause is…","As a result,","Another reason is that…","For example,","In addition,"]],
- ["Body 2","Solutions (match the causes)",["build more low-cost homes / affordable flats in new projects","renovate old, dilapidated buildings","employers and universities provide accommodation"],["There are, however, several solutions.","Firstly,","Secondly,","Finally,","so that…"]],
- ["Conclusion","Summarise causes + solutions",["not enough homes + low salaries","cooperation → more affordable homes"],["In conclusion,","If …, the situation can gradually improve."]]
-]);
+outline($("#w1Outline"),[["Opening", "Formal greeting + purpose", ["Dear Mr / Ms + surname,", "purpose: ask about the flat you saw advertised"], ["I am writing to ask for more information about…", "that you advertised online"]], ["Paragraph 1", "Who you are + your needs", ["student, looking for accommodation for two", "need: quiet, a desk in each bedroom", "move-in date: end of August"], ["I am looking for…", "We need…", "Ideally, we would like to…"]], ["Paragraph 2", "Three questions", ["access: which floor? a lift?", "facilities: laundry room, parking?", "maintenance: who repairs things?"], ["I would be grateful if you could…", "First, … is there …?", "Second, are there any …?", "Finally, could you tell me…?"]], ["Closing", "Request a viewing + formal sign-off", ["ask to arrange a viewing", "polite ending"], ["I would also like to arrange a viewing…", "I look forward to hearing from you.", "Yours sincerely,"]]]);
+outline($("#w3Outline"),[["Opening", "Reply to the message", ["moved in last Saturday", "love it"], ["Thanks for your message!", "Yes, I moved in …"]], ["Paragraph 1", "The flat (there is / there are)", ["fifth floor, old building near the river", "not spacious: two bright rooms, small kitchen, balcony with plants", "desk next to the window"], ["The flat is on the … floor of …", "It isn't very …, but there are …", "There's a … next to …"]], ["Paragraph 2", "The neighbourhood", ["quiet and friendly", "a market at the end of the street; cafés opposite the park"], ["The neighbourhood is …", "There's a … at the end of …", "there are a few … opposite …"]], ["Paragraph 3", "Invitation + directions (prepositions of place)", ["bus 32 → get off in front of the post office", "walk past the bank, turn left", "yellow building between a bakery and a pharmacy; entrance at the back"], ["Of course you can come …", "Take … and get off …", "My building is … between … and …"]], ["Closing", "Friendly ending", ["call me when you arrive", "see you soon + name"], ["Call me when you arrive.", "See you soon!"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase the problem + outline", ["young people spend much of their salary on rent", "buying a home seems impossible", "this essay: causes + solutions"], ["In many large cities,…", "This essay will explain … and suggest…"]], ["Body 1", "Causes", ["housing shortage: many people move to cities, not enough new homes → high rents", "low salaries vs high house prices (e.g. graduates save for years)", "new projects = luxury apartments"], ["The main cause is…", "As a result,", "Another reason is that…", "For example,", "In addition,"]], ["Body 2", "Solutions (match the causes)", ["build more low-cost homes / affordable flats in new projects", "renovate old, dilapidated buildings", "employers and universities provide accommodation"], ["There are, however, several solutions.", "Firstly,", "Secondly,", "Finally,", "so that…"]], ["Conclusion", "Summarise causes + solutions", ["not enough homes + low salaries", "cooperation → more affordable homes"], ["In conclusion,", "If …, the situation can gradually improve."]]]);
+outline($("#w4Outline"),[["Introduction", "Topic + both views + plan", ["rent or buy = a big financial decision", "view 1: renting is better · view 2: buying is a wiser investment", "discuss both + my opinion"], ["Whether to … or … is one of the biggest …", "Some believe that …, while others think that …", "This essay will discuss both views before …"]], ["Body 1", "View 1: renting", ["no need to save a lot first → a good neighbourhood when young", "flexible: new job → give notice and move", "the landlord pays for maintenance"], ["On the one hand, renting has several advantages.", "If someone …, they can …", "In addition, …"]], ["Body 2", "View 2: buying", ["paying for something that will belong to you", "security: cannot be asked to leave", "free to renovate and decorate"], ["On the other hand, many people believe that …", "Instead of …, owners …", "Moreover, …"]], ["Body 3", "Your opinion", ["depends on the situation", "young, building a career → rent", "stable job, settling down → buy"], ["In my opinion, both choices can be sensible, depending on …", "However, once …"]], ["Conclusion", "Summarise both views + your opinion", ["renting: flexibility, lower costs · buying: security, freedom", "depends on income, job and plans"], ["In conclusion, …, while …", "The right decision depends on …"]]]);
 
 /* ================= READING ================= */
 function exam(host,cfg){
@@ -1830,7 +1922,7 @@ exam($("#exam1"),{id:"ra",part:"Part 1",meta:"488 words · 10 questions · 15 mi
  {t:"Detail",q:"Which improvement happened first?",o:["Repairing the entrance ramp.","Installing all benches.","Building parking for every vehicle.","Planting the courtyard."],a:"A",e:"Paragraph 5: <i>The entrance ramp was repaired first.</i>",p:[5]},
  {t:"Inference",q:"What can be inferred about the final decision?",o:["It involved compromises and did not satisfy everyone fully.","It was made without discussing costs.","It provided every requested parking space.","It eliminated all later disagreements."],a:"A",e:"Paragraphs 5–6: some residents <i>remained disappointed</i>, and disagreements did not disappear.",p:[5,6]},
  {t:"Detail",q:"Why did the courtyard survive according to the author?",o:["The original photograph showed it full of people.","Residents understood its everyday functions more clearly.","Everyone always preferred gardens to vehicles.","A rule made parking legally impossible."],a:"B",e:"Paragraph 6: <i>The courtyard survived because its everyday functions became visible.</i>",p:[6]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 540 words · 10 questions · 15 minutes",title:"Thirty square metres",
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"479 words · 10 questions · 15 minutes",title:"Thirty square metres",
  paras:[
 "When Vy got her first job as a graphic designer in Hanoi, she faced a choice that many young workers in the city know well. She could share a large flat in the suburbs with three other people, or she could rent a tiny studio in the city centre on her own. The studio was only thirty square metres, and the rent was almost forty per cent of her salary. Her parents thought she was making a mistake. Vy chose the studio anyway, mainly because it was a ten-minute walk from her office.",
 "The first few weeks were difficult. There was no space for the large wardrobe her mother had given her, so it stood in the corridor for a month before she finally sold it. Her desk was also her dining table, and her bed was only two metres from the kitchen. When friends visited, two of them had to sit on the floor. Vy admitted that she sometimes felt as if the walls were moving closer.",
@@ -1849,7 +1941,7 @@ exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 540 words · 10 questions ·
  {t:"Detail",q:"Which problem took three weeks to fix?",o:["A broken air-conditioner.","A leak in the bathroom.","A problem with the lift.","A crack in the roof."],a:"B",e:"Paragraph 5: <i>a leak in the bathroom took three weeks to repair</i>.",p:[5]},
  {t:"Inference",q:"Why was the studio hard to keep cool?",o:["The walls had very little insulation.","The window faced the sun all day.","The landlord had removed the air-conditioner.","There was no rooftop."],a:"A",e:"Paragraph 5: <i>the walls had almost no insulation</i>.",p:[5]},
  {t:"Attitude",q:"What is Vy's opinion of small homes now?",o:["They are better than large homes for everyone.","They are always a mistake for young workers.","They can suit some people, depending on how they use a home.","They are only suitable for people who work from home."],a:"C",e:"Paragraph 6: she <i>does not recommend it to everyone</i>; people should think about <i>how they actually use a home</i>.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 550 words · 10 questions · 15 minutes",title:"From factory to flats",
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"472 words · 10 questions · 15 minutes",title:"From factory to flats",
  paras:[
 "For almost forty years, the large brick building near the river produced textiles. When the factory closed, it stood empty for nearly a decade. Its windows were broken, weeds grew through the floor, and local residents saw it as a dangerous eyesore. Many expected it to be knocked down and replaced with a modern tower. Instead, a small development company decided to convert the old factory into apartments.",
 "The decision surprised many people, including some of the company's own investors. Converting an old industrial building is rarely simple. Engineers first had to check whether the structure was still safe. Fortunately, the thick brick walls and heavy wooden beams were in better condition than expected, although parts of the roof had to be replaced. The building also needed modern insulation, new plumbing and lifts, all of which had to fit around the original structure.",
@@ -1868,7 +1960,7 @@ exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 550 words · 10 questions ·
  {t:"Reference",q:"In paragraph 5, 'there' in 'chose to live there' refers to ____.",o:["the neighbourhood's cafés","the river","the city centre","the converted building"],a:"D",e:"Residents mention <i>the character of the building</i> as the reason they chose to live <b>in the building</b>.",p:[5]},
  {t:"Inference",q:"What can be inferred about local shops?",o:["They have benefited from the new residents.","They had to close.","They moved into the building.","They raised their prices."],a:"A",e:"Paragraph 5: <i>Local shop owners also report more customers.</i>",p:[5]},
  {t:"Attitude",q:"What do both supporters and critics agree on?",o:["Old buildings must always be kept.","New buildings are always better.","Decisions should depend on careful assessment of each building.","Conversions are always cheaper."],a:"C",e:"Paragraph 6: <i>the decision should depend on careful assessment rather than on a general rule</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions · 15 minutes",title:"Should cities build up or out?",
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"458 words · 10 questions · 15 minutes",title:"Should cities build up or out?",
  paras:[
 "As cities grow, they face a basic choice: should new homes be built upwards, in taller buildings close to the centre, or outwards, on new land at the edge of the city? Each option has supporters, and the debate touches on almost every aspect of urban life, from transport and the environment to affordability and community.",
 "Those who favour building upwards argue that higher density makes cities more efficient. When more people live close together, public transport becomes more practical, because buses and trains have enough passengers to run frequently. Shops, schools and clinics can be reached on foot, which reduces car use and pollution. Dense development also protects farmland and natural areas around the city from being covered in concrete.",
@@ -1890,68 +1982,15 @@ exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions ·
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
-seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
-[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
   const el=$("#"+t);el.value=store.get("vstep05-"+t)||"";
   const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
   el.addEventListener("input",()=>{store.set("vstep05-"+t,el.value);upd();});upd();});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep05-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep05-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[
- /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
- {q:"A building that can be used easily by wheelchair users is ____.",o:["accessible","vacant","remote","dilapidated"],a:"A",e:"<b>accessible</b>: easy to reach, enter and use."},
- {q:"The owner who lets a property to someone is the ____.",o:["tenant","applicant","visitor","landlord"],a:"D",e:"<b>landlord</b>: the person who rents a property out."},
- {q:"Work to improve an old kitchen and bathroom is a ____.",o:["rehearsal","relocation fee","renovation","reservation"],a:"C",e:"<b>renovation</b>: work to repair and improve a building."},
- {q:"Many students struggle to find affordable ____ near their university.",o:["furniture", "accommodation", "entrance", "balcony"],a:"B",e:"<b>accommodation</b>: a place to live or stay."},
- {q:"We share the flat, so each of us pays half of the ____ every month.",o:["floor", "rent", "tenant", "entrance"],a:"B",e:"<b>rent</b>: money paid regularly to live in a place."},
- {q:"Mrs Lan has rented the same flat for twelve years. She is a long-term ____.",o:["landlord", "tenant", "neighbour", "resident owner"],a:"B",e:"<b>tenant</b>: a person who rents a home from a landlord."},
- {q:"In the evening, I like to sit on the ____ and look at the street below.",o:["entrance", "furniture", "balcony", "floor"],a:"C",e:"<b>balcony</b>: a platform on the outside wall of a flat."},
- {q:"Please meet me at the main ____ of the building, next to the security desk.",o:["balcony", "floor", "furniture", "entrance"],a:"D",e:"<b>entrance</b>: the door or place where you go in."},
- {q:"Our flat is on the tenth ____, so we usually take the lift.",o:["floor", "level up", "stair", "storey up"],a:"A",e:"<b>on the … floor</b>."},
- {q:"The flat comes with ____: a bed, a wardrobe and a table.",o:["furnitures", "furniture", "a furniture", "furnish"],a:"B",e:"<b>furniture</b> is uncountable."},
- {q:"I'd like to live in a quiet ____ with a park and a few small shops.",o:["entrance", "tenant", "neighbourhood", "rent"],a:"C",e:"<b>neighbourhood</b>: the area where you live."},
- {q:"The flat will be ready at the end of the month, so we can ____ on the 1st.",o:["move out", "take part", "pick up", "move in"],a:"D",e:"<b>move in</b>: start living in a new home."},
- {q:"The living room is very ____, so a large sofa fits easily.",o:["spacious", "accessible", "residential", "narrow"],a:"A",e:"<b>spacious</b>: having a lot of space."},
- {q:"My parents plan to ____ their old house by putting in a new kitchen.",o:["rent", "renovate", "move in", "insulate out"],a:"B",e:"<b>renovate</b>: repair and improve a building."},
- {q:"The top floor is very hot in summer because the roof has poor ____.",o:["maintenance", "facilities", "insulation", "entrance"],a:"C",e:"<b>insulation</b>: material that stops heat passing through."},
- {q:"The student residence has excellent ____, including a gym and a laundry room.",o:["furniture", "insulation", "tenants", "facilities"],a:"D",e:"<b>facilities</b>: buildings or equipment for a particular use."},
- {q:"Factories are not allowed in this ____ area; there are only homes and schools.",o:["residential", "industrial", "spacious", "accessible"],a:"A",e:"<b>residential</b>: an area where people live."},
- {q:"Without regular ____, old buildings quickly become unsafe.",o:["insulation", "maintenance", "accommodation", "rent"],a:"B",e:"<b>maintenance</b>: work to keep something in good condition."},
- {q:"So many people have moved to the city that there is now a serious ____.",o:["neighbourhood", "residential area", "housing shortage", "maintenance"],a:"C",e:"<b>housing shortage</b>: not enough homes for the people who need them."},
- {q:"Which word is closest in meaning to 'spacious'?",o:["crowded", "noisy", "dark", "roomy"],a:"D",e:"<b>roomy</b> = spacious."},
- {q:"Which person owns a flat and rents it to others?",o:["a landlord", "a tenant", "a neighbour", "a resident"],a:"A",e:"A <b>landlord</b> rents a property to tenants."},
- {q:"The ____ of the old house took six months.",o:["renovate", "renovation", "renovated", "renovating"],a:"B",e:"After <i>the</i> we need a noun: <b>renovation</b>."},
- {q:"We need to ____ the windows to keep the heat out.",o:["insulation", "insulated", "insulate", "insulating"],a:"C",e:"After <i>to</i> we need a base verb: <b>insulate</b>."},
- {q:"The building is easy to reach by bus; it is very ____.",o:["access", "accessibly", "accessed", "accessible"],a:"D",e:"After <i>very</i> we need an adjective: <b>accessible</b>."},
- {q:"How much is the ____ for this flat?",o:["rent", "renter", "rented", "renting"],a:"A",e:"<b>the rent</b>: the money you pay to rent a home."},
- /* ---- Part B · Grammar ---- */
- {q:"There ____ three rooms in the apartment.",o:["are","be","is","has"],a:"A",e:"<b>are</b>: <i>three rooms</i> is plural."},
- {q:"We viewed ____ apartment near the station yesterday.",o:["no","a","an","the an"],a:"C",e:"<b>an</b>: <i>apartment</i> begins with a vowel sound, and it is mentioned for the first time."},
- {q:"We viewed a flat. ____ flat had a balcony.",o:["A","An","The","Some"],a:"C",e:"<b>The</b>: the flat has already been mentioned, so it is specific."},
- {q:"The communal room is ____ the first floor.",o:["in","between","through","on"],a:"D",e:"<b>on</b> + floor."},
- {q:"____ furniture takes up too much space in this room.",o:["A","Many","An","The"],a:"D",e:"<b>The</b>: specific furniture in this room; <i>furniture</i> is uncountable, so not <i>a / an / many</i>."},
- {q:"This room is ____ than our old one.",o:["more spacious","more spaciouser","spaciousest","most spacious"],a:"A",e:"<b>more spacious</b>: comparative of a long adjective (review of Unit 2)."},
- {q:"There ____ a small balcony next to the kitchen.",o:["are", "is", "be", "has"],a:"B",e:"A singular noun → <b>There is</b>."},
- {q:"There ____ two bathrooms in our new flat.",o:["are", "is", "has", "be"],a:"A",e:"A plural noun → <b>There are</b>."},
- {q:"____ there a lift in your building?",o:["Are", "Is", "Has", "Does"],a:"B",e:"Question with a singular noun → <b>Is there</b>."},
- {q:"There aren't ____ parking spaces near the building.",o:["some", "much", "any", "a"],a:"C",e:"Negative with a plural noun → <b>any</b>."},
- {q:"There isn't ____ space in the kitchen for a table.",o:["many", "a", "few", "much"],a:"D",e:"<i>space</i> is uncountable → <b>much</b>."},
- {q:"She lives in ____ old house near the river.",o:["an", "a", "the", "–"],a:"A",e:"<i>old</i> begins with a vowel sound → <b>an</b>."},
- {q:"He has just moved into ____ university dormitory.",o:["an", "a", "–", "some"],a:"B",e:"<i>university</i> begins with the sound /juː/ → <b>a</b>."},
- {q:"We looked at a flat and a house. ____ house was bigger.",o:["A", "An", "The", "–"],a:"C",e:"Second mention → <b>The</b>."},
- {q:"____ housing is very expensive in big cities.",o:["The", "A", "An", "– (no article)"],a:"D",e:"An uncountable noun used in general → <b>no article</b>."},
- {q:"My room is ____ the third floor.",o:["on", "in", "at", "between"],a:"A",e:"<b>on</b> + floor."},
- {q:"They live ____ 25 Le Loi Street.",o:["on", "at", "in", "to"],a:"B",e:"An exact address → <b>at</b>."},
- {q:"The supermarket is ____ the bank and the post office.",o:["opposite of", "next", "between", "among of"],a:"C",e:"<b>between</b> two things."},
- {q:"There is a lamp ____ the table, but it isn't touching it.",o:["on", "in", "at", "above"],a:"D",e:"<b>above</b> = higher than, not touching."},
- {q:"The café is ____ the library, on the other side of the road.",o:["opposite", "between", "above", "in"],a:"A",e:"<b>opposite</b> = facing, on the other side."},
- {q:"There is a small garden ____ the house, where we park the bikes.",o:["between", "behind", "at", "on"],a:"B",e:"<b>behind</b> = at the back of."},
- {q:"The children are playing ____ the living room.",o:["at", "on", "in", "to"],a:"C",e:"Inside a room → <b>in</b>."},
- {q:"There ____ some furniture in the flat already.",o:["are", "have", "be", "is"],a:"D",e:"<i>furniture</i> is uncountable → <b>There is</b>."},
- {q:"How many bedrooms ____ in the flat?",o:["are there", "is there", "there are", "there is"],a:"A",e:"<b>How many + plural noun + are there?</b>"},
- {q:"This flat is ____ than the one we saw yesterday.",o:["more bright", "brighter", "brightest", "the brightest"],a:"B",e:"Short adjective → <b>brighter than</b> (review of Unit 2)."}
-];
+const TEST=[{"q": "A building that can be used easily by wheelchair users is ____.", "o": ["accessible", "vacant", "remote", "residential"], "a": "A", "e": "<b>accessible</b>: easy to reach, enter and use."}, {"q": "The owner who lets a property to someone is the ____.", "o": ["tenant", "applicant", "landlord", "visitor"], "a": "C", "e": "<b>landlord</b>: the person who rents a property out."}, {"q": "Work to improve an old kitchen and bathroom is a ____.", "o": ["rehearsal", "renovation", "relocation fee", "reservation"], "a": "B", "e": "<b>renovation</b>: work to repair and improve a building."}, {"q": "Many students struggle to find cheap ____ near their university.", "o": ["furniture", "balcony", "entrance", "accommodation"], "a": "D", "e": "<b>accommodation</b>: a place to live or stay."}, {"q": "We share the flat, so each of us pays half of the ____ every month.", "o": ["floor", "rent", "tenant", "entrance"], "a": "B", "e": "<b>rent</b>: money paid regularly to live in a place."}, {"q": "Mrs Lan has rented the same flat for twelve years. She is a long-term ____.", "o": ["landlord", "neighbour", "tenant", "resident owner"], "a": "C", "e": "<b>tenant</b>: a person who rents a home from a landlord."}, {"q": "In the evening, I like to sit on the ____ and look at the street below.", "o": ["entrance", "furniture", "balcony", "floor"], "a": "C", "e": "<b>balcony</b>: a platform on the outside wall of a flat."}, {"q": "Please meet me at the main ____ of the building, next to the security desk.", "o": ["entrance", "floor", "furniture", "balcony"], "a": "A", "e": "<b>entrance</b>: the door or place where you go in."}, {"q": "Our flat is on the tenth ____, so we usually take the lift.", "o": ["level up", "floor", "stair", "storey up"], "a": "B", "e": "<b>on the … floor</b>."}, {"q": "The flat comes with ____: a bed, a wardrobe and a table.", "o": ["furnitures", "a furniture", "furniture", "furnish"], "a": "C", "e": "<b>furniture</b> is uncountable."}, {"q": "I'd like to live in a quiet ____ with a park and a few small shops.", "o": ["entrance", "tenant", "rent", "neighbourhood"], "a": "D", "e": "<b>neighbourhood</b>: the area where you live."}, {"q": "The flat will be ready at the end of the month, so we can ____ on the 1st.", "o": ["move out", "take part", "pick up", "move in"], "a": "D", "e": "<b>move in</b>: start living in a new home."}, {"q": "The living room is very ____, so a large sofa fits easily.", "o": ["accessible", "spacious", "residential", "narrow"], "a": "B", "e": "<b>spacious</b>: having a lot of space."}, {"q": "My parents plan to ____ their old house by putting in a new kitchen.", "o": ["rent", "renovate", "move in", "insulate out"], "a": "B", "e": "<b>renovate</b>: repair and improve a building."}, {"q": "The top floor is very hot in summer because the roof has poor ____.", "o": ["maintenance", "facilities", "entrance", "insulation"], "a": "D", "e": "<b>insulation</b>: material that stops heat passing through."}, {"q": "The student residence has excellent ____, including a gym and a laundry room.", "o": ["furniture", "insulation", "facilities", "tenants"], "a": "C", "e": "<b>facilities</b>: buildings or equipment for a particular use."}, {"q": "Factories are not allowed in this ____ area; there are only homes and schools.", "o": ["accessible", "industrial", "spacious", "residential"], "a": "D", "e": "<b>residential</b>: an area where people live."}, {"q": "Without regular ____, old buildings quickly become unsafe.", "o": ["insulation", "accommodation", "maintenance", "rent"], "a": "C", "e": "<b>maintenance</b>: work to keep something in good condition."}, {"q": "So many people have moved to the city that there is now a serious ____.", "o": ["housing shortage", "residential area", "neighbourhood", "maintenance"], "a": "A", "e": "<b>housing shortage</b>: not enough homes for the people who need them."}, {"q": "Which word is closest in meaning to 'spacious'?", "o": ["crowded", "noisy", "roomy", "dark"], "a": "C", "e": "<b>roomy</b> = spacious."}, {"q": "Which person owns a flat and rents it to others?", "o": ["a landlord", "a tenant", "a neighbour", "a resident"], "a": "A", "e": "A <b>landlord</b> rents a property to tenants."}, {"q": "The ____ of the old house took six months.", "o": ["renovation", "renovate", "renovated", "renovating"], "a": "A", "e": "After <i>the</i> we need a noun: <b>renovation</b>."}, {"q": "We need to ____ the windows to keep the heat out.", "o": ["insulate", "insulated", "insulation", "insulating"], "a": "A", "e": "After <i>to</i> we need a base verb: <b>insulate</b>."}, {"q": "The building is easy to reach by bus; it is very ____.", "o": ["access", "accessibly", "accessed", "accessible"], "a": "D", "e": "After <i>very</i> we need an adjective: <b>accessible</b>."}, {"q": "How much is the ____ for this flat?", "o": ["rent", "renter", "rented", "renting"], "a": "A", "e": "<b>the rent</b>: the money you pay to rent a home."}, {"q": "There ____ three rooms in the apartment.", "o": ["is", "be", "are", "has"], "a": "C", "e": "<b>are</b>: <i>three rooms</i> is plural."}, {"q": "We viewed ____ apartment near the station yesterday.", "o": ["no", "an", "a", "the an"], "a": "B", "e": "<b>an</b>: <i>apartment</i> begins with a vowel sound, and it is mentioned for the first time."}, {"q": "We viewed a flat. ____ flat had a balcony.", "o": ["The", "An", "A", "Some"], "a": "A", "e": "<b>The</b>: the flat has already been mentioned, so it is specific."}, {"q": "The shared kitchen is ____ the first floor.", "o": ["in", "between", "on", "through"], "a": "C", "e": "<b>on</b> + floor."}, {"q": "____ furniture takes up too much space in this room.", "o": ["A", "The", "An", "Many"], "a": "B", "e": "<b>The</b>: specific furniture in this room; <i>furniture</i> is uncountable, so not <i>a / an / many</i>."}, {"q": "This room is ____ than our old one.", "o": ["more spacious", "more spaciouser", "spaciousest", "most spacious"], "a": "A", "e": "<b>more spacious</b>: comparative of a long adjective (review of Unit 2)."}, {"q": "There ____ a small balcony next to the kitchen.", "o": ["is", "are", "be", "has"], "a": "A", "e": "A singular noun → <b>There is</b>."}, {"q": "There ____ two bathrooms in our new flat.", "o": ["be", "is", "has", "are"], "a": "D", "e": "A plural noun → <b>There are</b>."}, {"q": "____ there a lift in your building?", "o": ["Are", "Does", "Has", "Is"], "a": "D", "e": "Question with a singular noun → <b>Is there</b>."}, {"q": "There aren't ____ parking spaces near the building.", "o": ["some", "much", "any", "a"], "a": "C", "e": "Negative with a plural noun → <b>any</b>."}, {"q": "There isn't ____ space in the kitchen for a table.", "o": ["many", "much", "few", "a"], "a": "B", "e": "<i>space</i> is uncountable → <b>much</b>."}, {"q": "She lives in ____ old house near the river.", "o": ["–", "a", "the", "an"], "a": "D", "e": "<i>old</i> begins with a vowel sound → <b>an</b>."}, {"q": "He has just moved into ____ university dormitory.", "o": ["an", "a", "–", "some"], "a": "B", "e": "<i>university</i> begins with the sound /juː/ → <b>a</b>."}, {"q": "We looked at a flat and a house. ____ house was bigger.", "o": ["A", "An", "The", "–"], "a": "C", "e": "Second mention → <b>The</b>."}, {"q": "____ housing is very expensive in big cities.", "o": ["The", "A", "An", "– (no article)"], "a": "D", "e": "An uncountable noun used in general → <b>no article</b>."}, {"q": "My room is ____ the third floor.", "o": ["in", "on", "at", "between"], "a": "B", "e": "<b>on</b> + floor."}, {"q": "They live ____ 25 Le Loi Street.", "o": ["on", "at", "in", "to"], "a": "B", "e": "An exact address → <b>at</b>."}, {"q": "The supermarket is ____ the bank and the post office.", "o": ["between", "next", "opposite of", "among of"], "a": "A", "e": "<b>between</b> two things."}, {"q": "There is a lamp ____ the table, but it isn't touching it.", "o": ["above", "in", "at", "on"], "a": "A", "e": "<b>above</b> = higher than, not touching."}, {"q": "The café is ____ the library, on the other side of the road.", "o": ["above", "between", "opposite", "in"], "a": "C", "e": "<b>opposite</b> = facing, on the other side."}, {"q": "There is a small garden ____ the house, where we park the bikes.", "o": ["between", "at", "behind", "on"], "a": "C", "e": "<b>behind</b> = at the back of."}, {"q": "The children are playing ____ the living room.", "o": ["at", "on", "to", "in"], "a": "D", "e": "Inside a room → <b>in</b>."}, {"q": "There ____ some furniture in the flat already.", "o": ["are", "have", "be", "is"], "a": "D", "e": "<i>furniture</i> is uncountable → <b>There is</b>."}, {"q": "How many bedrooms ____ in the flat?", "o": ["there are", "is there", "are there", "there is"], "a": "C", "e": "<b>How many + plural noun + are there?</b>"}, {"q": "This flat is ____ than the one we saw yesterday.", "o": ["more bright", "the brightest", "brightest", "brighter"], "a": "D", "e": "Short adjective → <b>brighter than</b> (review of Unit 2)."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

@@ -340,6 +340,10 @@ ul.frames li + li{margin-top:4px}
 }
 @media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
 </style>
 
 <header class="hero">
@@ -519,21 +523,22 @@ ul.frames li + li{margin-top:4px}
 <!-- ================= WRITING ================= -->
 <section class="pane" id="p-write" hidden>
   <div class="row" style="justify-content:space-between">
-    <div><h2>Writing</h2><p class="lead">Plan with the outline, write your answer, check it, then compare with the sample.</p></div>
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
     <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
-      <button data-w="1" aria-pressed="true">Task 1 · Formal email</button>
-      <button data-w="2" aria-pressed="false">Task 2 · Advantages &amp; disadvantages</button>
+      <button data-w="1" aria-pressed="true">Task 1A · Formal email · apology</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · telling a story</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Advantages and disadvantages</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Two-part question</button>
     </div>
   </div>
 
-  <!-- TASK 1 -->
-  <div class="stack" id="w-1">
-    <div class="box">
-      <span class="tag">Task 1 · Formal email · apology and explanation · 120–150 words</span>
-      <div class="taskq">You coordinated a community event last Saturday, but it started late. Write a 120–150 word email explaining the delayed event to participants. Describe the sequence of events, take responsibility for one problem, and state the corrective action.</div>
-    </div>
-    <div class="cols2">
-      <div class="stack">
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal email · apologising and explaining a delay · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You coordinated a community event last Saturday, but it started late.</p><p>Write an email to the participants. In your email, you should: <b>describe</b> the sequence of events; <b>take responsibility</b> for one problem; <b>state</b> the corrective action.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w1Outline"></div>
@@ -541,12 +546,12 @@ ul.frames li + li{margin-top:4px}
       </div>
       <div class="stack">
         <div class="box">
-          <h3>Your email</h3>
-          <textarea id="w1Txt" placeholder="Dear participants," aria-label="Your email"></textarea>
-          <div class="wc-count" id="w1Count">0 words · target 120–150</div>
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear participants," aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
           <div class="cols2">
             <div>
-              <label class="check"><input type="checkbox" id="w1k1"><span>120–150 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words (aim for 120–150).</span></label>
               <label class="check"><input type="checkbox" id="w1k2"><span>Formal greeting and sign-off (Dear … / Kind regards).</span></label>
               <label class="check"><input type="checkbox" id="w1k3"><span>The purpose is clear in the first sentence.</span></label>
               <label class="check"><input type="checkbox" id="w1k4"><span>Events are described in the right order.</span></label>
@@ -562,9 +567,9 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
         <div class="box">
-          <div class="row" style="justify-content:space-between"><h3>Sample email</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
           <div id="w1Model" hidden>
-            <div class="lab" style="margin-bottom:6px">B1+ · formal · apology · about 150 words</div>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal email of apology · about 140 words</div>
             <div class="letter">
               <p>Dear participants,</p>
               <p>I am writing to apologise for the late start of last Saturday's charity fair and to explain what happened.</p>
@@ -577,17 +582,64 @@ ul.frames li + li{margin-top:4px}
           </div>
         </div>
       </div>
-    </div>
   </div>
-
-  <!-- TASK 2 -->
-  <div class="stack" id="w-2" hidden>
-    <div class="box">
-      <span class="tag">Task 2 · Advantages and disadvantages essay · 250+ words</span>
-      <div class="taskq">Many schools now require students to do volunteer work in their local community. What are the advantages and disadvantages of this? Write at least 250 words.</div>
-    </div>
-    <div class="cols2">
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · describing what happened during a power cut · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received this email from your friend Huy.</p><div class="letter" style="margin:10px 0;font-size:16px"><p>Hi!</p><p>I saw on the news that there was a big storm in your city last week and that the power went off in some areas. What happened? Where were you when it started? I hope everyone is OK!</p><p>Huy</p></div><p>Write an email to Huy. In your email, you should: <b>describe</b> what you were doing when the power went off; <b>explain</b> what happened next and how you helped other people; <b>say</b> what you learned from the experience.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
       <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Huy, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Informal greeting and ending (Hi Huy / Write soon!).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>I answered Huy's questions in the first paragraph.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>What I was doing when the power went off (past continuous).</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>What had happened before (past perfect) and what happened next (past simple).</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>How I helped other people.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>What I learned from the experience.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Linkers: when, suddenly, then, until.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>At least 4 words from this unit (notice, pick up, carry, help out …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and verb forms checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 160 words</div>
+            <div class="letter">
+              <p>Hi Huy,</p>
+              <p>Thanks for your message. Yes, we're all fine now, but it was quite an evening!</p>
+              <p>When the storm started, I <b>was cooking</b> dinner and my parents <b>were watching</b> the news. Suddenly, there was a loud bang and all the lights went out. We later found out that a tree <b>had fallen</b> onto a power line at the end of our street.</p>
+              <p>My dad found a torch, and we went upstairs to check on Mrs Hoa, our elderly neighbour, who lives alone. She <b>had dropped</b> her phone in the dark and couldn't find it, so I <b>picked</b> it <b>up</b> and called her daughter. Then we <b>carried</b> some candles and bottles of water to her flat and stayed with her until the power came back at midnight.</p>
+              <p>The experience taught me to keep a torch and a charged power bank at home. It also showed me how important it is to <b>help out</b> neighbours in an emergency.</p>
+              <p>Write soon!<br>Minh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many schools now require students to do volunteer work in their local community. What are the advantages and disadvantages of this?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
         <div class="box">
           <h3>Outline · paragraph by paragraph</h3>
           <div id="w2Outline"></div>
@@ -596,8 +648,8 @@ ul.frames li + li{margin-top:4px}
       <div class="stack">
         <div class="box">
           <h3>Your essay</h3>
-          <textarea id="w2Txt" style="min-height:360px" placeholder="Nowadays, a growing number of schools…" aria-label="Your essay"></textarea>
-          <div class="wc-count" id="w2Count">0 words · target 250+</div>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="Nowadays, a growing number of schools…" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
           <div class="cols2">
             <div>
               <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
@@ -618,17 +670,64 @@ ul.frames li + li{margin-top:4px}
         <div class="box">
           <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
           <div id="w2Model" hidden>
-            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages · about 290 words</div>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages essay · about 275 words</div>
             <div class="letter">
               <p>Nowadays, a growing number of schools ask students to do volunteer work in their local community, such as cleaning parks or helping at charity events. This policy has several clear benefits, but it also has some drawbacks.</p>
-              <p><b>One major advantage is that</b> volunteering helps students develop practical skills. When they <b>take part</b> in a community project, they have to <b>cooperate</b> with people of different ages, <b>follow</b> instructions and <b>cope</b> with unexpected problems. <b>For example</b>, a student who <b>helps out</b> at a food bank learns how to organise tasks and communicate politely with strangers. <b>Another benefit is that</b> volunteering makes young people more aware of their community. By working with elderly people or cleaning up their neighbourhood, students can see problems that they had never <b>noticed</b> before. <b>As a result</b>, many of them become more responsible citizens.</p>
-              <p><b>However, there are also some disadvantages.</b> <b>First</b>, students already have heavy workloads, so compulsory volunteering may take time away from their studies and rest. <b>Second</b>, when volunteering is required, some students only do it to get a certificate. <b>In this case</b>, they may refuse to <b>take responsibility</b> or simply pretend to work, which reduces the value of the activity for everyone.</p>
+              <p><b>One major advantage is that</b> volunteering helps students develop practical skills. When they <b>take part</b> in a community project, they have to <b>cooperate</b> with people of different ages, <b>follow</b> instructions and <b>cope</b> with unexpected problems. <b>For example</b>, a student who <b>helps out</b> at a food bank learns how to organise tasks and communicate politely with strangers. These skills are useful later at university and at work. <b>Another benefit is that</b> volunteering makes young people more aware of their community. By working with elderly people or cleaning up their neighbourhood, students can see problems that they had never <b>noticed</b> before. <b>As a result</b>, many of them become more responsible citizens.</p>
+              <p><b>However, there are also some disadvantages.</b> <b>First</b>, students already have heavy workloads, so compulsory volunteering may take time away from their studies and rest. <b>Second</b>, when volunteering is required, some students only do it to get a certificate. <b>In this case</b>, they may refuse to <b>take responsibility</b> or simply pretend to work, which reduces the value of the activity for everyone. Third, some community projects are not well organised. If students are given unclear or boring tasks, they may spend hours waiting and learn very little.</p>
               <p><b>Overall</b>, compulsory volunteering can teach students useful skills and a sense of responsibility. However, schools should give students a choice of activities and a reasonable number of hours, so that volunteering remains meaningful rather than becoming another burden.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · two-part question · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Nowadays, when an accident happens in a public place, many people film it with their phones instead of helping. Why do people behave like this? What can be done to encourage them to help?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="When an accident happens …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the topic and says that the essay will answer both questions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 answers the first question (why?) with at least two reasons.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 answers the second question (what can be done?) with at least two suggestions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Each reason or suggestion is explained or has an example.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion answers both questions briefly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: firstly, secondly, finally, however, in addition, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit (hesitate, intervene, respond, take responsibility …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Some complex sentences (so that …, which …, the more …, the less …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question essay · about 285 words</div>
+            <div class="letter">
+              <p>When an accident happens in a busy street today, it is common to see a crowd of people holding up their phones. Instead of helping, many of them film the scene and share it online. This essay will explain why this happens and suggest how people can be encouraged to help.</p>
+              <p>There are several reasons for this behaviour. <b>Firstly</b>, many people <b>hesitate</b> because they do not know what to do. They are afraid of making the situation worse, so they decide that it is safer not to <b>intervene</b>. <b>Secondly</b>, when there is a crowd, each person often expects someone else to <b>take responsibility</b>. Psychologists call this the 'bystander effect': the more people there are, the less likely any one person is to act. <b>Finally</b>, social media rewards dramatic videos, and some people care more about getting views than about the person who is hurt.</p>
+              <p><b>However</b>, there are ways to change this. The most important step is to teach basic first aid at school and at work, so that people feel confident enough to <b>respond</b> quickly. <b>In addition</b>, public campaigns could remind people that the first thing to do is to call for help, not to take a video. Some countries also have laws that protect people who help in an emergency, which can make bystanders less afraid of being blamed if something goes wrong. Social media companies, too, could remove videos that show injured people.</p>
+              <p><b>In conclusion</b>, people film accidents mainly because they lack skills, expect others to act and want attention online. With better training, clear public messages and support from the law and technology companies, more people will choose to help rather than simply watch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -1757,19 +1856,10 @@ let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+
 
 /* writing outlines */
 function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
-outline($("#w1Outline"),[
- ["Opening","Formal greeting + purpose",["Dear participants,","purpose: apologise + explain the delay"],["I am writing to apologise for…","and to explain what happened"]],
- ["Paragraph 1","Sequence of events",["background: preparing the hall","event 1: boxes left at the entrance","event 2: two volunteers' bus had broken down","result: doors opened 20 minutes late"],["while we were + V-ing","At the same time,","had + V3","As a result,"]],
- ["Paragraph 2","Take responsibility",["your mistake: no clear written roles","effect: volunteers worked on less urgent tasks"],["I take full responsibility for…","I had not …, so …"]],
- ["Paragraph 3","Corrective action",["an opening checklist","a named task for every volunteer","doors open 15 minutes earlier"],["To rectify this,","we have prepared…","We will also…"]],
- ["Closing","Thank + offer help + formal sign-off",["thank them for their patience","invite questions"],["Thank you for your patience.","Please contact me if…","Kind regards,"]]
-]);
-outline($("#w2Outline"),[
- ["Introduction","Paraphrase + mention both sides",["schools require volunteer work: parks, charity events","benefits and drawbacks"],["Nowadays, a growing number of…","This policy has several …, but it also …"]],
- ["Body 1","Advantages",["practical skills: cooperate, follow instructions, cope with problems","e.g. food bank → organise tasks, talk to strangers","awareness of the community → responsible citizens"],["One major advantage is that…","For example,","Another benefit is that…","As a result,"]],
- ["Body 2","Disadvantages",["heavy workload → less time to study and rest","only for a certificate → pretend to work"],["However, there are also some disadvantages.","First,","Second,","In this case,"]],
- ["Conclusion","Summarise both sides + suggestion",["useful skills, sense of responsibility","give students a choice + reasonable hours"],["Overall,","However, schools should…","so that…"]]
-]);
+outline($("#w1Outline"),[["Opening", "Formal greeting + purpose", ["Dear participants,", "purpose: apologise + explain the delay"], ["I am writing to apologise for…", "and to explain what happened"]], ["Paragraph 1", "Sequence of events", ["background: preparing the hall", "event 1: boxes left at the entrance", "event 2: two volunteers' bus had broken down", "result: doors opened 20 minutes late"], ["while we were + V-ing", "At the same time,", "had + V3", "As a result,"]], ["Paragraph 2", "Take responsibility", ["your mistake: no clear written roles", "effect: volunteers worked on less urgent tasks"], ["I take full responsibility for…", "I had not …, so …"]], ["Paragraph 3", "Corrective action", ["an opening checklist", "a named task for every volunteer", "doors open 15 minutes earlier"], ["To rectify this,", "we have prepared…", "We will also…"]], ["Closing", "Thank + offer help + formal sign-off", ["thank them for their patience", "invite questions"], ["Thank you for your patience.", "Please contact me if…", "Kind regards,"]]]);
+outline($("#w3Outline"),[["Opening", "Thank + answer the questions", ["everyone is fine", "it was quite an evening"], ["Thanks for your message.", "Yes, we're all fine now, but …"]], ["Paragraph 1", "What you were doing + what happened (past continuous / past perfect)", ["I was cooking; parents were watching the news", "a loud bang → lights went out", "a tree had fallen onto a power line"], ["When the storm started, I was …", "Suddenly, …", "… had fallen …"]], ["Paragraph 2", "How you helped (past simple)", ["checked on Mrs Hoa, an elderly neighbour", "she had dropped her phone → I picked it up, called her daughter", "carried candles and water; stayed until midnight"], ["We went … to check on …", "She had …, so I …", "Then we …", "until …"]], ["Paragraph 3", "What you learned", ["keep a torch and a power bank at home", "help out neighbours in an emergency"], ["The experience taught me to …", "It also showed me how important it is to …"]], ["Closing", "Friendly ending", ["write soon + name"], ["Write soon!"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + mention both sides", ["schools require volunteer work: parks, charity events", "benefits and drawbacks"], ["Nowadays, a growing number of…", "This policy has several …, but it also …"]], ["Body 1", "Advantages", ["practical skills: cooperate, follow instructions, cope with problems", "e.g. food bank → organise tasks, talk to strangers", "skills useful later at university and at work", "awareness of the community → responsible citizens"], ["One major advantage is that…", "For example,", "Another benefit is that…", "As a result,"]], ["Body 2", "Disadvantages", ["heavy workload → less time to study and rest", "only for a certificate → pretend to work", "badly organised projects → students wait and learn little"], ["However, there are also some disadvantages.", "First,", "Third,", "Second,", "In this case,"]], ["Conclusion", "Summarise both sides + suggestion", ["useful skills, sense of responsibility", "give students a choice + reasonable hours"], ["Overall,", "However, schools should…", "so that…"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + plan", ["a crowd holding up phones at an accident", "film and share instead of helping", "this essay: why + what can be done"], ["When …, it is common to see …", "This essay will explain why … and suggest how …"]], ["Body 1", "Why? (reasons)", ["hesitate: do not know what to do → afraid to intervene", "a crowd: expect someone else to take responsibility (bystander effect)", "social media rewards dramatic videos"], ["There are several reasons for this behaviour.", "Firstly, …", "Secondly, …", "the more …, the less …", "Finally, …"]], ["Body 2", "What can be done? (suggestions)", ["first aid at school and work → respond quickly", "campaigns: call for help first", "laws that protect helpers", "remove videos of injured people"], ["However, there are ways to change this.", "The most important step is …, so that …", "In addition, …"]], ["Conclusion", "Answer both questions briefly", ["lack of skills, expecting others to act, wanting attention", "training, messages, law and technology → more people help"], ["In conclusion, people … mainly because …", "With …, more people will …"]]]);
 
 /* ================= READING ================= */
 function exam(host,cfg){
@@ -1813,7 +1903,7 @@ exam($("#exam1"),{id:"ra",part:"Part 1",meta:"483 words · 10 questions · 15 mi
  {t:"Inference",q:"What can be inferred about Linh?",o:["She thought every mistake was caused by late volunteers.","She saw unclear instructions as partly her responsibility.","She considered decorations the highest priority.","She refused to consider feedback."],a:"B",e:"Paragraph 5: <i>Linh accepted responsibility for the unclear instructions</i>.",p:[5]},
  {t:"Detail",q:"Which item was included in the next opening checklist?",o:["Bus repair arrangements.","Safe access.","Prizes for the fastest worker.","Book sale targets."],a:"B",e:"Paragraph 6 lists <i>safe access, visible signs and reachable books</i>.",p:[6]},
  {t:"Inference",q:"How was the checklist intended to be used?",o:["As a replacement for all discussion.","As a rule forbidding changes of priority.","As a record of visitors' private details.","As guidance that still allowed people to adapt."],a:"D",e:"Paragraph 6: <i>to support judgement, not replace it</i>.",p:[6]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 520 words · 10 questions · 15 minutes",title:"When the lights went out",
+exam($("#exam2"),{id:"rb",part:"Part 2",meta:"442 words · 10 questions · 15 minutes",title:"When the lights went out",
  paras:[
 "It was just after six in the evening, and the local sports centre was busier than usual. A junior badminton tournament was taking place on the main courts, while a yoga class was meeting in a smaller room upstairs. Parents were sitting in the stands, and a few children were running along the corridor. Then, without warning, every light in the building went out.",
 "For a few seconds, nobody moved. The emergency lights had not switched on, and the only light came from people's phones. Somebody shouted that there was a fire, and several parents started pushing towards the main door. Thanh, a twenty-year-old student who was working part-time at the reception desk, later said that his first instinct was to hide behind the counter. Instead, he remembered the safety training he had completed only two weeks earlier.",
@@ -1832,7 +1922,7 @@ exam($("#exam2"),{id:"rb",part:"Part 2",meta:"About 520 words · 10 questions ·
  {t:"Inference",q:"Why had the emergency lights failed?",o:["The storm had damaged them.","Thanh had switched them off.","They had been installed the day before.","Their batteries had not been checked for a long time."],a:"D",e:"Paragraph 5: <i>their batteries had not been checked for over a year</i>.",p:[5]},
  {t:"Attitude",q:"How did the manager respond to the problem?",o:["She tried to hide what had happened.","She blamed Thanh for the panic.","She took responsibility and promised to act.","She closed the centre for a month."],a:"C",e:"Paragraph 5: she apologised, explained and promised monthly battery tests.",p:[5]},
  {t:"Inference",q:"Why did Thanh disagree with being called a hero?",o:["He had not been at work that evening.","He thought others had also acted sensibly and his training had helped him.","He believed the newspaper had made a mistake about the date.","He wanted the manager to receive all the credit."],a:"B",e:"Paragraph 6: the coaches and the yoga teacher <i>had acted just as sensibly</i>, and the training gave him a plan.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 540 words · 10 questions · 15 minutes",title:"The art of saying sorry",
+exam($("#exam3"),{id:"rc",part:"Part 3",meta:"467 words · 10 questions · 15 minutes",title:"The art of saying sorry",
  paras:[
 "On a busy Saturday evening, a family of six waited almost an hour for their food at a popular restaurant in Hue. When the dishes finally arrived, two of them were wrong. The father asked to speak to the manager, expecting an argument. Instead, the manager, Mr Tri, listened without interrupting, apologised clearly and explained what had happened: a new cook had misread several orders. He offered to replace the dishes immediately and did not charge the family for their drinks. The family left satisfied and, a week later, came back.",
 "Mr Tri says that the way a mistake is handled often matters more to customers than the mistake itself. In his experience, most people understand that things sometimes go wrong. What makes them angry is feeling ignored, blamed or lied to. \"When staff make excuses or say that it's not their fault,\" he explains, \"customers feel that nobody is taking them seriously.\"",
@@ -1851,7 +1941,7 @@ exam($("#exam3"),{id:"rc",part:"Part 3",meta:"About 540 words · 10 questions ·
  {t:"Detail",q:"What was the real cause of the wrong dishes?",o:["The cook was lazy.","The customers ordered too quickly.","There were not enough cooks.","The handwriting on the order slips was hard to read."],a:"D",e:"Paragraph 5: <i>the handwriting on the order slips was often difficult to read during busy periods</i>.",p:[5]},
  {t:"Inference",q:"What can be inferred from Mr Tri's comment about blaming the cook?",o:["Looking for the cause of a mistake is more useful than punishing someone.","The cook should have been punished.","The restaurant should hire more experienced cooks.","Printed tickets are too expensive."],a:"A",e:"Paragraph 5: <i>If I had only blamed the cook, we would never have found the real problem.</i>",p:[5]},
  {t:"Attitude",q:"What is Mr Tri's view of taking responsibility?",o:["Staff must accept every complaint without question.","It should only be done by managers.","For ordinary mistakes, a sincere apology and quick action are very effective.","It is too expensive for most businesses."],a:"C",e:"Paragraph 6: <i>a sincere apology followed by quick action is one of the most effective tools a business has</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions · 15 minutes",title:"A list that saves lives",
+exam($("#exam4"),{id:"rd",part:"Part 4",meta:"468 words · 10 questions · 15 minutes",title:"A list that saves lives",
  paras:[
 "Experienced professionals rarely fail because they do not know what to do. More often, they fail because, under pressure, they overlook a step that they know perfectly well. A pilot may forget to check a setting during a busy take-off; a nurse may not confirm a patient's allergy during a long shift. These are not failures of knowledge but failures of attention, and they can have serious consequences.",
 "One simple tool has become widely used to reduce such errors: the checklist. In aviation, checklists have been standard for decades. Before take-off, pilots work through a short list of essential items, reading each one aloud and confirming it. The idea is not that pilots are incapable of remembering. It is that even the most skilled people are human, and memory becomes less reliable when they are tired, distracted or rushed.",
@@ -1873,68 +1963,15 @@ exam($("#exam4"),{id:"rd",part:"Part 4",meta:"About 580 words · 10 questions ·
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
-seg("#wTabs","w",w=>{$("#w-1").hidden=w!=="1";$("#w-2").hidden=w!=="2";});
-[["w1Txt","w1Count","target 120–150",n=>n>=120&&n<=150],["w2Txt","w2Count","target 250+",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
   const el=$("#"+t);el.value=store.get("vstep03-"+t)||"";
   const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
   el.addEventListener("input",()=>{store.set("vstep03-"+t,el.value);upd();});upd();});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep03-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep03-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[
- /* ---- Part A · Vocabulary (Sets 1 and 2) ---- */
- {q:"Working jointly towards the same goal means to ____.",o:["interrupt","withdraw","compete","cooperate"],a:"D",e:"<b>cooperate</b> (with someone): to work together."},
- {q:"The supervisor stepped in to stop an argument. She decided to ____.",o:["disappear","hesitate","intervene","overlook"],a:"C",e:"<b>intervene</b>: to step into a situation to change it."},
- {q:"The group agreed to ____ a survey next week.",o:["give away","look after","carry out","drop off"],a:"C",e:"<b>carry out</b> a survey: to do it."},
- {q:"The volunteers helped the organiser ____ pressure calmly.",o:["cope with","belong with","depend of","look into"],a:"A",e:"<b>cope with</b>: to deal with a difficult situation."},
- {q:"Did you ____ that the door was open when you left?",o:["avoid", "notice", "drop", "reach"],a:"B",e:"<b>notice</b>: see or become aware of something."},
- {q:"Please ____ your rubbish and put it in the bin.",o:["help out", "pick up", "take part", "carry out"],a:"B",e:"<b>pick up</b>: lift something from the ground."},
- {q:"Be careful not to ____ the glasses – they break easily.",o:["reach", "follow", "drop", "notice"],a:"C",e:"<b>drop</b>: let something fall by accident."},
- {q:"Could you help me ____ these heavy boxes upstairs?",o:["avoid", "notice", "respond", "carry"],a:"D",e:"<b>carry</b>: hold something and take it somewhere."},
- {q:"The traffic was terrible, and it took us two hours to ____ the airport.",o:["reach", "arrive", "get", "come"],a:"A",e:"<b>reach</b> + place (no preposition): arrive at."},
- {q:"New volunteers should ____ the instructions carefully.",o:["avoid", "follow", "drop", "intervene"],a:"B",e:"<b>follow</b> instructions: do what they say."},
- {q:"We left early to ____ the rush-hour traffic.",o:["reach", "follow", "avoid", "carry"],a:"C",e:"<b>avoid</b>: stay away from something unpleasant."},
- {q:"My sister often ____ at the animal shelter at weekends.",o:["picks up", "takes part", "carries out", "helps out"],a:"D",e:"<b>help out</b>: help, especially in a busy situation."},
- {q:"More than a hundred students ____ in the charity run.",o:["took part", "helped out", "made", "carried"],a:"A",e:"<b>take part in</b>: join an activity."},
- {q:"There was no time to ask anyone, so she had to ____ a decision quickly.",o:["do", "make", "take part", "have"],a:"B",e:"The collocation is <b>make a decision</b>."},
- {q:"The company did not ____ to my email for two weeks.",o:["notice", "follow", "respond", "overlook"],a:"C",e:"<b>respond to</b>: reply or react."},
- {q:"When the alarm rang, she didn't ____; she led everyone outside at once.",o:["cooperate", "respond", "notice", "hesitate"],a:"D",e:"<b>hesitate</b>: pause before doing something because you are unsure."},
- {q:"The manager decided to ____ for the mistake instead of blaming her team.",o:["take responsibility", "take part", "take care", "take place"],a:"A",e:"<b>take responsibility for</b>: accept that something is your fault or duty."},
- {q:"It is easy to ____ small details when you are in a hurry.",o:["overcome", "overlook", "overtake", "look over"],a:"B",e:"<b>overlook</b>: fail to notice."},
- {q:"Which word is closest in meaning to 'overlook'?",o:["check", "repair", "miss", "notice"],a:"C",e:"<b>overlook</b> = miss / fail to notice."},
- {q:"Which phrase means 'deal successfully with a difficult situation'?",o:["pick up", "drop off", "look after", "cope with"],a:"D",e:"<b>cope with</b> a difficult situation."},
- {q:"After a long discussion, we finally made a ____.",o:["decision", "decide", "decisive", "decided"],a:"A",e:"After <i>made a</i> we need a noun: <b>decision</b>."},
- {q:"Looking after a pet is a big ____.",o:["responsible", "responsibility", "responsibly", "respond"],a:"B",e:"After <i>a big</i> we need a noun: <b>responsibility</b>."},
- {q:"We are still waiting for a ____ from the council.",o:["respond", "responsive", "response", "responded"],a:"C",e:"After <i>a</i> we need a noun: <b>response</b>."},
- {q:"Thanks to everyone's ____, the event was a great success.",o:["cooperate", "cooperative", "cooperated", "cooperation"],a:"D",e:"After <i>everyone's</i> we need a noun: <b>cooperation</b>."},
- {q:"You should avoid ____ in crowded places during the festival.",o:["driving", "drive", "to drive", "drove"],a:"A",e:"<b>avoid + V-ing</b>."},
- /* ---- Part B · Grammar ---- */
- {q:"At eight yesterday, we ____ the room for the event.",o:["are preparing","have prepare","prepare","were preparing"],a:"D",e:"<b>were preparing</b>: a past time + an action in progress."},
- {q:"The hall was empty because everyone ____ home before we arrived.",o:["goes","has go","is going","had gone"],a:"D",e:"<b>had gone</b>: going home happened before we arrived."},
- {q:"Did the coordinator ____ the mistake?",o:["noticed","notices","notice","noticing"],a:"C",e:"<b>notice</b>: <i>Did</i> + base verb."},
- {q:"While she was checking names, a visitor ____ for directions.",o:["asked","asking","was ask","has ask"],a:"A",e:"<b>asked</b>: the main action interrupts the background."},
- {q:"Having ____ the plan, they began the work.",o:["revised","revise","revising","to revise"],a:"A",e:"<b>revised</b>: Having + V3."},
- {q:"Our team usually ____ quickly to requests.",o:["responding","responds","is respond","respond"],a:"B",e:"<b>responds</b>: a habit, and <i>team</i> is singular (review of Unit 1)."},
- {q:"I ____ my old teacher at the supermarket yesterday.",o:["meet", "met", "was meeting", "had met"],a:"B",e:"A finished action at a past time → past simple <b>met</b>."},
- {q:"At nine o'clock last night, I ____ a film.",o:["was watching", "watched", "had watched", "watch"],a:"A",e:"An action in progress at a past time → <b>was watching</b>."},
- {q:"While we ____ dinner, the lights went out.",o:["had", "were having", "have had", "had had"],a:"B",e:"Longer background action → past continuous <b>were having</b>."},
- {q:"She ____ her leg while she was playing football.",o:["was breaking", "had broken", "broke", "breaks"],a:"C",e:"A short action that interrupts a longer one → past simple <b>broke</b>."},
- {q:"When we arrived at the station, the train ____.",o:["already left", "was already leaving", "has already left", "had already left"],a:"D",e:"The train left before we arrived → past perfect <b>had already left</b>."},
- {q:"They ____ the instructions, so they made several mistakes.",o:["didn't follow", "didn't followed", "weren't follow", "hadn't follow"],a:"A",e:"<b>didn't + base verb</b>."},
- {q:"What ____ you ____ when the fire alarm rang?",o:["did / do", "were / doing", "had / done", "do / do"],a:"B",e:"Asking about an action in progress at a past moment → <b>were you doing</b>."},
- {q:"____ you take part in the clean-up last Sunday?",o:["Were", "Had", "Did", "Do"],a:"C",e:"Past simple question → <b>Did</b> + S + V."},
- {q:"By the time the ambulance arrived, a teacher ____ first aid.",o:["gave", "was giving", "gives", "had given"],a:"D",e:"<i>By the time</i> + an earlier completed action → <b>had given</b>."},
- {q:"First, we checked the exits. Then we ____ the doors.",o:["opened", "were opening", "had opened", "open"],a:"A",e:"Actions in order (<i>first … then</i>) → past simple <b>opened</b>."},
- {q:"____ the room, she switched off the lights.",o:["Leaving had", "Having left", "Having leave", "Left"],a:"B",e:"<b>Having + V3</b>: one action finished before the next (same subject)."},
- {q:"I couldn't get in because I ____ my keys.",o:["lose", "was losing", "had lost", "have lost"],a:"C",e:"Lost the keys before trying to get in → <b>had lost</b>."},
- {q:"The children ____ in the garden when it started to rain.",o:["played", "had played", "play", "were playing"],a:"D",e:"Background action in progress → <b>were playing</b>."},
- {q:"He ____ the email before he noticed the mistake.",o:["had sent", "has sent", "was sending", "sends"],a:"A",e:"Sending happened before noticing → <b>had sent</b>."},
- {q:"We ____ to help, but the bus had already gone.",o:["had hurried", "hurried", "were hurry", "hurry"],a:"B",e:"Main event in the story → past simple <b>hurried</b>."},
- {q:"She ____ not hear the alarm because she was wearing headphones.",o:["was", "had", "did", "does"],a:"C",e:"Past simple negative → <b>did not</b> + base verb."},
- {q:"While I ____ home, I saw an accident.",o:["walked", "had walked", "walk", "was walking"],a:"D",e:"<i>While</i> + background action → <b>was walking</b>."},
- {q:"Had they ever ____ a fire drill before last week?",o:["done", "do", "did", "doing"],a:"A",e:"Past perfect question → <b>Had + S + V3</b>: done."},
- {q:"Every Saturday, our club ____ litter in the park.",o:["is picking up", "picks up", "picked up", "had picked up"],a:"B",e:"A regular habit → present simple <b>picks up</b> (review of Unit 1)."}
-];
+const TEST=[{"q": "Working jointly towards the same goal means to ____.", "o": ["interrupt", "withdraw", "cooperate", "compete"], "a": "C", "e": "<b>cooperate</b> (with someone): to work together."}, {"q": "The supervisor stepped in to stop an argument. She decided to ____.", "o": ["disappear", "hesitate", "intervene", "overlook"], "a": "C", "e": "<b>intervene</b>: to step into a situation to change it."}, {"q": "The group agreed to ____ a survey next week.", "o": ["give away", "carry out", "look after", "drop off"], "a": "B", "e": "<b>carry out</b> a survey: to do it."}, {"q": "The volunteers helped the organiser ____ pressure calmly.", "o": ["cope with", "belong with", "depend of", "look into"], "a": "A", "e": "<b>cope with</b>: to deal with a difficult situation."}, {"q": "Did you ____ that the door was open when you left?", "o": ["notice", "avoid", "drop", "reach"], "a": "A", "e": "<b>notice</b>: see or become aware of something."}, {"q": "Please ____ your rubbish and put it in the bin.", "o": ["help out", "carry out", "take part", "pick up"], "a": "D", "e": "<b>pick up</b>: lift something from the ground."}, {"q": "Be careful not to ____ the glasses – they break easily.", "o": ["drop", "follow", "reach", "notice"], "a": "A", "e": "<b>drop</b>: let something fall by accident."}, {"q": "Could you help me ____ these heavy boxes upstairs?", "o": ["avoid", "carry", "respond", "notice"], "a": "B", "e": "<b>carry</b>: hold something and take it somewhere."}, {"q": "The traffic was terrible, and it took us two hours to ____ the airport.", "o": ["come", "arrive", "get", "reach"], "a": "D", "e": "<b>reach</b> + place (no preposition): arrive at."}, {"q": "New volunteers should ____ the instructions carefully.", "o": ["avoid", "intervene", "drop", "follow"], "a": "D", "e": "<b>follow</b> instructions: do what they say."}, {"q": "We left early to ____ the rush-hour traffic.", "o": ["reach", "avoid", "follow", "carry"], "a": "B", "e": "<b>avoid</b>: stay away from something unpleasant."}, {"q": "My sister often ____ at the animal shelter at weekends.", "o": ["picks up", "takes part", "helps out", "carries out"], "a": "C", "e": "<b>help out</b>: help, especially in a busy situation."}, {"q": "More than a hundred students ____ in the charity run.", "o": ["carried", "helped out", "made", "took part"], "a": "D", "e": "<b>take part in</b>: join an activity."}, {"q": "There was no time to ask anyone, so she had to ____ a decision quickly.", "o": ["make", "do", "take part", "have"], "a": "A", "e": "The collocation is <b>make a decision</b>."}, {"q": "The company did not ____ to my email for two weeks.", "o": ["notice", "respond", "follow", "overlook"], "a": "B", "e": "<b>respond to</b>: reply or react."}, {"q": "When the alarm rang, she didn't ____; she led everyone outside at once.", "o": ["cooperate", "hesitate", "notice", "respond"], "a": "B", "e": "<b>hesitate</b>: pause before doing something because you are unsure."}, {"q": "The manager decided to ____ for the mistake instead of blaming her team.", "o": ["take responsibility", "take part", "take care", "take place"], "a": "A", "e": "<b>take responsibility for</b>: accept that something is your fault or duty."}, {"q": "It is easy to ____ small details when you are in a hurry.", "o": ["overcome", "overtake", "overlook", "look over"], "a": "C", "e": "<b>overlook</b>: fail to notice."}, {"q": "Which word is closest in meaning to 'overlook'?", "o": ["miss", "repair", "check", "notice"], "a": "A", "e": "<b>overlook</b> = miss / fail to notice."}, {"q": "Which phrase means 'deal successfully with a difficult situation'?", "o": ["pick up", "drop off", "look after", "cope with"], "a": "D", "e": "<b>cope with</b> a difficult situation."}, {"q": "After a long discussion, we finally made a ____.", "o": ["decided", "decide", "decisive", "decision"], "a": "D", "e": "After <i>made a</i> we need a noun: <b>decision</b>."}, {"q": "Looking after a pet is a big ____.", "o": ["responsible", "respond", "responsibly", "responsibility"], "a": "D", "e": "After <i>a big</i> we need a noun: <b>responsibility</b>."}, {"q": "We are still waiting for a ____ from the council.", "o": ["respond", "responsive", "response", "responded"], "a": "C", "e": "After <i>a</i> we need a noun: <b>response</b>."}, {"q": "Thanks to everyone's ____, the event was a great success.", "o": ["cooperation", "cooperative", "cooperated", "cooperate"], "a": "A", "e": "After <i>everyone's</i> we need a noun: <b>cooperation</b>."}, {"q": "You should avoid ____ in crowded places during the festival.", "o": ["drive", "driving", "to drive", "drove"], "a": "B", "e": "<b>avoid + V-ing</b>."}, {"q": "At eight yesterday, we ____ the room for the event.", "o": ["were preparing", "have prepare", "prepare", "are preparing"], "a": "A", "e": "<b>were preparing</b>: a past time + an action in progress."}, {"q": "The hall was empty because everyone ____ home before we arrived.", "o": ["goes", "has go", "had gone", "is going"], "a": "C", "e": "<b>had gone</b>: going home happened before we arrived."}, {"q": "Did the organiser ____ the mistake?", "o": ["noticed", "notice", "notices", "noticing"], "a": "B", "e": "<b>notice</b>: <i>Did</i> + base verb."}, {"q": "While she was checking names, a visitor ____ for directions.", "o": ["was ask", "asking", "asked", "has ask"], "a": "C", "e": "<b>asked</b>: the main action interrupts the background."}, {"q": "Having ____ the plan, they began the work.", "o": ["to revise", "revise", "revising", "revised"], "a": "D", "e": "<b>revised</b>: Having + V3."}, {"q": "Our team usually ____ quickly to requests.", "o": ["responding", "respond", "is respond", "responds"], "a": "D", "e": "<b>responds</b>: a habit, and <i>team</i> is singular (review of Unit 1)."}, {"q": "I ____ my old teacher at the supermarket yesterday.", "o": ["meet", "had met", "was meeting", "met"], "a": "D", "e": "A finished action at a past time → past simple <b>met</b>."}, {"q": "At nine o'clock last night, I ____ a film.", "o": ["was watching", "watched", "had watched", "watch"], "a": "A", "e": "An action in progress at a past time → <b>was watching</b>."}, {"q": "While we ____ dinner, the lights went out.", "o": ["had", "had had", "have had", "were having"], "a": "D", "e": "Longer background action → past continuous <b>were having</b>."}, {"q": "She ____ her leg while she was playing football.", "o": ["broke", "had broken", "was breaking", "breaks"], "a": "A", "e": "A short action that interrupts a longer one → past simple <b>broke</b>."}, {"q": "When we arrived at the station, the train ____.", "o": ["already left", "was already leaving", "had already left", "has already left"], "a": "C", "e": "The train left before we arrived → past perfect <b>had already left</b>."}, {"q": "They ____ the instructions, so they made several mistakes.", "o": ["hadn't follow", "didn't followed", "weren't follow", "didn't follow"], "a": "D", "e": "<b>didn't + base verb</b>."}, {"q": "What ____ you ____ when the fire alarm rang?", "o": ["did / do", "had / done", "were / doing", "do / do"], "a": "C", "e": "Asking about an action in progress at a past moment → <b>were you doing</b>."}, {"q": "____ you take part in the clean-up last Sunday?", "o": ["Did", "Had", "Were", "Do"], "a": "A", "e": "Past simple question → <b>Did</b> + S + V."}, {"q": "By the time the ambulance arrived, a teacher ____ first aid.", "o": ["gave", "was giving", "gives", "had given"], "a": "D", "e": "<i>By the time</i> + an earlier completed action → <b>had given</b>."}, {"q": "First, we checked the exits. Then we ____ the doors.", "o": ["opened", "were opening", "had opened", "open"], "a": "A", "e": "Actions in order (<i>first … then</i>) → past simple <b>opened</b>."}, {"q": "____ the room, she switched off the lights.", "o": ["Leaving had", "Left", "Having leave", "Having left"], "a": "D", "e": "<b>Having + V3</b>: one action finished before the next (same subject)."}, {"q": "I couldn't get in because I ____ my keys.", "o": ["lose", "had lost", "was losing", "have lost"], "a": "B", "e": "Lost the keys before trying to get in → <b>had lost</b>."}, {"q": "The children ____ in the garden when it started to rain.", "o": ["played", "were playing", "play", "had played"], "a": "B", "e": "Background action in progress → <b>were playing</b>."}, {"q": "He ____ the email before he noticed the mistake.", "o": ["has sent", "had sent", "was sending", "sends"], "a": "B", "e": "Sending happened before noticing → <b>had sent</b>."}, {"q": "We ____ to help, but the bus had already gone.", "o": ["had hurried", "were hurry", "hurried", "hurry"], "a": "C", "e": "Main event in the story → past simple <b>hurried</b>."}, {"q": "She ____ not hear the alarm because she was wearing headphones.", "o": ["was", "had", "did", "does"], "a": "C", "e": "Past simple negative → <b>did not</b> + base verb."}, {"q": "While I ____ home, I saw an accident.", "o": ["walked", "had walked", "was walking", "walk"], "a": "C", "e": "<i>While</i> + background action → <b>was walking</b>."}, {"q": "Had they ever ____ a fire drill before last week?", "o": ["do", "done", "did", "doing"], "a": "B", "e": "Past perfect question → <b>Had + S + V3</b>: done."}, {"q": "Every Saturday, our club ____ litter in the park.", "o": ["is picking up", "picks up", "picked up", "had picked up"], "a": "B", "e": "A regular habit → present simple <b>picks up</b> (review of Unit 1)."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
