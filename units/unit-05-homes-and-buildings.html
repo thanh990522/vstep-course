@@ -984,18 +984,7 @@ $("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
 $("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
 
 /* ================= GRAMMAR ================= */
-const GM=[
- {q:"There ____ a small balcony next to the living room.",o:["are","is","be","has"],a:"B",e:"A singular noun (<i>a balcony</i>) → <b>There is</b>."},
- {q:"There ____ two bathrooms in the flat.",o:["is","has","are","be"],a:"C",e:"A plural noun (<i>two bathrooms</i>) → <b>There are</b>."},
- {q:"I live in ____ old building near the market.",o:["a","the a","–","an"],a:"D",e:"<i>old</i> begins with a vowel sound → <b>an</b>; first mention."},
- {q:"We viewed a flat yesterday. ____ flat was clean but very small.",o:["A","The","An","Some"],a:"B",e:"Second mention: the reader knows which flat → <b>The</b>."},
- {q:"My bedroom is ____ the second floor.",o:["in","at","on","between"],a:"C",e:"<b>on</b> + floor."},
- {q:"We need to buy some new ____.",o:["furnitures","a furniture","piece furniture","furniture"],a:"D",e:"<i>Furniture</i> is uncountable: no -s and no <i>a</i>."},
- {q:"____ housing is very expensive in big cities.",o:["A","An","– (no article)","The"],a:"C",e:"An uncountable noun used in general → <b>no article</b>."},
- {q:"She has just moved into ____ university residence near the campus.",o:["an","a","some","–"],a:"B",e:"<i>university</i> begins with the sound /juː/ (a consonant sound) → <b>a</b>."},
- {q:"The landlord is waiting for us ____ the main entrance.",o:["at","on","in","between"],a:"A",e:"A point or place where you meet → <b>at</b> the entrance."},
- {q:"There isn't ____ space in the kitchen for a table.",o:["many","a","much","few"],a:"C",e:"<i>space</i> is uncountable → <b>much</b> in negatives."}
-];
+const GM=[{"q": "There ____ a small balcony next to the living room.", "o": ["are", "has", "be", "is"], "a": "D", "e": "A singular noun (<i>a balcony</i>) → <b>There is</b>."}, {"q": "There ____ two bathrooms in the flat.", "o": ["is", "has", "be", "are"], "a": "D", "e": "A plural noun (<i>two bathrooms</i>) → <b>There are</b>."}, {"q": "I live in ____ old building near the market.", "o": ["a", "an", "–", "the a"], "a": "B", "e": "<i>old</i> begins with a vowel sound → <b>an</b>; first mention."}, {"q": "We viewed a flat yesterday. ____ flat was clean but very small.", "o": ["The", "A", "An", "Some"], "a": "A", "e": "Second mention: the reader knows which flat → <b>The</b>."}, {"q": "My bedroom is ____ the second floor.", "o": ["in", "on", "at", "between"], "a": "B", "e": "<b>on</b> + floor."}, {"q": "We need to buy some new ____.", "o": ["furnitures", "a furniture", "furniture", "piece furniture"], "a": "C", "e": "<i>Furniture</i> is uncountable: no -s and no <i>a</i>."}, {"q": "____ housing is very expensive in big cities.", "o": ["A", "An", "The", "– (no article)"], "a": "D", "e": "An uncountable noun used in general → <b>no article</b>."}, {"q": "She has just moved into ____ university residence near the campus.", "o": ["an", "some", "a", "–"], "a": "C", "e": "<i>university</i> begins with the sound /juː/ (a consonant sound) → <b>a</b>."}, {"q": "The landlord is waiting for us ____ the main entrance.", "o": ["at", "on", "in", "between"], "a": "A", "e": "A point or place where you meet → <b>at</b> the entrance."}, {"q": "There isn't ____ space in the kitchen for a table.", "o": ["many", "much", "a", "few"], "a": "B", "e": "<i>space</i> is uncountable → <b>much</b> in negatives."}];
 const G=mcq("#gMcq",GM,{id:"gm"});
 $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
@@ -1034,12 +1023,12 @@ const LS={
    "q": {
     "q": "What will happen on Thursday?",
     "o": [
-     "Both lifts will stop working all day.",
-     "The main entrance will be closed.",
      "One of the lifts will be closed for maintenance.",
+     "The main entrance will be closed.",
+     "Both lifts will stop working all day.",
      "Residents must move their deliveries to the right side."
     ],
-    "a": "C",
+    "a": "A",
     "e": "<i>The lift on the left … will be closed for maintenance … The lift on the right will work as normal.</i>"
    }
   },
@@ -1057,12 +1046,12 @@ const LS={
    "q": {
     "q": "What is different about the new flat?",
     "o": [
-     "It has a bigger balcony.",
-     "The rent is lower.",
      "It is on a different street.",
+     "The rent is lower.",
+     "It has a bigger balcony.",
      "It is on the ground floor."
     ],
-    "a": "A",
+    "a": "C",
     "e": "<i>there's a similar flat in the same building, on the sixth floor, and it has a bigger balcony. The rent is exactly the same.</i>"
    }
   },
@@ -1080,12 +1069,12 @@ const LS={
    "q": {
     "q": "What do visitors need to bring?",
     "o": [
-     "A booking confirmation.",
      "Their student card.",
+     "A booking confirmation.",
      "Some food for the shared kitchen.",
      "A form from the university."
     ],
-    "a": "B",
+    "a": "A",
     "e": "<i>You don't need to book. Just bring your student card.</i>"
    }
   },
@@ -1126,12 +1115,12 @@ const LS={
    "q": {
     "q": "When is the flat available?",
     "o": [
-     "Immediately.",
      "From the first of January.",
+     "Immediately.",
      "In five minutes.",
      "From next month."
     ],
-    "a": "B",
+    "a": "A",
     "e": "<i>the flat is available from the first of January.</i>"
    }
   },
@@ -1150,11 +1139,11 @@ const LS={
     "q": "What should the tenant do if they can't be at home?",
     "o": [
      "Call the plumber.",
-     "Leave the key with the security guard.",
      "Change the appointment to Thursday.",
+     "Leave the key with the security guard.",
      "Leave the door open."
     ],
-    "a": "B",
+    "a": "C",
     "e": "<i>please leave your key with the security guard downstairs.</i>"
    }
   },
@@ -1172,12 +1161,12 @@ const LS={
    "q": {
     "q": "Why will the water be turned off?",
     "o": [
-     "The water tank needs cleaning and repair.",
      "The building is being painted.",
+     "The water tank needs cleaning and repair.",
      "There is a problem with the electricity.",
      "The pipes are being replaced in every flat."
     ],
-    "a": "A",
+    "a": "B",
     "e": "<i>while workers clean and repair the building's water tank.</i>"
    }
   },
@@ -1195,12 +1184,12 @@ const LS={
    "q": {
     "q": "What must visitors do before they go inside?",
     "o": [
-     "Buy a ticket.",
-     "Turn off their phones.",
      "Take off their shoes.",
+     "Turn off their phones.",
+     "Buy a ticket.",
      "Leave their cameras at the door."
     ],
-    "a": "C",
+    "a": "A",
     "e": "<i>Please take off your shoes before you go inside.</i> Photos are allowed without flash."
    }
   }
@@ -1257,12 +1246,12 @@ const LS={
     {
      "q": "Which piece of furniture is NOT included?",
      "o": [
-      "The sofa.",
       "The desk.",
+      "The sofa.",
       "The bed.",
       "The wardrobe."
      ],
-     "a": "B",
+     "a": "A",
      "e": "<i>everything except the desk in the bedroom. The last tenant is taking that with him.</i>"
     },
     {
@@ -1270,21 +1259,21 @@ const LS={
      "o": [
       "Water.",
       "Internet.",
-      "Electricity.",
-      "All the bills."
+      "All the bills.",
+      "Electricity."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>Water and internet are included, but you pay for electricity yourself.</i>"
     },
     {
      "q": "Who repairs things in the flat?",
      "o": [
-      "Mrs Hanh's brother.",
-      "Mrs Hanh herself.",
       "The last tenant.",
+      "Mrs Hanh herself.",
+      "Mrs Hanh's brother.",
       "A company that Khoa must call."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>My brother does all the maintenance, and he usually comes within two days.</i>"
     },
     {
@@ -1292,10 +1281,10 @@ const LS={
      "o": [
       "Two months' rent.",
       "A letter from his university.",
-      "A copy of his electricity bill.",
-      "A deposit of one month's rent."
+      "A deposit of one month's rent.",
+      "A copy of his electricity bill."
      ],
-     "a": "D",
+     "a": "C",
      "e": "<i>Before that, I'd need a deposit of one month's rent.</i>"
     }
    ]
@@ -1341,10 +1330,10 @@ const LS={
      "o": [
       "It is very spacious.",
       "It has a garden.",
-      "Minh could walk to work.",
-      "The rent is low."
+      "The rent is low.",
+      "Minh could walk to work."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>I could walk to work in ten minutes.</i>"
     },
     {
@@ -1362,11 +1351,11 @@ const LS={
      "q": "What is Minh worried about?",
      "o": [
       "The size of the garden.",
-      "The neighbours.",
+      "The long journey to work.",
       "Paying the rent.",
-      "The long journey to work."
+      "The neighbours."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>I'd spend an hour each way travelling to work.</i>"
     },
     {
@@ -1421,12 +1410,12 @@ const LS={
     {
      "q": "Why is Ha calling her landlord?",
      "o": [
-      "The air-conditioner in her bedroom has stopped working.",
+      "She has lost her key.",
       "She wants to move out.",
       "Her neighbours are noisy.",
-      "She has lost her key."
+      "The air-conditioner in her bedroom has stopped working."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>the air-conditioner in my bedroom stopped working last night.</i>"
     },
     {
@@ -1434,32 +1423,32 @@ const LS={
      "o": [
       "This evening.",
       "Tomorrow morning.",
-      "Tomorrow afternoon.",
-      "Next week."
+      "Next week.",
+      "Tomorrow afternoon."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>I'll ask a technician to come tomorrow afternoon.</i>"
     },
     {
      "q": "When does Ha's contract end?",
      "o": [
       "In January.",
-      "In March.",
       "Next week.",
+      "In March.",
       "In two years."
      ],
-     "a": "B",
+     "a": "C",
      "e": "<i>My contract ends in March.</i>"
     },
     {
      "q": "What does the landlord offer?",
      "o": [
-      "A bigger flat.",
+      "To keep the rent the same if Ha stays another year.",
       "A new air-conditioner.",
       "A shorter contract.",
-      "To keep the rent the same if Ha stays another year."
+      "A bigger flat."
      ],
-     "a": "D",
+     "a": "A",
      "e": "<i>if you sign for another year, I'll keep the rent the same.</i>"
     }
    ]
@@ -1494,22 +1483,22 @@ const LS={
      "q": "According to the speaker, where does much of the heat come from in older buildings?",
      "o": [
       "The windows and doors.",
-      "The roof and the walls.",
       "The air-conditioner.",
+      "The roof and the walls.",
       "The neighbours' flats."
      ],
-     "a": "B",
+     "a": "C",
      "e": "<i>in older buildings, a lot of the heat comes in through the roof and the walls.</i>"
     },
     {
      "q": "What happened in the house the speaker worked on last year?",
      "o": [
       "The family bought a bigger air-conditioner.",
-      "The roof was replaced with glass.",
       "The top bedroom became about four degrees cooler.",
+      "The roof was replaced with glass.",
       "The electricity bill doubled."
      ],
-     "a": "C",
+     "a": "B",
      "e": "<i>adding insulation to the roof made the top bedroom about four degrees cooler.</i>"
     },
     {
@@ -1537,12 +1526,12 @@ const LS={
     {
      "q": "What will the speaker do after the break?",
      "o": [
-      "Show photos of homes that have been retrofitted.",
+      "Explain how to build a new roof.",
       "Answer questions about air-conditioners.",
       "Visit a house with the audience.",
-      "Explain how to build a new roof."
+      "Show photos of homes that have been retrofitted."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>After the break, I'll show you some photos of real homes that we've retrofitted.</i>"
     }
    ]
@@ -1578,23 +1567,23 @@ const LS={
     {
      "q": "What is the speaker's job?",
      "o": [
-      "An architect.",
-      "A gardener.",
       "An urban planner.",
+      "A gardener.",
+      "An architect.",
       "A teacher."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>I'm an urban planner.</i>"
     },
     {
      "q": "How do green spaces help to keep cities cooler?",
      "o": [
-      "Trees provide shade and plants release water into the air.",
+      "They are always near rivers.",
       "They reduce the number of cars.",
       "They reflect sunlight back into the sky.",
-      "They are always near rivers."
+      "Trees provide shade and plants release water into the air."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>Trees provide shade, and plants release water into the air, which lowers the temperature.</i>"
     },
     {
@@ -1624,10 +1613,10 @@ const LS={
      "o": [
       "Pocket parks between buildings.",
       "Trees along the streets.",
-      "Gardens on rooftops.",
-      "Plants inside every flat."
+      "Plants inside every flat.",
+      "Gardens on rooftops."
      ],
-     "a": "D",
+     "a": "C",
      "e": "The speaker mentions pocket parks, street trees and rooftop gardens. Plants inside every flat are <b>not</b> mentioned."
     }
    ]
@@ -1663,12 +1652,12 @@ const LS={
     {
      "q": "What is the main topic of the talk?",
      "o": [
-      "How the design of a traditional house kept people comfortable.",
-      "How to build a modern house.",
       "The history of air-conditioning.",
+      "How to build a modern house.",
+      "How the design of a traditional house kept people comfortable.",
       "Why wooden houses are expensive."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>I'd like to explain how its design kept families comfortable long before air-conditioning existed.</i>"
     },
     {
@@ -1686,33 +1675,33 @@ const LS={
      "q": "What does the courtyard provide?",
      "o": [
       "Extra bedrooms.",
-      "A place to park.",
       "Light and fresh air.",
+      "A place to park.",
       "Storage for wood."
      ],
-     "a": "C",
+     "a": "B",
      "e": "<i>It brings light and fresh air into the rooms.</i>"
     },
     {
      "q": "Why were wooden pegs used instead of metal nails?",
      "o": [
-      "Nails were too expensive.",
+      "The house could be taken apart and repaired.",
       "Pegs are stronger than nails.",
       "Pegs look more beautiful.",
-      "The house could be taken apart and repaired."
+      "Nails were too expensive."
      ],
-     "a": "D",
+     "a": "A",
      "e": "<i>This allowed builders to take the house apart and repair individual pieces.</i>"
     },
     {
      "q": "What protects the walls and doors from sun and rain?",
      "o": [
-      "The deep overhanging roof.",
       "The courtyard plants.",
+      "The deep overhanging roof.",
       "The water tank.",
       "The carved doors."
      ],
-     "a": "A",
+     "a": "B",
      "e": "<i>the deep overhanging roof protects the walls and doors from strong sun and rain.</i>"
     }
    ]
@@ -1903,82 +1892,10 @@ function exam(host,cfg){
   $(`#${id}Sb`).onclick=submit;
   $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
 }
-exam($("#exam1"),{id:"ra",part:"Part 1",meta:"488 words · 10 questions · 15 minutes",title:"A courtyard worth keeping",
- paras:[
-"Residents of a small apartment block received two proposals for improving their building. The first would turn the central courtyard into covered parking spaces. The second would keep the courtyard and use the available money to improve lighting, repair the entrance ramp and add benches. The building committee expected parking to be the popular choice. Several residents had complained about leaving their vehicles on a nearby street. Yet the discussion revealed that the open space served more purposes than the committee had recognised.",
-"During the day, older residents sat there because their upstairs flats became hot. Parents waited while children played within sight. A tenant who worked from home sometimes used a quiet corner for a break. None of these activities appeared in the building's maintenance records. Those records listed repairs and costs, not informal uses of space. When committee members visited the courtyard at different times, they began to understand why a place that looked empty in an early morning photograph could still matter to many people.",
-"The parking proposal had genuine benefits. It would provide more convenient vehicle storage and might reduce arguments about spaces outside. However, covering the courtyard would also reduce daylight reaching some ground-floor rooms. The architect warned that it would not be enough to count parking spaces alone. Residents needed to consider who gained convenience and who lost light, air or a place to sit. A solution could be efficient for one group while making daily life harder for another.",
-"Cost also required a broader discussion. The cheaper proposal at the start might not remain cheaper after years of cleaning, repairs and electricity bills. One resident suggested obtaining written estimates for ongoing maintenance as well as construction. Another asked whether everyone would pay equally, including people who did not own vehicles. The committee did not answer these questions immediately. Instead, it postponed the vote and displayed a comparison of the two options where residents could read it before the next meeting.",
-"A revised plan eventually combined improvements to the courtyard with a smaller secure cycle area near the side entrance. It did not give every vehicle owner the parking place they wanted. Some remained disappointed. Nevertheless, residents approved it after the committee explained the costs and the reasons for keeping most of the open space. The entrance ramp was repaired first because it affected access for several residents every day. Benches and planting followed when the remaining work could be scheduled.",
-"The experience did not turn the apartment block into a community without disagreements. Its value lay in a more careful decision process. Looking at a building as a set of rooms and parking spaces had missed the relationships between people, activities and shared areas. By observing actual use and considering future maintenance, residents could discuss trade-offs more clearly. The courtyard survived because its everyday functions became visible, not because every resident agreed that open space should always take priority over parking."],
- qs:[
- {t:"Main idea",q:"What is the central idea?",o:["Maintenance records reveal every use of a building.","Parking must always be prohibited in residential areas.","All residents have the same housing priorities.","Decisions about shared buildings should consider actual use and trade-offs."],a:"D",e:"The whole passage weighs how the space is actually used, the costs, and the different benefits for different groups.",p:[]},
- {t:"Detail",q:"What did the committee initially expect?",o:["Older residents would move out.","The courtyard would become a private flat.","Residents would prefer more parking.","Residents would reject both plans immediately."],a:"C",e:"Paragraph 1: <i>The building committee expected parking to be the popular choice.</i>",p:[1]},
- {t:"Detail",q:"Why were maintenance records insufficient?",o:["They contained no repair costs.","They did not show informal uses of the courtyard.","They included only vehicle owners' names.","They had been destroyed by rain."],a:"B",e:"Paragraph 2: <i>Those records listed repairs and costs, not informal uses of space.</i>",p:[2]},
- {t:"Detail",q:"What could the covered parking reduce?",o:["The age of the building.","The number of stairs inside flats.","The distance to the nearest school.","Daylight in some rooms."],a:"D",e:"Paragraph 3: <i>covering the courtyard would also reduce daylight reaching some ground-floor rooms</i>.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 3, 'genuine' is closest to ____.",o:["temporary","real","hidden","minor"],a:"B",e:"<i>Genuine benefits</i> are real benefits.",p:[3]},
- {t:"Detail",q:"Why was the vote postponed?",o:["Residents needed clearer information about costs and responsibilities.","The architect had cancelled every proposal.","Construction had already finished.","Nobody was interested in the decision."],a:"A",e:"Paragraph 4: questions about long-term costs and who would pay were not yet answered, so the committee displayed a comparison first.",p:[4]},
- {t:"Reference",q:"What does 'it' in 'residents approved it' refer to?",o:["A proposal to close the entrance.","The original parking-only proposal.","The revised plan.","The written maintenance record."],a:"C",e:"Paragraph 5: the <i>revised plan</i> is what residents approved.",p:[5]},
- {t:"Detail",q:"Which improvement happened first?",o:["Repairing the entrance ramp.","Installing all benches.","Building parking for every vehicle.","Planting the courtyard."],a:"A",e:"Paragraph 5: <i>The entrance ramp was repaired first.</i>",p:[5]},
- {t:"Inference",q:"What can be inferred about the final decision?",o:["It involved compromises and did not satisfy everyone fully.","It was made without discussing costs.","It provided every requested parking space.","It eliminated all later disagreements."],a:"A",e:"Paragraphs 5–6: some residents <i>remained disappointed</i>, and disagreements did not disappear.",p:[5,6]},
- {t:"Detail",q:"Why did the courtyard survive according to the author?",o:["The original photograph showed it full of people.","Residents understood its everyday functions more clearly.","Everyone always preferred gardens to vehicles.","A rule made parking legally impossible."],a:"B",e:"Paragraph 6: <i>The courtyard survived because its everyday functions became visible.</i>",p:[6]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"479 words · 10 questions · 15 minutes",title:"Thirty square metres",
- paras:[
-"When Vy got her first job as a graphic designer in Hanoi, she faced a choice that many young workers in the city know well. She could share a large flat in the suburbs with three other people, or she could rent a tiny studio in the city centre on her own. The studio was only thirty square metres, and the rent was almost forty per cent of her salary. Her parents thought she was making a mistake. Vy chose the studio anyway, mainly because it was a ten-minute walk from her office.",
-"The first few weeks were difficult. There was no space for the large wardrobe her mother had given her, so it stood in the corridor for a month before she finally sold it. Her desk was also her dining table, and her bed was only two metres from the kitchen. When friends visited, two of them had to sit on the floor. Vy admitted that she sometimes felt as if the walls were moving closer.",
-"Instead of giving up, she started to think about the flat differently. She measured every wall and drew a plan on paper before buying anything else. She chose furniture that could do more than one job: a sofa that opened into a bed for guests, a table that folded against the wall, and steps up to a sleeping platform with drawers built into each step. She also painted the walls a light colour and hung a large mirror opposite the window, which made the room feel brighter and more spacious.",
-"The building itself helped as well. Although the flats were small, there was a communal rooftop where residents could dry clothes, grow vegetables and sit in the evening. There was also a shared laundry room on the ground floor, so Vy did not need a washing machine of her own. She soon got to know several neighbours on the roof, something that had never happened in the large apartment block where she had grown up.",
-"Living small had costs that Vy did not ignore. Because she paid so much rent, she saved less money than friends who lived further out. The building was old, and the landlord was slow to deal with maintenance problems: a leak in the bathroom took three weeks to repair. In the hot season, her single air-conditioner struggled to cool the room because the walls had almost no insulation.",
-"After two years, Vy still lives in the studio, but she does not recommend it to everyone. \"It works for me because I spend most of my time outside, at work or in cafés,\" she says. \"If I worked from home, I'd need more space.\" For her, the real lesson was not that small homes are better, but that people should think carefully about how they actually use a home before deciding how much of it they need."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How a young woman adapted to living in a very small flat and what she learned.","Why young people should always live with their parents.","How to become a successful graphic designer in Hanoi.","Why landlords in old buildings are slow to make repairs."],a:"A",e:"The passage follows Vy's difficulties, her solutions and the lesson she learned about living small.",p:[]},
- {t:"Detail",q:"Why did Vy choose the studio?",o:["Her parents recommended it.","It was cheaper than the shared flat.","It was close to her office.","It had space for her wardrobe."],a:"C",e:"Paragraph 1: <i>mainly because it was a ten-minute walk from her office</i>.",p:[1]},
- {t:"Detail",q:"What happened to the wardrobe her mother gave her?",o:["She put it on the rooftop.","It stood in the corridor until she sold it.","She used it as a dining table.","She gave it to a neighbour."],a:"B",e:"Paragraph 2: <i>it stood in the corridor for a month before she finally sold it</i>.",p:[2]},
- {t:"Detail",q:"Which of these is NOT mentioned as furniture that could do more than one job?",o:["A sofa that opened into a bed.","A table that folded against the wall.","A bed with a desk built into it.","Steps with drawers built into them."],a:"C",e:"Paragraph 3 lists the sofa bed, the folding table and the steps with drawers. A bed with a desk is <b>not</b> mentioned.",p:[3]},
- {t:"Purpose",q:"Why did Vy hang a mirror opposite the window?",o:["To make the room feel brighter and bigger.","To hide a crack in the wall.","To check her appearance before work.","To keep the room cool."],a:"A",e:"Paragraph 3: <i>which made the room feel brighter and more spacious</i>.",p:[3]},
- {t:"Reference",q:"In paragraph 4, 'something' in 'something that had never happened' refers to ____.",o:["drying clothes on the roof","using a shared laundry room","growing vegetables","getting to know her neighbours"],a:"D",e:"The phrase refers back to <i>She soon got to know several neighbours on the roof</i>.",p:[4]},
- {t:"Vocabulary",q:"In paragraph 5, 'ignore' is closest in meaning to ____.",o:["pay attention to","pay no attention to","pay for","complain about"],a:"B",e:"<i>Costs that Vy did not ignore</i> = costs she did not pretend were not there; <i>ignore</i> means <i>pay no attention to</i>.",p:[5]},
- {t:"Detail",q:"Which problem took three weeks to fix?",o:["A broken air-conditioner.","A leak in the bathroom.","A problem with the lift.","A crack in the roof."],a:"B",e:"Paragraph 5: <i>a leak in the bathroom took three weeks to repair</i>.",p:[5]},
- {t:"Inference",q:"Why was the studio hard to keep cool?",o:["The walls had very little insulation.","The window faced the sun all day.","The landlord had removed the air-conditioner.","There was no rooftop."],a:"A",e:"Paragraph 5: <i>the walls had almost no insulation</i>.",p:[5]},
- {t:"Attitude",q:"What is Vy's opinion of small homes now?",o:["They are better than large homes for everyone.","They are always a mistake for young workers.","They can suit some people, depending on how they use a home.","They are only suitable for people who work from home."],a:"C",e:"Paragraph 6: she <i>does not recommend it to everyone</i>; people should think about <i>how they actually use a home</i>.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"472 words · 10 questions · 15 minutes",title:"From factory to flats",
- paras:[
-"For almost forty years, the large brick building near the river produced textiles. When the factory closed, it stood empty for nearly a decade. Its windows were broken, weeds grew through the floor, and local residents saw it as a dangerous eyesore. Many expected it to be knocked down and replaced with a modern tower. Instead, a small development company decided to convert the old factory into apartments.",
-"The decision surprised many people, including some of the company's own investors. Converting an old industrial building is rarely simple. Engineers first had to check whether the structure was still safe. Fortunately, the thick brick walls and heavy wooden beams were in better condition than expected, although parts of the roof had to be replaced. The building also needed modern insulation, new plumbing and lifts, all of which had to fit around the original structure.",
-"The architects decided to keep as many original features as possible. The tall windows, high ceilings and exposed brick walls became the main attraction of the new flats. Because the factory floors were so large, the designers could create apartments of very different sizes, from compact studios for single professionals to spacious flats for families. The old loading area at the back of the building became a communal garden, and part of the ground floor was turned into a small café and a children's playroom.",
-"Not everything went according to plan. The renovation took eighteen months longer than expected, partly because workers discovered hidden problems, such as old pipes that had to be removed safely. Costs rose as a result, and the company had to raise the price of some flats. A few local residents also complained that the new flats were too expensive for people who had grown up in the area. In response, the company agreed to rent a number of the smaller units at lower prices to young workers.",
-"Today, most of the flats are occupied, and the building has become a popular part of the neighbourhood. Residents often mention the character of the building as the main reason they chose to live there. \"You can feel the history in the walls,\" says one tenant, a teacher who moved in last year. Local shop owners also report more customers, because the new residents use nearby cafés and markets.",
-"Supporters of projects like this argue that reusing old buildings has several advantages. It keeps a link with the past, avoids the waste created by demolition and can be faster to approve than a completely new building. Critics point out that conversions are not always cheaper, and that some old buildings are simply too damaged to be saved. Both sides agree, however, that the decision should depend on careful assessment rather than on a general rule that new is always better or that old must always be kept."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How an old factory was converted into apartments, and the results.","Why textile factories closed.","How to build a modern tower.","Why rents are rising in cities."],a:"A",e:"The passage follows the conversion from the decision to the results and the wider debate.",p:[]},
- {t:"Detail",q:"How did local residents see the empty factory?",o:["As a useful space for markets.","As a dangerous eyesore.","As a historic museum.","As a good place for children to play."],a:"B",e:"Paragraph 1: <i>local residents saw it as a dangerous eyesore</i>.",p:[1]},
- {t:"Detail",q:"What did engineers find when they checked the structure?",o:["The whole building had to be knocked down.","The walls were too weak.","The walls and beams were in better condition than expected.","The roof was in perfect condition."],a:"C",e:"Paragraph 2: <i>the thick brick walls and heavy wooden beams were in better condition than expected</i>.",p:[2]},
- {t:"Vocabulary",q:"In paragraph 3, 'exposed' brick walls are walls that ____.",o:["have been painted","are covered with wood","are damaged","can be seen, not covered"],a:"D",e:"<i>exposed brick walls</i> are left uncovered, so the bricks can be seen.",p:[3]},
- {t:"Detail",q:"What did the old loading area become?",o:["A car park.","A communal garden.","A café.","A children's playroom."],a:"B",e:"Paragraph 3: <i>The old loading area at the back of the building became a communal garden.</i>",p:[3]},
- {t:"Detail",q:"Why did the renovation take longer than expected?",o:["Workers discovered hidden problems such as old pipes.","The company ran out of money.","The architects changed the design completely.","Residents stopped the work."],a:"A",e:"Paragraph 4: <i>workers discovered hidden problems, such as old pipes that had to be removed safely</i>.",p:[4]},
- {t:"Detail",q:"How did the company respond to complaints about high prices?",o:["It reduced the price of all flats.","It refused to change anything.","It rented some smaller units at lower prices to young workers.","It built a second building."],a:"C",e:"Paragraph 4: <i>the company agreed to rent a number of the smaller units at lower prices to young workers</i>.",p:[4]},
- {t:"Reference",q:"In paragraph 5, 'there' in 'chose to live there' refers to ____.",o:["the neighbourhood's cafés","the river","the city centre","the converted building"],a:"D",e:"Residents mention <i>the character of the building</i> as the reason they chose to live <b>in the building</b>.",p:[5]},
- {t:"Inference",q:"What can be inferred about local shops?",o:["They have benefited from the new residents.","They had to close.","They moved into the building.","They raised their prices."],a:"A",e:"Paragraph 5: <i>Local shop owners also report more customers.</i>",p:[5]},
- {t:"Attitude",q:"What do both supporters and critics agree on?",o:["Old buildings must always be kept.","New buildings are always better.","Decisions should depend on careful assessment of each building.","Conversions are always cheaper."],a:"C",e:"Paragraph 6: <i>the decision should depend on careful assessment rather than on a general rule</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"458 words · 10 questions · 15 minutes",title:"Should cities build up or out?",
- paras:[
-"As cities grow, they face a basic choice: should new homes be built upwards, in taller buildings close to the centre, or outwards, on new land at the edge of the city? Each option has supporters, and the debate touches on almost every aspect of urban life, from transport and the environment to affordability and community.",
-"Those who favour building upwards argue that higher density makes cities more efficient. When more people live close together, public transport becomes more practical, because buses and trains have enough passengers to run frequently. Shops, schools and clinics can be reached on foot, which reduces car use and pollution. Dense development also protects farmland and natural areas around the city from being covered in concrete.",
-"Critics of high-rise living raise several concerns. Tall buildings are expensive to construct and maintain, and the cost is often passed on to residents through high prices and service charges. Poorly designed towers can feel isolating, with residents rarely meeting their neighbours. There are also practical questions: lifts may break down, and in an emergency, evacuating hundreds of people from upper floors is far more complicated than leaving a two-storey house.",
-"Building outwards has its own attractions. Land at the edge of a city is usually cheaper, so homes can be larger and more affordable, often with gardens or extra space for growing families. For many people, a quieter suburban environment with less traffic and more greenery is exactly what they want. However, this pattern of growth, often called urban sprawl, has costs. Residents may face long journeys to work, and because distances are greater, they tend to depend heavily on cars. Providing roads, water pipes and other services to widely spread neighbourhoods is also expensive for local governments.",
-"Increasingly, planners argue that the choice need not be extreme. Between isolated towers and endless suburbs lies what is sometimes called 'gentle density': low- to mid-rise buildings of perhaps four to eight storeys, arranged along streets with shops on the ground floor and homes above. Such neighbourhoods can house many people without the costs and isolation associated with very tall towers, while still supporting public transport and local businesses. Many older city districts around the world already follow this pattern.",
-"Ultimately, the right answer depends on local conditions, including the available land, the strength of public transport, building costs and the preferences of residents. What most experts agree on is that density alone does not guarantee a good place to live. Well-designed public spaces, reliable services and opportunities for people to meet one another matter as much as the height of the buildings. A city that grows without considering these factors, whether upwards or outwards, risks creating homes that are affordable on paper but difficult to live in."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["The debate about whether cities should grow upwards or outwards.","How to design a garden in the suburbs.","Why public transport is expensive.","How to evacuate tall buildings."],a:"A",e:"The passage compares building upwards and outwards and suggests a middle way.",p:[]},
- {t:"Detail",q:"According to supporters of building upwards, why does higher density help public transport?",o:["Buses and trains have enough passengers to run frequently.","Roads become wider.","Tickets become free.","People stop using cars completely."],a:"A",e:"Paragraph 2: <i>buses and trains have enough passengers to run frequently</i>.",p:[2]},
- {t:"Detail",q:"Which is NOT mentioned as a concern about high-rise living?",o:["High construction and maintenance costs.","Residents feeling isolated.","Difficult evacuation in an emergency.","Poor views from upper floors."],a:"D",e:"Paragraph 3 mentions costs, isolation, lifts and evacuation. Views are <b>not</b> mentioned.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 3, 'evacuating' is closest in meaning to ____.",o:["moving people out of a dangerous place","counting people","cleaning a building","building more floors"],a:"A",e:"<i>evacuating hundreds of people from upper floors</i> in an emergency: moving them out to safety.",p:[3]},
- {t:"Detail",q:"Why can homes at the edge of a city be larger and more affordable?",o:["The government pays for them.","Land there is usually cheaper.","They are built faster.","They have no gardens."],a:"B",e:"Paragraph 4: <i>Land at the edge of a city is usually cheaper.</i>",p:[4]},
- {t:"Detail",q:"What is a cost of urban sprawl, according to paragraph 4?",o:["Residents have too many shops nearby.","There is too much public transport.","Providing services to spread-out neighbourhoods is expensive.","Homes become too small."],a:"C",e:"Paragraph 4: <i>Providing roads, water pipes and other services to widely spread neighbourhoods is also expensive.</i>",p:[4]},
- {t:"Detail",q:"What is 'gentle density'?",o:["Very tall towers in the city centre.","Single houses with large gardens.","Low- to mid-rise buildings with shops below and homes above.","Parks between tall buildings."],a:"C",e:"Paragraph 5: <i>low- to mid-rise buildings of perhaps four to eight storeys … with shops on the ground floor and homes above</i>.",p:[5]},
- {t:"Reference",q:"In paragraph 5, 'Such neighbourhoods' refers to ____.",o:["isolated towers","endless suburbs","farmland around the city","areas built with gentle density"],a:"D",e:"The phrase refers back to the gentle-density streets just described.",p:[5]},
- {t:"Inference",q:"What does the writer suggest by saying density alone does not guarantee a good place to live?",o:["Tall buildings should be banned.","Other factors such as public spaces and services are also essential.","Suburbs are always better.","Density makes cities worse."],a:"B",e:"Paragraph 6: <i>Well-designed public spaces, reliable services and opportunities for people to meet one another matter as much as the height of the buildings.</i>",p:[6]},
- {t:"Attitude",q:"What is the writer's overall view?",o:["Cities should always build upwards.","Cities should always build outwards.","The best choice depends on local conditions and good design.","The debate is not important."],a:"C",e:"Paragraph 6: <i>the right answer depends on local conditions</i>, and design matters in either case.",p:[6]}]});
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "488 words · 10 questions · 15 minutes", "title": "A courtyard worth keeping", "paras": ["Residents of a small apartment block received two proposals for improving their building. The first would turn the central courtyard into covered parking spaces. The second would keep the courtyard and use the available money to improve lighting, repair the entrance ramp and add benches. The building committee expected parking to be the popular choice. Several residents had complained about leaving their vehicles on a nearby street. Yet the discussion revealed that the open space served more purposes than the committee had recognised.", "During the day, older residents sat there because their upstairs flats became hot. Parents waited while children played within sight. A tenant who worked from home sometimes used a quiet corner for a break. None of these activities appeared in the building's maintenance records. Those records listed repairs and costs, not informal uses of space. When committee members visited the courtyard at different times, they began to understand why a place that looked empty in an early morning photograph could still matter to many people.", "The parking proposal had genuine benefits. It would provide more convenient vehicle storage and might reduce arguments about spaces outside. However, covering the courtyard would also reduce daylight reaching some ground-floor rooms. The architect warned that it would not be enough to count parking spaces alone. Residents needed to consider who gained convenience and who lost light, air or a place to sit. A solution could be efficient for one group while making daily life harder for another.", "Cost also required a broader discussion. The cheaper proposal at the start might not remain cheaper after years of cleaning, repairs and electricity bills. One resident suggested obtaining written estimates for ongoing maintenance as well as construction. Another asked whether everyone would pay equally, including people who did not own vehicles. The committee did not answer these questions immediately. Instead, it postponed the vote and displayed a comparison of the two options where residents could read it before the next meeting.", "A revised plan eventually combined improvements to the courtyard with a smaller secure cycle area near the side entrance. It did not give every vehicle owner the parking place they wanted. Some remained disappointed. Nevertheless, residents approved it after the committee explained the costs and the reasons for keeping most of the open space. The entrance ramp was repaired first because it affected access for several residents every day. Benches and planting followed when the remaining work could be scheduled.", "The experience did not turn the apartment block into a community without disagreements. Its value lay in a more careful decision process. Looking at a building as a set of rooms and parking spaces had missed the relationships between people, activities and shared areas. By observing actual use and considering future maintenance, residents could discuss trade-offs more clearly. The courtyard survived because its everyday functions became visible, not because every resident agreed that open space should always take priority over parking."], "qs": [{"t": "Main idea", "q": "What is the central idea?", "o": ["Maintenance records reveal every use of a building.", "Decisions about shared buildings should consider actual use and trade-offs.", "All residents have the same housing priorities.", "Parking must always be prohibited in residential areas."], "a": "B", "e": "The whole passage weighs how the space is actually used, the costs, and the different benefits for different groups.", "p": []}, {"t": "Detail", "q": "What did the committee initially expect?", "o": ["Older residents would move out.", "The courtyard would become a private flat.", "Residents would reject both plans immediately.", "Residents would prefer more parking."], "a": "D", "e": "Paragraph 1: <i>The building committee expected parking to be the popular choice.</i>", "p": [1]}, {"t": "Detail", "q": "Why were maintenance records insufficient?", "o": ["They contained no repair costs.", "They included only vehicle owners' names.", "They did not show informal uses of the courtyard.", "They had been destroyed by rain."], "a": "C", "e": "Paragraph 2: <i>Those records listed repairs and costs, not informal uses of space.</i>", "p": [2]}, {"t": "Detail", "q": "What could the covered parking reduce?", "o": ["The age of the building.", "The number of stairs inside flats.", "Daylight in some rooms.", "The distance to the nearest school."], "a": "C", "e": "Paragraph 3: <i>covering the courtyard would also reduce daylight reaching some ground-floor rooms</i>.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 3, 'genuine' is closest to ____.", "o": ["temporary", "minor", "hidden", "real"], "a": "D", "e": "<i>Genuine benefits</i> are real benefits.", "p": [3]}, {"t": "Detail", "q": "Why was the vote postponed?", "o": ["Construction had already finished.", "The architect had cancelled every proposal.", "Residents needed clearer information about costs and responsibilities.", "Nobody was interested in the decision."], "a": "C", "e": "Paragraph 4: questions about long-term costs and who would pay were not yet answered, so the committee displayed a comparison first.", "p": [4]}, {"t": "Reference", "q": "What does 'it' in 'residents approved it' refer to?", "o": ["A proposal to close the entrance.", "The original parking-only proposal.", "The revised plan.", "The written maintenance record."], "a": "C", "e": "Paragraph 5: the <i>revised plan</i> is what residents approved.", "p": [5]}, {"t": "Detail", "q": "Which improvement happened first?", "o": ["Installing all benches.", "Repairing the entrance ramp.", "Building parking for every vehicle.", "Planting the courtyard."], "a": "B", "e": "Paragraph 5: <i>The entrance ramp was repaired first.</i>", "p": [5]}, {"t": "Inference", "q": "What can be inferred about the final decision?", "o": ["It involved compromises and did not satisfy everyone fully.", "It was made without discussing costs.", "It provided every requested parking space.", "It eliminated all later disagreements."], "a": "A", "e": "Paragraphs 5–6: some residents <i>remained disappointed</i>, and disagreements did not disappear.", "p": [5, 6]}, {"t": "Detail", "q": "Why did the courtyard survive according to the author?", "o": ["The original photograph showed it full of people.", "Everyone always preferred gardens to vehicles.", "Residents understood its everyday functions more clearly.", "A rule made parking legally impossible."], "a": "C", "e": "Paragraph 6: <i>The courtyard survived because its everyday functions became visible.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "479 words · 10 questions · 15 minutes", "title": "Thirty square metres", "paras": ["When Vy got her first job as a graphic designer in Hanoi, she faced a choice that many young workers in the city know well. She could share a large flat in the suburbs with three other people, or she could rent a tiny studio in the city centre on her own. The studio was only thirty square metres, and the rent was almost forty per cent of her salary. Her parents thought she was making a mistake. Vy chose the studio anyway, mainly because it was a ten-minute walk from her office.", "The first few weeks were difficult. There was no space for the large wardrobe her mother had given her, so it stood in the corridor for a month before she finally sold it. Her desk was also her dining table, and her bed was only two metres from the kitchen. When friends visited, two of them had to sit on the floor. Vy admitted that she sometimes felt as if the walls were moving closer.", "Instead of giving up, she started to think about the flat differently. She measured every wall and drew a plan on paper before buying anything else. She chose furniture that could do more than one job: a sofa that opened into a bed for guests, a table that folded against the wall, and steps up to a sleeping platform with drawers built into each step. She also painted the walls a light colour and hung a large mirror opposite the window, which made the room feel brighter and more spacious.", "The building itself helped as well. Although the flats were small, there was a communal rooftop where residents could dry clothes, grow vegetables and sit in the evening. There was also a shared laundry room on the ground floor, so Vy did not need a washing machine of her own. She soon got to know several neighbours on the roof, something that had never happened in the large apartment block where she had grown up.", "Living small had costs that Vy did not ignore. Because she paid so much rent, she saved less money than friends who lived further out. The building was old, and the landlord was slow to deal with maintenance problems: a leak in the bathroom took three weeks to repair. In the hot season, her single air-conditioner struggled to cool the room because the walls had almost no insulation.", "After two years, Vy still lives in the studio, but she does not recommend it to everyone. \"It works for me because I spend most of my time outside, at work or in cafés,\" she says. \"If I worked from home, I'd need more space.\" For her, the real lesson was not that small homes are better, but that people should think carefully about how they actually use a home before deciding how much of it they need."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Why young people should always live with their parents.", "How a young woman adapted to living in a very small flat and what she learned.", "How to become a successful graphic designer in Hanoi.", "Why landlords in old buildings are slow to make repairs."], "a": "B", "e": "The passage follows Vy's difficulties, her solutions and the lesson she learned about living small.", "p": []}, {"t": "Detail", "q": "Why did Vy choose the studio?", "o": ["Her parents recommended it.", "It was cheaper than the shared flat.", "It had space for her wardrobe.", "It was close to her office."], "a": "D", "e": "Paragraph 1: <i>mainly because it was a ten-minute walk from her office</i>.", "p": [1]}, {"t": "Detail", "q": "What happened to the wardrobe her mother gave her?", "o": ["It stood in the corridor until she sold it.", "She put it on the rooftop.", "She used it as a dining table.", "She gave it to a neighbour."], "a": "A", "e": "Paragraph 2: <i>it stood in the corridor for a month before she finally sold it</i>.", "p": [2]}, {"t": "Detail", "q": "Which of these is NOT mentioned as furniture that could do more than one job?", "o": ["A bed with a desk built into it.", "A table that folded against the wall.", "A sofa that opened into a bed.", "Steps with drawers built into them."], "a": "A", "e": "Paragraph 3 lists the sofa bed, the folding table and the steps with drawers. A bed with a desk is <b>not</b> mentioned.", "p": [3]}, {"t": "Purpose", "q": "Why did Vy hang a mirror opposite the window?", "o": ["To hide a crack in the wall.", "To make the room feel brighter and bigger.", "To check her appearance before work.", "To keep the room cool."], "a": "B", "e": "Paragraph 3: <i>which made the room feel brighter and more spacious</i>.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'something' in 'something that had never happened' refers to ____.", "o": ["getting to know her neighbours", "using a shared laundry room", "growing vegetables", "drying clothes on the roof"], "a": "A", "e": "The phrase refers back to <i>She soon got to know several neighbours on the roof</i>.", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 5, 'ignore' is closest in meaning to ____.", "o": ["pay attention to", "complain about", "pay for", "pay no attention to"], "a": "D", "e": "<i>Costs that Vy did not ignore</i> = costs she did not pretend were not there; <i>ignore</i> means <i>pay no attention to</i>.", "p": [5]}, {"t": "Detail", "q": "Which problem took three weeks to fix?", "o": ["A leak in the bathroom.", "A broken air-conditioner.", "A problem with the lift.", "A crack in the roof."], "a": "A", "e": "Paragraph 5: <i>a leak in the bathroom took three weeks to repair</i>.", "p": [5]}, {"t": "Inference", "q": "Why was the studio hard to keep cool?", "o": ["There was no rooftop.", "The window faced the sun all day.", "The landlord had removed the air-conditioner.", "The walls had very little insulation."], "a": "D", "e": "Paragraph 5: <i>the walls had almost no insulation</i>.", "p": [5]}, {"t": "Attitude", "q": "What is Vy's opinion of small homes now?", "o": ["They are better than large homes for everyone.", "They can suit some people, depending on how they use a home.", "They are always a mistake for young workers.", "They are only suitable for people who work from home."], "a": "B", "e": "Paragraph 6: she <i>does not recommend it to everyone</i>; people should think about <i>how they actually use a home</i>.", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "472 words · 10 questions · 15 minutes", "title": "From factory to flats", "paras": ["For almost forty years, the large brick building near the river produced textiles. When the factory closed, it stood empty for nearly a decade. Its windows were broken, weeds grew through the floor, and local residents saw it as a dangerous eyesore. Many expected it to be knocked down and replaced with a modern tower. Instead, a small development company decided to convert the old factory into apartments.", "The decision surprised many people, including some of the company's own investors. Converting an old industrial building is rarely simple. Engineers first had to check whether the structure was still safe. Fortunately, the thick brick walls and heavy wooden beams were in better condition than expected, although parts of the roof had to be replaced. The building also needed modern insulation, new plumbing and lifts, all of which had to fit around the original structure.", "The architects decided to keep as many original features as possible. The tall windows, high ceilings and exposed brick walls became the main attraction of the new flats. Because the factory floors were so large, the designers could create apartments of very different sizes, from compact studios for single professionals to spacious flats for families. The old loading area at the back of the building became a communal garden, and part of the ground floor was turned into a small café and a children's playroom.", "Not everything went according to plan. The renovation took eighteen months longer than expected, partly because workers discovered hidden problems, such as old pipes that had to be removed safely. Costs rose as a result, and the company had to raise the price of some flats. A few local residents also complained that the new flats were too expensive for people who had grown up in the area. In response, the company agreed to rent a number of the smaller units at lower prices to young workers.", "Today, most of the flats are occupied, and the building has become a popular part of the neighbourhood. Residents often mention the character of the building as the main reason they chose to live there. \"You can feel the history in the walls,\" says one tenant, a teacher who moved in last year. Local shop owners also report more customers, because the new residents use nearby cafés and markets.", "Supporters of projects like this argue that reusing old buildings has several advantages. It keeps a link with the past, avoids the waste created by demolition and can be faster to approve than a completely new building. Critics point out that conversions are not always cheaper, and that some old buildings are simply too damaged to be saved. Both sides agree, however, that the decision should depend on careful assessment rather than on a general rule that new is always better or that old must always be kept."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to build a modern tower.", "Why textile factories closed.", "How an old factory was converted into apartments, and the results.", "Why rents are rising in cities."], "a": "C", "e": "The passage follows the conversion from the decision to the results and the wider debate.", "p": []}, {"t": "Detail", "q": "How did local residents see the empty factory?", "o": ["As a dangerous eyesore.", "As a useful space for markets.", "As a historic museum.", "As a good place for children to play."], "a": "A", "e": "Paragraph 1: <i>local residents saw it as a dangerous eyesore</i>.", "p": [1]}, {"t": "Detail", "q": "What did engineers find when they checked the structure?", "o": ["The whole building had to be knocked down.", "The walls were too weak.", "The roof was in perfect condition.", "The walls and beams were in better condition than expected."], "a": "D", "e": "Paragraph 2: <i>the thick brick walls and heavy wooden beams were in better condition than expected</i>.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'exposed' brick walls are walls that ____.", "o": ["have been painted", "are covered with wood", "are damaged", "can be seen, not covered"], "a": "D", "e": "<i>exposed brick walls</i> are left uncovered, so the bricks can be seen.", "p": [3]}, {"t": "Detail", "q": "What did the old loading area become?", "o": ["A car park.", "A café.", "A communal garden.", "A children's playroom."], "a": "C", "e": "Paragraph 3: <i>The old loading area at the back of the building became a communal garden.</i>", "p": [3]}, {"t": "Detail", "q": "Why did the renovation take longer than expected?", "o": ["Residents stopped the work.", "The company ran out of money.", "The architects changed the design completely.", "Workers discovered hidden problems such as old pipes."], "a": "D", "e": "Paragraph 4: <i>workers discovered hidden problems, such as old pipes that had to be removed safely</i>.", "p": [4]}, {"t": "Detail", "q": "How did the company respond to complaints about high prices?", "o": ["It reduced the price of all flats.", "It rented some smaller units at lower prices to young workers.", "It refused to change anything.", "It built a second building."], "a": "B", "e": "Paragraph 4: <i>the company agreed to rent a number of the smaller units at lower prices to young workers</i>.", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'there' in 'chose to live there' refers to ____.", "o": ["the neighbourhood's cafés", "the river", "the converted building", "the city centre"], "a": "C", "e": "Residents mention <i>the character of the building</i> as the reason they chose to live <b>in the building</b>.", "p": [5]}, {"t": "Inference", "q": "What can be inferred about local shops?", "o": ["They had to close.", "They have benefited from the new residents.", "They moved into the building.", "They raised their prices."], "a": "B", "e": "Paragraph 5: <i>Local shop owners also report more customers.</i>", "p": [5]}, {"t": "Attitude", "q": "What do both supporters and critics agree on?", "o": ["Old buildings must always be kept.", "Decisions should depend on careful assessment of each building.", "New buildings are always better.", "Conversions are always cheaper."], "a": "B", "e": "Paragraph 6: <i>the decision should depend on careful assessment rather than on a general rule</i>.", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "458 words · 10 questions · 15 minutes", "title": "Should cities build up or out?", "paras": ["As cities grow, they face a basic choice: should new homes be built upwards, in taller buildings close to the centre, or outwards, on new land at the edge of the city? Each option has supporters, and the debate touches on almost every aspect of urban life, from transport and the environment to affordability and community.", "Those who favour building upwards argue that higher density makes cities more efficient. When more people live close together, public transport becomes more practical, because buses and trains have enough passengers to run frequently. Shops, schools and clinics can be reached on foot, which reduces car use and pollution. Dense development also protects farmland and natural areas around the city from being covered in concrete.", "Critics of high-rise living raise several concerns. Tall buildings are expensive to construct and maintain, and the cost is often passed on to residents through high prices and service charges. Poorly designed towers can feel isolating, with residents rarely meeting their neighbours. There are also practical questions: lifts may break down, and in an emergency, evacuating hundreds of people from upper floors is far more complicated than leaving a two-storey house.", "Building outwards has its own attractions. Land at the edge of a city is usually cheaper, so homes can be larger and more affordable, often with gardens or extra space for growing families. For many people, a quieter suburban environment with less traffic and more greenery is exactly what they want. However, this pattern of growth, often called urban sprawl, has costs. Residents may face long journeys to work, and because distances are greater, they tend to depend heavily on cars. Providing roads, water pipes and other services to widely spread neighbourhoods is also expensive for local governments.", "Increasingly, planners argue that the choice need not be extreme. Between isolated towers and endless suburbs lies what is sometimes called 'gentle density': low- to mid-rise buildings of perhaps four to eight storeys, arranged along streets with shops on the ground floor and homes above. Such neighbourhoods can house many people without the costs and isolation associated with very tall towers, while still supporting public transport and local businesses. Many older city districts around the world already follow this pattern.", "Ultimately, the right answer depends on local conditions, including the available land, the strength of public transport, building costs and the preferences of residents. What most experts agree on is that density alone does not guarantee a good place to live. Well-designed public spaces, reliable services and opportunities for people to meet one another matter as much as the height of the buildings. A city that grows without considering these factors, whether upwards or outwards, risks creating homes that are affordable on paper but difficult to live in."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The debate about whether cities should grow upwards or outwards.", "How to design a garden in the suburbs.", "Why public transport is expensive.", "How to evacuate tall buildings."], "a": "A", "e": "The passage compares building upwards and outwards and suggests a middle way.", "p": []}, {"t": "Detail", "q": "According to supporters of building upwards, why does higher density help public transport?", "o": ["Buses and trains have enough passengers to run frequently.", "Roads become wider.", "Tickets become free.", "People stop using cars completely."], "a": "A", "e": "Paragraph 2: <i>buses and trains have enough passengers to run frequently</i>.", "p": [2]}, {"t": "Detail", "q": "Which is NOT mentioned as a concern about high-rise living?", "o": ["High construction and maintenance costs.", "Poor views from upper floors.", "Difficult evacuation in an emergency.", "Residents feeling isolated."], "a": "B", "e": "Paragraph 3 mentions costs, isolation, lifts and evacuation. Views are <b>not</b> mentioned.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 3, 'evacuating' is closest in meaning to ____.", "o": ["cleaning a building", "counting people", "moving people out of a dangerous place", "building more floors"], "a": "C", "e": "<i>evacuating hundreds of people from upper floors</i> in an emergency: moving them out to safety.", "p": [3]}, {"t": "Detail", "q": "Why can homes at the edge of a city be larger and more affordable?", "o": ["Land there is usually cheaper.", "The government pays for them.", "They are built faster.", "They have no gardens."], "a": "A", "e": "Paragraph 4: <i>Land at the edge of a city is usually cheaper.</i>", "p": [4]}, {"t": "Detail", "q": "What is a cost of urban sprawl, according to paragraph 4?", "o": ["Residents have too many shops nearby.", "Providing services to spread-out neighbourhoods is expensive.", "There is too much public transport.", "Homes become too small."], "a": "B", "e": "Paragraph 4: <i>Providing roads, water pipes and other services to widely spread neighbourhoods is also expensive.</i>", "p": [4]}, {"t": "Detail", "q": "What is 'gentle density'?", "o": ["Very tall towers in the city centre.", "Single houses with large gardens.", "Parks between tall buildings.", "Low- to mid-rise buildings with shops below and homes above."], "a": "D", "e": "Paragraph 5: <i>low- to mid-rise buildings of perhaps four to eight storeys … with shops on the ground floor and homes above</i>.", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'Such neighbourhoods' refers to ____.", "o": ["isolated towers", "endless suburbs", "farmland around the city", "areas built with gentle density"], "a": "D", "e": "The phrase refers back to the gentle-density streets just described.", "p": [5]}, {"t": "Inference", "q": "What does the writer suggest by saying density alone does not guarantee a good place to live?", "o": ["Other factors such as public spaces and services are also essential.", "Tall buildings should be banned.", "Suburbs are always better.", "Density makes cities worse."], "a": "A", "e": "Paragraph 6: <i>Well-designed public spaces, reliable services and opportunities for people to meet one another matter as much as the height of the buildings.</i>", "p": [6]}, {"t": "Attitude", "q": "What is the writer's overall view?", "o": ["Cities should always build upwards.", "Cities should always build outwards.", "The best choice depends on local conditions and good design.", "The debate is not important."], "a": "C", "e": "Paragraph 6: <i>the right answer depends on local conditions</i>, and design matters in either case.", "p": [6]}]});
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
@@ -1990,7 +1907,7 @@ seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep05-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep05-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[{"q": "A building that can be used easily by wheelchair users is ____.", "o": ["accessible", "vacant", "remote", "residential"], "a": "A", "e": "<b>accessible</b>: easy to reach, enter and use."}, {"q": "The owner who lets a property to someone is the ____.", "o": ["tenant", "applicant", "landlord", "visitor"], "a": "C", "e": "<b>landlord</b>: the person who rents a property out."}, {"q": "Work to improve an old kitchen and bathroom is a ____.", "o": ["rehearsal", "renovation", "relocation fee", "reservation"], "a": "B", "e": "<b>renovation</b>: work to repair and improve a building."}, {"q": "Many students struggle to find cheap ____ near their university.", "o": ["furniture", "balcony", "entrance", "accommodation"], "a": "D", "e": "<b>accommodation</b>: a place to live or stay."}, {"q": "We share the flat, so each of us pays half of the ____ every month.", "o": ["floor", "rent", "tenant", "entrance"], "a": "B", "e": "<b>rent</b>: money paid regularly to live in a place."}, {"q": "Mrs Lan has rented the same flat for twelve years. She is a long-term ____.", "o": ["landlord", "neighbour", "tenant", "resident owner"], "a": "C", "e": "<b>tenant</b>: a person who rents a home from a landlord."}, {"q": "In the evening, I like to sit on the ____ and look at the street below.", "o": ["entrance", "furniture", "balcony", "floor"], "a": "C", "e": "<b>balcony</b>: a platform on the outside wall of a flat."}, {"q": "Please meet me at the main ____ of the building, next to the security desk.", "o": ["entrance", "floor", "furniture", "balcony"], "a": "A", "e": "<b>entrance</b>: the door or place where you go in."}, {"q": "Our flat is on the tenth ____, so we usually take the lift.", "o": ["level up", "floor", "stair", "storey up"], "a": "B", "e": "<b>on the … floor</b>."}, {"q": "The flat comes with ____: a bed, a wardrobe and a table.", "o": ["furnitures", "a furniture", "furniture", "furnish"], "a": "C", "e": "<b>furniture</b> is uncountable."}, {"q": "I'd like to live in a quiet ____ with a park and a few small shops.", "o": ["entrance", "tenant", "rent", "neighbourhood"], "a": "D", "e": "<b>neighbourhood</b>: the area where you live."}, {"q": "The flat will be ready at the end of the month, so we can ____ on the 1st.", "o": ["move out", "take part", "pick up", "move in"], "a": "D", "e": "<b>move in</b>: start living in a new home."}, {"q": "The living room is very ____, so a large sofa fits easily.", "o": ["accessible", "spacious", "residential", "narrow"], "a": "B", "e": "<b>spacious</b>: having a lot of space."}, {"q": "My parents plan to ____ their old house by putting in a new kitchen.", "o": ["rent", "renovate", "move in", "insulate out"], "a": "B", "e": "<b>renovate</b>: repair and improve a building."}, {"q": "The top floor is very hot in summer because the roof has poor ____.", "o": ["maintenance", "facilities", "entrance", "insulation"], "a": "D", "e": "<b>insulation</b>: material that stops heat passing through."}, {"q": "The student residence has excellent ____, including a gym and a laundry room.", "o": ["furniture", "insulation", "facilities", "tenants"], "a": "C", "e": "<b>facilities</b>: buildings or equipment for a particular use."}, {"q": "Factories are not allowed in this ____ area; there are only homes and schools.", "o": ["accessible", "industrial", "spacious", "residential"], "a": "D", "e": "<b>residential</b>: an area where people live."}, {"q": "Without regular ____, old buildings quickly become unsafe.", "o": ["insulation", "accommodation", "maintenance", "rent"], "a": "C", "e": "<b>maintenance</b>: work to keep something in good condition."}, {"q": "So many people have moved to the city that there is now a serious ____.", "o": ["housing shortage", "residential area", "neighbourhood", "maintenance"], "a": "A", "e": "<b>housing shortage</b>: not enough homes for the people who need them."}, {"q": "Which word is closest in meaning to 'spacious'?", "o": ["crowded", "noisy", "roomy", "dark"], "a": "C", "e": "<b>roomy</b> = spacious."}, {"q": "Which person owns a flat and rents it to others?", "o": ["a landlord", "a tenant", "a neighbour", "a resident"], "a": "A", "e": "A <b>landlord</b> rents a property to tenants."}, {"q": "The ____ of the old house took six months.", "o": ["renovation", "renovate", "renovated", "renovating"], "a": "A", "e": "After <i>the</i> we need a noun: <b>renovation</b>."}, {"q": "We need to ____ the windows to keep the heat out.", "o": ["insulate", "insulated", "insulation", "insulating"], "a": "A", "e": "After <i>to</i> we need a base verb: <b>insulate</b>."}, {"q": "The building is easy to reach by bus; it is very ____.", "o": ["access", "accessibly", "accessed", "accessible"], "a": "D", "e": "After <i>very</i> we need an adjective: <b>accessible</b>."}, {"q": "How much is the ____ for this flat?", "o": ["rent", "renter", "rented", "renting"], "a": "A", "e": "<b>the rent</b>: the money you pay to rent a home."}, {"q": "There ____ three rooms in the apartment.", "o": ["is", "be", "are", "has"], "a": "C", "e": "<b>are</b>: <i>three rooms</i> is plural."}, {"q": "We viewed ____ apartment near the station yesterday.", "o": ["no", "an", "a", "the an"], "a": "B", "e": "<b>an</b>: <i>apartment</i> begins with a vowel sound, and it is mentioned for the first time."}, {"q": "We viewed a flat. ____ flat had a balcony.", "o": ["The", "An", "A", "Some"], "a": "A", "e": "<b>The</b>: the flat has already been mentioned, so it is specific."}, {"q": "The shared kitchen is ____ the first floor.", "o": ["in", "between", "on", "through"], "a": "C", "e": "<b>on</b> + floor."}, {"q": "____ furniture takes up too much space in this room.", "o": ["A", "The", "An", "Many"], "a": "B", "e": "<b>The</b>: specific furniture in this room; <i>furniture</i> is uncountable, so not <i>a / an / many</i>."}, {"q": "This room is ____ than our old one.", "o": ["more spacious", "more spaciouser", "spaciousest", "most spacious"], "a": "A", "e": "<b>more spacious</b>: comparative of a long adjective (review of Unit 2)."}, {"q": "There ____ a small balcony next to the kitchen.", "o": ["is", "are", "be", "has"], "a": "A", "e": "A singular noun → <b>There is</b>."}, {"q": "There ____ two bathrooms in our new flat.", "o": ["be", "is", "has", "are"], "a": "D", "e": "A plural noun → <b>There are</b>."}, {"q": "____ there a lift in your building?", "o": ["Are", "Does", "Has", "Is"], "a": "D", "e": "Question with a singular noun → <b>Is there</b>."}, {"q": "There aren't ____ parking spaces near the building.", "o": ["some", "much", "any", "a"], "a": "C", "e": "Negative with a plural noun → <b>any</b>."}, {"q": "There isn't ____ space in the kitchen for a table.", "o": ["many", "much", "few", "a"], "a": "B", "e": "<i>space</i> is uncountable → <b>much</b>."}, {"q": "She lives in ____ old house near the river.", "o": ["–", "a", "the", "an"], "a": "D", "e": "<i>old</i> begins with a vowel sound → <b>an</b>."}, {"q": "He has just moved into ____ university dormitory.", "o": ["an", "a", "–", "some"], "a": "B", "e": "<i>university</i> begins with the sound /juː/ → <b>a</b>."}, {"q": "We looked at a flat and a house. ____ house was bigger.", "o": ["A", "An", "The", "–"], "a": "C", "e": "Second mention → <b>The</b>."}, {"q": "____ housing is very expensive in big cities.", "o": ["The", "A", "An", "– (no article)"], "a": "D", "e": "An uncountable noun used in general → <b>no article</b>."}, {"q": "My room is ____ the third floor.", "o": ["in", "on", "at", "between"], "a": "B", "e": "<b>on</b> + floor."}, {"q": "They live ____ 25 Le Loi Street.", "o": ["on", "at", "in", "to"], "a": "B", "e": "An exact address → <b>at</b>."}, {"q": "The supermarket is ____ the bank and the post office.", "o": ["between", "next", "opposite of", "among of"], "a": "A", "e": "<b>between</b> two things."}, {"q": "There is a lamp ____ the table, but it isn't touching it.", "o": ["above", "in", "at", "on"], "a": "A", "e": "<b>above</b> = higher than, not touching."}, {"q": "The café is ____ the library, on the other side of the road.", "o": ["above", "between", "opposite", "in"], "a": "C", "e": "<b>opposite</b> = facing, on the other side."}, {"q": "There is a small garden ____ the house, where we park the bikes.", "o": ["between", "at", "behind", "on"], "a": "C", "e": "<b>behind</b> = at the back of."}, {"q": "The children are playing ____ the living room.", "o": ["at", "on", "to", "in"], "a": "D", "e": "Inside a room → <b>in</b>."}, {"q": "There ____ some furniture in the flat already.", "o": ["are", "have", "be", "is"], "a": "D", "e": "<i>furniture</i> is uncountable → <b>There is</b>."}, {"q": "How many bedrooms ____ in the flat?", "o": ["there are", "is there", "are there", "there is"], "a": "C", "e": "<b>How many + plural noun + are there?</b>"}, {"q": "This flat is ____ than the one we saw yesterday.", "o": ["more bright", "the brightest", "brightest", "brighter"], "a": "D", "e": "Short adjective → <b>brighter than</b> (review of Unit 2)."}];
+const TEST=[{"q": "A building that can be used easily by wheelchair users is ____.", "o": ["vacant", "accessible", "remote", "residential"], "a": "B", "e": "<b>accessible</b>: easy to reach, enter and use."}, {"q": "The owner who lets a property to someone is the ____.", "o": ["tenant", "applicant", "landlord", "visitor"], "a": "C", "e": "<b>landlord</b>: the person who rents a property out."}, {"q": "Work to improve an old kitchen and bathroom is a ____.", "o": ["rehearsal", "relocation fee", "reservation", "renovation"], "a": "D", "e": "<b>renovation</b>: work to repair and improve a building."}, {"q": "Many students struggle to find cheap ____ near their university.", "o": ["furniture", "entrance", "accommodation", "balcony"], "a": "C", "e": "<b>accommodation</b>: a place to live or stay."}, {"q": "We share the flat, so each of us pays half of the ____ every month.", "o": ["rent", "floor", "tenant", "entrance"], "a": "A", "e": "<b>rent</b>: money paid regularly to live in a place."}, {"q": "Mrs Lan has rented the same flat for twelve years. She is a long-term ____.", "o": ["landlord", "tenant", "neighbour", "resident owner"], "a": "B", "e": "<b>tenant</b>: a person who rents a home from a landlord."}, {"q": "In the evening, I like to sit on the ____ and look at the street below.", "o": ["entrance", "furniture", "balcony", "floor"], "a": "C", "e": "<b>balcony</b>: a platform on the outside wall of a flat."}, {"q": "Please meet me at the main ____ of the building, next to the security desk.", "o": ["entrance", "floor", "furniture", "balcony"], "a": "A", "e": "<b>entrance</b>: the door or place where you go in."}, {"q": "Our flat is on the tenth ____, so we usually take the lift.", "o": ["stair", "level up", "floor", "storey up"], "a": "C", "e": "<b>on the … floor</b>."}, {"q": "The flat comes with ____: a bed, a wardrobe and a table.", "o": ["furnitures", "furnish", "a furniture", "furniture"], "a": "D", "e": "<b>furniture</b> is uncountable."}, {"q": "I'd like to live in a quiet ____ with a park and a few small shops.", "o": ["entrance", "neighbourhood", "tenant", "rent"], "a": "B", "e": "<b>neighbourhood</b>: the area where you live."}, {"q": "The flat will be ready at the end of the month, so we can ____ on the 1st.", "o": ["move out", "move in", "pick up", "take part"], "a": "B", "e": "<b>move in</b>: start living in a new home."}, {"q": "The living room is very ____, so a large sofa fits easily.", "o": ["spacious", "accessible", "residential", "narrow"], "a": "A", "e": "<b>spacious</b>: having a lot of space."}, {"q": "My parents plan to ____ their old house by putting in a new kitchen.", "o": ["rent", "renovate", "move in", "insulate out"], "a": "B", "e": "<b>renovate</b>: repair and improve a building."}, {"q": "The top floor is very hot in summer because the roof has poor ____.", "o": ["maintenance", "facilities", "entrance", "insulation"], "a": "D", "e": "<b>insulation</b>: material that stops heat passing through."}, {"q": "The student residence has excellent ____, including a gym and a laundry room.", "o": ["facilities", "insulation", "tenants", "furniture"], "a": "A", "e": "<b>facilities</b>: buildings or equipment for a particular use."}, {"q": "Factories are not allowed in this ____ area; there are only homes and schools.", "o": ["accessible", "industrial", "spacious", "residential"], "a": "D", "e": "<b>residential</b>: an area where people live."}, {"q": "Without regular ____, old buildings quickly become unsafe.", "o": ["insulation", "accommodation", "maintenance", "rent"], "a": "C", "e": "<b>maintenance</b>: work to keep something in good condition."}, {"q": "So many people have moved to the city that there is now a serious ____.", "o": ["housing shortage", "residential area", "neighbourhood", "maintenance"], "a": "A", "e": "<b>housing shortage</b>: not enough homes for the people who need them."}, {"q": "Which word is closest in meaning to 'spacious'?", "o": ["crowded", "noisy", "dark", "roomy"], "a": "D", "e": "<b>roomy</b> = spacious."}, {"q": "Which person owns a flat and rents it to others?", "o": ["a tenant", "a landlord", "a neighbour", "a resident"], "a": "B", "e": "A <b>landlord</b> rents a property to tenants."}, {"q": "The ____ of the old house took six months.", "o": ["renovate", "renovation", "renovated", "renovating"], "a": "B", "e": "After <i>the</i> we need a noun: <b>renovation</b>."}, {"q": "We need to ____ the windows to keep the heat out.", "o": ["insulate", "insulated", "insulation", "insulating"], "a": "A", "e": "After <i>to</i> we need a base verb: <b>insulate</b>."}, {"q": "The building is easy to reach by bus; it is very ____.", "o": ["access", "accessibly", "accessed", "accessible"], "a": "D", "e": "After <i>very</i> we need an adjective: <b>accessible</b>."}, {"q": "How much is the ____ for this flat?", "o": ["rented", "renter", "rent", "renting"], "a": "C", "e": "<b>the rent</b>: the money you pay to rent a home."}, {"q": "There ____ three rooms in the apartment.", "o": ["is", "be", "are", "has"], "a": "C", "e": "<b>are</b>: <i>three rooms</i> is plural."}, {"q": "We viewed ____ apartment near the station yesterday.", "o": ["an", "a", "no", "the an"], "a": "A", "e": "<b>an</b>: <i>apartment</i> begins with a vowel sound, and it is mentioned for the first time."}, {"q": "We viewed a flat. ____ flat had a balcony.", "o": ["A", "An", "The", "Some"], "a": "C", "e": "<b>The</b>: the flat has already been mentioned, so it is specific."}, {"q": "The shared kitchen is ____ the first floor.", "o": ["on", "between", "through", "in"], "a": "A", "e": "<b>on</b> + floor."}, {"q": "____ furniture takes up too much space in this room.", "o": ["A", "Many", "An", "The"], "a": "D", "e": "<b>The</b>: specific furniture in this room; <i>furniture</i> is uncountable, so not <i>a / an / many</i>."}, {"q": "This room is ____ than our old one.", "o": ["more spacious", "more spaciouser", "spaciousest", "most spacious"], "a": "A", "e": "<b>more spacious</b>: comparative of a long adjective (review of Unit 2)."}, {"q": "There ____ a small balcony next to the kitchen.", "o": ["are", "be", "is", "has"], "a": "C", "e": "A singular noun → <b>There is</b>."}, {"q": "There ____ two bathrooms in our new flat.", "o": ["be", "is", "has", "are"], "a": "D", "e": "A plural noun → <b>There are</b>."}, {"q": "____ there a lift in your building?", "o": ["Are", "Is", "Has", "Does"], "a": "B", "e": "Question with a singular noun → <b>Is there</b>."}, {"q": "There aren't ____ parking spaces near the building.", "o": ["some", "much", "a", "any"], "a": "D", "e": "Negative with a plural noun → <b>any</b>."}, {"q": "There isn't ____ space in the kitchen for a table.", "o": ["many", "a", "few", "much"], "a": "D", "e": "<i>space</i> is uncountable → <b>much</b>."}, {"q": "She lives in ____ old house near the river.", "o": ["a", "an", "the", "–"], "a": "B", "e": "<i>old</i> begins with a vowel sound → <b>an</b>."}, {"q": "He has just moved into ____ university dormitory.", "o": ["an", "a", "–", "some"], "a": "B", "e": "<i>university</i> begins with the sound /juː/ → <b>a</b>."}, {"q": "We looked at a flat and a house. ____ house was bigger.", "o": ["The", "An", "A", "–"], "a": "A", "e": "Second mention → <b>The</b>."}, {"q": "____ housing is very expensive in big cities.", "o": ["The", "– (no article)", "An", "A"], "a": "B", "e": "An uncountable noun used in general → <b>no article</b>."}, {"q": "My room is ____ the third floor.", "o": ["at", "in", "on", "between"], "a": "C", "e": "<b>on</b> + floor."}, {"q": "They live ____ 25 Le Loi Street.", "o": ["on", "in", "at", "to"], "a": "C", "e": "An exact address → <b>at</b>."}, {"q": "The supermarket is ____ the bank and the post office.", "o": ["opposite of", "next", "among of", "between"], "a": "D", "e": "<b>between</b> two things."}, {"q": "There is a lamp ____ the table, but it isn't touching it.", "o": ["above", "in", "at", "on"], "a": "A", "e": "<b>above</b> = higher than, not touching."}, {"q": "The café is ____ the library, on the other side of the road.", "o": ["between", "opposite", "above", "in"], "a": "B", "e": "<b>opposite</b> = facing, on the other side."}, {"q": "There is a small garden ____ the house, where we park the bikes.", "o": ["between", "on", "at", "behind"], "a": "D", "e": "<b>behind</b> = at the back of."}, {"q": "The children are playing ____ the living room.", "o": ["at", "on", "in", "to"], "a": "C", "e": "Inside a room → <b>in</b>."}, {"q": "There ____ some furniture in the flat already.", "o": ["are", "is", "be", "have"], "a": "B", "e": "<i>furniture</i> is uncountable → <b>There is</b>."}, {"q": "How many bedrooms ____ in the flat?", "o": ["there is", "is there", "there are", "are there"], "a": "D", "e": "<b>How many + plural noun + are there?</b>"}, {"q": "This flat is ____ than the one we saw yesterday.", "o": ["brighter", "more bright", "brightest", "the brightest"], "a": "A", "e": "Short adjective → <b>brighter than</b> (review of Unit 2)."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

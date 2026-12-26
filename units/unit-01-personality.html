@@ -928,18 +928,7 @@ $("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
 $("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
 
 /* ================= GRAMMAR ================= */
-const GM=[
- {q:"My sister ____ very patient with young children.",o:["is","is being","are","does"],a:"A",e:"A permanent trait → present simple of <i>be</i>: <b>is</b>."},
- {q:"Listen! The new student ____ a presentation very confidently.",o:["gives","is giving","give","gave"],a:"B",e:"<i>Listen!</i> shows an action happening now → <b>is giving</b>."},
- {q:"Nam ____ to strangers because he is shy.",o:["doesn't usually talk","isn't usually talking","don't usually talk","usually doesn't talks"],a:"A",e:"A habit → present simple negative: <b>doesn't + V</b> (no -s after doesn't)."},
- {q:"Why ____ so stubborn today? He normally accepts other ideas.",o:["does he be","is he being","he is being","is he be"],a:"B",e:"<i>Today</i> + behaviour that is not typical → <b>is he being</b> + adjective."},
- {q:"____ your manager often give you helpful feedback?",o:["Is","Do","Does","Are"],a:"C",e:"Present simple question with a singular subject → <b>Does</b> + S + V."},
- {q:"I ____ that she is an honest person.",o:["am believing","believe","believes","am believe"],a:"B",e:"<i>Believe</i> is a state verb → present simple <b>believe</b>."},
- {q:"At the moment, Hoa ____ in a new team, so she ____ to be adaptable.",o:["works / needs","is working / needs","is working / is needing","works / is needing"],a:"B",e:"<i>At the moment</i> → <b>is working</b>; <i>need</i> is a state verb → <b>needs</b>."},
- {q:"Kind people ____ to help others without being asked.",o:["tends","is tending","tend","are tend"],a:"C",e:"Plural subject + general truth → <b>tend</b> (tend to + V)."},
- {q:"Look! Minh ____ his lunch with the new classmate. How generous!",o:["shares","is sharing","share","has share"],a:"B",e:"<i>Look!</i> → an action happening now: <b>is sharing</b>."},
- {q:"A conscientious worker ____ every detail before submitting a report.",o:["check","is checking","checks","checking"],a:"C",e:"General truth, singular subject → <b>checks</b>."}
-];
+const GM=[{"q": "My sister ____ very patient with young children.", "o": ["is being", "is", "are", "does"], "a": "B", "e": "A permanent trait → present simple of <i>be</i>: <b>is</b>."}, {"q": "Listen! The new student ____ a presentation very confidently.", "o": ["is giving", "gives", "give", "gave"], "a": "A", "e": "<i>Listen!</i> shows an action happening now → <b>is giving</b>."}, {"q": "Nam ____ to strangers because he is shy.", "o": ["usually doesn't talks", "isn't usually talking", "don't usually talk", "doesn't usually talk"], "a": "D", "e": "A habit → present simple negative: <b>doesn't + V</b> (no -s after doesn't)."}, {"q": "Why ____ so stubborn today? He normally accepts other ideas.", "o": ["does he be", "he is being", "is he being", "is he be"], "a": "C", "e": "<i>Today</i> + behaviour that is not typical → <b>is he being</b> + adjective."}, {"q": "____ your manager often give you helpful feedback?", "o": ["Is", "Do", "Does", "Are"], "a": "C", "e": "Present simple question with a singular subject → <b>Does</b> + S + V."}, {"q": "I ____ that she is an honest person.", "o": ["am believing", "am believe", "believes", "believe"], "a": "D", "e": "<i>Believe</i> is a state verb → present simple <b>believe</b>."}, {"q": "At the moment, Hoa ____ in a new team, so she ____ to be adaptable.", "o": ["works / needs", "is working / is needing", "is working / needs", "works / is needing"], "a": "C", "e": "<i>At the moment</i> → <b>is working</b>; <i>need</i> is a state verb → <b>needs</b>."}, {"q": "Kind people ____ to help others without being asked.", "o": ["tends", "is tending", "are tend", "tend"], "a": "D", "e": "Plural subject + general truth → <b>tend</b> (tend to + V)."}, {"q": "Look! Minh ____ his lunch with the new classmate. How generous!", "o": ["is sharing", "shares", "share", "has share"], "a": "A", "e": "<i>Look!</i> → an action happening now: <b>is sharing</b>."}, {"q": "A conscientious worker ____ every detail before submitting a report.", "o": ["check", "checks", "is checking", "checking"], "a": "B", "e": "General truth, singular subject → <b>checks</b>."}];
 const G=mcq("#gMcq",GM,{id:"gm"});
 $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
@@ -963,104 +952,704 @@ function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
 
 const LS={
- p1:[
-  {clip:{label:"Recording 1 · Library announcement",meta:"One speaker",lines:[["","Good morning, everyone. The Riverside Library is looking for patient and reliable volunteers to read stories to children on Saturday mornings. No experience is necessary, but you must be able to come every week for at least three months. If you are interested, please leave your name at the front desk before Friday."]]},
-   q:{q:"What is required of the volunteers?",o:["Previous experience with children.","Working at the front desk.","Coming every week for at least three months.","Reading to children on Friday evenings."],a:"C",e:"<i>You must be able to come every week for at least three months.</i> Experience is <b>not</b> necessary."}},
-  {clip:{label:"Recording 2 · Voicemail",meta:"One speaker",lines:[["","Hi Minh, it's Lan from the English club. I just wanted to say thanks for leading yesterday's discussion. You were much more confident than last time! By the way, our next meeting has moved from Tuesday to Thursday, because our room is being painted. See you then."]]},
-   q:{q:"Why has the next meeting been moved?",o:["Lan is too busy on Tuesday.","The room is being painted.","Minh is ill.","The club has a new leader."],a:"B",e:"<i>Our next meeting has moved from Tuesday to Thursday, because our room is being painted.</i>"}},
-  {clip:{label:"Recording 3 · Advertisement",meta:"One speaker",lines:[["","Are you shy about speaking in public? Join our six-week Speak Up course at the City Youth Centre. Classes are small, with no more than ten students, so everyone gets a chance to practise. The first lesson is free. Call us today to book your place."]]},
-   q:{q:"What is special about the course?",o:["It is completely free.","It lasts six months.","It is only for adults.","Each class has a maximum of ten students."],a:"D",e:"<i>no more than ten students</i>. Only the <b>first lesson</b> is free, and the course lasts six <b>weeks</b>."}},
-  {clip:{label:"Recording 4 · Teacher's instructions",meta:"One speaker",lines:[["","Before we start the group project, I'd like each team to choose a leader. Please don't just choose the most talkative person. Think about who is organised and who listens to other people. You have five minutes to decide, and then the leader should come and collect your topic sheet."]]},
-   q:{q:"What does the teacher advise the students to do?",o:["Choose someone who is organised and listens to others.","Choose the most talkative person.","Let the teacher choose the leader.","Work without a leader."],a:"A",e:"<i>Don't just choose the most talkative person. Think about who is organised and who listens to other people.</i>"}},
-  {clip:{label:"Recording 5 · Job advertisement",meta:"One speaker",lines:[["","Green Leaf Bookshop is looking for a friendly and hard-working shop assistant to join our team at weekends. You should enjoy talking to customers and be good at working with others. Experience is useful but not essential. To apply, please send your CV by email to our manager before the fifteenth of this month. We do not accept applications by phone."]]},
-   q:{q:"How should people apply for the job?",o:["By phoning the shop.","By visiting the shop at the weekend.","By sending a CV by email.","By talking to a customer."],a:"C",e:"<i>please send your CV by email … We do not accept applications by phone.</i>"}},
-  {clip:{label:"Recording 6 · Workshop announcement",meta:"One speaker",lines:[["","Welcome to today's Know Yourself workshop. We'll begin with a short personality quiz. Please answer honestly, because there are no right or wrong answers. After the quiz, we'll divide into small groups to discuss your results. Lunch will be served at half past twelve in the café on the ground floor."]]},
-   q:{q:"What will happen after the quiz?",o:["Everyone will have lunch.","The participants will work in small groups.","The participants will receive certificates.","The workshop will finish."],a:"B",e:"<i>After the quiz, we'll divide into small groups to discuss your results.</i> Lunch is at 12.30."}},
-  {clip:{label:"Recording 7 · Voicemail from a parent",meta:"One speaker",lines:[["","Hi Tuan, it's Mum. Just a reminder that Grandad's birthday lunch is on Sunday, not Saturday. You know he's quite shy, so please don't plan a big surprise party. A quiet family lunch is perfect for him. Oh, and could you collect the cake from the bakery on your way here? Thanks, love."]]},
-   q:{q:"What does Tuan's mother ask him to do?",o:["Plan a surprise party.","Collect the cake from the bakery.","Come on Saturday instead of Sunday.","Invite Grandad's friends."],a:"B",e:"<i>could you collect the cake from the bakery on your way here?</i> She asks him <b>not</b> to plan a big surprise party."}},
-  {clip:{label:"Recording 8 · Coach's instructions",meta:"One speaker",lines:[["","Before tomorrow's match, remember one thing: a good team member supports the others. If someone makes a mistake, don't shout at them. Encourage them instead. Please arrive at the stadium by two o'clock, one hour before the match starts, so we have time to warm up together."]]},
-   q:{q:"What time does the match start?",o:["At one o'clock.","At two o'clock.","At half past two.","At three o'clock."],a:"D",e:"Players arrive <i>by two o'clock, one hour before the match starts</i>, so the match starts at <b>three</b>."}}
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Library announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone. The Riverside Library is looking for patient and reliable volunteers to read stories to children on Saturday mornings. No experience is necessary, but you must be able to come every week for at least three months. If you are interested, please leave your name at the front desk before Friday."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is required of the volunteers?",
+    "o": [
+     "Coming every week for at least three months.",
+     "Working at the front desk.",
+     "Previous experience with children.",
+     "Reading to children on Friday evenings."
+    ],
+    "a": "A",
+    "e": "<i>You must be able to come every week for at least three months.</i> Experience is <b>not</b> necessary."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Minh, it's Lan from the English club. I just wanted to say thanks for leading yesterday's discussion. You were much more confident than last time! By the way, our next meeting has moved from Tuesday to Thursday, because our room is being painted. See you then."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why has the next meeting been moved?",
+    "o": [
+     "The room is being painted.",
+     "Lan is too busy on Tuesday.",
+     "Minh is ill.",
+     "The club has a new leader."
+    ],
+    "a": "A",
+    "e": "<i>Our next meeting has moved from Tuesday to Thursday, because our room is being painted.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Are you shy about speaking in public? Join our six-week Speak Up course at the City Youth Centre. Classes are small, with no more than ten students, so everyone gets a chance to practise. The first lesson is free. Call us today to book your place."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is special about the course?",
+    "o": [
+     "Each class has a maximum of ten students.",
+     "It lasts six months.",
+     "It is only for adults.",
+     "It is completely free."
+    ],
+    "a": "A",
+    "e": "<i>no more than ten students</i>. Only the <b>first lesson</b> is free, and the course lasts six <b>weeks</b>."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Teacher's instructions",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Before we start the group project, I'd like each team to choose a leader. Please don't just choose the most talkative person. Think about who is organised and who listens to other people. You have five minutes to decide, and then the leader should come and collect your topic sheet."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the teacher advise the students to do?",
+    "o": [
+     "Work without a leader.",
+     "Choose the most talkative person.",
+     "Let the teacher choose the leader.",
+     "Choose someone who is organised and listens to others."
+    ],
+    "a": "D",
+    "e": "<i>Don't just choose the most talkative person. Think about who is organised and who listens to other people.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Job advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Green Leaf Bookshop is looking for a friendly and hard-working shop assistant to join our team at weekends. You should enjoy talking to customers and be good at working with others. Experience is useful but not essential. To apply, please send your CV by email to our manager before the fifteenth of this month. We do not accept applications by phone."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How should people apply for the job?",
+    "o": [
+     "By sending a CV by email.",
+     "By visiting the shop at the weekend.",
+     "By phoning the shop.",
+     "By talking to a customer."
+    ],
+    "a": "A",
+    "e": "<i>please send your CV by email … We do not accept applications by phone.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Workshop announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Welcome to today's Know Yourself workshop. We'll begin with a short personality quiz. Please answer honestly, because there are no right or wrong answers. After the quiz, we'll divide into small groups to discuss your results. Lunch will be served at half past twelve in the café on the ground floor."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will happen after the quiz?",
+    "o": [
+     "The participants will work in small groups.",
+     "Everyone will have lunch.",
+     "The participants will receive certificates.",
+     "The workshop will finish."
+    ],
+    "a": "A",
+    "e": "<i>After the quiz, we'll divide into small groups to discuss your results.</i> Lunch is at 12.30."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Voicemail from a parent",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Tuan, it's Mum. Just a reminder that Grandad's birthday lunch is on Sunday, not Saturday. You know he's quite shy, so please don't plan a big surprise party. A quiet family lunch is perfect for him. Oh, and could you collect the cake from the bakery on your way here? Thanks, love."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does Tuan's mother ask him to do?",
+    "o": [
+     "Plan a surprise party.",
+     "Collect the cake from the bakery.",
+     "Come on Saturday instead of Sunday.",
+     "Invite Grandad's friends."
+    ],
+    "a": "B",
+    "e": "<i>could you collect the cake from the bakery on your way here?</i> She asks him <b>not</b> to plan a big surprise party."
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Coach's instructions",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Before tomorrow's match, remember one thing: a good team member supports the others. If someone makes a mistake, don't shout at them. Encourage them instead. Please arrive at the stadium by two o'clock, one hour before the match starts, so we have time to warm up together."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What time does the match start?",
+    "o": [
+     "At one o'clock.",
+     "At three o'clock.",
+     "At half past two.",
+     "At two o'clock."
+    ],
+    "a": "B",
+    "e": "Players arrive <i>by two o'clock, one hour before the match starts</i>, so the match starts at <b>three</b>."
+   }
+  }
  ],
- p2:[
-  {clip:{label:"Conversation 1 · Hoa and Nam",meta:"Two speakers",lines:[
-   ["Hoa","Nam, how's your new manager? I heard your department got someone new last month."],
-   ["Nam","Yes, Mr Duc. At first I thought he was quite cold, because he hardly smiled in the first meeting."],
-   ["Hoa","And now?"],
-   ["Nam","Now I think he's just a bit shy. He's actually very considerate. Last week, when I was ill, he called to check that I was OK and told me not to worry about my deadline."],
-   ["Hoa","That's kind. Is he good at managing the team?"],
-   ["Nam","He's very organised. He sends everyone a clear plan every Monday morning, so we always know what to do. The only problem is that he doesn't like long meetings, so sometimes we don't have enough time to discuss new ideas."],
-   ["Hoa","Maybe you could suggest a short brainstorming session once a month?"],
-   ["Nam","That's a good idea. I'll mention it at Friday's meeting."]]},
-   qs:[
-   {q:"What was Nam's first impression of Mr Duc?",o:["He seemed friendly.","He seemed rude.","He seemed cold.","He seemed funny."],a:"C",e:"<i>At first I thought he was quite cold, because he hardly smiled.</i>"},
-   {q:"What did Mr Duc do when Nam was ill?",o:["He called to check that Nam was OK.","He gave Nam extra work.","He visited Nam at home.","He moved Nam's deadline to Friday."],a:"A",e:"<i>He called to check that I was OK and told me not to worry about my deadline.</i>"},
-   {q:"What happens every Monday morning?",o:["The team has a long meeting.","The team has a brainstorming session.","Nam reports to Hoa.","Mr Duc sends everyone a clear plan."],a:"D",e:"<i>He sends everyone a clear plan every Monday morning.</i>"},
-   {q:"What will Nam probably do on Friday?",o:["Ask for a day off.","Suggest a monthly brainstorming session.","Complain about Mr Duc.","Organise a long meeting."],a:"B",e:"Hoa suggests a monthly brainstorming session, and Nam says <i>I'll mention it at Friday's meeting.</i>"}]},
-  {clip:{label:"Conversation 2 · Ms Thu and Mr Khanh",meta:"Two speakers",lines:[
-   ["Ms Thu","So, Khanh, we've interviewed both candidates for the receptionist job. Who do you prefer?"],
-   ["Mr Khanh","Well, Phuong made a great first impression. She's very confident and she spoke really well."],
-   ["Ms Thu","True, but she arrived twenty minutes late, and she didn't apologise."],
-   ["Mr Khanh","That's a fair point. What did you think of Dat?"],
-   ["Ms Thu","He was nervous at first, but his answers were careful and honest. And his previous manager says he's extremely reliable. He never missed a day of work in two years."],
-   ["Mr Khanh","A receptionist has to be reliable. But he'll need to talk to visitors all day. Will he be comfortable with that?"],
-   ["Ms Thu","I'm not sure. Why don't we invite him back for a trial day next week? Then we can see how he deals with real visitors."],
-   ["Mr Khanh","Good idea. I'll call him this afternoon."]]},
-   qs:[
-   {q:"What are Ms Thu and Mr Khanh discussing?",o:["Which candidate to choose for a job.","How to train a new receptionist.","Why a colleague was late.","Where to hold an interview."],a:"A",e:"<i>we've interviewed both candidates for the receptionist job. Who do you prefer?</i>"},
-   {q:"Why is Ms Thu unsure about Phuong?",o:["She was too nervous.","She arrived late and did not apologise.","She did not answer the questions.","She has no experience."],a:"B",e:"<i>she arrived twenty minutes late, and she didn't apologise.</i>"},
-   {q:"What did Dat's previous manager say about him?",o:["He is very talkative.","He often missed work.","He is extremely reliable.","He is good with visitors."],a:"C",e:"<i>his previous manager says he's extremely reliable. He never missed a day of work in two years.</i>"},
-   {q:"What do they decide to do?",o:["Offer the job to Phuong.","Interview more candidates.","Ask Phuong to call them back.","Invite Dat for a trial day."],a:"D",e:"<i>Why don't we invite him back for a trial day next week? – Good idea. I'll call him this afternoon.</i>"}]},
-  {clip:{label:"Conversation 3 · Mai and the counsellor",meta:"Two speakers",lines:[
-   ["Counsellor","Come in, Mai. What would you like to talk about today?"],
-   ["Mai","It's about my group project. When my teammates criticise my work, I feel really upset, and then I can't concentrate for the rest of the day."],
-   ["Counsellor","Many people are sensitive to criticism, so you're not alone. What kind of comments do they make?"],
-   ["Mai","Usually just short things like \"This part isn't good.\" They don't explain why."],
-   ["Counsellor","Then here's one idea. Next time, ask them for a specific example: which sentence, and how could it be better? Specific feedback is much easier to use, and it feels less personal."],
-   ["Mai","That makes sense. Anything else?"],
-   ["Counsellor","Try writing down one thing you did well after each meeting. It helps to build your self-esteem. And remember, criticism of your work is not criticism of you as a person."],
-   ["Mai","OK. I'll try both before our next meeting on Wednesday."]]},
-   qs:[
-   {q:"What is Mai's problem?",o:["She has too much homework.","She feels very upset when her work is criticised.","She does not like her teammates.","She is always late for meetings."],a:"B",e:"<i>When my teammates criticise my work, I feel really upset.</i>"},
-   {q:"What is wrong with her teammates' comments?",o:["They are too long.","They are always positive.","They do not explain why.","They are written in English."],a:"C",e:"<i>Usually just short things like \"This part isn't good.\" They don't explain why.</i>"},
-   {q:"What does the counsellor suggest first?",o:["Asking for a specific example.","Leaving the group.","Talking to the teacher.","Ignoring the comments."],a:"A",e:"<i>Next time, ask them for a specific example.</i>"},
-   {q:"Why does the counsellor suggest writing down one thing Mai did well?",o:["To show it to her teacher.","To prepare for an exam.","To remember her teammates' comments.","To help build her self-esteem."],a:"D",e:"<i>Try writing down one thing you did well after each meeting. It helps to build your self-esteem.</i>"}]}
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Hoa and Nam",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Hoa",
+      "Nam, how's your new manager? I heard your department got someone new last month."
+     ],
+     [
+      "Nam",
+      "Yes, Mr Duc. At first I thought he was quite cold, because he hardly smiled in the first meeting."
+     ],
+     [
+      "Hoa",
+      "And now?"
+     ],
+     [
+      "Nam",
+      "Now I think he's just a bit shy. He's actually very considerate. Last week, when I was ill, he called to check that I was OK and told me not to worry about my deadline."
+     ],
+     [
+      "Hoa",
+      "That's kind. Is he good at managing the team?"
+     ],
+     [
+      "Nam",
+      "He's very organised. He sends everyone a clear plan every Monday morning, so we always know what to do. The only problem is that he doesn't like long meetings, so sometimes we don't have enough time to discuss new ideas."
+     ],
+     [
+      "Hoa",
+      "Maybe you could suggest a short brainstorming session once a month?"
+     ],
+     [
+      "Nam",
+      "That's a good idea. I'll mention it at Friday's meeting."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What was Nam's first impression of Mr Duc?",
+     "o": [
+      "He seemed friendly.",
+      "He seemed rude.",
+      "He seemed cold.",
+      "He seemed funny."
+     ],
+     "a": "C",
+     "e": "<i>At first I thought he was quite cold, because he hardly smiled.</i>"
+    },
+    {
+     "q": "What did Mr Duc do when Nam was ill?",
+     "o": [
+      "He visited Nam at home.",
+      "He gave Nam extra work.",
+      "He called to check that Nam was OK.",
+      "He moved Nam's deadline to Friday."
+     ],
+     "a": "C",
+     "e": "<i>He called to check that I was OK and told me not to worry about my deadline.</i>"
+    },
+    {
+     "q": "What happens every Monday morning?",
+     "o": [
+      "Mr Duc sends everyone a clear plan.",
+      "The team has a brainstorming session.",
+      "Nam reports to Hoa.",
+      "The team has a long meeting."
+     ],
+     "a": "A",
+     "e": "<i>He sends everyone a clear plan every Monday morning.</i>"
+    },
+    {
+     "q": "What will Nam probably do on Friday?",
+     "o": [
+      "Ask for a day off.",
+      "Suggest a monthly brainstorming session.",
+      "Complain about Mr Duc.",
+      "Organise a long meeting."
+     ],
+     "a": "B",
+     "e": "Hoa suggests a monthly brainstorming session, and Nam says <i>I'll mention it at Friday's meeting.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Ms Thu and Mr Khanh",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Ms Thu",
+      "So, Khanh, we've interviewed both candidates for the receptionist job. Who do you prefer?"
+     ],
+     [
+      "Mr Khanh",
+      "Well, Phuong made a great first impression. She's very confident and she spoke really well."
+     ],
+     [
+      "Ms Thu",
+      "True, but she arrived twenty minutes late, and she didn't apologise."
+     ],
+     [
+      "Mr Khanh",
+      "That's a fair point. What did you think of Dat?"
+     ],
+     [
+      "Ms Thu",
+      "He was nervous at first, but his answers were careful and honest. And his previous manager says he's extremely reliable. He never missed a day of work in two years."
+     ],
+     [
+      "Mr Khanh",
+      "A receptionist has to be reliable. But he'll need to talk to visitors all day. Will he be comfortable with that?"
+     ],
+     [
+      "Ms Thu",
+      "I'm not sure. Why don't we invite him back for a trial day next week? Then we can see how he deals with real visitors."
+     ],
+     [
+      "Mr Khanh",
+      "Good idea. I'll call him this afternoon."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What are Ms Thu and Mr Khanh discussing?",
+     "o": [
+      "Why a colleague was late.",
+      "How to train a new receptionist.",
+      "Which candidate to choose for a job.",
+      "Where to hold an interview."
+     ],
+     "a": "C",
+     "e": "<i>we've interviewed both candidates for the receptionist job. Who do you prefer?</i>"
+    },
+    {
+     "q": "Why is Ms Thu unsure about Phuong?",
+     "o": [
+      "She was too nervous.",
+      "She arrived late and did not apologise.",
+      "She did not answer the questions.",
+      "She has no experience."
+     ],
+     "a": "B",
+     "e": "<i>she arrived twenty minutes late, and she didn't apologise.</i>"
+    },
+    {
+     "q": "What did Dat's previous manager say about him?",
+     "o": [
+      "He is very talkative.",
+      "He often missed work.",
+      "He is good with visitors.",
+      "He is extremely reliable."
+     ],
+     "a": "D",
+     "e": "<i>his previous manager says he's extremely reliable. He never missed a day of work in two years.</i>"
+    },
+    {
+     "q": "What do they decide to do?",
+     "o": [
+      "Offer the job to Phuong.",
+      "Interview more candidates.",
+      "Ask Phuong to call them back.",
+      "Invite Dat for a trial day."
+     ],
+     "a": "D",
+     "e": "<i>Why don't we invite him back for a trial day next week? – Good idea. I'll call him this afternoon.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Mai and the counsellor",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Counsellor",
+      "Come in, Mai. What would you like to talk about today?"
+     ],
+     [
+      "Mai",
+      "It's about my group project. When my teammates criticise my work, I feel really upset, and then I can't concentrate for the rest of the day."
+     ],
+     [
+      "Counsellor",
+      "Many people are sensitive to criticism, so you're not alone. What kind of comments do they make?"
+     ],
+     [
+      "Mai",
+      "Usually just short things like \"This part isn't good.\" They don't explain why."
+     ],
+     [
+      "Counsellor",
+      "Then here's one idea. Next time, ask them for a specific example: which sentence, and how could it be better? Specific feedback is much easier to use, and it feels less personal."
+     ],
+     [
+      "Mai",
+      "That makes sense. Anything else?"
+     ],
+     [
+      "Counsellor",
+      "Try writing down one thing you did well after each meeting. It helps to build your self-esteem. And remember, criticism of your work is not criticism of you as a person."
+     ],
+     [
+      "Mai",
+      "OK. I'll try both before our next meeting on Wednesday."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is Mai's problem?",
+     "o": [
+      "She has too much homework.",
+      "She is always late for meetings.",
+      "She does not like her teammates.",
+      "She feels very upset when her work is criticised."
+     ],
+     "a": "D",
+     "e": "<i>When my teammates criticise my work, I feel really upset.</i>"
+    },
+    {
+     "q": "What is wrong with her teammates' comments?",
+     "o": [
+      "They do not explain why.",
+      "They are always positive.",
+      "They are too long.",
+      "They are written in English."
+     ],
+     "a": "A",
+     "e": "<i>Usually just short things like \"This part isn't good.\" They don't explain why.</i>"
+    },
+    {
+     "q": "What does the counsellor suggest first?",
+     "o": [
+      "Ignoring the comments.",
+      "Leaving the group.",
+      "Talking to the teacher.",
+      "Asking for a specific example."
+     ],
+     "a": "D",
+     "e": "<i>Next time, ask them for a specific example.</i>"
+    },
+    {
+     "q": "Why does the counsellor suggest writing down one thing Mai did well?",
+     "o": [
+      "To help build her self-esteem.",
+      "To prepare for an exam.",
+      "To remember her teammates' comments.",
+      "To show it to her teacher."
+     ],
+     "a": "A",
+     "e": "<i>Try writing down one thing you did well after each meeting. It helps to build your self-esteem.</i>"
+    }
+   ]
+  }
  ],
- p3:[
-  {clip:{label:"Talk 1 · Quiet and talkative team members",meta:"One speaker · about 2 minutes",lines:[
-   ["","Good afternoon. Today I'd like to talk about a common idea: that confident, talkative people make the best leaders. Many companies still choose leaders this way, but personality is more complicated than that."],
-   ["","Psychologists often describe people as introverts or extroverts. Extroverts usually get energy from being with other people, while introverts often need quiet time to recharge. However, most of us are somewhere in the middle, and our behaviour changes depending on the situation."],
-   ["","So what does this mean for teams? First, quieter team members often notice details that others miss, because they spend more time listening. Second, they may not share their ideas in a busy meeting. This is not because they have nothing to say, but because they need more time to think. One simple solution is to send the agenda before the meeting, so that everyone can prepare. Another is to ask for written ideas afterwards."],
-   ["","Of course, this doesn't mean that talkative people are worse leaders. They are often good at motivating a team and representing it outside the company. The point is that a good team needs both styles. In our next session, we'll look at how to give feedback to different personality types."]]},
-   qs:[
-   {q:"What is the main idea of the talk?",o:["How to become more talkative at work.","How psychologists test personality.","Why a good team needs both quiet and talkative members.","Why extroverts are always better leaders."],a:"C",e:"<i>The point is that a good team needs both styles.</i>"},
-   {q:"According to the speaker, what do introverts often need?",o:["Quiet time to recharge.","More team meetings.","A talkative leader.","Extra training."],a:"A",e:"<i>Introverts often need quiet time to recharge.</i>"},
-   {q:"Why may quieter members not share ideas in a busy meeting?",o:["They have nothing to say.","They need more time to think.","They do not like their team.","They prefer to work alone."],a:"B",e:"<i>This is not because they have nothing to say, but because they need more time to think.</i>"},
-   {q:"Which solution does the speaker suggest?",o:["Holding shorter meetings.","Letting quiet members lead every meeting.","Cancelling meetings completely.","Sending the agenda before the meeting."],a:"D",e:"<i>One simple solution is to send the agenda before the meeting, so that everyone can prepare.</i>"},
-   {q:"What will the next session be about?",o:["Choosing team leaders.","Giving feedback to different personality types.","Writing meeting agendas.","Representing the company outside."],a:"B",e:"<i>In our next session, we'll look at how to give feedback to different personality types.</i>"}]},
-  {clip:{label:"Talk 2 · Can your personality change?",meta:"One speaker · about 2 minutes",lines:[
-   ["","Hello and welcome to Mind Matters. A listener sent us this question last week: can a person's personality really change, or are we born the way we are?"],
-   ["","The short answer is: both. Part of our personality seems to be present from a very early age. Some babies are calm, while others react strongly to every new sound. These basic differences often remain as we grow up. A shy child, for example, will probably not become the loudest person in the office."],
-   ["","However, researchers who have followed the same people for many years have noticed that personality does change, slowly. Many people become more organised, more patient and calmer between their twenties and their fifties. Life experiences play a part. Starting a job, becoming a parent or living in another country can all push us to develop new habits."],
-   ["","Can we change on purpose? To some extent, yes. The key is to focus on behaviour, not on labels. Instead of saying, \"I want to be confident,\" try a small, specific action, such as asking one question in every meeting. Repeated over several months, small actions like this can become part of who you are."],
-   ["","After the news, we'll talk to a teacher who helps shy students speak in public."]]},
-   qs:[
-   {q:"What question does the programme answer?",o:["Whether personality can change.","How to choose a career.","Why babies cry.","How to become a parent."],a:"A",e:"<i>can a person's personality really change, or are we born the way we are?</i>"},
-   {q:"What does the speaker say about a shy child?",o:["They will become very confident.","They will probably not become the loudest person in the office.","They should change schools.","They are usually very organised."],a:"B",e:"<i>A shy child, for example, will probably not become the loudest person in the office.</i>"},
-   {q:"According to the speaker, how do many people change between their twenties and fifties?",o:["They become more talkative.","They become more selfish.","They become more organised, patient and calm.","They become less sociable."],a:"C",e:"<i>Many people become more organised, more patient and calmer between their twenties and their fifties.</i>"},
-   {q:"Which of these is NOT mentioned as a life experience that can change us?",o:["Starting a job.","Becoming a parent.","Living in another country.","Getting married."],a:"D",e:"The speaker mentions a job, becoming a parent and living abroad. Getting married is <b>not</b> mentioned."},
-   {q:"What does the speaker recommend for people who want to change?",o:["Repeating small, specific actions.","Choosing a new label for yourself.","Taking a personality test every month.","Avoiding meetings."],a:"A",e:"<i>try a small, specific action … Repeated over several months, small actions like this can become part of who you are.</i>"}]},
-  {clip:{label:"Talk 3 · Making a good first impression at interviews",meta:"One speaker · about 2 minutes",lines:[
-   ["","Good morning, everyone, and welcome to the careers centre. My name is Hanh, and today I'm going to give you some practical advice about job interviews, and in particular, about first impressions."],
-   ["","Interviewers often form an opinion about a candidate in the first few minutes. That doesn't mean the rest of the interview is unimportant, but a poor start can be hard to recover from. So, first of all, arrive early. I recommend ten to fifteen minutes before your interview. Arriving late, even with a good excuse, makes you look unreliable."],
-   ["","Second, think about your body language. Smile, make eye contact and sit up straight. You don't need to pretend to be an extrovert, but you do need to look interested."],
-   ["","Third, prepare examples, not just adjectives. Many candidates say, \"I'm hard-working and reliable,\" but anyone can say that. Instead, tell a short story about a time you showed these qualities."],
-   ["","Finally, be honest. If you don't know the answer to a question, say so politely rather than inventing something. And after the interview, send a short thank-you email within twenty-four hours. Now, let's practise with a few role-plays."]]},
-   qs:[
-   {q:"Who is the speaker talking to?",o:["Interviewers at a company.","People preparing for job interviews.","New employees on their first day.","Teachers at a school."],a:"B",e:"<i>welcome to the careers centre … today I'm going to give you some practical advice about job interviews.</i>"},
-   {q:"How early does the speaker recommend arriving?",o:["Five minutes.","Thirty minutes.","Ten to fifteen minutes.","One hour."],a:"C",e:"<i>I recommend ten to fifteen minutes before your interview.</i>"},
-   {q:"What does the speaker say about body language?",o:["Candidates should pretend to be extroverts.","Candidates should look interested.","Candidates should avoid eye contact.","Candidates should talk with their hands."],a:"B",e:"<i>You don't need to pretend to be an extrovert, but you do need to look interested.</i>"},
-   {q:"Why should candidates prepare examples?",o:["Anyone can describe themselves with adjectives.","Interviewers do not like stories.","Examples make the interview shorter.","Adjectives are difficult to pronounce."],a:"A",e:"<i>Many candidates say, \"I'm hard-working and reliable,\" but anyone can say that. Instead, tell a short story.</i>"},
-   {q:"What will the audience do next?",o:["Write a thank-you email.","Take a personality test.","Watch a video.","Practise with role-plays."],a:"D",e:"<i>Now, let's practise with a few role-plays.</i>"}]}
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Quiet and talkative team members",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good afternoon. Today I'd like to talk about a common idea: that confident, talkative people make the best leaders. Many companies still choose leaders this way, but personality is more complicated than that."
+     ],
+     [
+      "",
+      "Psychologists often describe people as introverts or extroverts. Extroverts usually get energy from being with other people, while introverts often need quiet time to recharge. However, most of us are somewhere in the middle, and our behaviour changes depending on the situation."
+     ],
+     [
+      "",
+      "So what does this mean for teams? First, quieter team members often notice details that others miss, because they spend more time listening. Second, they may not share their ideas in a busy meeting. This is not because they have nothing to say, but because they need more time to think. One simple solution is to send the agenda before the meeting, so that everyone can prepare. Another is to ask for written ideas afterwards."
+     ],
+     [
+      "",
+      "Of course, this doesn't mean that talkative people are worse leaders. They are often good at motivating a team and representing it outside the company. The point is that a good team needs both styles. In our next session, we'll look at how to give feedback to different personality types."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the main idea of the talk?",
+     "o": [
+      "How to become more talkative at work.",
+      "How psychologists test personality.",
+      "Why extroverts are always better leaders.",
+      "Why a good team needs both quiet and talkative members."
+     ],
+     "a": "D",
+     "e": "<i>The point is that a good team needs both styles.</i>"
+    },
+    {
+     "q": "According to the speaker, what do introverts often need?",
+     "o": [
+      "A talkative leader.",
+      "More team meetings.",
+      "Quiet time to recharge.",
+      "Extra training."
+     ],
+     "a": "C",
+     "e": "<i>Introverts often need quiet time to recharge.</i>"
+    },
+    {
+     "q": "Why may quieter members not share ideas in a busy meeting?",
+     "o": [
+      "They have nothing to say.",
+      "They prefer to work alone.",
+      "They do not like their team.",
+      "They need more time to think."
+     ],
+     "a": "D",
+     "e": "<i>This is not because they have nothing to say, but because they need more time to think.</i>"
+    },
+    {
+     "q": "Which solution does the speaker suggest?",
+     "o": [
+      "Holding shorter meetings.",
+      "Sending the agenda before the meeting.",
+      "Cancelling meetings completely.",
+      "Letting quiet members lead every meeting."
+     ],
+     "a": "B",
+     "e": "<i>One simple solution is to send the agenda before the meeting, so that everyone can prepare.</i>"
+    },
+    {
+     "q": "What will the next session be about?",
+     "o": [
+      "Choosing team leaders.",
+      "Giving feedback to different personality types.",
+      "Writing meeting agendas.",
+      "Representing the company outside."
+     ],
+     "a": "B",
+     "e": "<i>In our next session, we'll look at how to give feedback to different personality types.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Can your personality change?",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello and welcome to Mind Matters. A listener sent us this question last week: can a person's personality really change, or are we born the way we are?"
+     ],
+     [
+      "",
+      "The short answer is: both. Part of our personality seems to be present from a very early age. Some babies are calm, while others react strongly to every new sound. These basic differences often remain as we grow up. A shy child, for example, will probably not become the loudest person in the office."
+     ],
+     [
+      "",
+      "However, researchers who have followed the same people for many years have noticed that personality does change, slowly. Many people become more organised, more patient and calmer between their twenties and their fifties. Life experiences play a part. Starting a job, becoming a parent or living in another country can all push us to develop new habits."
+     ],
+     [
+      "",
+      "Can we change on purpose? To some extent, yes. The key is to focus on behaviour, not on labels. Instead of saying, \"I want to be confident,\" try a small, specific action, such as asking one question in every meeting. Repeated over several months, small actions like this can become part of who you are."
+     ],
+     [
+      "",
+      "After the news, we'll talk to a teacher who helps shy students speak in public."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What question does the programme answer?",
+     "o": [
+      "Why babies cry.",
+      "How to choose a career.",
+      "Whether personality can change.",
+      "How to become a parent."
+     ],
+     "a": "C",
+     "e": "<i>can a person's personality really change, or are we born the way we are?</i>"
+    },
+    {
+     "q": "What does the speaker say about a shy child?",
+     "o": [
+      "They will become very confident.",
+      "They should change schools.",
+      "They will probably not become the loudest person in the office.",
+      "They are usually very organised."
+     ],
+     "a": "C",
+     "e": "<i>A shy child, for example, will probably not become the loudest person in the office.</i>"
+    },
+    {
+     "q": "According to the speaker, how do many people change between their twenties and fifties?",
+     "o": [
+      "They become more talkative.",
+      "They become more selfish.",
+      "They become less sociable.",
+      "They become more organised, patient and calm."
+     ],
+     "a": "D",
+     "e": "<i>Many people become more organised, more patient and calmer between their twenties and their fifties.</i>"
+    },
+    {
+     "q": "Which of these is NOT mentioned as a life experience that can change us?",
+     "o": [
+      "Starting a job.",
+      "Getting married.",
+      "Living in another country.",
+      "Becoming a parent."
+     ],
+     "a": "B",
+     "e": "The speaker mentions a job, becoming a parent and living abroad. Getting married is <b>not</b> mentioned."
+    },
+    {
+     "q": "What does the speaker recommend for people who want to change?",
+     "o": [
+      "Choosing a new label for yourself.",
+      "Repeating small, specific actions.",
+      "Taking a personality test every month.",
+      "Avoiding meetings."
+     ],
+     "a": "B",
+     "e": "<i>try a small, specific action … Repeated over several months, small actions like this can become part of who you are.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Making a good first impression at interviews",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone, and welcome to the careers centre. My name is Hanh, and today I'm going to give you some practical advice about job interviews, and in particular, about first impressions."
+     ],
+     [
+      "",
+      "Interviewers often form an opinion about a candidate in the first few minutes. That doesn't mean the rest of the interview is unimportant, but a poor start can be hard to recover from. So, first of all, arrive early. I recommend ten to fifteen minutes before your interview. Arriving late, even with a good excuse, makes you look unreliable."
+     ],
+     [
+      "",
+      "Second, think about your body language. Smile, make eye contact and sit up straight. You don't need to pretend to be an extrovert, but you do need to look interested."
+     ],
+     [
+      "",
+      "Third, prepare examples, not just adjectives. Many candidates say, \"I'm hard-working and reliable,\" but anyone can say that. Instead, tell a short story about a time you showed these qualities."
+     ],
+     [
+      "",
+      "Finally, be honest. If you don't know the answer to a question, say so politely rather than inventing something. And after the interview, send a short thank-you email within twenty-four hours. Now, let's practise with a few role-plays."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who is the speaker talking to?",
+     "o": [
+      "Interviewers at a company.",
+      "New employees on their first day.",
+      "People preparing for job interviews.",
+      "Teachers at a school."
+     ],
+     "a": "C",
+     "e": "<i>welcome to the careers centre … today I'm going to give you some practical advice about job interviews.</i>"
+    },
+    {
+     "q": "How early does the speaker recommend arriving?",
+     "o": [
+      "Five minutes.",
+      "Thirty minutes.",
+      "Ten to fifteen minutes.",
+      "One hour."
+     ],
+     "a": "C",
+     "e": "<i>I recommend ten to fifteen minutes before your interview.</i>"
+    },
+    {
+     "q": "What does the speaker say about body language?",
+     "o": [
+      "Candidates should look interested.",
+      "Candidates should pretend to be extroverts.",
+      "Candidates should avoid eye contact.",
+      "Candidates should talk with their hands."
+     ],
+     "a": "A",
+     "e": "<i>You don't need to pretend to be an extrovert, but you do need to look interested.</i>"
+    },
+    {
+     "q": "Why should candidates prepare examples?",
+     "o": [
+      "Adjectives are difficult to pronounce.",
+      "Interviewers do not like stories.",
+      "Examples make the interview shorter.",
+      "Anyone can describe themselves with adjectives."
+     ],
+     "a": "D",
+     "e": "<i>Many candidates say, \"I'm hard-working and reliable,\" but anyone can say that. Instead, tell a short story.</i>"
+    },
+    {
+     "q": "What will the audience do next?",
+     "o": [
+      "Write a thank-you email.",
+      "Practise with role-plays.",
+      "Watch a video.",
+      "Take a personality test."
+     ],
+     "a": "B",
+     "e": "<i>Now, let's practise with a few role-plays.</i>"
+    }
+   ]
+  }
  ]
 };
 /* ================= LISTENING ================= */
@@ -1248,82 +1837,10 @@ function exam(host,cfg){
   $(`#${id}Sb`).onclick=submit;
   $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
 }
-exam($("#exam1"),{id:"ra",part:"Part 1",meta:"478 words · 10 questions · 15 minutes",title:"A quieter kind of leadership",
- paras:[
-"When a neighbourhood library started a volunteer reading club, its coordinator, An, wanted a confident person to lead it. During the first meeting, she noticed Minh immediately. He spoke easily, suggested several activities and seemed comfortable with strangers. Lan, another applicant, said very little. An nearly offered Minh the role on the spot. Instead, she decided that both applicants should work with the group for three Saturday mornings before she made a final decision. She wanted a decision based on more than one conversation.",
-"The first Saturday changed her view. Minh gave an entertaining introduction, but he interrupted children when they took too long to answer. Lan sat beside a nervous child and waited patiently while he read a short sentence. Later, she quietly checked which books needed replacing. Neither action attracted much attention. However, the children gradually began asking her for help. An realised that speaking confidently and making other people feel confident were not necessarily the same skill.",
-"Over the next two weeks, the volunteers tried different responsibilities. Minh welcomed visitors and explained the programme to parents. Lan organised small reading groups and kept accurate records. She also reminded colleagues about agreed tasks without blaming anyone. When a volunteer arrived late, Lan first asked whether something had happened. She then explained clearly why the group needed everyone on time. An described this response as considerate but also assertive: understanding a problem did not mean ignoring its consequences.",
-"At the end of the trial, An asked the children, parents and volunteers for feedback. Some preferred Minh's lively style, while others valued Lan's calm approach. One parent warned against turning these observations into permanent labels. A person might be quiet in an unfamiliar group but lively among friends. Similarly, someone could behave impatiently on a difficult day without being an impatient person in every situation. The trial offered useful evidence, the parent said, but it did not reveal everything about either applicant.",
-"An eventually divided the leadership responsibilities. Minh would handle public events, and Lan would coordinate the weekly sessions. Both agreed to discuss problems at a short meeting every Friday. They also chose one skill to develop. Minh wanted to become a more patient listener; Lan wanted to feel more confident when addressing large groups. After a month, the club was running more smoothly, although attendance still varied because families had other weekend commitments. An did not claim that the new arrangement had solved every problem.",
-"The experience changed the way the library selected volunteers. Applicants were still interviewed, but they were also given a practical task and time to reflect on it. An continued to value confidence. She simply stopped treating it as a substitute for reliability, empathy or good judgement. The question was no longer who made the strongest first impression, but whose behaviour suited the work and how different strengths could support one another."],
- qs:[
- {t:"Main idea",q:"What is the main idea of the passage?",o:["Leadership suitability is better judged through behaviour and complementary strengths.","Volunteer clubs need one permanent leader.","Interviews should replace practical tasks.","Quiet people always make better leaders."],a:"A",e:"The whole passage shows how the trial revealed complementary strengths; it does not say quiet people are always better.",p:[]},
- {t:"Detail",q:"Why did An initially notice Minh?",o:["He kept the most accurate records.","He had managed the library before.","He spoke comfortably and offered ideas.","He arrived before all the other applicants."],a:"C",e:"Paragraph 1: <i>spoke easily, suggested several activities</i>.",p:[1]},
- {t:"Detail",q:"What did Lan do with the nervous child?",o:["She replaced his book immediately.","She allowed him time to read.","She read every sentence for him.","She asked Minh to take over."],a:"B",e:"Paragraph 2: <i>waited patiently while he read</i>.",p:[2]},
- {t:"Vocabulary",q:"In paragraph 2, 'attracted' is closest in meaning to ____.",o:["drew","divided","avoided","required"],a:"A",e:"<i>Attract attention</i> means to draw attention.",p:[2]},
- {t:"Detail",q:"Why was Lan's response to lateness described as assertive?",o:["She publicly criticised the volunteer.","She explained an expectation while respecting the volunteer.","She pretended the delay had no effect.","She refused to hear any explanation."],a:"B",e:"Paragraph 3: she first asked what had happened, then clearly explained why everyone needed to be on time.",p:[3]},
- {t:"Reference",q:"What does 'these observations' in paragraph 4 refer to?",o:["The library's book replacement costs.","The children's reading scores at school.","Comments about how the applicants behaved during the trial.","The families' weekend schedules."],a:"C",e:"Paragraph 4 links it to the feedback about the two applicants' styles during the trial.",p:[4]},
- {t:"Inference",q:"What can be inferred from the parent's warning?",o:["First impressions are always false.","Three Saturdays reveal a whole personality.","Personality can never be discussed.","Behaviour can vary with the situation."],a:"D",e:"Paragraph 4: people behave differently in an unfamiliar group, among friends and on a difficult day.",p:[4]},
- {t:"Detail",q:"Which responsibility was given to Minh?",o:["Replacing damaged books.","Weekly reading coordination.","Keeping all attendance records.","Public events."],a:"D",e:"Paragraph 5 clearly gives Minh <i>public events</i>.",p:[5]},
- {t:"Detail",q:"Which issue remained after the change?",o:["Neither volunteer accepted the plan.","Attendance was uneven.","The Friday meetings were cancelled.","Parents refused to give feedback."],a:"B",e:"Paragraph 5: <i>attendance still varied</i>.",p:[5]},
- {t:"Attitude",q:"What is the author's attitude towards An's final approach?",o:["Supportive but aware of its limits.","Certain that it guarantees success.","Completely dismissive.","Concerned only with its financial cost."],a:"A",e:"The change is described positively, but paragraphs 4–5 still mention its limits.",p:[4,5]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"445 words · 10 questions · 15 minutes",title:"Learning to speak up",
- paras:[
-"When Thu joined a software company as a junior engineer, her manager described her as \"technically excellent but very quiet\". In meetings, she rarely shared her opinions, even when she had noticed a problem in the team's plan. She was not unfriendly; she simply felt uncomfortable speaking in front of more experienced colleagues. After six months, she realised that her silence was beginning to affect her work. Other people received credit for ideas she had suggested privately.",
-"The company offered a mentoring scheme, and Thu was paired with Duc, a senior developer known for his calm and patient manner. At their first meeting, Thu expected him to give her a list of public-speaking tips. Instead, Duc asked her to describe a recent meeting in detail. He wanted to understand exactly when she had decided to stay silent and why. Thu discovered that she usually had something to say but waited until she felt completely certain. By then, the discussion had often moved on.",
-"Duc suggested a few small changes rather than a complete transformation. Before each meeting, Thu would write down one question or comment. She would try to speak within the first ten minutes, before her nerves grew stronger. If she was unsure, she could use tentative phrases such as \"I might be wrong, but…\". Duc stressed that being assertive did not mean becoming loud or aggressive. It meant expressing a view clearly while respecting other people's views.",
-"The first attempts were uncomfortable. During one meeting, Thu's voice shook, and a colleague interrupted her before she had finished. Afterwards, she told Duc that the plan was not working. He reminded her that confidence usually follows action rather than coming before it. He also spoke privately to the team leader, who agreed to give everyone a short turn to comment at the end of each discussion. This change helped other quiet team members as well.",
-"Three months later, Thu was not the most talkative person in the room, and she did not want to be. However, she regularly contributed ideas, and her careful questions often prevented costly mistakes. Her manager noted that she had become more confident without losing the qualities that made her valuable: she still listened closely and thought carefully before acting.",
-"Thu now mentors new staff herself. She tells them that personality is not something they have to replace in order to succeed. Quiet people can learn particular skills, such as speaking up at the right moment, in the same way that talkative people can learn to listen. In her view, the aim is not to become someone else, but to give others a chance to benefit from what you already notice."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How a quiet employee learned to share her ideas without changing who she is.","Why quiet people should avoid technical jobs.","How to become the most talkative person in meetings.","Why mentors should replace team leaders."],a:"A",e:"The passage follows Thu as she learns to speak up, and paragraphs 5–6 stress that she kept her own qualities.",p:[5,6]},
- {t:"Detail",q:"What problem did Thu's silence cause at first?",o:["She lost her job.","Her manager stopped inviting her to meetings.","Other people got credit for her ideas.","She made several technical mistakes."],a:"C",e:"Paragraph 1: <i>Other people received credit for ideas she had suggested privately.</i>",p:[1]},
- {t:"Detail",q:"What did Duc do at their first meeting?",o:["He gave her a list of public-speaking tips.","He asked her to describe a recent meeting in detail.","He introduced her to the team leader.","He told her to speak more loudly."],a:"B",e:"Paragraph 2: <i>Instead, Duc asked her to describe a recent meeting in detail.</i> Option A is what Thu expected, not what happened.",p:[2]},
- {t:"Inference",q:"Why did Thu often say nothing in meetings?",o:["She had no ideas to offer.","She did not like her colleagues.","She was not allowed to speak.","She waited until she felt completely sure."],a:"D",e:"Paragraph 2: she <i>usually had something to say but waited until she felt completely certain</i>.",p:[2]},
- {t:"Vocabulary",q:"In paragraph 3, 'tentative' is closest in meaning to ____.",o:["not certain","rude","loud","final"],a:"A",e:"The phrase <i>I might be wrong, but…</i> shows the speaker is not sure.",p:[3]},
- {t:"Detail",q:"According to Duc, being assertive means ____.",o:["speaking more loudly than others","never accepting criticism","expressing a view clearly while respecting others","talking in every part of a meeting"],a:"C",e:"Paragraph 3: <i>expressing a view clearly while respecting other people's views</i>.",p:[3]},
- {t:"Reference",q:"In paragraph 4, 'it' in 'rather than coming before it' refers to ____.",o:["confidence","action","the plan","the meeting"],a:"B",e:"Confidence follows action rather than coming before <b>action</b>.",p:[4]},
- {t:"Detail",q:"What change did the team leader make?",o:["He cancelled long meetings.","He asked Thu to lead the meetings.","He stopped people from asking questions.","He gave everyone a short turn to comment at the end."],a:"D",e:"Paragraph 4: <i>give everyone a short turn to comment at the end of each discussion</i>.",p:[4]},
- {t:"Detail",q:"Which is TRUE about Thu three months later?",o:["She had become the most talkative person in the room.","She stopped asking questions.","She still listened closely and thought carefully.","She had left the mentoring scheme."],a:"C",e:"Paragraph 5: <i>she still listened closely and thought carefully before acting</i>.",p:[5]},
- {t:"Attitude",q:"What is Thu's view of personality in the last paragraph?",o:["It must be replaced in order to succeed.","People can learn specific skills without becoming someone else.","Talkative people always make better leaders.","It can never be changed in any way."],a:"B",e:"Paragraph 6: <i>the aim is not to become someone else</i>; quiet people can learn particular skills.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"477 words · 10 questions · 15 minutes",title:"The person behind the profile",
- paras:[
-"When Quynh, a university student in Da Nang, was looking for a flatmate, she received messages from twelve people in two days. She had no time to meet them all, so she did what many people now do: she looked at their social media profiles. Within an hour she had made a shortlist of three. One applicant posted photos of mountain trips and charity events; another shared mostly jokes; a third had almost no posts at all. Quynh decided that the first person seemed generous and sociable, the second immature, and the third probably unfriendly.",
-"Her choice turned out to be a poor one. The adventurous applicant, Vy, was pleasant but rarely at home, and she often forgot to pay her share of the bills on time. Several months later, Quynh met the applicant with the empty profile at a friend's party. He was warm, funny and, as Quynh later heard from a mutual friend, extremely reliable. He simply did not enjoy posting online.",
-"Quynh's experience reflects a wider problem. A profile is not a random sample of someone's life; it is a selection. People tend to share moments that make them look interesting, successful or kind, and they leave out the ordinary days. Some deliberately build an image, while others post very little for reasons that have nothing to do with personality, such as privacy, work rules or lack of time. As a result, the information that viewers rely on is both incomplete and uneven.",
-"This does not mean that profiles reveal nothing. Some behaviour is difficult to fake over a long period. A person who regularly insults others in comments, for example, is giving a fairly clear signal. The problem lies less in the information itself than in the confidence with which we interpret it. A few photos can lead us to imagine a complete character, and once we have formed that picture, we tend to notice evidence that supports it and ignore evidence that does not.",
-"Employers face a similar temptation. Some recruiters check candidates' public profiles before an interview, and a single old post can influence their opinion more than years of work experience. For this reason, many career advisers recommend that employers who choose to look at profiles should decide in advance exactly what they are looking for, such as evidence of abusive behaviour, rather than forming a general impression of a candidate's personality.",
-"Quynh now uses social media differently. She still looks at profiles, but she treats them as a starting point for questions rather than as answers. When she needed a new flatmate last year, she arranged short video calls with four applicants and asked each of them the same questions about bills, cleaning and noise. \"It took longer,\" she admits, \"but I stopped choosing people for the life they post and started choosing them for the way they live.\""],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How to become popular on social media.","Why online profiles can give a misleading picture of personality.","Why students should live alone.","How employers advertise jobs online."],a:"B",e:"The passage shows how Quynh misjudged people from their profiles and explains why profiles are incomplete.",p:[]},
- {t:"Detail",q:"Why did Quynh look at the applicants' profiles?",o:["She did not have time to meet them all.","Her friends told her to.","The applicants asked her to.","She wanted to find a new job."],a:"A",e:"Paragraph 1: <i>She had no time to meet them all, so she … looked at their social media profiles.</i>",p:[1]},
- {t:"Detail",q:"What was the problem with Vy as a flatmate?",o:["She was unfriendly.","She invited too many guests.","She often paid her share of the bills late.","She posted photos of Quynh online."],a:"C",e:"Paragraph 2: <i>she often forgot to pay her share of the bills on time</i>.",p:[2]},
- {t:"Inference",q:"What can be inferred about the applicant with the empty profile?",o:["He was as unfriendly as Quynh expected.","He did not want to live with anyone.","He worked for a social media company.","He would probably have been a good flatmate."],a:"D",e:"Paragraph 2: he was <i>warm, funny and … extremely reliable</i>, the opposite of Quynh's first judgement.",p:[2]},
- {t:"Vocabulary",q:"In paragraph 3, 'deliberately' is closest in meaning to ____.",o:["on purpose","by accident","very slowly","without thinking"],a:"A",e:"<i>Some deliberately build an image</i>: they do it intentionally, on purpose.",p:[3]},
- {t:"Detail",q:"Which of these is NOT given as a reason why some people post very little?",o:["Privacy.","Work rules.","Lack of time.","Dislike of other people."],a:"D",e:"Paragraph 3 lists <i>privacy, work rules or lack of time</i>. Disliking people is <b>not</b> mentioned.",p:[3]},
- {t:"Reference",q:"In paragraph 4, 'it' in 'evidence that supports it' refers to ____.",o:["the information","the picture we have formed","a long period","the comment"],a:"B",e:"<i>once we have formed that picture, we tend to notice evidence that supports it</i>: it = the picture.",p:[4]},
- {t:"Detail",q:"According to paragraph 4, what is the main problem with judging people from profiles?",o:["Profiles contain no useful information.","Most people fake their behaviour online.","We interpret limited information too confidently.","Photos are usually edited."],a:"C",e:"Paragraph 4: <i>The problem lies less in the information itself than in the confidence with which we interpret it.</i>",p:[4]},
- {t:"Detail",q:"What do many career advisers recommend to employers?",o:["Never interviewing candidates in person.","Deciding in advance exactly what they are looking for.","Asking candidates to delete old posts.","Hiring only candidates with many followers."],a:"B",e:"Paragraph 5: <i>decide in advance exactly what they are looking for … rather than forming a general impression</i>.",p:[5]},
- {t:"Inference",q:"How does Quynh choose flatmates now?",o:["She only chooses people she already knows.","She refuses to look at profiles.","She chooses the person with the most interesting life.","She asks every applicant the same practical questions."],a:"D",e:"Paragraph 6: <i>asked each of them the same questions about bills, cleaning and noise</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"492 words · 10 questions · 15 minutes",title:"Testing for personality",
- paras:[
-"Many large companies now ask job applicants to complete a personality questionnaire before an interview. Typically, applicants read statements such as \"I enjoy meeting new people\" or \"I like to plan my work carefully\" and indicate how strongly they agree. The results are then compared with a profile that the employer considers suitable for the role. Supporters argue that this approach makes recruitment more objective; critics reply that it simply replaces one kind of guesswork with another.",
-"The case in favour rests on consistency. Interviewers, however experienced, are influenced by factors that have little to do with ability: a firm handshake, a shared hometown or a candidate's confident manner. A questionnaire asks every applicant the same questions in the same way. In theory, at least, a shy candidate who would struggle to make a strong impression in a twenty-minute conversation has an equal chance to show that she is careful, cooperative and calm under pressure.",
-"Critics point to several weaknesses. The most obvious is that applicants can often guess which answers an employer wants. Someone applying for a sales position is unlikely to admit that they dislike talking to strangers. Test designers try to reduce this problem by including similar statements in different forms and by checking whether the answers are consistent, but they cannot eliminate it entirely. A second concern is that the 'ideal' profile may be based on the people who already work in a company. If most current managers are outgoing and competitive, a test designed around them may screen out applicants who would bring a valuable but different style.",
-"There is also the question of how personality relates to performance. Being organised and dependable does seem to matter in many kinds of work. Yet the same trait can be an advantage in one situation and a disadvantage in another. A very cautious employee may prevent costly errors in an accounting department but slow down a team that needs to experiment. A test score describes a tendency; it cannot predict exactly how a person will respond to a particular manager, colleague or crisis.",
-"For these reasons, many human resources specialists recommend treating questionnaires as one source of information among several, never as the only basis for rejecting a candidate. Results can be used to plan interview questions: if an applicant's answers suggest a preference for working alone, the interviewer might ask for an example of successful teamwork. Applicants should also be told how the information will be used and stored, and they should be able to see their own results.",
-"In the end, the debate is less about the tests themselves than about what employers hope they will do. A questionnaire can make some of an interviewer's assumptions visible and encourage more structured conversations. It cannot remove the need for human judgement. Used carefully, it may widen the range of people an organisation is willing to consider; used carelessly, it may simply give old preferences the appearance of science."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How to answer a personality questionnaire.","Why companies should stop interviewing candidates.","The benefits and limits of using personality questionnaires in recruitment.","How to become a human resources specialist."],a:"C",e:"The passage presents the arguments for and against questionnaires and recommends careful use.",p:[]},
- {t:"Detail",q:"How do applicants usually complete the questionnaires?",o:["By saying how strongly they agree with statements.","By writing a short essay about themselves.","By talking to an interviewer.","By solving maths problems."],a:"A",e:"Paragraph 1: they <i>read statements … and indicate how strongly they agree</i>.",p:[1]},
- {t:"Detail",q:"What is the main argument in favour of the questionnaires?",o:["They are cheaper than interviews.","Every applicant is assessed in the same way.","They are very short.","Applicants enjoy completing them."],a:"B",e:"Paragraph 2: <i>The case in favour rests on consistency … the same questions in the same way.</i>",p:[2]},
- {t:"Purpose",q:"Why does the writer mention a shy candidate in paragraph 2?",o:["To show that shy people are poor employees.","To explain why interviews should be longer.","To suggest that shy people should not apply for jobs.","To show that a questionnaire may give a fairer chance to people who do not impress in interviews."],a:"D",e:"Paragraph 2: a shy candidate <i>has an equal chance to show</i> her qualities, even if she would struggle in a short conversation.",p:[2]},
- {t:"Vocabulary",q:"In paragraph 3, 'eliminate' is closest in meaning to ____.",o:["remove completely","explain clearly","notice","increase"],a:"A",e:"<i>reduce this problem … but they cannot eliminate it entirely</i>: they cannot remove it completely.",p:[3]},
- {t:"Detail",q:"How do test designers try to stop applicants from giving false answers?",o:["By interviewing them twice.","By asking their previous employers.","By including similar statements in different forms and checking consistency.","By limiting the time for each question."],a:"C",e:"Paragraph 3: <i>including similar statements in different forms and … checking whether the answers are consistent</i>.",p:[3]},
- {t:"Detail",q:"What risk is described when the 'ideal' profile is based on current managers?",o:["Managers may refuse to take the test.","Applicants with different but valuable styles may be rejected.","The company may hire too many shy people.","The test may become too expensive."],a:"B",e:"Paragraph 3: it <i>may screen out applicants who would bring a valuable but different style</i>.",p:[3]},
- {t:"Reference",q:"In paragraph 4, 'it' in 'it cannot predict exactly' refers to ____.",o:["a team","a tendency","an accounting department","a test score"],a:"D",e:"<i>A test score describes a tendency; it cannot predict exactly …</i>: it = a test score.",p:[4]},
- {t:"Detail",q:"What do many human resources specialists recommend?",o:["Using questionnaires as the only way to reject candidates.","Hiding the results from applicants.","Using the results to plan interview questions.","Testing only applicants for sales jobs."],a:"C",e:"Paragraph 5: <i>Results can be used to plan interview questions.</i>",p:[5]},
- {t:"Attitude",q:"What is the writer's overall attitude towards personality questionnaires?",o:["Cautious: they can help if used carefully, but cannot replace human judgement.","Completely positive: they make recruitment perfectly fair.","Completely negative: they should be banned.","Uninterested: the topic is not important."],a:"A",e:"Paragraph 6: <i>It cannot remove the need for human judgement. Used carefully, it may widen …; used carelessly, …</i>",p:[6]}]});
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "478 words · 10 questions · 15 minutes", "title": "A quieter kind of leadership", "paras": ["When a neighbourhood library started a volunteer reading club, its coordinator, An, wanted a confident person to lead it. During the first meeting, she noticed Minh immediately. He spoke easily, suggested several activities and seemed comfortable with strangers. Lan, another applicant, said very little. An nearly offered Minh the role on the spot. Instead, she decided that both applicants should work with the group for three Saturday mornings before she made a final decision. She wanted a decision based on more than one conversation.", "The first Saturday changed her view. Minh gave an entertaining introduction, but he interrupted children when they took too long to answer. Lan sat beside a nervous child and waited patiently while he read a short sentence. Later, she quietly checked which books needed replacing. Neither action attracted much attention. However, the children gradually began asking her for help. An realised that speaking confidently and making other people feel confident were not necessarily the same skill.", "Over the next two weeks, the volunteers tried different responsibilities. Minh welcomed visitors and explained the programme to parents. Lan organised small reading groups and kept accurate records. She also reminded colleagues about agreed tasks without blaming anyone. When a volunteer arrived late, Lan first asked whether something had happened. She then explained clearly why the group needed everyone on time. An described this response as considerate but also assertive: understanding a problem did not mean ignoring its consequences.", "At the end of the trial, An asked the children, parents and volunteers for feedback. Some preferred Minh's lively style, while others valued Lan's calm approach. One parent warned against turning these observations into permanent labels. A person might be quiet in an unfamiliar group but lively among friends. Similarly, someone could behave impatiently on a difficult day without being an impatient person in every situation. The trial offered useful evidence, the parent said, but it did not reveal everything about either applicant.", "An eventually divided the leadership responsibilities. Minh would handle public events, and Lan would coordinate the weekly sessions. Both agreed to discuss problems at a short meeting every Friday. They also chose one skill to develop. Minh wanted to become a more patient listener; Lan wanted to feel more confident when addressing large groups. After a month, the club was running more smoothly, although attendance still varied because families had other weekend commitments. An did not claim that the new arrangement had solved every problem.", "The experience changed the way the library selected volunteers. Applicants were still interviewed, but they were also given a practical task and time to reflect on it. An continued to value confidence. She simply stopped treating it as a substitute for reliability, empathy or good judgement. The question was no longer who made the strongest first impression, but whose behaviour suited the work and how different strengths could support one another."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Volunteer clubs need one permanent leader.", "Leadership suitability is better judged through behaviour and complementary strengths.", "Interviews should replace practical tasks.", "Quiet people always make better leaders."], "a": "B", "e": "The whole passage shows how the trial revealed complementary strengths; it does not say quiet people are always better.", "p": []}, {"t": "Detail", "q": "Why did An initially notice Minh?", "o": ["He kept the most accurate records.", "He had managed the library before.", "He arrived before all the other applicants.", "He spoke comfortably and offered ideas."], "a": "D", "e": "Paragraph 1: <i>spoke easily, suggested several activities</i>.", "p": [1]}, {"t": "Detail", "q": "What did Lan do with the nervous child?", "o": ["She allowed him time to read.", "She replaced his book immediately.", "She read every sentence for him.", "She asked Minh to take over."], "a": "A", "e": "Paragraph 2: <i>waited patiently while he read</i>.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'attracted' is closest in meaning to ____.", "o": ["drew", "divided", "avoided", "required"], "a": "A", "e": "<i>Attract attention</i> means to draw attention.", "p": [2]}, {"t": "Detail", "q": "Why was Lan's response to lateness described as assertive?", "o": ["She explained an expectation while respecting the volunteer.", "She publicly criticised the volunteer.", "She pretended the delay had no effect.", "She refused to hear any explanation."], "a": "A", "e": "Paragraph 3: she first asked what had happened, then clearly explained why everyone needed to be on time.", "p": [3]}, {"t": "Reference", "q": "What does 'these observations' in paragraph 4 refer to?", "o": ["The library's book replacement costs.", "The children's reading scores at school.", "Comments about how the applicants behaved during the trial.", "The families' weekend schedules."], "a": "C", "e": "Paragraph 4 links it to the feedback about the two applicants' styles during the trial.", "p": [4]}, {"t": "Inference", "q": "What can be inferred from the parent's warning?", "o": ["First impressions are always false.", "Three Saturdays reveal a whole personality.", "Personality can never be discussed.", "Behaviour can vary with the situation."], "a": "D", "e": "Paragraph 4: people behave differently in an unfamiliar group, among friends and on a difficult day.", "p": [4]}, {"t": "Detail", "q": "Which responsibility was given to Minh?", "o": ["Replacing damaged books.", "Public events.", "Keeping all attendance records.", "Weekly reading coordination."], "a": "B", "e": "Paragraph 5 clearly gives Minh <i>public events</i>.", "p": [5]}, {"t": "Detail", "q": "Which issue remained after the change?", "o": ["Neither volunteer accepted the plan.", "Parents refused to give feedback.", "The Friday meetings were cancelled.", "Attendance was uneven."], "a": "D", "e": "Paragraph 5: <i>attendance still varied</i>.", "p": [5]}, {"t": "Attitude", "q": "What is the author's attitude towards An's final approach?", "o": ["Completely dismissive.", "Certain that it guarantees success.", "Supportive but aware of its limits.", "Concerned only with its financial cost."], "a": "C", "e": "The change is described positively, but paragraphs 4–5 still mention its limits.", "p": [4, 5]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "445 words · 10 questions · 15 minutes", "title": "Learning to speak up", "paras": ["When Thu joined a software company as a junior engineer, her manager described her as \"technically excellent but very quiet\". In meetings, she rarely shared her opinions, even when she had noticed a problem in the team's plan. She was not unfriendly; she simply felt uncomfortable speaking in front of more experienced colleagues. After six months, she realised that her silence was beginning to affect her work. Other people received credit for ideas she had suggested privately.", "The company offered a mentoring scheme, and Thu was paired with Duc, a senior developer known for his calm and patient manner. At their first meeting, Thu expected him to give her a list of public-speaking tips. Instead, Duc asked her to describe a recent meeting in detail. He wanted to understand exactly when she had decided to stay silent and why. Thu discovered that she usually had something to say but waited until she felt completely certain. By then, the discussion had often moved on.", "Duc suggested a few small changes rather than a complete transformation. Before each meeting, Thu would write down one question or comment. She would try to speak within the first ten minutes, before her nerves grew stronger. If she was unsure, she could use tentative phrases such as \"I might be wrong, but…\". Duc stressed that being assertive did not mean becoming loud or aggressive. It meant expressing a view clearly while respecting other people's views.", "The first attempts were uncomfortable. During one meeting, Thu's voice shook, and a colleague interrupted her before she had finished. Afterwards, she told Duc that the plan was not working. He reminded her that confidence usually follows action rather than coming before it. He also spoke privately to the team leader, who agreed to give everyone a short turn to comment at the end of each discussion. This change helped other quiet team members as well.", "Three months later, Thu was not the most talkative person in the room, and she did not want to be. However, she regularly contributed ideas, and her careful questions often prevented costly mistakes. Her manager noted that she had become more confident without losing the qualities that made her valuable: she still listened closely and thought carefully before acting.", "Thu now mentors new staff herself. She tells them that personality is not something they have to replace in order to succeed. Quiet people can learn particular skills, such as speaking up at the right moment, in the same way that talkative people can learn to listen. In her view, the aim is not to become someone else, but to give others a chance to benefit from what you already notice."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Why quiet people should avoid technical jobs.", "How a quiet employee learned to share her ideas without changing who she is.", "How to become the most talkative person in meetings.", "Why mentors should replace team leaders."], "a": "B", "e": "The passage follows Thu as she learns to speak up, and paragraphs 5–6 stress that she kept her own qualities.", "p": [5, 6]}, {"t": "Detail", "q": "What problem did Thu's silence cause at first?", "o": ["She lost her job.", "Her manager stopped inviting her to meetings.", "Other people got credit for her ideas.", "She made several technical mistakes."], "a": "C", "e": "Paragraph 1: <i>Other people received credit for ideas she had suggested privately.</i>", "p": [1]}, {"t": "Detail", "q": "What did Duc do at their first meeting?", "o": ["He gave her a list of public-speaking tips.", "He introduced her to the team leader.", "He asked her to describe a recent meeting in detail.", "He told her to speak more loudly."], "a": "C", "e": "Paragraph 2: <i>Instead, Duc asked her to describe a recent meeting in detail.</i> Option A is what Thu expected, not what happened.", "p": [2]}, {"t": "Inference", "q": "Why did Thu often say nothing in meetings?", "o": ["She had no ideas to offer.", "She waited until she felt completely sure.", "She was not allowed to speak.", "She did not like her colleagues."], "a": "B", "e": "Paragraph 2: she <i>usually had something to say but waited until she felt completely certain</i>.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'tentative' is closest in meaning to ____.", "o": ["rude", "not certain", "loud", "final"], "a": "B", "e": "The phrase <i>I might be wrong, but…</i> shows the speaker is not sure.", "p": [3]}, {"t": "Detail", "q": "According to Duc, being assertive means ____.", "o": ["speaking more loudly than others", "never accepting criticism", "talking in every part of a meeting", "expressing a view clearly while respecting others"], "a": "D", "e": "Paragraph 3: <i>expressing a view clearly while respecting other people's views</i>.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'rather than coming before it' refers to ____.", "o": ["confidence", "action", "the plan", "the meeting"], "a": "B", "e": "Confidence follows action rather than coming before <b>action</b>.", "p": [4]}, {"t": "Detail", "q": "What change did the team leader make?", "o": ["He cancelled long meetings.", "He asked Thu to lead the meetings.", "He stopped people from asking questions.", "He gave everyone a short turn to comment at the end."], "a": "D", "e": "Paragraph 4: <i>give everyone a short turn to comment at the end of each discussion</i>.", "p": [4]}, {"t": "Detail", "q": "Which is TRUE about Thu three months later?", "o": ["She had become the most talkative person in the room.", "She stopped asking questions.", "She still listened closely and thought carefully.", "She had left the mentoring scheme."], "a": "C", "e": "Paragraph 5: <i>she still listened closely and thought carefully before acting</i>.", "p": [5]}, {"t": "Attitude", "q": "What is Thu's view of personality in the last paragraph?", "o": ["People can learn specific skills without becoming someone else.", "It must be replaced in order to succeed.", "Talkative people always make better leaders.", "It can never be changed in any way."], "a": "A", "e": "Paragraph 6: <i>the aim is not to become someone else</i>; quiet people can learn particular skills.", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "477 words · 10 questions · 15 minutes", "title": "The person behind the profile", "paras": ["When Quynh, a university student in Da Nang, was looking for a flatmate, she received messages from twelve people in two days. She had no time to meet them all, so she did what many people now do: she looked at their social media profiles. Within an hour she had made a shortlist of three. One applicant posted photos of mountain trips and charity events; another shared mostly jokes; a third had almost no posts at all. Quynh decided that the first person seemed generous and sociable, the second immature, and the third probably unfriendly.", "Her choice turned out to be a poor one. The adventurous applicant, Vy, was pleasant but rarely at home, and she often forgot to pay her share of the bills on time. Several months later, Quynh met the applicant with the empty profile at a friend's party. He was warm, funny and, as Quynh later heard from a mutual friend, extremely reliable. He simply did not enjoy posting online.", "Quynh's experience reflects a wider problem. A profile is not a random sample of someone's life; it is a selection. People tend to share moments that make them look interesting, successful or kind, and they leave out the ordinary days. Some deliberately build an image, while others post very little for reasons that have nothing to do with personality, such as privacy, work rules or lack of time. As a result, the information that viewers rely on is both incomplete and uneven.", "This does not mean that profiles reveal nothing. Some behaviour is difficult to fake over a long period. A person who regularly insults others in comments, for example, is giving a fairly clear signal. The problem lies less in the information itself than in the confidence with which we interpret it. A few photos can lead us to imagine a complete character, and once we have formed that picture, we tend to notice evidence that supports it and ignore evidence that does not.", "Employers face a similar temptation. Some recruiters check candidates' public profiles before an interview, and a single old post can influence their opinion more than years of work experience. For this reason, many career advisers recommend that employers who choose to look at profiles should decide in advance exactly what they are looking for, such as evidence of abusive behaviour, rather than forming a general impression of a candidate's personality.", "Quynh now uses social media differently. She still looks at profiles, but she treats them as a starting point for questions rather than as answers. When she needed a new flatmate last year, she arranged short video calls with four applicants and asked each of them the same questions about bills, cleaning and noise. \"It took longer,\" she admits, \"but I stopped choosing people for the life they post and started choosing them for the way they live.\""], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Why online profiles can give a misleading picture of personality.", "How to become popular on social media.", "Why students should live alone.", "How employers advertise jobs online."], "a": "A", "e": "The passage shows how Quynh misjudged people from their profiles and explains why profiles are incomplete.", "p": []}, {"t": "Detail", "q": "Why did Quynh look at the applicants' profiles?", "o": ["Her friends told her to.", "She did not have time to meet them all.", "The applicants asked her to.", "She wanted to find a new job."], "a": "B", "e": "Paragraph 1: <i>She had no time to meet them all, so she … looked at their social media profiles.</i>", "p": [1]}, {"t": "Detail", "q": "What was the problem with Vy as a flatmate?", "o": ["She was unfriendly.", "She invited too many guests.", "She often paid her share of the bills late.", "She posted photos of Quynh online."], "a": "C", "e": "Paragraph 2: <i>she often forgot to pay her share of the bills on time</i>.", "p": [2]}, {"t": "Inference", "q": "What can be inferred about the applicant with the empty profile?", "o": ["He was as unfriendly as Quynh expected.", "He did not want to live with anyone.", "He worked for a social media company.", "He would probably have been a good flatmate."], "a": "D", "e": "Paragraph 2: he was <i>warm, funny and … extremely reliable</i>, the opposite of Quynh's first judgement.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'deliberately' is closest in meaning to ____.", "o": ["without thinking", "by accident", "very slowly", "on purpose"], "a": "D", "e": "<i>Some deliberately build an image</i>: they do it intentionally, on purpose.", "p": [3]}, {"t": "Detail", "q": "Which of these is NOT given as a reason why some people post very little?", "o": ["Privacy.", "Dislike of other people.", "Lack of time.", "Work rules."], "a": "B", "e": "Paragraph 3 lists <i>privacy, work rules or lack of time</i>. Disliking people is <b>not</b> mentioned.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'evidence that supports it' refers to ____.", "o": ["the information", "the picture we have formed", "a long period", "the comment"], "a": "B", "e": "<i>once we have formed that picture, we tend to notice evidence that supports it</i>: it = the picture.", "p": [4]}, {"t": "Detail", "q": "According to paragraph 4, what is the main problem with judging people from profiles?", "o": ["Profiles contain no useful information.", "Most people fake their behaviour online.", "Photos are usually edited.", "We interpret limited information too confidently."], "a": "D", "e": "Paragraph 4: <i>The problem lies less in the information itself than in the confidence with which we interpret it.</i>", "p": [4]}, {"t": "Detail", "q": "What do many career advisers recommend to employers?", "o": ["Never interviewing candidates in person.", "Asking candidates to delete old posts.", "Deciding in advance exactly what they are looking for.", "Hiring only candidates with many followers."], "a": "C", "e": "Paragraph 5: <i>decide in advance exactly what they are looking for … rather than forming a general impression</i>.", "p": [5]}, {"t": "Inference", "q": "How does Quynh choose flatmates now?", "o": ["She only chooses people she already knows.", "She refuses to look at profiles.", "She asks every applicant the same practical questions.", "She chooses the person with the most interesting life."], "a": "C", "e": "Paragraph 6: <i>asked each of them the same questions about bills, cleaning and noise</i>.", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "492 words · 10 questions · 15 minutes", "title": "Testing for personality", "paras": ["Many large companies now ask job applicants to complete a personality questionnaire before an interview. Typically, applicants read statements such as \"I enjoy meeting new people\" or \"I like to plan my work carefully\" and indicate how strongly they agree. The results are then compared with a profile that the employer considers suitable for the role. Supporters argue that this approach makes recruitment more objective; critics reply that it simply replaces one kind of guesswork with another.", "The case in favour rests on consistency. Interviewers, however experienced, are influenced by factors that have little to do with ability: a firm handshake, a shared hometown or a candidate's confident manner. A questionnaire asks every applicant the same questions in the same way. In theory, at least, a shy candidate who would struggle to make a strong impression in a twenty-minute conversation has an equal chance to show that she is careful, cooperative and calm under pressure.", "Critics point to several weaknesses. The most obvious is that applicants can often guess which answers an employer wants. Someone applying for a sales position is unlikely to admit that they dislike talking to strangers. Test designers try to reduce this problem by including similar statements in different forms and by checking whether the answers are consistent, but they cannot eliminate it entirely. A second concern is that the 'ideal' profile may be based on the people who already work in a company. If most current managers are outgoing and competitive, a test designed around them may screen out applicants who would bring a valuable but different style.", "There is also the question of how personality relates to performance. Being organised and dependable does seem to matter in many kinds of work. Yet the same trait can be an advantage in one situation and a disadvantage in another. A very cautious employee may prevent costly errors in an accounting department but slow down a team that needs to experiment. A test score describes a tendency; it cannot predict exactly how a person will respond to a particular manager, colleague or crisis.", "For these reasons, many human resources specialists recommend treating questionnaires as one source of information among several, never as the only basis for rejecting a candidate. Results can be used to plan interview questions: if an applicant's answers suggest a preference for working alone, the interviewer might ask for an example of successful teamwork. Applicants should also be told how the information will be used and stored, and they should be able to see their own results.", "In the end, the debate is less about the tests themselves than about what employers hope they will do. A questionnaire can make some of an interviewer's assumptions visible and encourage more structured conversations. It cannot remove the need for human judgement. Used carefully, it may widen the range of people an organisation is willing to consider; used carelessly, it may simply give old preferences the appearance of science."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to answer a personality questionnaire.", "Why companies should stop interviewing candidates.", "How to become a human resources specialist.", "The benefits and limits of using personality questionnaires in recruitment."], "a": "D", "e": "The passage presents the arguments for and against questionnaires and recommends careful use.", "p": []}, {"t": "Detail", "q": "How do applicants usually complete the questionnaires?", "o": ["By saying how strongly they agree with statements.", "By writing a short essay about themselves.", "By talking to an interviewer.", "By solving maths problems."], "a": "A", "e": "Paragraph 1: they <i>read statements … and indicate how strongly they agree</i>.", "p": [1]}, {"t": "Detail", "q": "What is the main argument in favour of the questionnaires?", "o": ["They are cheaper than interviews.", "They are very short.", "Every applicant is assessed in the same way.", "Applicants enjoy completing them."], "a": "C", "e": "Paragraph 2: <i>The case in favour rests on consistency … the same questions in the same way.</i>", "p": [2]}, {"t": "Purpose", "q": "Why does the writer mention a shy candidate in paragraph 2?", "o": ["To show that a questionnaire may give a fairer chance to people who do not impress in interviews.", "To explain why interviews should be longer.", "To suggest that shy people should not apply for jobs.", "To show that shy people are poor employees."], "a": "A", "e": "Paragraph 2: a shy candidate <i>has an equal chance to show</i> her qualities, even if she would struggle in a short conversation.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'eliminate' is closest in meaning to ____.", "o": ["remove completely", "explain clearly", "notice", "increase"], "a": "A", "e": "<i>reduce this problem … but they cannot eliminate it entirely</i>: they cannot remove it completely.", "p": [3]}, {"t": "Detail", "q": "How do test designers try to stop applicants from giving false answers?", "o": ["By interviewing them twice.", "By asking their previous employers.", "By including similar statements in different forms and checking consistency.", "By limiting the time for each question."], "a": "C", "e": "Paragraph 3: <i>including similar statements in different forms and … checking whether the answers are consistent</i>.", "p": [3]}, {"t": "Detail", "q": "What risk is described when the 'ideal' profile is based on current managers?", "o": ["Managers may refuse to take the test.", "The test may become too expensive.", "The company may hire too many shy people.", "Applicants with different but valuable styles may be rejected."], "a": "D", "e": "Paragraph 3: it <i>may screen out applicants who would bring a valuable but different style</i>.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'it cannot predict exactly' refers to ____.", "o": ["a test score", "a tendency", "an accounting department", "a team"], "a": "A", "e": "<i>A test score describes a tendency; it cannot predict exactly …</i>: it = a test score.", "p": [4]}, {"t": "Detail", "q": "What do many human resources specialists recommend?", "o": ["Using the results to plan interview questions.", "Hiding the results from applicants.", "Using questionnaires as the only way to reject candidates.", "Testing only applicants for sales jobs."], "a": "A", "e": "Paragraph 5: <i>Results can be used to plan interview questions.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's overall attitude towards personality questionnaires?", "o": ["Completely positive: they make recruitment perfectly fair.", "Cautious: they can help if used carefully, but cannot replace human judgement.", "Completely negative: they should be banned.", "Uninterested: the topic is not important."], "a": "B", "e": "Paragraph 6: <i>It cannot remove the need for human judgement. Used carefully, it may widen …; used carelessly, …</i>", "p": [6]}]});
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
@@ -1335,7 +1852,7 @@ seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep01-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep01-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[{"q": "The new recruit enjoys meeting people and chatting at events. She is ____.", "o": ["sociable", "stubborn", "insensitive", "isolated"], "a": "A", "e": "<b>sociable</b>: enjoys being with and talking to other people."}, {"q": "Refusing to change an opinion despite clear evidence can be ____.", "o": ["adaptable", "sociable", "generous", "stubborn"], "a": "D", "e": "<b>stubborn</b>: refusing to change your mind even when there are good reasons."}, {"q": "My colleague always keeps her promises and finishes her work on time. She is very ____.", "o": ["selfish", "reliable", "shy", "stubborn"], "a": "B", "e": "<b>reliable</b>: you can trust someone to do what they say."}, {"q": "He waited calmly for an hour without complaining. He was very ____.", "o": ["ambitious", "sensitive", "patient", "generous"], "a": "C", "e": "<b>patient</b>: able to wait or deal with problems calmly."}, {"q": "Lan feels nervous and goes red when she meets new people. She is quite ____.", "o": ["confident", "sociable", "honest", "shy"], "a": "D", "e": "<b>shy</b>: nervous and uncomfortable with new people."}, {"q": "Which word has the opposite meaning to 'selfish'?", "o": ["generous", "stubborn", "sensitive", "ambitious"], "a": "A", "e": "<b>generous</b> people give and share; <i>selfish</i> people think only of themselves."}, {"q": "I'd like an ____ answer, even if it is not what I want to hear.", "o": ["honesty", "honest", "honestly", "honour"], "a": "B", "e": "An adjective is needed before the noun <i>answer</i> → <b>honest</b>."}, {"q": "My grandmother is always ____ to animals and never hurts them.", "o": ["kindness", "kindly", "kind", "kinder than"], "a": "C", "e": "After <i>is</i> we need an adjective: <b>kind</b> to someone."}, {"q": "Thanks to his ____ attitude, he finished the project two days early.", "o": ["lazy", "hard-working", "shy", "selfish"], "a": "B", "e": "<b>hard-working</b>: putting a lot of effort into work."}, {"q": "____ people only think about what they want and ignore other people's needs.", "o": ["Generous", "Considerate", "Patient", "Selfish"], "a": "D", "e": "<b>Selfish</b>: caring only about yourself."}, {"q": "He is very ____ with his time: he often helps his neighbours for free.", "o": ["generous", "stubborn", "shy", "sensitive"], "a": "A", "e": "<b>generous with</b> time or money: happy to give it to others."}, {"q": "A ____ person feels sure about their own abilities.", "o": ["shy", "sensitive", "confident", "stubborn"], "a": "C", "e": "<b>confident</b>: sure of yourself and your abilities."}, {"q": "An ____ person is willing to listen to new and different ideas.", "o": ["stubborn", "open-minded", "selfish", "ambitious"], "a": "B", "e": "<b>open-minded</b>: willing to consider new ideas."}, {"q": "My roommate is very ____: she always keeps quiet when I am sleeping.", "o": ["considerate", "ambitious", "stubborn", "confident"], "a": "A", "e": "<b>considerate</b>: thinking about other people's feelings and needs."}, {"q": "Hoa is very ____. She wants to run her own company before she is thirty.", "o": ["shy", "patient", "sensitive", "ambitious"], "a": "D", "e": "<b>ambitious</b>: having a strong wish to be successful."}, {"q": "Be careful what you say to Tuan. He is very ____ to criticism.", "o": ["sensitive", "sensible", "generous", "reliable"], "a": "A", "e": "<b>sensitive to</b> criticism: easily upset by it. (<i>Sensible</i> means having good judgement.)"}, {"q": "Our new manager is very ____: she changes her plans quickly when things go wrong.", "o": ["stubborn", "selfish", "adaptable", "shy"], "a": "C", "e": "<b>adaptable</b>: able to change to suit new situations."}, {"q": "Praising children for their effort can help them build their ____.", "o": ["selfishness", "self-esteem", "stubbornness", "self-service"], "a": "B", "e": "<b>build self-esteem</b>: increase the feeling of confidence in yourself."}, {"q": "I wore a suit to the interview because I wanted to ____ a good impression.", "o": ["do", "take", "have", "make"], "a": "D", "e": "The collocation is <b>make a good impression</b>."}, {"q": "Which word is closest in meaning to 'considerate'?", "o": ["thoughtful", "careless", "talkative", "lazy"], "a": "A", "e": "<b>thoughtful</b> and <i>considerate</i> both mean thinking about others."}, {"q": "Which word describes the opposite of an open-minded person?", "o": ["generous", "narrow-minded", "hard-working", "reliable"], "a": "B", "e": "<b>narrow-minded</b>: unwilling to accept new or different ideas."}, {"q": "Her ____ helped the team stay calm during the crisis.", "o": ["patient", "patiently", "patience", "impatient"], "a": "C", "e": "After <i>her</i> we need a noun: <b>patience</b>."}, {"q": "I admire his ____: he always tells the truth.", "o": ["honest", "honestly", "dishonest", "honesty"], "a": "D", "e": "After <i>his</i> we need a noun: <b>honesty</b>."}, {"q": "The ____ of the volunteers surprised everyone: they gave all their free time to the project.", "o": ["generosity", "generous", "generously", "generate"], "a": "A", "e": "After <i>the</i> we need a noun: <b>generosity</b>."}, {"q": "Thu showed great ____ when she gave a speech to five hundred people.", "o": ["confident", "confidently", "confidence", "confide"], "a": "C", "e": "After <i>great</i> we need a noun: <b>confidence</b>."}, {"q": "Nam normally ____ the team with its weekly report.", "o": ["helping", "helps", "is help", "help"], "a": "B", "e": "<b>helps</b>: <i>normally</i> + a habit → present simple, third person."}, {"q": "Listen! Our normally quiet colleague ____ a joke.", "o": ["is telling", "tell", "has tell", "tells"], "a": "A", "e": "<b>is telling</b>: <i>Listen!</i> marks an action happening now."}, {"q": "Why ____ she always arrive early?", "o": ["do", "does", "has", "is"], "a": "B", "e": "<b>does</b>: a present simple question with <i>she</i> uses does + V."}, {"q": "His ____ makes people trust him.", "o": ["dishonest", "honesty", "honestly", "honest"], "a": "B", "e": "<b>honesty</b>: after <i>his</i> we need a noun for a quality."}, {"q": "Today he ____ unusually rude; this is not typical of him.", "o": ["does being", "be", "has being", "is being"], "a": "D", "e": "<b>is being</b>: it stresses temporary behaviour."}, {"q": "She tends ____ before judging a person.", "o": ["listened", "listen", "to listen", "listening"], "a": "C", "e": "<b>to listen</b>: tend to + V."}, {"q": "My brother usually ____ in an office, but this month he ____ from home.", "o": ["works / is working", "is working / works", "works / works", "is working / is working"], "a": "A", "e": "<i>usually</i> → present simple <b>works</b>; <i>this month</i> (temporary) → <b>is working</b>."}, {"q": "I ____ what you mean.", "o": ["am understanding", "understanding", "understands", "understand"], "a": "D", "e": "<i>Understand</i> is a state verb → present simple <b>understand</b>."}, {"q": "Look! The children ____ their toys with the new boy.", "o": ["share", "are sharing", "shares", "is sharing"], "a": "B", "e": "<i>Look!</i> → an action happening now; plural subject → <b>are sharing</b>."}, {"q": "She ____ late for meetings; she is very reliable.", "o": ["never arrives", "is never arriving", "never arrive", "doesn't never arrive"], "a": "A", "e": "A habit with <i>never</i> → <b>never arrives</b> (she → -s; no double negative)."}, {"q": "____ your sister often help you with your homework?", "o": ["Is", "Do", "Does", "Are"], "a": "C", "e": "Present simple question, singular subject → <b>Does</b> + S + V."}, {"q": "At the moment, we ____ for a new team leader.", "o": ["look", "looks", "are looking", "have look"], "a": "C", "e": "<i>At the moment</i> → present continuous <b>are looking</b>."}, {"q": "He ____ to be shy when he meets new people.", "o": ["tend", "tends", "is tend", "tending"], "a": "B", "e": "Singular subject + general truth → <b>tends</b> (tend to + V)."}, {"q": "This soup ____ delicious.", "o": ["is tasting", "taste", "tasting", "tastes"], "a": "D", "e": "<i>Taste</i> meaning 'have a flavour' is a state verb → <b>tastes</b>."}, {"q": "I ____ a very interesting book about personality these days.", "o": ["am reading", "read", "reads", "am read"], "a": "A", "e": "<i>these days</i> → a temporary activity in progress → <b>am reading</b>."}, {"q": "Why ____ you ____ so impatient today? You are usually very calm.", "o": ["do / be", "are / being", "are / be", "do / being"], "a": "B", "e": "Temporary behaviour → <b>are you being</b> + adjective."}, {"q": "Kind people ____ about other people's feelings.", "o": ["thinks", "are thinking", "think", "thinking"], "a": "C", "e": "A general truth with a plural subject → <b>think</b>."}, {"q": "\"____ he like working in a team?\" – \"Yes, he does.\"", "o": ["Is", "Does", "Do", "Has"], "a": "B", "e": "The short answer <i>Yes, he does</i> shows a present simple question → <b>Does</b>."}, {"q": "The Earth ____ around the Sun.", "o": ["is going", "go", "going", "goes"], "a": "D", "e": "A scientific fact → present simple <b>goes</b>."}, {"q": "Please be quiet. The baby ____.", "o": ["is sleeping", "sleeps", "sleep", "slept"], "a": "A", "e": "An action happening now → <b>is sleeping</b>."}, {"q": "She ____ a lot of friends because she is very sociable.", "o": ["is having", "have", "has", "having"], "a": "C", "e": "<i>Have</i> meaning possess is a state verb → <b>has</b>."}, {"q": "My parents ____ in Da Nang, but they ____ with us in Saigon this week.", "o": ["are living / stay", "live / are staying", "live / stay", "are living / are staying"], "a": "B", "e": "Permanent situation → <b>live</b>; temporary situation this week → <b>are staying</b>."}, {"q": "I ____ him because he often tells lies.", "o": ["am not believing", "not believe", "doesn't believe", "don't believe"], "a": "D", "e": "<i>Believe</i> is a state verb → present simple negative <b>don't believe</b>."}, {"q": "She answered the interviewer's questions ____.", "o": ["confident", "confidently", "confidence", "more confident"], "a": "B", "e": "An adverb describes how she answered → <b>confidently</b>."}, {"q": "Our teacher ____ us to be patient with each other.", "o": ["always tells", "is always tell", "always tell", "always telling"], "a": "A", "e": "A habit → present simple with <i>always</i>: <b>always tells</b>."}];
+const TEST=[{"q": "The new recruit enjoys meeting people and chatting at events. She is ____.", "o": ["sociable", "stubborn", "insensitive", "isolated"], "a": "A", "e": "<b>sociable</b>: enjoys being with and talking to other people."}, {"q": "Refusing to change an opinion despite clear evidence can be ____.", "o": ["adaptable", "sociable", "stubborn", "generous"], "a": "C", "e": "<b>stubborn</b>: refusing to change your mind even when there are good reasons."}, {"q": "My colleague always keeps her promises and finishes her work on time. She is very ____.", "o": ["selfish", "reliable", "shy", "stubborn"], "a": "B", "e": "<b>reliable</b>: you can trust someone to do what they say."}, {"q": "He waited calmly for an hour without complaining. He was very ____.", "o": ["ambitious", "sensitive", "generous", "patient"], "a": "D", "e": "<b>patient</b>: able to wait or deal with problems calmly."}, {"q": "Lan feels nervous and goes red when she meets new people. She is quite ____.", "o": ["confident", "sociable", "honest", "shy"], "a": "D", "e": "<b>shy</b>: nervous and uncomfortable with new people."}, {"q": "Which word has the opposite meaning to 'selfish'?", "o": ["generous", "stubborn", "sensitive", "ambitious"], "a": "A", "e": "<b>generous</b> people give and share; <i>selfish</i> people think only of themselves."}, {"q": "I'd like an ____ answer, even if it is not what I want to hear.", "o": ["honest", "honesty", "honestly", "honour"], "a": "A", "e": "An adjective is needed before the noun <i>answer</i> → <b>honest</b>."}, {"q": "My grandmother is always ____ to animals and never hurts them.", "o": ["kindness", "kind", "kindly", "kinder than"], "a": "B", "e": "After <i>is</i> we need an adjective: <b>kind</b> to someone."}, {"q": "Thanks to his ____ attitude, he finished the project two days early.", "o": ["lazy", "shy", "hard-working", "selfish"], "a": "C", "e": "<b>hard-working</b>: putting a lot of effort into work."}, {"q": "____ people only think about what they want and ignore other people's needs.", "o": ["Generous", "Selfish", "Patient", "Considerate"], "a": "B", "e": "<b>Selfish</b>: caring only about yourself."}, {"q": "He is very ____ with his time: he often helps his neighbours for free.", "o": ["shy", "stubborn", "generous", "sensitive"], "a": "C", "e": "<b>generous with</b> time or money: happy to give it to others."}, {"q": "A ____ person feels sure about their own abilities.", "o": ["confident", "sensitive", "shy", "stubborn"], "a": "A", "e": "<b>confident</b>: sure of yourself and your abilities."}, {"q": "An ____ person is willing to listen to new and different ideas.", "o": ["stubborn", "ambitious", "selfish", "open-minded"], "a": "D", "e": "<b>open-minded</b>: willing to consider new ideas."}, {"q": "My roommate is very ____: she always keeps quiet when I am sleeping.", "o": ["considerate", "ambitious", "stubborn", "confident"], "a": "A", "e": "<b>considerate</b>: thinking about other people's feelings and needs."}, {"q": "Hoa is very ____. She wants to run her own company before she is thirty.", "o": ["shy", "patient", "ambitious", "sensitive"], "a": "C", "e": "<b>ambitious</b>: having a strong wish to be successful."}, {"q": "Be careful what you say to Tuan. He is very ____ to criticism.", "o": ["sensitive", "sensible", "generous", "reliable"], "a": "A", "e": "<b>sensitive to</b> criticism: easily upset by it. (<i>Sensible</i> means having good judgement.)"}, {"q": "Our new manager is very ____: she changes her plans quickly when things go wrong.", "o": ["stubborn", "selfish", "adaptable", "shy"], "a": "C", "e": "<b>adaptable</b>: able to change to suit new situations."}, {"q": "Praising children for their effort can help them build their ____.", "o": ["selfishness", "stubbornness", "self-esteem", "self-service"], "a": "C", "e": "<b>build self-esteem</b>: increase the feeling of confidence in yourself."}, {"q": "I wore a suit to the interview because I wanted to ____ a good impression.", "o": ["make", "take", "have", "do"], "a": "A", "e": "The collocation is <b>make a good impression</b>."}, {"q": "Which word is closest in meaning to 'considerate'?", "o": ["lazy", "careless", "talkative", "thoughtful"], "a": "D", "e": "<b>thoughtful</b> and <i>considerate</i> both mean thinking about others."}, {"q": "Which word describes the opposite of an open-minded person?", "o": ["generous", "narrow-minded", "hard-working", "reliable"], "a": "B", "e": "<b>narrow-minded</b>: unwilling to accept new or different ideas."}, {"q": "Her ____ helped the team stay calm during the crisis.", "o": ["patient", "patiently", "impatient", "patience"], "a": "D", "e": "After <i>her</i> we need a noun: <b>patience</b>."}, {"q": "I admire his ____: he always tells the truth.", "o": ["honest", "honesty", "dishonest", "honestly"], "a": "B", "e": "After <i>his</i> we need a noun: <b>honesty</b>."}, {"q": "The ____ of the volunteers surprised everyone: they gave all their free time to the project.", "o": ["generate", "generous", "generously", "generosity"], "a": "D", "e": "After <i>the</i> we need a noun: <b>generosity</b>."}, {"q": "Thu showed great ____ when she gave a speech to five hundred people.", "o": ["confident", "confidence", "confidently", "confide"], "a": "B", "e": "After <i>great</i> we need a noun: <b>confidence</b>."}, {"q": "Nam normally ____ the team with its weekly report.", "o": ["helping", "helps", "is help", "help"], "a": "B", "e": "<b>helps</b>: <i>normally</i> + a habit → present simple, third person."}, {"q": "Listen! Our normally quiet colleague ____ a joke.", "o": ["has tell", "tell", "is telling", "tells"], "a": "C", "e": "<b>is telling</b>: <i>Listen!</i> marks an action happening now."}, {"q": "Why ____ she always arrive early?", "o": ["does", "do", "has", "is"], "a": "A", "e": "<b>does</b>: a present simple question with <i>she</i> uses does + V."}, {"q": "His ____ makes people trust him.", "o": ["honesty", "dishonest", "honestly", "honest"], "a": "A", "e": "<b>honesty</b>: after <i>his</i> we need a noun for a quality."}, {"q": "Today he ____ unusually rude; this is not typical of him.", "o": ["does being", "be", "has being", "is being"], "a": "D", "e": "<b>is being</b>: it stresses temporary behaviour."}, {"q": "She tends ____ before judging a person.", "o": ["to listen", "listen", "listened", "listening"], "a": "A", "e": "<b>to listen</b>: tend to + V."}, {"q": "My brother usually ____ in an office, but this month he ____ from home.", "o": ["is working / works", "works / is working", "works / works", "is working / is working"], "a": "B", "e": "<i>usually</i> → present simple <b>works</b>; <i>this month</i> (temporary) → <b>is working</b>."}, {"q": "I ____ what you mean.", "o": ["am understanding", "understanding", "understand", "understands"], "a": "C", "e": "<i>Understand</i> is a state verb → present simple <b>understand</b>."}, {"q": "Look! The children ____ their toys with the new boy.", "o": ["are sharing", "share", "shares", "is sharing"], "a": "A", "e": "<i>Look!</i> → an action happening now; plural subject → <b>are sharing</b>."}, {"q": "She ____ late for meetings; she is very reliable.", "o": ["is never arriving", "never arrives", "never arrive", "doesn't never arrive"], "a": "B", "e": "A habit with <i>never</i> → <b>never arrives</b> (she → -s; no double negative)."}, {"q": "____ your sister often help you with your homework?", "o": ["Is", "Do", "Are", "Does"], "a": "D", "e": "Present simple question, singular subject → <b>Does</b> + S + V."}, {"q": "At the moment, we ____ for a new team leader.", "o": ["are looking", "looks", "look", "have look"], "a": "A", "e": "<i>At the moment</i> → present continuous <b>are looking</b>."}, {"q": "He ____ to be shy when he meets new people.", "o": ["tend", "is tend", "tends", "tending"], "a": "C", "e": "Singular subject + general truth → <b>tends</b> (tend to + V)."}, {"q": "This soup ____ delicious.", "o": ["is tasting", "tastes", "tasting", "taste"], "a": "B", "e": "<i>Taste</i> meaning 'have a flavour' is a state verb → <b>tastes</b>."}, {"q": "I ____ a very interesting book about personality these days.", "o": ["read", "am reading", "reads", "am read"], "a": "B", "e": "<i>these days</i> → a temporary activity in progress → <b>am reading</b>."}, {"q": "Why ____ you ____ so impatient today? You are usually very calm.", "o": ["do / be", "are / be", "are / being", "do / being"], "a": "C", "e": "Temporary behaviour → <b>are you being</b> + adjective."}, {"q": "Kind people ____ about other people's feelings.", "o": ["thinks", "are thinking", "think", "thinking"], "a": "C", "e": "A general truth with a plural subject → <b>think</b>."}, {"q": "\"____ he like working in a team?\" – \"Yes, he does.\"", "o": ["Is", "Has", "Do", "Does"], "a": "D", "e": "The short answer <i>Yes, he does</i> shows a present simple question → <b>Does</b>."}, {"q": "The Earth ____ around the Sun.", "o": ["is going", "go", "goes", "going"], "a": "C", "e": "A scientific fact → present simple <b>goes</b>."}, {"q": "Please be quiet. The baby ____.", "o": ["sleeps", "is sleeping", "sleep", "slept"], "a": "B", "e": "An action happening now → <b>is sleeping</b>."}, {"q": "She ____ a lot of friends because she is very sociable.", "o": ["is having", "have", "having", "has"], "a": "D", "e": "<i>Have</i> meaning possess is a state verb → <b>has</b>."}, {"q": "My parents ____ in Da Nang, but they ____ with us in Saigon this week.", "o": ["live / are staying", "are living / stay", "live / stay", "are living / are staying"], "a": "A", "e": "Permanent situation → <b>live</b>; temporary situation this week → <b>are staying</b>."}, {"q": "I ____ him because he often tells lies.", "o": ["am not believing", "not believe", "doesn't believe", "don't believe"], "a": "D", "e": "<i>Believe</i> is a state verb → present simple negative <b>don't believe</b>."}, {"q": "She answered the interviewer's questions ____.", "o": ["confident", "more confident", "confidence", "confidently"], "a": "D", "e": "An adverb describes how she answered → <b>confidently</b>."}, {"q": "Our teacher ____ us to be patient with each other.", "o": ["always tell", "is always tell", "always tells", "always telling"], "a": "C", "e": "A habit → present simple with <i>always</i>: <b>always tells</b>."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

@@ -979,18 +979,7 @@ $("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
 $("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
 
 /* ================= GRAMMAR ================= */
-const GM=[
- {q:"We ____ each other since we were ten.",o:["know","knew","have known","are knowing"],a:"C",e:"<i>since</i> + a situation that continues now → <b>have known</b> (state verb, not continuous)."},
- {q:"I ____ my cousin last weekend.",o:["have visited","visited","have been visiting","visit"],a:"B",e:"<i>last weekend</i> is a finished time → past simple <b>visited</b>."},
- {q:"They have been friends ____ 2019.",o:["for","since","ago","during"],a:"B",e:"A starting point → <b>since</b> 2019."},
- {q:"She has lived next door ____ five years.",o:["since","for","ago","from"],a:"B",e:"A length of time → <b>for</b> five years."},
- {q:"Have you replied to his message ____?",o:["already","ever","yet","since"],a:"C",e:"<b>yet</b> goes at the end of questions."},
- {q:"My parents ____ live in the countryside, but now they live in the city.",o:["used to","are used to","use to","get used to"],a:"A",e:"A past situation that has changed → <b>used to</b> + V."},
- {q:"I'm not used to ____ up so early.",o:["get","getting","got","gets"],a:"B",e:"<b>be used to + V-ing</b>."},
- {q:"Lan isn't here. She ____ to the library.",o:["has been","has gone","went","was"],a:"B",e:"She went and is still there → <b>has gone</b>."},
- {q:"How long ____ your best friend?",o:["do you know","did you know","have you known","are you knowing"],a:"C",e:"Duration until now → <b>have you known</b>."},
- {q:"I ____ never ____ an argument with my best friend.",o:["have / had","did / have","have / have","was / having"],a:"A",e:"Experience up to now → <b>have never had</b>."}
-];
+const GM=[{"q": "We ____ each other since we were ten.", "o": ["have known", "knew", "know", "are knowing"], "a": "A", "e": "<i>since</i> + a situation that continues now → <b>have known</b> (state verb, not continuous)."}, {"q": "I ____ my cousin last weekend.", "o": ["visited", "have visited", "have been visiting", "visit"], "a": "A", "e": "<i>last weekend</i> is a finished time → past simple <b>visited</b>."}, {"q": "They have been friends ____ 2019.", "o": ["for", "since", "ago", "during"], "a": "B", "e": "A starting point → <b>since</b> 2019."}, {"q": "She has lived next door ____ five years.", "o": ["since", "from", "ago", "for"], "a": "D", "e": "A length of time → <b>for</b> five years."}, {"q": "Have you replied to his message ____?", "o": ["already", "ever", "yet", "since"], "a": "C", "e": "<b>yet</b> goes at the end of questions."}, {"q": "My parents ____ live in the countryside, but now they live in the city.", "o": ["use to", "are used to", "used to", "get used to"], "a": "C", "e": "A past situation that has changed → <b>used to</b> + V."}, {"q": "I'm not used to ____ up so early.", "o": ["get", "gets", "got", "getting"], "a": "D", "e": "<b>be used to + V-ing</b>."}, {"q": "Lan isn't here. She ____ to the library.", "o": ["has gone", "has been", "went", "was"], "a": "A", "e": "She went and is still there → <b>has gone</b>."}, {"q": "How long ____ your best friend?", "o": ["do you know", "have you known", "did you know", "are you knowing"], "a": "B", "e": "Duration until now → <b>have you known</b>."}, {"q": "I ____ never ____ an argument with my best friend.", "o": ["did / have", "have / had", "have / have", "was / having"], "a": "B", "e": "Experience up to now → <b>have never had</b>."}];
 const G=mcq("#gMcq",GM,{id:"gm"});
 $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
@@ -1030,11 +1019,11 @@ const LS={
     "q": "What should residents bring to the dinner?",
     "o": [
      "A game for the children.",
-     "A dish to share.",
+     "A signed form.",
      "A small gift.",
-     "A signed form."
+     "A dish to share."
     ],
-    "a": "B",
+    "a": "D",
     "e": "<i>Please bring one dish to share.</i>"
    }
   },
@@ -1054,10 +1043,10 @@ const LS={
     "o": [
      "To invite her to a wedding.",
      "To ask her about a job.",
-     "To suggest meeting up.",
-     "To cancel their plans."
+     "To cancel their plans.",
+     "To suggest meeting up."
     ],
-    "a": "C",
+    "a": "D",
     "e": "<i>I was hoping we could meet up … How about the café near our old university?</i>"
    }
   },
@@ -1075,12 +1064,12 @@ const LS={
    "q": {
     "q": "When can students see the counsellor?",
     "o": [
-     "Every Wednesday afternoon from 1 to 3 p.m.",
      "Every day in Room 105.",
+     "Every Wednesday afternoon from 1 to 3 p.m.",
      "Only with an appointment.",
      "Every Wednesday morning."
     ],
-    "a": "A",
+    "a": "B",
     "e": "<i>available every Wednesday from one to three p.m. … You don't need an appointment.</i>"
    }
   },
@@ -1098,12 +1087,12 @@ const LS={
    "q": {
     "q": "Who can visit the farm for free?",
     "o": [
-     "Grandparents.",
+     "Children under five.",
      "Families who book online.",
      "Groups of four or more.",
-     "Children under five."
+     "Grandparents."
     ],
-    "a": "D",
+    "a": "A",
     "e": "<i>Children under five go free.</i> Grandparents pay <b>half price</b>."
    }
   },
@@ -1121,12 +1110,12 @@ const LS={
    "q": {
     "q": "Where can people sign Mrs Hanh's card?",
     "o": [
-     "In the staff room.",
      "In the school office.",
+     "In the staff room.",
      "In Mrs Hanh's classroom.",
      "At the party."
     ],
-    "a": "B",
+    "a": "A",
     "e": "<i>If you would like to sign her card, please go to the school office before Thursday afternoon.</i>"
    }
   },
@@ -1167,12 +1156,12 @@ const LS={
    "q": {
     "q": "Who can join the programme?",
     "o": [
-     "Students aged thirteen to eighteen.",
+     "Anyone who pays a fee.",
      "Teachers in Vietnam.",
      "University students only.",
-     "Anyone who pays a fee."
+     "Students aged thirteen to eighteen."
     ],
-    "a": "A",
+    "a": "D",
     "e": "<i>It's open to students aged thirteen to eighteen.</i> The programme is free."
    }
   },
@@ -1192,10 +1181,10 @@ const LS={
     "o": [
      "Parking spaces.",
      "A summer party.",
-     "Childcare services.",
-     "Rules about noise in the evenings."
+     "Rules about noise in the evenings.",
+     "Childcare services."
     ],
-    "a": "D",
+    "a": "C",
     "e": "<i>to discuss new rules about noise in the evenings.</i>"
    }
   }
@@ -1252,23 +1241,23 @@ const LS={
     {
      "q": "What is the problem between Linh and Trang?",
      "o": [
-      "Trang's friends stayed very late.",
-      "Linh failed an exam.",
       "Their neighbours are noisy.",
+      "Linh failed an exam.",
+      "Trang's friends stayed very late.",
       "Trang never cleans the flat."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>When your friends stayed until midnight, I couldn't sleep.</i>"
     },
     {
      "q": "Why didn't Trang know about the exam?",
      "o": [
       "She forgot about it.",
-      "She was away last week.",
       "Linh hadn't told her.",
+      "She was away last week.",
       "The exam was moved."
      ],
-     "a": "C",
+     "a": "B",
      "e": "<i>I didn't know you had an exam. You should have told me. – You're right, I should have said something.</i>"
     },
     {
@@ -1286,11 +1275,11 @@ const LS={
      "q": "What will Linh do?",
      "o": [
       "Study at the library.",
-      "Put her exam dates on the fridge.",
+      "Invite her own friends.",
       "Move to another flat.",
-      "Invite her own friends."
+      "Put her exam dates on the fridge."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>I'll put my exam dates on the fridge, so you know when I need some quiet.</i>"
     }
    ]
@@ -1339,22 +1328,22 @@ const LS={
      "q": "Why is Hai upset?",
      "o": [
       "He lost his job.",
-      "His best friend forgot his birthday.",
+      "He moved to a new city.",
       "He had an argument with Mai.",
-      "He moved to a new city."
+      "His best friend forgot his birthday."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>It was my birthday yesterday, and Duc didn't even send me a message.</i>"
     },
     {
      "q": "How long have Hai and Duc been friends?",
      "o": [
-      "Since university.",
-      "For one month.",
       "Since primary school.",
+      "For one month.",
+      "Since university.",
       "Since last year."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>We've been best friends since primary school.</i>"
     },
     {
@@ -1372,11 +1361,11 @@ const LS={
      "q": "What will Hai do?",
      "o": [
       "Send Duc a message.",
-      "Wait for Duc to call.",
+      "Call Duc tonight.",
       "Stop talking to Duc.",
-      "Call Duc tonight."
+      "Wait for Duc to call."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>I'll call him tonight.</i>"
     }
    ]
@@ -1424,45 +1413,45 @@ const LS={
     {
      "q": "What problem does Nam have with his roommate?",
      "o": [
-      "He is very untidy.",
       "He goes to bed late and plays music.",
+      "He is very untidy.",
       "He never talks to Nam.",
       "He borrows Nam's things."
      ],
-     "a": "B",
+     "a": "A",
      "e": "<i>My roommate goes to bed really late, and he plays music while he studies.</i>"
     },
     {
      "q": "What did Nam and his roommate agree?",
      "o": [
-      "The roommate will use headphones after eleven.",
-      "They will change rooms.",
       "Nam will go to bed later.",
+      "They will change rooms.",
+      "The roommate will use headphones after eleven.",
       "They will study in the library."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>We agreed that he'll use headphones after eleven o'clock.</i>"
     },
     {
      "q": "What does Nam miss about home?",
      "o": [
-      "His friends.",
-      "His bedroom.",
       "His mother's cooking.",
+      "His bedroom.",
+      "His friends.",
       "His pet."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>I miss your cooking!</i>"
     },
     {
      "q": "What will Nam's mother do next month?",
      "o": [
       "Call him every day.",
-      "Move closer to the university.",
+      "Visit him with some food.",
       "Speak to his roommate.",
-      "Visit him with some food."
+      "Move closer to the university."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>I'll visit you next month with some food.</i> They will have a video call every <b>Sunday</b>."
     }
    ]
@@ -1496,23 +1485,23 @@ const LS={
     {
      "q": "What is the name of the programme?",
      "o": [
-      "Life Skills.",
-      "Mind Matters.",
       "Smart Buyer.",
+      "Mind Matters.",
+      "Life Skills.",
       "Family Time."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>Welcome back to Life Skills.</i>"
     },
     {
      "q": "Why do many adult friendships fade, according to the speaker?",
      "o": [
       "Because of serious arguments.",
-      "Because nobody makes the first move.",
+      "Because friends earn different salaries.",
       "Because people dislike each other.",
-      "Because friends earn different salaries."
+      "Because nobody makes the first move."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>not because of an argument, but simply because nobody makes the first move</i>."
     },
     {
@@ -1529,12 +1518,12 @@ const LS={
     {
      "q": "What does the speaker say about putting a friend's name in your calendar?",
      "o": [
-      "It may feel strange, but it helps keep the bond alive.",
-      "It is a bad idea for close friends.",
       "It is only useful for colleagues.",
+      "It is a bad idea for close friends.",
+      "It may feel strange, but it helps keep the bond alive.",
       "It should replace phone calls."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>It might feel strange … but regular contact, even a short call, keeps the bond alive.</i>"
     },
     {
@@ -1588,45 +1577,45 @@ const LS={
     {
      "q": "Why is negative peer pressure hard to resist, according to the speaker?",
      "o": [
-      "Nobody wants to feel left out.",
       "Teachers do not notice it.",
+      "Nobody wants to feel left out.",
       "It only happens online.",
       "Parents encourage it."
      ],
-     "a": "A",
+     "a": "B",
      "e": "<i>it can be hard to resist, because nobody wants to feel left out.</i>"
     },
     {
      "q": "Which is an example of positive peer pressure?",
      "o": [
       "Skipping classes with friends.",
-      "Spending money you don't have.",
       "Exercising because your friends do.",
+      "Spending money you don't have.",
       "Smoking at parties."
      ],
-     "a": "C",
+     "a": "B",
      "e": "<i>If your friends study hard, exercise regularly or volunteer at weekends, you are more likely to do the same.</i>"
     },
     {
      "q": "What does the speaker say about real friends?",
      "o": [
-      "They always agree with you.",
+      "They respect your decisions even when they disagree.",
       "They never disagree.",
       "They tell you what to do.",
-      "They respect your decisions even when they disagree."
+      "They always agree with you."
      ],
-     "a": "D",
+     "a": "A",
      "e": "<i>real friends respect your decisions, even when they disagree.</i>"
     },
     {
      "q": "What will happen next week?",
      "o": [
-      "Students will practise answers in role-plays.",
+      "The counsellor will give a lecture on smoking.",
       "Students will take a test.",
       "Parents will visit the school.",
-      "The counsellor will give a lecture on smoking."
+      "Students will practise answers in role-plays."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>Next week, we'll practise some of these answers in role-plays.</i>"
     }
    ]
@@ -1663,55 +1652,55 @@ const LS={
      "q": "What is the talk about?",
      "o": [
       "How to buy a bigger house.",
-      "Families in which grandparents, parents and children live together.",
       "Why young people leave home.",
+      "Families in which grandparents, parents and children live together.",
       "Cooking traditional food."
      ],
-     "a": "B",
+     "a": "C",
      "e": "<i>we're looking at the benefits and challenges of these multigenerational homes.</i>"
     },
     {
      "q": "Which is NOT mentioned as a benefit?",
      "o": [
       "Help with childcare.",
-      "A strong bond between children and grandparents.",
+      "Lower electricity bills.",
       "Help nearby for older grandparents.",
-      "Lower electricity bills."
+      "A strong bond between children and grandparents."
      ],
-     "a": "D",
+     "a": "B",
      "e": "The speaker mentions childcare, strong bonds and help for grandparents. Electricity bills are <b>not</b> mentioned."
     },
     {
      "q": "According to the speaker, what is usually the biggest challenge?",
      "o": [
-      "Money.",
-      "Noise.",
       "Privacy.",
+      "Noise.",
+      "Money.",
       "Food."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>The biggest one is usually privacy.</i>"
     },
     {
      "q": "Why should families share responsibilities fairly?",
      "o": [
-      "So that no one feels taken for granted.",
       "So that they can save money.",
+      "So that no one feels taken for granted.",
       "So that grandparents can rest.",
       "So that children learn to cook."
      ],
-     "a": "A",
+     "a": "B",
      "e": "<i>They share responsibilities fairly, so that no one feels taken for granted.</i>"
     },
     {
      "q": "What will happen after the break?",
      "o": [
-      "A doctor will give advice.",
-      "Listeners will call the programme.",
       "A family from Can Tho will share their experience.",
+      "Listeners will call the programme.",
+      "A doctor will give advice.",
       "The speaker will read some letters."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>After the break, we'll hear from a family in Can Tho who have lived together for twenty years.</i>"
     }
    ]
@@ -1902,82 +1891,10 @@ function exam(host,cfg){
   $(`#${id}Sb`).onclick=submit;
   $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
 }
-exam($("#exam1"),{id:"ra",part:"Part 1",meta:"476 words · 10 questions · 15 minutes",title:"Keeping a friendship without keeping score",
- paras:[
-"When Mai and Trang finished university, they expected their friendship to continue much as before. They had shared a room for two years and were used to discussing small daily problems over dinner. Then Mai accepted a job in another city, while Trang stayed near their old campus. At first, they exchanged messages throughout the day. After a few months, the messages became shorter, and replies sometimes arrived several days later. Both noticed the change, but neither mentioned it.",
-"Mai assumed that Trang had found more interesting friends. Trang, meanwhile, thought Mai no longer had time for her. Their interpretations were different, yet both came from the same limited evidence: a delayed reply. In reality, Mai was working irregular shifts, and Trang was helping a relative move house. Each knew little about the other's new routine. A friendship that had once depended on shared space now required information that neither person had needed to explain before.",
-"The tension became clear when Trang sent a message saying, 'I suppose you are too busy again.' Mai read it as criticism and did not respond that evening. The next day, however, she called instead of sending another short message. They discovered that both had been feeling neglected. Neither wanted to end the friendship. They simply had different expectations about how quickly a close friend should reply and had treated those expectations as obvious rather than discussing them.",
-"They agreed to try a weekly call, with no obligation to answer ordinary messages immediately. Urgent requests would be clearly marked. If a call had to be cancelled, the person cancelling would suggest another time. These arrangements might sound formal for a friendship, but Mai and Trang found them reassuring. The purpose was not to monitor each other's behaviour. It was to stop interpreting every delay as evidence of reduced affection. Clear expectations created more freedom, rather than less.",
-"The new routine did not mean that both friends always gave exactly the same amount of support. When Trang later faced a difficult examination, Mai listened to her worries more often. Several weeks afterwards, Trang helped Mai prepare for a job interview. They did not record the minutes spent helping each other. Instead, they looked at the relationship over a longer period. Temporary differences felt acceptable because both people could ask for support and both were willing to offer it when possible.",
-"Their experience suggests that maintaining a friendship is partly a process of adapting its form. Daily contact may be natural when people live together, but a different pattern can still express commitment after circumstances change. This does not mean every distant friendship will survive or that repeated disrespect should be ignored. Mai and Trang remained close because they were prepared to explain, listen and make adjustments. The weekly call helped, but the willingness behind it mattered more than the timetable itself."],
- qs:[
- {t:"Main idea",q:"What is the main idea?",o:["Friendships can remain strong when people discuss and adapt expectations.","Distance inevitably ends friendships.","Close friends must exchange messages every day.","Formal schedules always damage affection."],a:"A",e:"The whole passage is about discussing expectations and adapting to new circumstances.",p:[]},
- {t:"Detail",q:"What had Mai and Trang done at university?",o:["Worked irregular shifts together.","Shared a room.","Run a messaging business.","Lived in different cities."],a:"B",e:"Paragraph 1: <i>They had shared a room for two years</i>.",p:[1]},
- {t:"Detail",q:"What caused their initial misunderstanding?",o:["Both refused to use phones.","One had deliberately ended the friendship.","They interpreted delayed replies without knowing each other's routines.","They disagreed about university fees."],a:"C",e:"Paragraph 2: <i>limited evidence: a delayed reply</i>, and each knew little about the other's routine.",p:[2]},
- {t:"Reference",q:"What does 'those expectations' in paragraph 3 refer to?",o:["Ideas about how quickly a friend should reply.","Plans to move to the same city.","Promises to share a room again.","Rules for taking an examination."],a:"A",e:"Paragraph 3: <i>expectations about how quickly a close friend should reply</i>.",p:[3]},
- {t:"Detail",q:"Why did Mai call Trang?",o:["A conversation could address the tension between them.","She needed directions to the campus.","She wanted to cancel every future meeting.","Her phone could no longer send messages."],a:"A",e:"Paragraph 3: the call helped them discover that both had been feeling neglected.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 4, 'reassuring' most nearly means ____.",o:["creating competition","causing surprise","demanding payment","reducing worry"],a:"D",e:"<i>Reassuring</i> means making someone feel less worried.",p:[4]},
- {t:"Detail",q:"What did they agree about ordinary messages?",o:["Only one person could send them.","Replies must arrive within ten minutes.","Immediate replies were not required.","Every message had to be marked urgent."],a:"C",e:"Paragraph 4: <i>no obligation to answer ordinary messages immediately</i>.",p:[4]},
- {t:"Detail",q:"What illustrates their approach to mutual support?",o:["They counted every minute of assistance.","Each offered more help when the other needed it.","They always exchanged identical favours on the same day.","They avoided discussing personal problems."],a:"B",e:"Paragraph 5: Mai helped during Trang's exam; Trang later helped with Mai's job interview.",p:[5]},
- {t:"Inference",q:"Which conclusion would the author reject?",o:["Willingness matters more than a rigid timetable.","Repeated disrespect should be accepted to preserve any friendship.","Contact patterns may change with circumstances.","Listening can prevent misunderstandings."],a:"B",e:"Paragraph 6: <i>This does not mean … that repeated disrespect should be ignored.</i>",p:[6]},
- {t:"Inference",q:"What can be inferred about the weekly call?",o:["It removed the need for any further communication.","It was imposed by their university.","It alone guaranteed lifelong friendship.","It worked because both friends accepted its purpose."],a:"D",e:"Paragraph 6: <i>the willingness behind it mattered more than the timetable itself</i>.",p:[6]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"458 words · 10 questions · 15 minutes",title:"Strangers next door",
- paras:[
-"When Hung moved into a twelve-storey apartment building in Ho Chi Minh City three years ago, he did not know a single neighbour. People nodded in the lift, but conversations rarely went beyond the weather. Most residents had lived there for years, yet many admitted that they could not name the family next door. Hung, a primary school teacher, found this strange. In the small town where he had grown up, neighbours used to drop by without warning and share food at every festival.",
-"His chance to change things came during a long power cut one summer evening. With the lifts out of order, residents gathered in the ground-floor lobby, where it was cooler. An elderly woman from the tenth floor was struggling to breathe in the heat, and several people helped her downstairs. Others shared water and battery-powered phone chargers. By the time the electricity returned, people had exchanged more names and phone numbers than in the previous five years.",
-"A week later, Hung put a notice in the lift suggesting a monthly \"lobby evening\", where residents could bring a snack and meet each other. He expected about ten people. Almost forty came to the first meeting. Some were simply curious; others wanted to discuss practical problems, such as noisy renovation work and unclear rules about parking motorbikes. Hung realised that the gatherings could be useful as well as friendly.",
-"Not everything went smoothly. A few residents felt that the evenings were becoming too focused on complaints. One argument about rubbish collection became so heated that two neighbours stopped speaking to each other for weeks. Hung and a retired engineer, Mrs Lan, decided to introduce a simple rule: each meeting would include only one practical issue, and the rest of the time would be for socialising. They also asked people to suggest solutions, not just describe problems.",
-"Over the next two years, the atmosphere in the building changed noticeably. Residents created a group chat to share information about deliveries, repairs and lost keys. Older residents began teaching children traditional games on weekend mornings, while younger residents helped elderly neighbours use online banking. The two neighbours who had argued about rubbish eventually resolved their disagreement when one of them helped the other carry heavy furniture up the stairs.",
-"Hung is careful not to exaggerate the project's success. Many residents still prefer to keep to themselves, and he believes they have every right to do so. Attendance has dropped to around twenty people a month. However, he says that the real change is not the number of people at the meetings but the fact that neighbours now know who to ask for help. \"We don't have to be close friends,\" he explains. \"We just need to stop being strangers.\""],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How residents of an apartment building built better relationships with their neighbours.","Why people should move back to small towns.","How to organise a festival in a big city.","The problems caused by power cuts in tall buildings."],a:"A",e:"The passage follows how neighbours in Hung's building got to know each other over two years.",p:[]},
- {t:"Detail",q:"What was life like in Hung's hometown?",o:["Neighbours rarely met each other.","Most people lived in tall buildings.","Neighbours used to visit each other and share food.","Festivals were not celebrated."],a:"C",e:"Paragraph 1: <i>neighbours used to drop by without warning and share food at every festival</i>.",p:[1]},
- {t:"Detail",q:"What first brought the residents together?",o:["A festival in the lobby.","A long power cut.","A notice in the lift.","A complaint about parking."],a:"B",e:"Paragraph 2: <i>His chance to change things came during a long power cut</i>.",p:[2]},
- {t:"Vocabulary",q:"In paragraph 2, 'struggling' is closest in meaning to ____.",o:["refusing","pretending","waiting","having difficulty"],a:"D",e:"The elderly woman <i>was struggling to breathe</i>: she found it difficult to breathe.",p:[2]},
- {t:"Detail",q:"How many people came to the first lobby evening?",o:["About ten.","About twenty.","Almost forty.","More than a hundred."],a:"C",e:"Paragraph 3: <i>He expected about ten people. Almost forty came</i>.",p:[3]},
- {t:"Reference",q:"In paragraph 4, 'They' in 'They also asked people to suggest solutions' refers to ____.",o:["the two neighbours who argued","Hung and Mrs Lan","the residents who complained","the children"],a:"B",e:"The sentence before says <i>Hung and a retired engineer, Mrs Lan, decided to introduce a simple rule</i>.",p:[4]},
- {t:"Detail",q:"What rule did Hung and Mrs Lan introduce?",o:["Each meeting would deal with only one practical issue.","Complaints were no longer allowed.","Only owners could attend the meetings.","Meetings would take place every week."],a:"A",e:"Paragraph 4: <i>each meeting would include only one practical issue</i>.",p:[4]},
- {t:"Detail",q:"How did the two neighbours resolve their disagreement?",o:["They voted at a lobby evening.","Hung asked them to apologise.","One of them moved to another building.","One helped the other carry heavy furniture."],a:"D",e:"Paragraph 5: <i>when one of them helped the other carry heavy furniture up the stairs</i>.",p:[5]},
- {t:"Inference",q:"Why does Hung think the project succeeded even though attendance has dropped?",o:["More people now attend every meeting.","Neighbours now know who to ask for help.","Everyone in the building has become close friends.","The building no longer has any problems."],a:"B",e:"Paragraph 6: <i>the real change is … that neighbours now know who to ask for help</i>.",p:[6]},
- {t:"Attitude",q:"What is Hung's attitude towards residents who keep to themselves?",o:["Respectful.","Critical.","Angry.","Worried."],a:"A",e:"Paragraph 6: <i>he believes they have every right to do so</i>.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"444 words · 10 questions · 15 minutes",title:"House rules",
- paras:[
-"When four university students rented a house together in Ho Chi Minh City last year, they expected sharing to be easy. They had been classmates for two years and got along well. Within a month, however, small problems had started to build up. Dirty dishes stayed in the sink for days, one housemate often had friends over late at night, and nobody could agree on how to divide the electricity bill. By the second month, the four friends were hardly speaking to each other.",
-"The turning point came when one of them, Vy, suggested a house meeting. At first, the others were reluctant. They worried that talking about the problems would only lead to more arguments. Vy, however, insisted that saying nothing was making things worse. \"We were all annoyed,\" she remembers, \"but each of us thought the others should know what was wrong without being told.\"",
-"At the meeting, they agreed to follow two simple rules. First, everyone would describe a problem by talking about its effect rather than blaming a person. Instead of saying \"You are so messy,\" for example, they would say \"When the dishes stay in the sink, the kitchen smells and I can't cook.\" Second, every complaint had to come with a suggestion. These rules made the discussion calmer than anyone had expected.",
-"By the end of the evening, the housemates had written a short agreement and stuck it on the fridge. It included a weekly cleaning timetable, a rule that guests should leave by eleven on weeknights, and a fairer way to divide the bills based on who used air-conditioning in their room. They also agreed to meet for fifteen minutes every Sunday to check how things were going.",
-"The agreement did not solve every problem immediately. In the first few weeks, there were still occasional complaints, and the timetable had to be changed twice when one housemate started a part-time job. However, the regular meetings meant that problems were discussed while they were still small. Several months later, the four friends say they are closer than before. \"Living together taught us that friendship needs maintenance,\" says Khoa, another housemate. \"It's not enough to like each other; you have to be clear about what you expect.\"",
-"Housing advisers often recommend this kind of written agreement for people who share accommodation, whether they are friends or strangers. They point out that most conflicts in shared homes come from different expectations rather than from bad intentions. Writing rules down makes those expectations visible. Of course, an agreement is only useful if everyone feels it is fair. The most successful ones, advisers say, are created together, not imposed by one person."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How four housemates solved their problems by communicating and making an agreement.","Why students should not live with friends.","How to find a cheap house in a big city.","Why electricity bills are expensive."],a:"A",e:"The passage describes the problems, the meeting, the agreement and the results.",p:[]},
- {t:"Detail",q:"Which problem is NOT mentioned in paragraph 1?",o:["Dirty dishes in the sink.","Friends visiting late at night.","Disagreement about the electricity bill.","A broken air-conditioner."],a:"D",e:"Paragraph 1 mentions dishes, late guests and the bill. A broken air-conditioner is <b>not</b> mentioned.",p:[1]},
- {t:"Detail",q:"Why were the others reluctant to have a house meeting?",o:["They were too busy.","They thought it would lead to more arguments.","They wanted to move out.","They did not like Vy."],a:"B",e:"Paragraph 2: <i>They worried that talking about the problems would only lead to more arguments.</i>",p:[2]},
- {t:"Inference",q:"What does Vy's comment in paragraph 2 suggest?",o:["Each housemate expected the others to understand the problems without discussing them.","Vy was the only one who was annoyed.","The housemates had already discussed every problem.","Nobody cared about the problems."],a:"A",e:"<i>each of us thought the others should know what was wrong without being told</i>.",p:[2]},
- {t:"Detail",q:"What was the first rule for the meeting?",o:["Only one person could speak.","Describe a problem by its effect rather than blaming a person.","Every meeting had to last one hour.","Nobody could make complaints."],a:"B",e:"Paragraph 3: <i>everyone would describe a problem by talking about its effect rather than blaming a person</i>.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 2, 'reluctant' is closest in meaning to ____.",o:["excited","angry","unwilling","prepared"],a:"C",e:"They did not want to have the meeting at first: they were unwilling.",p:[2]},
- {t:"Detail",q:"How did the housemates decide to divide the bills?",o:["Equally between the four of them.","Based on who had the most guests.","The landlord paid them.","Based on who used air-conditioning in their room."],a:"D",e:"Paragraph 4: <i>a fairer way to divide the bills based on who used air-conditioning in their room</i>.",p:[4]},
- {t:"Reference",q:"In paragraph 5, 'it' in 'It's not enough to like each other' refers to ____.",o:["the timetable","the agreement","living together","a general statement about friendship"],a:"D",e:"Here <i>it</i> is an empty subject introducing a general statement: <i>It's not enough to like each other</i>.",p:[5]},
- {t:"Detail",q:"Why did the timetable have to be changed?",o:["A housemate started a part-time job.","The landlord asked them to.","A new housemate moved in.","They stopped having meetings."],a:"A",e:"Paragraph 5: <i>the timetable had to be changed twice when one housemate started a part-time job</i>.",p:[5]},
- {t:"Detail",q:"According to housing advisers, where do most conflicts in shared homes come from?",o:["Bad intentions.","High rents.","Different expectations.","Noisy neighbours."],a:"C",e:"Paragraph 6: <i>most conflicts in shared homes come from different expectations rather than from bad intentions</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"475 words · 10 questions · 15 minutes",title:"Lonely in a crowd",
- paras:[
-"It might seem strange that loneliness should be a common problem in an age when people can contact friends anywhere in the world in seconds. Yet surveys in many countries suggest that a significant number of people, including young adults, often feel lonely. The concern has become serious enough that some governments, such as those of the United Kingdom and Japan, have appointed ministers with responsibility for loneliness.",
-"Part of the difficulty is that loneliness is not the same as being alone. Some people live by themselves and rarely feel lonely; others are surrounded by colleagues, classmates and online followers and still feel that nobody really knows them. Researchers often define loneliness as the gap between the social connections a person wants and the ones they actually have. In other words, it depends less on the number of relationships than on their quality.",
-"Moving to a big city is a common trigger. Young people who leave their hometowns for study or work often lose the networks of family and childhood friends that supported them. At the same time, long working hours, frequent changes of accommodation and the fact that neighbours rarely know each other can make it difficult to build new relationships. Many people in this situation keep in touch with old friends online, which helps, but messages cannot always replace the comfort of sharing a meal or a conversation face to face.",
-"Social media has an ambiguous role. On the one hand, it allows people to maintain bonds across distance and to find communities of others with similar interests. On the other, constantly seeing other people's carefully chosen photographs of parties and holidays can make users feel that everyone else has a richer social life. Much seems to depend on how it is used: actively talking to friends appears to be more beneficial than passively scrolling through other people's posts.",
-"What helps? Experts suggest that small, regular contact matters more than occasional grand gestures. Joining a club, a sports team or a volunteer group gives people repeated opportunities to see the same faces, which is how acquaintances gradually become friends. Some cities have also experimented with community projects, such as shared gardens or neighbourhood cafés, designed to bring residents together. Importantly, these activities do not focus on loneliness directly; they create situations in which connection can develop naturally.",
-"There is also a role for individuals who are not lonely themselves. A simple invitation, a message to a colleague who has recently moved, or a few minutes of conversation with a neighbour may mean more than the person offering it realises. Because loneliness often carries a sense of embarrassment, those who experience it may be reluctant to ask for company. Recognising this, and taking the first step, is one of the most practical ways to strengthen the social ties that a healthy community depends on."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["Loneliness: what it is, why it happens and what can help.","How to use social media safely.","Why young people should not move to cities.","How governments choose ministers."],a:"A",e:"The passage defines loneliness, explains its causes and suggests solutions.",p:[]},
- {t:"Detail",q:"What have some governments done about loneliness?",o:["Banned social media.","Appointed ministers with responsibility for loneliness.","Built new cities.","Closed their borders."],a:"B",e:"Paragraph 1: <i>some governments … have appointed ministers with responsibility for loneliness</i>.",p:[1]},
- {t:"Detail",q:"How do researchers often define loneliness?",o:["Living alone.","Having no online followers.","The gap between the connections a person wants and the ones they have.","Not having a family."],a:"C",e:"Paragraph 2: <i>the gap between the social connections a person wants and the ones they actually have</i>.",p:[2]},
- {t:"Inference",q:"What can be inferred from paragraph 2?",o:["People who live alone are always lonely.","Having many friends guarantees happiness.","Online followers are better than real friends.","A person with few relationships may not feel lonely."],a:"D",e:"Paragraph 2: <i>Some people live by themselves and rarely feel lonely</i>; loneliness depends on quality, not number.",p:[2]},
- {t:"Detail",q:"Which is NOT mentioned as a reason why it is hard to build new relationships in a big city?",o:["Long working hours.","Frequent changes of accommodation.","Neighbours rarely knowing each other.","High prices in restaurants."],a:"D",e:"Paragraph 3 mentions working hours, moving often and neighbours. Restaurant prices are <b>not</b> mentioned.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 4, 'ambiguous' is closest in meaning to ____.",o:["having both positive and negative sides","completely harmful","very important","easy to understand"],a:"A",e:"The paragraph shows both a positive side (<i>On the one hand</i>) and a negative side (<i>On the other</i>).",p:[4]},
- {t:"Detail",q:"Which way of using social media seems more beneficial?",o:["Posting more photos.","Actively talking to friends.","Following more people.","Scrolling through other people's posts."],a:"B",e:"Paragraph 4: <i>actively talking to friends appears to be more beneficial than passively scrolling</i>.",p:[4]},
- {t:"Detail",q:"Why do clubs and volunteer groups help, according to experts?",o:["They are free.","They focus directly on loneliness.","They give repeated opportunities to see the same people.","They are organised by the government."],a:"C",e:"Paragraph 5: <i>repeated opportunities to see the same faces, which is how acquaintances gradually become friends</i>.",p:[5]},
- {t:"Reference",q:"In paragraph 5, 'they' in 'they create situations' refers to ____.",o:["experts","these activities","residents","cities"],a:"B",e:"<i>these activities do not focus on loneliness directly; they create situations …</i>: they = these activities.",p:[5]},
- {t:"Purpose",q:"Why does the writer mention that loneliness often carries a sense of embarrassment?",o:["To explain why lonely people may not ask for company, so others should take the first step.","To show that lonely people are shy.","To suggest that loneliness is not a real problem.","To criticise people who live alone."],a:"A",e:"Paragraph 6: those who experience it <i>may be reluctant to ask for company</i>, so <i>taking the first step</i> is practical.",p:[6]}]});
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "476 words · 10 questions · 15 minutes", "title": "Keeping a friendship without keeping score", "paras": ["When Mai and Trang finished university, they expected their friendship to continue much as before. They had shared a room for two years and were used to discussing small daily problems over dinner. Then Mai accepted a job in another city, while Trang stayed near their old campus. At first, they exchanged messages throughout the day. After a few months, the messages became shorter, and replies sometimes arrived several days later. Both noticed the change, but neither mentioned it.", "Mai assumed that Trang had found more interesting friends. Trang, meanwhile, thought Mai no longer had time for her. Their interpretations were different, yet both came from the same limited evidence: a delayed reply. In reality, Mai was working irregular shifts, and Trang was helping a relative move house. Each knew little about the other's new routine. A friendship that had once depended on shared space now required information that neither person had needed to explain before.", "The tension became clear when Trang sent a message saying, 'I suppose you are too busy again.' Mai read it as criticism and did not respond that evening. The next day, however, she called instead of sending another short message. They discovered that both had been feeling neglected. Neither wanted to end the friendship. They simply had different expectations about how quickly a close friend should reply and had treated those expectations as obvious rather than discussing them.", "They agreed to try a weekly call, with no obligation to answer ordinary messages immediately. Urgent requests would be clearly marked. If a call had to be cancelled, the person cancelling would suggest another time. These arrangements might sound formal for a friendship, but Mai and Trang found them reassuring. The purpose was not to monitor each other's behaviour. It was to stop interpreting every delay as evidence of reduced affection. Clear expectations created more freedom, rather than less.", "The new routine did not mean that both friends always gave exactly the same amount of support. When Trang later faced a difficult examination, Mai listened to her worries more often. Several weeks afterwards, Trang helped Mai prepare for a job interview. They did not record the minutes spent helping each other. Instead, they looked at the relationship over a longer period. Temporary differences felt acceptable because both people could ask for support and both were willing to offer it when possible.", "Their experience suggests that maintaining a friendship is partly a process of adapting its form. Daily contact may be natural when people live together, but a different pattern can still express commitment after circumstances change. This does not mean every distant friendship will survive or that repeated disrespect should be ignored. Mai and Trang remained close because they were prepared to explain, listen and make adjustments. The weekly call helped, but the willingness behind it mattered more than the timetable itself."], "qs": [{"t": "Main idea", "q": "What is the main idea?", "o": ["Formal schedules always damage affection.", "Distance inevitably ends friendships.", "Close friends must exchange messages every day.", "Friendships can remain strong when people discuss and adapt expectations."], "a": "D", "e": "The whole passage is about discussing expectations and adapting to new circumstances.", "p": []}, {"t": "Detail", "q": "What had Mai and Trang done at university?", "o": ["Worked irregular shifts together.", "Run a messaging business.", "Shared a room.", "Lived in different cities."], "a": "C", "e": "Paragraph 1: <i>They had shared a room for two years</i>.", "p": [1]}, {"t": "Detail", "q": "What caused their initial misunderstanding?", "o": ["Both refused to use phones.", "They interpreted delayed replies without knowing each other's routines.", "One had deliberately ended the friendship.", "They disagreed about university fees."], "a": "B", "e": "Paragraph 2: <i>limited evidence: a delayed reply</i>, and each knew little about the other's routine.", "p": [2]}, {"t": "Reference", "q": "What does 'those expectations' in paragraph 3 refer to?", "o": ["Rules for taking an examination.", "Plans to move to the same city.", "Promises to share a room again.", "Ideas about how quickly a friend should reply."], "a": "D", "e": "Paragraph 3: <i>expectations about how quickly a close friend should reply</i>.", "p": [3]}, {"t": "Detail", "q": "Why did Mai call Trang?", "o": ["A conversation could address the tension between them.", "She needed directions to the campus.", "She wanted to cancel every future meeting.", "Her phone could no longer send messages."], "a": "A", "e": "Paragraph 3: the call helped them discover that both had been feeling neglected.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'reassuring' most nearly means ____.", "o": ["creating competition", "causing surprise", "reducing worry", "demanding payment"], "a": "C", "e": "<i>Reassuring</i> means making someone feel less worried.", "p": [4]}, {"t": "Detail", "q": "What did they agree about ordinary messages?", "o": ["Only one person could send them.", "Replies must arrive within ten minutes.", "Immediate replies were not required.", "Every message had to be marked urgent."], "a": "C", "e": "Paragraph 4: <i>no obligation to answer ordinary messages immediately</i>.", "p": [4]}, {"t": "Detail", "q": "What illustrates their approach to mutual support?", "o": ["They counted every minute of assistance.", "They avoided discussing personal problems.", "They always exchanged identical favours on the same day.", "Each offered more help when the other needed it."], "a": "D", "e": "Paragraph 5: Mai helped during Trang's exam; Trang later helped with Mai's job interview.", "p": [5]}, {"t": "Inference", "q": "Which conclusion would the author reject?", "o": ["Willingness matters more than a rigid timetable.", "Repeated disrespect should be accepted to preserve any friendship.", "Contact patterns may change with circumstances.", "Listening can prevent misunderstandings."], "a": "B", "e": "Paragraph 6: <i>This does not mean … that repeated disrespect should be ignored.</i>", "p": [6]}, {"t": "Inference", "q": "What can be inferred about the weekly call?", "o": ["It removed the need for any further communication.", "It was imposed by their university.", "It alone guaranteed lifelong friendship.", "It worked because both friends accepted its purpose."], "a": "D", "e": "Paragraph 6: <i>the willingness behind it mattered more than the timetable itself</i>.", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "458 words · 10 questions · 15 minutes", "title": "Strangers next door", "paras": ["When Hung moved into a twelve-storey apartment building in Ho Chi Minh City three years ago, he did not know a single neighbour. People nodded in the lift, but conversations rarely went beyond the weather. Most residents had lived there for years, yet many admitted that they could not name the family next door. Hung, a primary school teacher, found this strange. In the small town where he had grown up, neighbours used to drop by without warning and share food at every festival.", "His chance to change things came during a long power cut one summer evening. With the lifts out of order, residents gathered in the ground-floor lobby, where it was cooler. An elderly woman from the tenth floor was struggling to breathe in the heat, and several people helped her downstairs. Others shared water and battery-powered phone chargers. By the time the electricity returned, people had exchanged more names and phone numbers than in the previous five years.", "A week later, Hung put a notice in the lift suggesting a monthly \"lobby evening\", where residents could bring a snack and meet each other. He expected about ten people. Almost forty came to the first meeting. Some were simply curious; others wanted to discuss practical problems, such as noisy renovation work and unclear rules about parking motorbikes. Hung realised that the gatherings could be useful as well as friendly.", "Not everything went smoothly. A few residents felt that the evenings were becoming too focused on complaints. One argument about rubbish collection became so heated that two neighbours stopped speaking to each other for weeks. Hung and a retired engineer, Mrs Lan, decided to introduce a simple rule: each meeting would include only one practical issue, and the rest of the time would be for socialising. They also asked people to suggest solutions, not just describe problems.", "Over the next two years, the atmosphere in the building changed noticeably. Residents created a group chat to share information about deliveries, repairs and lost keys. Older residents began teaching children traditional games on weekend mornings, while younger residents helped elderly neighbours use online banking. The two neighbours who had argued about rubbish eventually resolved their disagreement when one of them helped the other carry heavy furniture up the stairs.", "Hung is careful not to exaggerate the project's success. Many residents still prefer to keep to themselves, and he believes they have every right to do so. Attendance has dropped to around twenty people a month. However, he says that the real change is not the number of people at the meetings but the fact that neighbours now know who to ask for help. \"We don't have to be close friends,\" he explains. \"We just need to stop being strangers.\""], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The problems caused by power cuts in tall buildings.", "Why people should move back to small towns.", "How to organise a festival in a big city.", "How residents of an apartment building built better relationships with their neighbours."], "a": "D", "e": "The passage follows how neighbours in Hung's building got to know each other over two years.", "p": []}, {"t": "Detail", "q": "What was life like in Hung's hometown?", "o": ["Neighbours rarely met each other.", "Neighbours used to visit each other and share food.", "Most people lived in tall buildings.", "Festivals were not celebrated."], "a": "B", "e": "Paragraph 1: <i>neighbours used to drop by without warning and share food at every festival</i>.", "p": [1]}, {"t": "Detail", "q": "What first brought the residents together?", "o": ["A festival in the lobby.", "A long power cut.", "A notice in the lift.", "A complaint about parking."], "a": "B", "e": "Paragraph 2: <i>His chance to change things came during a long power cut</i>.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'struggling' is closest in meaning to ____.", "o": ["having difficulty", "pretending", "waiting", "refusing"], "a": "A", "e": "The elderly woman <i>was struggling to breathe</i>: she found it difficult to breathe.", "p": [2]}, {"t": "Detail", "q": "How many people came to the first lobby evening?", "o": ["About ten.", "About twenty.", "Almost forty.", "More than a hundred."], "a": "C", "e": "Paragraph 3: <i>He expected about ten people. Almost forty came</i>.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'They' in 'They also asked people to suggest solutions' refers to ____.", "o": ["Hung and Mrs Lan", "the two neighbours who argued", "the residents who complained", "the children"], "a": "A", "e": "The sentence before says <i>Hung and a retired engineer, Mrs Lan, decided to introduce a simple rule</i>.", "p": [4]}, {"t": "Detail", "q": "What rule did Hung and Mrs Lan introduce?", "o": ["Meetings would take place every week.", "Complaints were no longer allowed.", "Only owners could attend the meetings.", "Each meeting would deal with only one practical issue."], "a": "D", "e": "Paragraph 4: <i>each meeting would include only one practical issue</i>.", "p": [4]}, {"t": "Detail", "q": "How did the two neighbours resolve their disagreement?", "o": ["They voted at a lobby evening.", "Hung asked them to apologise.", "One helped the other carry heavy furniture.", "One of them moved to another building."], "a": "C", "e": "Paragraph 5: <i>when one of them helped the other carry heavy furniture up the stairs</i>.", "p": [5]}, {"t": "Inference", "q": "Why does Hung think the project succeeded even though attendance has dropped?", "o": ["Neighbours now know who to ask for help.", "More people now attend every meeting.", "Everyone in the building has become close friends.", "The building no longer has any problems."], "a": "A", "e": "Paragraph 6: <i>the real change is … that neighbours now know who to ask for help</i>.", "p": [6]}, {"t": "Attitude", "q": "What is Hung's attitude towards residents who keep to themselves?", "o": ["Respectful.", "Critical.", "Angry.", "Worried."], "a": "A", "e": "Paragraph 6: <i>he believes they have every right to do so</i>.", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "444 words · 10 questions · 15 minutes", "title": "House rules", "paras": ["When four university students rented a house together in Ho Chi Minh City last year, they expected sharing to be easy. They had been classmates for two years and got along well. Within a month, however, small problems had started to build up. Dirty dishes stayed in the sink for days, one housemate often had friends over late at night, and nobody could agree on how to divide the electricity bill. By the second month, the four friends were hardly speaking to each other.", "The turning point came when one of them, Vy, suggested a house meeting. At first, the others were reluctant. They worried that talking about the problems would only lead to more arguments. Vy, however, insisted that saying nothing was making things worse. \"We were all annoyed,\" she remembers, \"but each of us thought the others should know what was wrong without being told.\"", "At the meeting, they agreed to follow two simple rules. First, everyone would describe a problem by talking about its effect rather than blaming a person. Instead of saying \"You are so messy,\" for example, they would say \"When the dishes stay in the sink, the kitchen smells and I can't cook.\" Second, every complaint had to come with a suggestion. These rules made the discussion calmer than anyone had expected.", "By the end of the evening, the housemates had written a short agreement and stuck it on the fridge. It included a weekly cleaning timetable, a rule that guests should leave by eleven on weeknights, and a fairer way to divide the bills based on who used air-conditioning in their room. They also agreed to meet for fifteen minutes every Sunday to check how things were going.", "The agreement did not solve every problem immediately. In the first few weeks, there were still occasional complaints, and the timetable had to be changed twice when one housemate started a part-time job. However, the regular meetings meant that problems were discussed while they were still small. Several months later, the four friends say they are closer than before. \"Living together taught us that friendship needs maintenance,\" says Khoa, another housemate. \"It's not enough to like each other; you have to be clear about what you expect.\"", "Housing advisers often recommend this kind of written agreement for people who share accommodation, whether they are friends or strangers. They point out that most conflicts in shared homes come from different expectations rather than from bad intentions. Writing rules down makes those expectations visible. Of course, an agreement is only useful if everyone feels it is fair. The most successful ones, advisers say, are created together, not imposed by one person."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How four housemates solved their problems by communicating and making an agreement.", "Why students should not live with friends.", "How to find a cheap house in a big city.", "Why electricity bills are expensive."], "a": "A", "e": "The passage describes the problems, the meeting, the agreement and the results.", "p": []}, {"t": "Detail", "q": "Which problem is NOT mentioned in paragraph 1?", "o": ["Dirty dishes in the sink.", "A broken air-conditioner.", "Disagreement about the electricity bill.", "Friends visiting late at night."], "a": "B", "e": "Paragraph 1 mentions dishes, late guests and the bill. A broken air-conditioner is <b>not</b> mentioned.", "p": [1]}, {"t": "Detail", "q": "Why were the others reluctant to have a house meeting?", "o": ["They were too busy.", "They thought it would lead to more arguments.", "They wanted to move out.", "They did not like Vy."], "a": "B", "e": "Paragraph 2: <i>They worried that talking about the problems would only lead to more arguments.</i>", "p": [2]}, {"t": "Inference", "q": "What does Vy's comment in paragraph 2 suggest?", "o": ["Nobody cared about the problems.", "Vy was the only one who was annoyed.", "The housemates had already discussed every problem.", "Each housemate expected the others to understand the problems without discussing them."], "a": "D", "e": "<i>each of us thought the others should know what was wrong without being told</i>.", "p": [2]}, {"t": "Detail", "q": "What was the first rule for the meeting?", "o": ["Describe a problem by its effect rather than blaming a person.", "Only one person could speak.", "Every meeting had to last one hour.", "Nobody could make complaints."], "a": "A", "e": "Paragraph 3: <i>everyone would describe a problem by talking about its effect rather than blaming a person</i>.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 2, 'reluctant' is closest in meaning to ____.", "o": ["excited", "angry", "unwilling", "prepared"], "a": "C", "e": "They did not want to have the meeting at first: they were unwilling.", "p": [2]}, {"t": "Detail", "q": "How did the housemates decide to divide the bills?", "o": ["Equally between the four of them.", "Based on who had the most guests.", "Based on who used air-conditioning in their room.", "The landlord paid them."], "a": "C", "e": "Paragraph 4: <i>a fairer way to divide the bills based on who used air-conditioning in their room</i>.", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'it' in 'It's not enough to like each other' refers to ____.", "o": ["the timetable", "the agreement", "a general statement about friendship", "living together"], "a": "C", "e": "Here <i>it</i> is an empty subject introducing a general statement: <i>It's not enough to like each other</i>.", "p": [5]}, {"t": "Detail", "q": "Why did the timetable have to be changed?", "o": ["The landlord asked them to.", "A housemate started a part-time job.", "A new housemate moved in.", "They stopped having meetings."], "a": "B", "e": "Paragraph 5: <i>the timetable had to be changed twice when one housemate started a part-time job</i>.", "p": [5]}, {"t": "Detail", "q": "According to housing advisers, where do most conflicts in shared homes come from?", "o": ["Different expectations.", "High rents.", "Bad intentions.", "Noisy neighbours."], "a": "A", "e": "Paragraph 6: <i>most conflicts in shared homes come from different expectations rather than from bad intentions</i>.", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "475 words · 10 questions · 15 minutes", "title": "Lonely in a crowd", "paras": ["It might seem strange that loneliness should be a common problem in an age when people can contact friends anywhere in the world in seconds. Yet surveys in many countries suggest that a significant number of people, including young adults, often feel lonely. The concern has become serious enough that some governments, such as those of the United Kingdom and Japan, have appointed ministers with responsibility for loneliness.", "Part of the difficulty is that loneliness is not the same as being alone. Some people live by themselves and rarely feel lonely; others are surrounded by colleagues, classmates and online followers and still feel that nobody really knows them. Researchers often define loneliness as the gap between the social connections a person wants and the ones they actually have. In other words, it depends less on the number of relationships than on their quality.", "Moving to a big city is a common trigger. Young people who leave their hometowns for study or work often lose the networks of family and childhood friends that supported them. At the same time, long working hours, frequent changes of accommodation and the fact that neighbours rarely know each other can make it difficult to build new relationships. Many people in this situation keep in touch with old friends online, which helps, but messages cannot always replace the comfort of sharing a meal or a conversation face to face.", "Social media has an ambiguous role. On the one hand, it allows people to maintain bonds across distance and to find communities of others with similar interests. On the other, constantly seeing other people's carefully chosen photographs of parties and holidays can make users feel that everyone else has a richer social life. Much seems to depend on how it is used: actively talking to friends appears to be more beneficial than passively scrolling through other people's posts.", "What helps? Experts suggest that small, regular contact matters more than occasional grand gestures. Joining a club, a sports team or a volunteer group gives people repeated opportunities to see the same faces, which is how acquaintances gradually become friends. Some cities have also experimented with community projects, such as shared gardens or neighbourhood cafés, designed to bring residents together. Importantly, these activities do not focus on loneliness directly; they create situations in which connection can develop naturally.", "There is also a role for individuals who are not lonely themselves. A simple invitation, a message to a colleague who has recently moved, or a few minutes of conversation with a neighbour may mean more than the person offering it realises. Because loneliness often carries a sense of embarrassment, those who experience it may be reluctant to ask for company. Recognising this, and taking the first step, is one of the most practical ways to strengthen the social ties that a healthy community depends on."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How governments choose ministers.", "How to use social media safely.", "Why young people should not move to cities.", "Loneliness: what it is, why it happens and what can help."], "a": "D", "e": "The passage defines loneliness, explains its causes and suggests solutions.", "p": []}, {"t": "Detail", "q": "What have some governments done about loneliness?", "o": ["Appointed ministers with responsibility for loneliness.", "Banned social media.", "Built new cities.", "Closed their borders."], "a": "A", "e": "Paragraph 1: <i>some governments … have appointed ministers with responsibility for loneliness</i>.", "p": [1]}, {"t": "Detail", "q": "How do researchers often define loneliness?", "o": ["Living alone.", "The gap between the connections a person wants and the ones they have.", "Having no online followers.", "Not having a family."], "a": "B", "e": "Paragraph 2: <i>the gap between the social connections a person wants and the ones they actually have</i>.", "p": [2]}, {"t": "Inference", "q": "What can be inferred from paragraph 2?", "o": ["People who live alone are always lonely.", "Having many friends guarantees happiness.", "Online followers are better than real friends.", "A person with few relationships may not feel lonely."], "a": "D", "e": "Paragraph 2: <i>Some people live by themselves and rarely feel lonely</i>; loneliness depends on quality, not number.", "p": [2]}, {"t": "Detail", "q": "Which is NOT mentioned as a reason why it is hard to build new relationships in a big city?", "o": ["Long working hours.", "High prices in restaurants.", "Neighbours rarely knowing each other.", "Frequent changes of accommodation."], "a": "B", "e": "Paragraph 3 mentions working hours, moving often and neighbours. Restaurant prices are <b>not</b> mentioned.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'ambiguous' is closest in meaning to ____.", "o": ["completely harmful", "having both positive and negative sides", "very important", "easy to understand"], "a": "B", "e": "The paragraph shows both a positive side (<i>On the one hand</i>) and a negative side (<i>On the other</i>).", "p": [4]}, {"t": "Detail", "q": "Which way of using social media seems more beneficial?", "o": ["Posting more photos.", "Following more people.", "Actively talking to friends.", "Scrolling through other people's posts."], "a": "C", "e": "Paragraph 4: <i>actively talking to friends appears to be more beneficial than passively scrolling</i>.", "p": [4]}, {"t": "Detail", "q": "Why do clubs and volunteer groups help, according to experts?", "o": ["They give repeated opportunities to see the same people.", "They focus directly on loneliness.", "They are free.", "They are organised by the government."], "a": "A", "e": "Paragraph 5: <i>repeated opportunities to see the same faces, which is how acquaintances gradually become friends</i>.", "p": [5]}, {"t": "Reference", "q": "In paragraph 5, 'they' in 'they create situations' refers to ____.", "o": ["experts", "cities", "residents", "these activities"], "a": "D", "e": "<i>these activities do not focus on loneliness directly; they create situations …</i>: they = these activities.", "p": [5]}, {"t": "Purpose", "q": "Why does the writer mention that loneliness often carries a sense of embarrassment?", "o": ["To suggest that loneliness is not a real problem.", "To show that lonely people are shy.", "To explain why lonely people may not ask for company, so others should take the first step.", "To criticise people who live alone."], "a": "C", "e": "Paragraph 6: those who experience it <i>may be reluctant to ask for company</i>, so <i>taking the first step</i> is practical.", "p": [6]}]});
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
@@ -1989,7 +1906,7 @@ seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep04-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep04-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[{"q": "People who adjust their different demands to reach an agreement ____.", "o": ["accuse", "compromise", "compete", "withdraw"], "a": "B", "e": "<b>compromise</b>: each side gives up something to agree."}, {"q": "Expecting a friend's help without appreciating it is taking it ____.", "o": ["in advance", "on time", "by chance", "for granted"], "a": "D", "e": "<b>take something for granted</b>: to expect it without being thankful."}, {"q": "Agreeing when you are available and when you need privacy means ____.", "o": ["losing touch", "giving in to pressure", "ending all contact", "setting boundaries"], "a": "D", "e": "<b>setting boundaries</b>: deciding the limits in a relationship."}, {"q": "It's easier to work in a team if you ____ with your colleagues.", "o": ["lose touch", "take part", "get along", "look after"], "a": "C", "e": "<b>get along (with)</b>: have a friendly relationship."}, {"q": "After she moved abroad, we promised to ____ by video call.", "o": ["get along", "lose touch", "keep in touch", "take part"], "a": "C", "e": "<b>keep in touch</b>: stay in contact."}, {"q": "Many people ____ with their school friends after they start work.", "o": ["keep in touch", "get along", "make friends", "lose touch"], "a": "D", "e": "<b>lose touch (with)</b>: stop being in contact."}, {"q": "I can ____ my sister completely; she never tells my secrets.", "o": ["argue", "share", "trust", "resolve"], "a": "C", "e": "<b>trust</b>: believe that someone is honest and reliable."}, {"q": "Good friends ____ each other when times are difficult.", "o": ["argue", "compete", "ignore", "support"], "a": "D", "e": "<b>support</b>: help and encourage."}, {"q": "My brother and I had an ____ about who should use the computer.", "o": ["argument", "agreement", "advice", "attention"], "a": "A", "e": "<b>have an argument</b>: disagree angrily."}, {"q": "In our family, we ____ the housework, so nobody has to do everything.", "o": ["trust", "share", "resolve", "borrow"], "a": "B", "e": "<b>share</b> responsibilities: divide them between people."}, {"q": "My uncle is my closest ____; we meet almost every weekend.", "o": ["neighbour", "relative", "colleague", "stranger"], "a": "B", "e": "<b>relative</b>: a member of your family."}, {"q": "Our ____ looked after our cat while we were on holiday.", "o": ["relative", "neighbour", "teacher", "landlord"], "a": "B", "e": "<b>neighbour</b>: someone who lives near you."}, {"q": "Their ____ began in primary school and has lasted for fifteen years.", "o": ["friendless", "friendly", "friend", "friendship"], "a": "D", "e": "After <i>their</i> we need a noun: <b>friendship</b>."}, {"q": "The two friends talked for hours to ____ the conflict.", "o": ["share", "resolve", "compromise", "support"], "a": "B", "e": "<b>resolve</b> a conflict: find a solution to it."}, {"q": "A good relationship is based on ____ respect.", "o": ["single", "lonely", "personal", "mutual"], "a": "D", "e": "<b>mutual</b> respect: respect felt by both people."}, {"q": "Playing in the same team created a strong ____ between the players.", "o": ["bond", "pressure", "distance", "argument"], "a": "A", "e": "<b>bond</b>: a close connection."}, {"q": "Some teenagers start smoking because of ____ from their friends.", "o": ["peer pressure", "commitment", "bond", "support"], "a": "A", "e": "<b>peer pressure</b>: pressure from people of your own age."}, {"q": "Getting married is a long-term ____.", "o": ["commitment", "commit", "committed", "committing"], "a": "A", "e": "After <i>a long-term</i> we need a noun: <b>commitment</b>."}, {"q": "Which word is closest in meaning to 'resolve'?", "o": ["solve", "cause", "start", "forget"], "a": "A", "e": "<b>resolve</b> = solve / settle."}, {"q": "Which phrase means 'stop being in contact with someone'?", "o": ["get along", "lose touch", "make up", "keep in touch"], "a": "B", "e": "<b>lose touch</b> with someone."}, {"q": "Which word is the opposite of 'trust'?", "o": ["support", "believe", "distrust", "respect"], "a": "C", "e": "<b>distrust</b>: not trust."}, {"q": "We couldn't agree on a restaurant, so we reached a ____ and chose a place near both of us.", "o": ["commitment", "bond", "compromise", "boundary"], "a": "C", "e": "<b>reach a compromise</b>: agree by each giving up something."}, {"q": "Thank you for your ____ during my exams; it really helped.", "o": ["supportive", "supported", "support", "supporter"], "a": "C", "e": "After <i>your</i> we need a noun: <b>support</b>."}, {"q": "Moving to a new city, she found it hard to ____ new friends.", "o": ["make", "take", "get along", "do"], "a": "A", "e": "The collocation is <b>make friends</b>."}, {"q": "It's important to set ____ with friends who call you late at night.", "o": ["boundaries", "bonds", "commitments", "arguments"], "a": "A", "e": "<b>set boundaries</b>: make clear limits."}, {"q": "We have known our neighbours ____ ten years.", "o": ["since", "during of", "for", "from since"], "a": "C", "e": "<b>for</b> + a length of time."}, {"q": "They ____ each other at university in 2018.", "o": ["have meet", "have met", "meeting", "met"], "a": "D", "e": "<b>met</b>: <i>in 2018</i> is a finished past time."}, {"q": "I have not spoken to him ____.", "o": ["yet", "already yesterday", "last night", "ago"], "a": "A", "e": "<b>yet</b> goes at the end of present perfect negatives."}, {"q": "She ____ be shy, but she is now very sociable.", "o": ["is used to", "used to", "use to", "was use to"], "a": "B", "e": "<b>used to</b> + V: a past state that has changed."}, {"q": "He is getting used to ____ with a roommate.", "o": ["living", "lives", "lived", "live"], "a": "A", "e": "<b>get used to</b> + V-ing."}, {"q": "How long ____ friends?", "o": ["did you been", "you have be", "are you being", "have you been"], "a": "D", "e": "<b>have you been</b>: asking about a period that continues until now."}, {"q": "I ____ my best friend for more than ten years.", "o": ["know", "knew", "have known", "am knowing"], "a": "C", "e": "A situation that started in the past and continues → <b>have known</b> (state verb)."}, {"q": "We ____ at a summer camp in 2019.", "o": ["met", "have met", "meet", "have been meeting"], "a": "A", "e": "<i>in 2019</i> is a finished time → past simple <b>met</b>."}, {"q": "She has lived next door ____ 2020.", "o": ["for", "ago", "since", "during"], "a": "C", "e": "A starting point → <b>since</b>."}, {"q": "They have been friends ____ a long time.", "o": ["since", "ago", "from", "for"], "a": "D", "e": "A length of time → <b>for</b>."}, {"q": "Have you called your grandparents ____?", "o": ["yet", "since", "ago", "already"], "a": "A", "e": "<b>yet</b> goes at the end of questions."}, {"q": "I've ____ replied to her message.", "o": ["yet", "already", "ever", "since"], "a": "B", "e": "<b>already</b> usually goes before V3 in positive sentences."}, {"q": "My brother isn't here; he has ____ to the gym.", "o": ["been", "went", "gone", "going"], "a": "C", "e": "He went and is still there → <b>has gone</b>."}, {"q": "I have ____ to Hue twice, and I loved it both times.", "o": ["gone", "went", "going", "been"], "a": "D", "e": "Went and came back → <b>have been</b>."}, {"q": "\"How long ____ your neighbours?\" – \"About five years.\"", "o": ["have you known", "did you know", "are you knowing", "do you know"], "a": "A", "e": "Duration up to now → <b>have you known</b>."}, {"q": "I ____ never ____ an argument with my best friend.", "o": ["was / having", "did / have", "have / had", "had / have"], "a": "C", "e": "Experience up to now → <b>have never had</b>."}, {"q": "My grandparents ____ live in the countryside, but now they live with us.", "o": ["use to", "used to", "are used to", "get used to"], "a": "B", "e": "A past situation that has changed → <b>used to + V</b>."}, {"q": "____ you use to fight with your brother when you were young?", "o": ["Do", "Did", "Were", "Have"], "a": "B", "e": "Question form: <b>Did + S + use to + V?</b>"}, {"q": "I'm not used to ____ with a roommate.", "o": ["live", "living", "lives", "lived"], "a": "B", "e": "<b>be used to + V-ing</b>."}, {"q": "She is slowly getting used to ____ in a big city.", "o": ["lived", "live", "living", "lives"], "a": "C", "e": "<b>get used to + V-ing</b>."}, {"q": "We ____ each other since we were at primary school.", "o": ["haven't seen", "didn't see", "don't see", "weren't seeing"], "a": "A", "e": "<i>since</i> + a period up to now → present perfect negative <b>haven't seen</b>."}, {"q": "When ____ you first ____ your best friend?", "o": ["have / met", "do / meet", "had / meet", "did / meet"], "a": "D", "e": "<i>When</i> asks about a finished time → past simple <b>did you meet</b>."}, {"q": "Lan and Mai ____ in touch since they left school.", "o": ["kept", "have kept", "are keeping", "keep"], "a": "B", "e": "<i>since</i> → present perfect <b>have kept</b>."}, {"q": "He ____ to call me every day, but now he's too busy.", "o": ["uses", "is used", "used", "was used"], "a": "C", "e": "<b>used to + V</b>: a past habit that has stopped."}, {"q": "We usually ____ dinner together on Sundays.", "o": ["are having", "have", "had", "have had"], "a": "B", "e": "A regular habit → present simple <b>have</b> (review of Unit 1)."}];
+const TEST=[{"q": "People who adjust their different demands to reach an agreement ____.", "o": ["accuse", "withdraw", "compromise", "compete"], "a": "C", "e": "<b>compromise</b>: each side gives up something to agree."}, {"q": "Expecting a friend's help without appreciating it is taking it ____.", "o": ["in advance", "on time", "by chance", "for granted"], "a": "D", "e": "<b>take something for granted</b>: to expect it without being thankful."}, {"q": "Agreeing when you are available and when you need privacy means ____.", "o": ["losing touch", "setting boundaries", "ending all contact", "giving in to pressure"], "a": "B", "e": "<b>setting boundaries</b>: deciding the limits in a relationship."}, {"q": "It's easier to work in a team if you ____ with your colleagues.", "o": ["lose touch", "get along", "take part", "look after"], "a": "B", "e": "<b>get along (with)</b>: have a friendly relationship."}, {"q": "After she moved abroad, we promised to ____ by video call.", "o": ["lose touch", "keep in touch", "get along", "take part"], "a": "B", "e": "<b>keep in touch</b>: stay in contact."}, {"q": "Many people ____ with their school friends after they start work.", "o": ["keep in touch", "get along", "make friends", "lose touch"], "a": "D", "e": "<b>lose touch (with)</b>: stop being in contact."}, {"q": "I can ____ my sister completely; she never tells my secrets.", "o": ["argue", "trust", "share", "resolve"], "a": "B", "e": "<b>trust</b>: believe that someone is honest and reliable."}, {"q": "Good friends ____ each other when times are difficult.", "o": ["support", "compete", "ignore", "argue"], "a": "A", "e": "<b>support</b>: help and encourage."}, {"q": "My brother and I had an ____ about who should use the computer.", "o": ["argument", "agreement", "advice", "attention"], "a": "A", "e": "<b>have an argument</b>: disagree angrily."}, {"q": "In our family, we ____ the housework, so nobody has to do everything.", "o": ["trust", "borrow", "resolve", "share"], "a": "D", "e": "<b>share</b> responsibilities: divide them between people."}, {"q": "My uncle is my closest ____; we meet almost every weekend.", "o": ["relative", "colleague", "neighbour", "stranger"], "a": "A", "e": "<b>relative</b>: a member of your family."}, {"q": "Our ____ looked after our cat while we were on holiday.", "o": ["relative", "landlord", "teacher", "neighbour"], "a": "D", "e": "<b>neighbour</b>: someone who lives near you."}, {"q": "Their ____ began in primary school and has lasted for fifteen years.", "o": ["friendly", "friendship", "friend", "friendless"], "a": "B", "e": "After <i>their</i> we need a noun: <b>friendship</b>."}, {"q": "The two friends talked for hours to ____ the conflict.", "o": ["share", "compromise", "resolve", "support"], "a": "C", "e": "<b>resolve</b> a conflict: find a solution to it."}, {"q": "A good relationship is based on ____ respect.", "o": ["single", "lonely", "mutual", "personal"], "a": "C", "e": "<b>mutual</b> respect: respect felt by both people."}, {"q": "Playing in the same team created a strong ____ between the players.", "o": ["bond", "pressure", "distance", "argument"], "a": "A", "e": "<b>bond</b>: a close connection."}, {"q": "Some teenagers start smoking because of ____ from their friends.", "o": ["bond", "commitment", "peer pressure", "support"], "a": "C", "e": "<b>peer pressure</b>: pressure from people of your own age."}, {"q": "Getting married is a long-term ____.", "o": ["commit", "commitment", "committed", "committing"], "a": "B", "e": "After <i>a long-term</i> we need a noun: <b>commitment</b>."}, {"q": "Which word is closest in meaning to 'resolve'?", "o": ["start", "cause", "forget", "solve"], "a": "D", "e": "<b>resolve</b> = solve / settle."}, {"q": "Which phrase means 'stop being in contact with someone'?", "o": ["get along", "lose touch", "make up", "keep in touch"], "a": "B", "e": "<b>lose touch</b> with someone."}, {"q": "Which word is the opposite of 'trust'?", "o": ["distrust", "believe", "support", "respect"], "a": "A", "e": "<b>distrust</b>: not trust."}, {"q": "We couldn't agree on a restaurant, so we reached a ____ and chose a place near both of us.", "o": ["commitment", "bond", "compromise", "boundary"], "a": "C", "e": "<b>reach a compromise</b>: agree by each giving up something."}, {"q": "Thank you for your ____ during my exams; it really helped.", "o": ["support", "supported", "supportive", "supporter"], "a": "A", "e": "After <i>your</i> we need a noun: <b>support</b>."}, {"q": "Moving to a new city, she found it hard to ____ new friends.", "o": ["do", "take", "make", "get along"], "a": "C", "e": "The collocation is <b>make friends</b>."}, {"q": "It's important to set ____ with friends who call you late at night.", "o": ["arguments", "bonds", "commitments", "boundaries"], "a": "D", "e": "<b>set boundaries</b>: make clear limits."}, {"q": "We have known our neighbours ____ ten years.", "o": ["since", "during of", "for", "from since"], "a": "C", "e": "<b>for</b> + a length of time."}, {"q": "They ____ each other at university in 2018.", "o": ["have meet", "have met", "meeting", "met"], "a": "D", "e": "<b>met</b>: <i>in 2018</i> is a finished past time."}, {"q": "I have not spoken to him ____.", "o": ["ago", "yet", "last night", "already yesterday"], "a": "B", "e": "<b>yet</b> goes at the end of present perfect negatives."}, {"q": "She ____ be shy, but she is now very sociable.", "o": ["is used to", "use to", "used to", "was use to"], "a": "C", "e": "<b>used to</b> + V: a past state that has changed."}, {"q": "He is getting used to ____ with a roommate.", "o": ["lives", "lived", "living", "live"], "a": "C", "e": "<b>get used to</b> + V-ing."}, {"q": "How long ____ friends?", "o": ["have you been", "you have be", "are you being", "did you been"], "a": "A", "e": "<b>have you been</b>: asking about a period that continues until now."}, {"q": "I ____ my best friend for more than ten years.", "o": ["have known", "know", "knew", "am knowing"], "a": "A", "e": "A situation that started in the past and continues → <b>have known</b> (state verb)."}, {"q": "We ____ at a summer camp in 2019.", "o": ["have met", "met", "meet", "have been meeting"], "a": "B", "e": "<i>in 2019</i> is a finished time → past simple <b>met</b>."}, {"q": "She has lived next door ____ 2020.", "o": ["for", "since", "ago", "during"], "a": "B", "e": "A starting point → <b>since</b>."}, {"q": "They have been friends ____ a long time.", "o": ["since", "ago", "from", "for"], "a": "D", "e": "A length of time → <b>for</b>."}, {"q": "Have you called your grandparents ____?", "o": ["already", "since", "yet", "ago"], "a": "C", "e": "<b>yet</b> goes at the end of questions."}, {"q": "I've ____ replied to her message.", "o": ["already", "yet", "ever", "since"], "a": "A", "e": "<b>already</b> usually goes before V3 in positive sentences."}, {"q": "My brother isn't here; he has ____ to the gym.", "o": ["been", "gone", "went", "going"], "a": "B", "e": "He went and is still there → <b>has gone</b>."}, {"q": "I have ____ to Hue twice, and I loved it both times.", "o": ["gone", "went", "going", "been"], "a": "D", "e": "Went and came back → <b>have been</b>."}, {"q": "\"How long ____ your neighbours?\" – \"About five years.\"", "o": ["do you know", "have you known", "are you knowing", "did you know"], "a": "B", "e": "Duration up to now → <b>have you known</b>."}, {"q": "I ____ never ____ an argument with my best friend.", "o": ["did / have", "have / had", "was / having", "had / have"], "a": "B", "e": "Experience up to now → <b>have never had</b>."}, {"q": "My grandparents ____ live in the countryside, but now they live with us.", "o": ["use to", "used to", "are used to", "get used to"], "a": "B", "e": "A past situation that has changed → <b>used to + V</b>."}, {"q": "____ you use to fight with your brother when you were young?", "o": ["Do", "Were", "Did", "Have"], "a": "C", "e": "Question form: <b>Did + S + use to + V?</b>"}, {"q": "I'm not used to ____ with a roommate.", "o": ["live", "lived", "living", "lives"], "a": "C", "e": "<b>be used to + V-ing</b>."}, {"q": "She is slowly getting used to ____ in a big city.", "o": ["lives", "live", "lived", "living"], "a": "D", "e": "<b>get used to + V-ing</b>."}, {"q": "We ____ each other since we were at primary school.", "o": ["didn't see", "weren't seeing", "don't see", "haven't seen"], "a": "D", "e": "<i>since</i> + a period up to now → present perfect negative <b>haven't seen</b>."}, {"q": "When ____ you first ____ your best friend?", "o": ["did / meet", "do / meet", "have / met", "had / meet"], "a": "A", "e": "<i>When</i> asks about a finished time → past simple <b>did you meet</b>."}, {"q": "Lan and Mai ____ in touch since they left school.", "o": ["have kept", "keep", "are keeping", "kept"], "a": "A", "e": "<i>since</i> → present perfect <b>have kept</b>."}, {"q": "He ____ to call me every day, but now he's too busy.", "o": ["was used", "is used", "uses", "used"], "a": "D", "e": "<b>used to + V</b>: a past habit that has stopped."}, {"q": "We usually ____ dinner together on Sundays.", "o": ["have", "are having", "had", "have had"], "a": "A", "e": "A regular habit → present simple <b>have</b> (review of Unit 1)."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

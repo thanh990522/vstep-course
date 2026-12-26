@@ -904,7 +904,7 @@ $("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
 $("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
 
 /* ================= GRAMMAR ================= */
-const GM=[{"q": "Could you buy ____ bread on your way home?", "o": ["a", "some", "many", "a few"], "a": "B", "e": "<i>bread</i> is uncountable: use <b>some</b>, not <i>a</i> or <i>many</i>."}, {"q": "How ____ eggs do we need for the cake?", "o": ["much", "any", "little", "many"], "a": "D", "e": "<i>eggs</i> is a plural countable noun → <b>How many</b>."}, {"q": "There isn't ____ milk left in the fridge.", "o": ["many", "a few", "any", "few"], "a": "C", "e": "Negative sentence + uncountable noun → <b>any</b>."}, {"q": "I only need ____ sugar in my coffee: half a spoon is fine.", "o": ["a little", "a few", "few", "many"], "a": "A", "e": "<b>a little</b> + uncountable noun = a small amount (positive meaning)."}, {"q": "Very ____ students eat breakfast at home, so the canteen is busy at 7 a.m.", "o": ["little", "much", "few", "a little"], "a": "C", "e": "<b>few</b> + plural noun = not many (negative meaning)."}, {"q": "The information on food labels ____ often difficult to understand.", "o": ["are", "have been", "were", "is"], "a": "D", "e": "<i>information</i> is uncountable → singular verb <b>is</b>."}, {"q": "The number of people who eat out every day ____ rising.", "o": ["is", "have been", "were", "are"], "a": "A", "e": "<b>The number of</b> + plural noun → singular verb (<i>is</i>). Compare: <i>A number of people <b>are</b> …</i>"}, {"q": "Each of the dishes ____ cooked with fresh ingredients.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "<b>Each of</b> + plural noun → singular verb."}, {"q": "I'd like ____ of cake, please.", "o": ["a cake", "a loaf", "a piece", "a bar"], "a": "C", "e": "Use a unit to count part of an uncountable mass: <b>a piece of</b> cake (a loaf of bread, a bar of chocolate)."}, {"q": "We've cooked ____ food that we can't eat it all.", "o": ["so much", "such many", "too many", "enough"], "a": "A", "e": "Review of Unit 6 · <b>so much</b> + uncountable noun + <b>that</b>."}];
+const GM=[{"q": "Could you buy ____ bread on your way home?", "o": ["a", "many", "some", "a few"], "a": "C", "e": "<i>bread</i> is uncountable: use <b>some</b>, not <i>a</i> or <i>many</i>."}, {"q": "How ____ eggs do we need for the cake?", "o": ["much", "any", "little", "many"], "a": "D", "e": "<i>eggs</i> is a plural countable noun → <b>How many</b>."}, {"q": "There isn't ____ milk left in the fridge.", "o": ["many", "a few", "few", "any"], "a": "D", "e": "Negative sentence + uncountable noun → <b>any</b>."}, {"q": "I only need ____ sugar in my coffee: half a spoon is fine.", "o": ["a few", "a little", "few", "many"], "a": "B", "e": "<b>a little</b> + uncountable noun = a small amount (positive meaning)."}, {"q": "Very ____ students eat breakfast at home, so the canteen is busy at 7 a.m.", "o": ["little", "much", "a little", "few"], "a": "D", "e": "<b>few</b> + plural noun = not many (negative meaning)."}, {"q": "The information on food labels ____ often difficult to understand.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "<i>information</i> is uncountable → singular verb <b>is</b>."}, {"q": "The number of people who eat out every day ____ rising.", "o": ["are", "have been", "is", "were"], "a": "C", "e": "<b>The number of</b> + plural noun → singular verb (<i>is</i>). Compare: <i>A number of people <b>are</b> …</i>"}, {"q": "Each of the dishes ____ cooked with fresh ingredients.", "o": ["is", "are", "were", "have been"], "a": "A", "e": "<b>Each of</b> + plural noun → singular verb."}, {"q": "I'd like ____ of cake, please.", "o": ["a piece", "a cake", "a loaf", "a bar"], "a": "A", "e": "Use a unit to count part of an uncountable mass: <b>a piece of</b> cake (a loaf of bread, a bar of chocolate)."}, {"q": "We've cooked ____ food that we can't eat it all.", "o": ["so much", "such many", "too many", "enough"], "a": "A", "e": "Review of Unit 6 · <b>so much</b> + uncountable noun + <b>that</b>."}];
 const G=mcq("#gMcq",GM,{id:"gm"});
 $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
@@ -980,10 +980,10 @@ const LS={
     "o": [
      "The potatoes are salty.",
      "The butter contains salt.",
-     "The stock already contains a lot of salt.",
-     "Salt makes the soup too thick."
+     "Salt makes the soup too thick.",
+     "The stock already contains a lot of salt."
     ],
-    "a": "C",
+    "a": "D",
     "e": "<i>Taste the soup first, because the stock is already quite salty.</i>"
    }
   },
@@ -1001,12 +1001,12 @@ const LS={
    "q": {
     "q": "What will change from next Monday?",
     "o": [
+     "The company that provides school lunches.",
      "The price of school lunches.",
      "The time of the lunch break.",
-     "The company that provides school lunches.",
      "The place where students eat."
     ],
-    "a": "C",
+    "a": "A",
     "e": "<i>the school canteen will change its catering company. Lunches will cost the same as before.</i>"
    }
   },
@@ -1025,11 +1025,11 @@ const LS={
     "q": "What does the speaker suggest?",
     "o": [
      "Stop drinking tea.",
+     "Replace one sweet drink a day with water or unsweetened tea.",
      "Drink a can of soft drink every day.",
-     "Eat less fruit.",
-     "Replace one sweet drink a day with water or unsweetened tea."
+     "Eat less fruit."
     ],
-    "a": "D",
+    "a": "B",
     "e": "<i>try replacing one sweet drink a day with water or unsweetened tea.</i>"
    }
   },
@@ -1047,12 +1047,12 @@ const LS={
    "q": {
     "q": "What did Duc NOT buy?",
     "o": [
-     "Rice.",
+     "Tomatoes.",
      "Eggs.",
      "Onions.",
-     "Tomatoes."
+     "Rice."
     ],
-    "a": "D",
+    "a": "A",
     "e": "<i>there weren't any good tomatoes, so I didn't get them.</i> He has not bought onions yet either, but he may buy them on the way home."
    }
   },
@@ -1070,12 +1070,12 @@ const LS={
    "q": {
     "q": "How can students get a free drink?",
     "o": [
+     "By bringing their own lunch box.",
      "By ordering a small portion.",
-     "By ordering before twelve o'clock.",
      "By studying in the library.",
-     "By bringing their own lunch box."
+     "By ordering before twelve o'clock."
     ],
-    "a": "D",
+    "a": "A",
     "e": "<i>if you bring your own lunch box, you'll get a free drink.</i>"
    }
   },
@@ -1093,12 +1093,12 @@ const LS={
    "q": {
     "q": "What problem does the message describe?",
     "o": [
-     "The restaurant is closed.",
      "Deliveries may be late because of the weather.",
      "Some dishes are not available.",
+     "The restaurant is closed.",
      "Customers cannot get a refund."
     ],
-    "a": "B",
+    "a": "A",
     "e": "<i>because of heavy rain, all deliveries this evening may be up to forty-five minutes late.</i>"
    }
   }
@@ -1152,11 +1152,11 @@ const LS={
      "q": "How many people are coming to the picnic?",
      "o": [
       "Ten.",
-      "Twelve.",
       "Fourteen.",
+      "Twelve.",
       "Twenty."
      ],
-     "a": "B",
+     "a": "C",
      "e": "<i>Twelve, including us.</i>"
     },
     {
@@ -1164,10 +1164,10 @@ const LS={
      "o": [
       "Rice is expensive.",
       "Some people do not eat rice.",
-      "They cooked too much last time and wasted it.",
-      "The pot is too small."
+      "The pot is too small.",
+      "They cooked too much last time and wasted it."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>Last time we cooked far too much and half of it went in the bin.</i>"
     },
     {
@@ -1185,11 +1185,11 @@ const LS={
      "q": "Why will they buy fruit on Sunday morning?",
      "o": [
       "The market is closed on Saturday.",
-      "Fruit is cheaper on Sundays.",
       "Fruit spoils quickly in hot weather.",
+      "Fruit is cheaper on Sundays.",
       "Quang will be busy on Saturday."
      ],
-     "a": "C",
+     "a": "B",
      "e": "<i>Fruit goes off quickly in this heat, so it's better to buy it fresh on the day.</i>"
     }
    ]
@@ -1242,22 +1242,22 @@ const LS={
      "q": "Why does the customer ask about portion sizes?",
      "o": [
       "She is very hungry.",
-      "She could not finish her meal last time.",
+      "She is on a diet.",
       "She wants to share a dish.",
-      "She is on a diet."
+      "She could not finish her meal last time."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>Last time I came, I couldn't finish my noodles.</i>"
     },
     {
      "q": "What is true about the small portion?",
      "o": [
       "It is the same price as the regular one.",
-      "It is about two thirds of the regular portion and cheaper.",
       "It is half the size of the regular one.",
-      "It is only for children."
+      "It is only for children.",
+      "It is about two thirds of the regular portion and cheaper."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>The small portion is about two thirds of the regular one, and it's fifteen thousand dong cheaper.</i>"
     },
     {
@@ -1274,12 +1274,12 @@ const LS={
     {
      "q": "Why are the vegetables always fresh?",
      "o": [
-      "The restaurant buys them every two days.",
-      "They are frozen immediately.",
       "The restaurant grows them itself.",
+      "They are frozen immediately.",
+      "The restaurant buys them every two days.",
       "They are delivered every hour."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>We buy them every two days, so they're always fresh.</i>"
     }
    ]
@@ -1336,33 +1336,33 @@ const LS={
      "q": "How much food does the canteen throw away on a normal day?",
      "o": [
       "About five kilos.",
+      "About fifteen kilos.",
       "About ten kilos.",
-      "About fifty kilos.",
-      "About fifteen kilos."
+      "About fifty kilos."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>On a normal day we throw away about fifteen kilos of food.</i>"
     },
     {
      "q": "Why did the canteen stop letting students choose portion sizes?",
      "o": [
       "Students did not like it.",
-      "It made the queue too slow.",
+      "The food became cold.",
       "It was too expensive.",
-      "The food became cold."
+      "It made the queue too slow."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>We tried it last year, but the queue became too slow.</i>"
     },
     {
      "q": "What happens to the food left on plates?",
      "o": [
-      "It is served again the next day.",
       "A farmer collects it to feed animals.",
       "It is given to students to take home.",
+      "It is served again the next day.",
       "It is sold at a lower price."
      ],
-     "a": "B",
+     "a": "A",
      "e": "<i>a pig farmer collects the plate waste twice a week for animal feed.</i>"
     },
     {
@@ -1396,55 +1396,55 @@ const LS={
      "q": "According to the speaker, which number on the label is the most important?",
      "o": [
       "The price.",
+      "The weight of the packet.",
       "The amount of sugar.",
-      "The serving size.",
-      "The weight of the packet."
+      "The serving size."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>look at the serving size at the top … it is the most important number.</i>"
     },
     {
      "q": "If a packet contains three servings and you eat all of it, you should ____.",
      "o": [
-      "multiply the figures by three",
       "divide the figures by three",
       "ignore the figures",
+      "multiply the figures by three",
       "eat only one biscuit"
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>if you eat the whole packet, you must multiply everything by three.</i>"
     },
     {
      "q": "What does a red colour on a label mean?",
      "o": [
-      "The amount is high.",
-      "The amount is low.",
       "The product is fresh.",
-      "The product is natural."
+      "The amount is low.",
+      "The product is natural.",
+      "The amount is high."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>green means low, orange means medium and red means high.</i>"
     },
     {
      "q": "Why does the order of the ingredients matter?",
      "o": [
-      "It shows which ingredients are natural.",
+      "It shows which ingredient there is most of.",
       "It shows where the ingredients come from.",
       "It shows the price of each ingredient.",
-      "It shows which ingredient there is most of."
+      "It shows which ingredients are natural."
      ],
-     "a": "D",
+     "a": "A",
      "e": "<i>Ingredients are listed in order of weight, so the first ingredient is the one there is most of.</i>"
     },
     {
      "q": "What is the speaker's attitude to words like 'natural' on the front of packets?",
      "o": [
-      "They are always true.",
-      "They are required by law.",
       "They should be treated with caution.",
+      "They are required by law.",
+      "They are always true.",
       "They are more important than the label."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>don't believe every word on the front of the packet … they don't always mean much.</i>"
     }
    ]
@@ -1464,56 +1464,56 @@ const LS={
     {
      "q": "What kind of food does the project collect?",
      "o": [
-      "Food left on customers' plates.",
       "Food that was cooked but not served.",
+      "Food left on customers' plates.",
       "Raw meat and fish.",
       "Food from supermarkets."
      ],
-     "a": "B",
+     "a": "A",
      "e": "<i>They only collect food that was cooked but never served.</i>"
     },
     {
      "q": "Why does the speaker say 'speed is everything'?",
      "o": [
-      "Cooked food goes off quickly.",
-      "Restaurants close early.",
       "Volunteers have little time.",
+      "Restaurants close early.",
+      "Cooked food goes off quickly.",
       "The shelter opens early."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>Because cooked food is so perishable, speed is everything.</i>"
     },
     {
      "q": "Why does the project write information on every box?",
      "o": [
-      "To know where each dish came from.",
-      "To advertise the restaurants.",
       "To calculate the price.",
+      "To advertise the restaurants.",
+      "To know where each dish came from.",
       "To follow the restaurant's menu."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>we write the time and the name of the restaurant on it, so we always know where each dish came from</i> (traceability)."
     },
     {
      "q": "What were restaurant owners worried about at first?",
      "o": [
       "Losing money.",
-      "Customers seeing the volunteers.",
+      "Being blamed if someone became ill.",
       "Volunteers arriving late.",
-      "Being blamed if someone became ill."
+      "Customers seeing the volunteers."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>They thought that if someone became ill, they would be blamed.</i>"
     },
     {
      "q": "What does the project need most now?",
      "o": [
-      "More restaurants.",
-      "More fridges.",
       "More volunteers.",
+      "More fridges.",
+      "More restaurants.",
       "More money."
      ],
-     "a": "C",
+     "a": "A",
      "e": "<i>Our biggest problem now is not food, but volunteers.</i>"
     }
    ]
@@ -1533,56 +1533,56 @@ const LS={
     {
      "q": "Why are cities at risk, according to the speaker?",
      "o": [
-      "They depend on food transported from outside.",
       "They produce most of their own food.",
       "They have too many farms.",
+      "They depend on food transported from outside.",
       "Their shops are too small."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>cities produce very little of the food they eat. A large city depends on thousands of trucks arriving every day.</i>"
     },
     {
      "q": "What can happen if floods close the main roads?",
      "o": [
       "Prices fall.",
-      "Urban farms close.",
+      "Shops can run out of fresh food within days.",
       "Farmers move to the city.",
-      "Shops can run out of fresh food within days."
+      "Urban farms close."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>shops can run out of fresh food in only a few days.</i>"
     },
     {
      "q": "What does the speaker say about rooftop gardens?",
      "o": [
       "They can feed the whole city.",
+      "They cannot feed everyone but are still useful.",
       "They are too expensive.",
-      "They are only for schools.",
-      "They cannot feed everyone but are still useful."
+      "They are only for schools."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>Rooftop gardens and small urban farms cannot feed everyone, but they can supply fresh vegetables …</i>"
     },
     {
      "q": "Why is a lot of fruit and vegetables lost before reaching shops?",
      "o": [
-      "They are not kept cool during transport.",
       "Farmers sell them abroad.",
+      "They are not kept cool during transport.",
       "They are eaten by animals.",
       "They are too expensive to buy."
      ],
-     "a": "A",
+     "a": "B",
      "e": "<i>they are not kept cool during transport.</i>"
     },
     {
      "q": "Which step does the speaker think is most important?",
      "o": [
-      "Keeping good records of food supply.",
-      "Building cold storage.",
       "Building rooftop gardens.",
+      "Building cold storage.",
+      "Keeping good records of food supply.",
       "Building more roads."
      ],
-     "a": "A",
+     "a": "C",
      "e": "<i>the most important step is the cheapest one: keeping good records.</i>"
     }
    ]
@@ -1747,10 +1747,10 @@ function exam(host,cfg){
   $(`#${id}Sb`).onclick=submit;
   $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
 }
-exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "431 words · 10 questions · 15 minutes", "title": "Why good food ends up in the bin", "paras": ["Ask most people whether they waste food, and they will say no. They finish their plates, they do not throw away bread, and they think of food waste as a problem caused by restaurants and supermarkets. Yet when researchers ask families to weigh everything they put in the bin for a week, the results usually surprise them. In many cities, households turn out to be one of the largest sources of food waste, and a large share of what they throw away was perfectly good to eat when it was bought.", "The first reason is simple: people buy more than they need. Supermarkets encourage this with special offers such as 'buy two, get one free', and large packs often cost less per kilo than small ones. A family that buys a big bag of carrots to save money may use only half of it before the rest goes soft. The money saved at the checkout is then lost in the bin, but because the loss happens slowly, few people notice it.", "The second reason is poor planning. Many people shop when they are hungry or tired and choose food without thinking about what they will actually cook during the week. Plans also change: friends invite them out, or they work late and buy a take-away instead. Meanwhile, the fresh vegetables and meat in the fridge do not wait. Perishable foods have only a few days before they must be eaten or thrown away.", "A third reason is confusion about dates on packets. Some people throw food away as soon as the date has passed, even when the date is only a guide to quality. Yogurt, cheese and bread are often still safe and pleasant to eat a day or two later, yet they end up in the bin because people are not sure what the label means.", "Finally, people are often unsure what to do with leftovers. A small amount of rice or half a portion of soup does not look like a meal, so it is pushed to the back of the fridge and forgotten. Families who regularly plan a 'leftovers night' once a week tend to waste noticeably less, because they have a clear moment to use up what is there.", "None of these habits is a sign of carelessness. They are the result of busy lives, attractive offers and unclear information. That is why experts believe that small, practical changes, such as writing a shopping list, checking the fridge before going out and understanding date labels, are more effective than simply telling people that wasting food is wrong."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Restaurants are the main cause of food waste.", "People should stop shopping in supermarkets.", "Households waste a lot of food for several understandable reasons.", "Most food in bins is unsafe to eat."], "a": "C", "e": "The passage shows that households waste a surprising amount of food and explains four reasons, then says these habits are not a sign of carelessness.", "p": [1, 6]}, {"t": "Detail", "q": "What usually surprises families who weigh their food waste?", "o": ["How little they throw away.", "How much good food they throw away.", "How expensive bins are.", "How much restaurants waste."], "a": "B", "e": "Paragraph 1: <i>the results usually surprise them … a large share of what they throw away was perfectly good to eat.</i>", "p": [1]}, {"t": "Detail", "q": "How do supermarkets encourage people to buy more than they need?", "o": ["By closing early.", "By selling only small packs.", "By offering deals and cheaper large packs.", "By putting dates on packets."], "a": "C", "e": "Paragraph 2: <i>special offers such as 'buy two, get one free', and large packs often cost less per kilo.</i>", "p": [2]}, {"t": "Inference", "q": "Why do few people notice the money they lose through food waste?", "o": ["Because the loss happens gradually.", "Because food is very cheap.", "Because supermarkets give refunds.", "Because they never buy carrots."], "a": "A", "e": "Paragraph 2: <i>because the loss happens slowly, few people notice it.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'perishable' is closest in meaning to ____.", "o": ["expensive", "difficult to cook", "likely to go bad quickly", "imported"], "a": "C", "e": "Paragraph 3: perishable foods <i>have only a few days before they must be eaten or thrown away.</i>", "p": [3]}, {"t": "Detail", "q": "According to paragraph 3, why do plans for meals often change?", "o": ["Shops run out of food.", "Fridges break down.", "Recipes are too difficult.", "People are invited out or work late."], "a": "D", "e": "Paragraph 3: <i>friends invite them out, or they work late and buy a take-away instead.</i>", "p": [3]}, {"t": "Detail", "q": "What mistake do some people make with dates on packets?", "o": ["They throw food away as soon as a quality date has passed.", "They eat food long after the date.", "They never read them.", "They change the dates."], "a": "A", "e": "Paragraph 4: <i>throw food away as soon as the date has passed, even when the date is only a guide to quality.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'it' in 'it is pushed to the back of the fridge' refers to ____.", "o": ["the fridge", "the leftovers night", "a meal at a restaurant", "a small amount of leftover food"], "a": "D", "e": "<i>A small amount of rice or half a portion of soup does not look like a meal, so <b>it</b> is pushed to the back …</i>", "p": [5]}, {"t": "Detail", "q": "What helps families waste less, according to paragraph 5?", "o": ["Buying a bigger fridge.", "Eating out more often.", "Having a regular 'leftovers night'.", "Cooking larger portions."], "a": "C", "e": "Paragraph 5: <i>Families who regularly plan a 'leftovers night' once a week tend to waste noticeably less.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's view in the final paragraph?", "o": ["People who waste food are careless.", "Practical changes work better than blaming people.", "Governments should ban special offers.", "Food waste cannot be reduced."], "a": "B", "e": "Paragraph 6: <i>small, practical changes … are more effective than simply telling people that wasting food is wrong.</i>", "p": [6]}]});
-exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "430 words · 10 questions · 15 minutes", "title": "The school lunch experiment", "paras": ["When a secondary school in a medium-sized town decided to change its lunch menu, the head teacher expected complaints. For years, the canteen had served fried chicken, chips and sweet drinks, and the students loved them. The new menu offered rice, fish, tofu, plenty of vegetables and fruit for dessert. Sweet drinks were replaced by water and unsweetened tea.", "The first month was difficult. The number of students buying lunch in the canteen fell by almost a third, and some parents wrote to the school to say that their children were coming home hungry. Some students said the fish smelled too strong, and others simply missed the taste of fried food. A number of older students started buying snacks from shops outside the school gate instead. The cook, Mrs Tam, admitted that the new dishes were not always palatable. 'Healthy food is easy to make,' she said, 'but healthy food that teenagers actually want to eat is much harder.'", "Instead of giving up, the school asked the students for help. A group of volunteers from each class met the cook every two weeks to taste new recipes and vote for their favourites. They suggested small changes that made a big difference: crispy baked fish instead of boiled fish, a little chilli sauce on the side, and fruit cut into pieces rather than served whole. Students also designed colourful posters that explained what a balanced diet looks like.", "The school made practical changes too. Lunch had been served in only fifteen minutes, so students chose whatever was quickest. The break was extended to thirty minutes, and a second serving point was opened to reduce queues. Portions were offered in two sizes, so younger students could take less and come back for more if they were still hungry. Teachers also agreed to eat in the canteen with students twice a week, which helped to make the new dishes seem normal rather than strange.", "By the end of the year, the number of students eating in the canteen had returned to its old level, and the amount of food left on plates had fallen considerably. Teachers also reported that students seemed less tired in afternoon lessons, although the school admits that this observation was not measured scientifically.", "The head teacher believes the most important lesson is not about food at all. 'We made the mistake of changing everything for the students instead of with them,' he said. 'Once they had a voice, they became our best supporters.' Several other schools in the region are now visiting the canteen to learn from the experiment."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How a school made a healthy lunch menu successful by involving students.", "Why teenagers prefer fried chicken.", "Why school canteens should close.", "How to cook baked fish."], "a": "A", "e": "The passage describes the difficult start and how working with students made the new menu succeed.", "p": [1, 3, 6]}, {"t": "Detail", "q": "What happened during the first month of the new menu?", "o": ["More students bought lunch.", "Parents praised the school.", "Fewer students bought lunch in the canteen.", "The cook left the school."], "a": "C", "e": "Paragraph 2: <i>The number of students buying lunch in the canteen fell by almost a third.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'palatable' is closest in meaning to ____.", "o": ["cheap", "healthy", "quick to cook", "pleasant to eat"], "a": "D", "e": "Mrs Tam contrasts healthy food with healthy food <i>that teenagers actually want to eat</i>, i.e. food that tastes good.", "p": [2]}, {"t": "Detail", "q": "What did the student volunteers do?", "o": ["Tasted new recipes and voted for their favourites.", "Cooked lunch every day.", "Sold snacks outside the school.", "Wrote letters to parents."], "a": "A", "e": "Paragraph 3: <i>met the cook every two weeks to taste new recipes and vote for their favourites.</i>", "p": [3]}, {"t": "Detail", "q": "Which change did the students suggest?", "o": ["Removing vegetables.", "Bringing back sweet drinks.", "Boiling the fish.", "Serving fruit in pieces."], "a": "D", "e": "Paragraph 3: <i>fruit cut into pieces rather than served whole.</i>", "p": [3]}, {"t": "Inference", "q": "Why had students chosen 'whatever was quickest' before?", "o": ["They did not like the cook.", "Teachers told them to.", "Quick food was cheaper.", "The lunch break was very short."], "a": "D", "e": "Paragraph 4: <i>Lunch had been served in only fifteen minutes, so students chose whatever was quickest.</i>", "p": [4]}, {"t": "Purpose", "q": "Why were portions offered in two sizes?", "o": ["To make more money.", "To shorten the queues.", "So younger students could take less and avoid waste.", "Because the cook was busy."], "a": "C", "e": "Paragraph 4: <i>so younger students could take less and come back for more if they were still hungry.</i>", "p": [4]}, {"t": "Detail", "q": "What was the result by the end of the year?", "o": ["Fewer students ate in the canteen.", "Student numbers returned and less food was left on plates.", "The school closed the canteen.", "Students stopped eating vegetables."], "a": "B", "e": "Paragraph 5: <i>had returned to its old level, and the amount of food left on plates had fallen considerably.</i>", "p": [5]}, {"t": "Detail", "q": "What does the school say about students being less tired?", "o": ["It was proved by a scientific study.", "It was not measured scientifically.", "It was caused by sweet drinks.", "Teachers did not notice any change."], "a": "B", "e": "Paragraph 5: <i>the school admits that this observation was not measured scientifically.</i>", "p": [5]}, {"t": "Detail", "q": "What does the head teacher consider the most important lesson?", "o": ["Changes should be made together with students.", "Healthy food is cheap.", "Fried food should be banned.", "Schools need bigger canteens."], "a": "A", "e": "Paragraph 6: <i>We made the mistake of changing everything for the students instead of with them.</i>", "p": [6]}]});
-exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "439 words · 10 questions · 15 minutes", "title": "Best before or use by?", "paras": ["Pick up almost any packet of food and you will find a date printed on it. Most shoppers glance at it and assume that the food becomes dangerous the day after. In fact, in many countries there are two quite different kinds of date, and confusing them is one of the reasons why perfectly good food is thrown away.", "The first kind is the 'use by' date. This is about safety. It appears on highly perishable foods such as fresh meat, fish, milk and ready-made salads, which can contain harmful bacteria if they are kept too long. Food should not be eaten after its use-by date, even if it looks and smells fine, because many dangerous bacteria cannot be seen or smelled. Before the date, the food can usually be frozen to make it last longer. Freezing does not kill bacteria, but it stops them from growing while the food stays frozen.", "The second kind is the 'best before' date. This is about quality, not safety. It appears on foods such as rice, pasta, biscuits, tinned food and many snacks. After the best-before date, the food may lose some of its flavour or become a little less crisp, but it is generally still safe to eat if it has been stored correctly and the packet is not damaged. A packet of dry rice that is one month past its best-before date is almost always perfectly good.", "Unfortunately, many shoppers do not know the difference. Surveys in several countries have found that a large proportion of people treat both dates in the same way. As a result, tins, dry goods and snacks are thrown away while they are still good, and households lose money on food they never eat. Many people also store food in the wrong place, for example by keeping bread in a warm kitchen or milk in the door of the fridge, where the temperature changes each time the door is opened.", "Some supermarkets have begun to respond. A few have removed best-before dates from fresh fruit and vegetables entirely, encouraging customers to use their own judgement. Others sell products that are close to their date at reduced prices, or give them to charities. Some food producers have also changed the design of their labels so that the two kinds of date look clearly different.", "Experts suggest a simple rule for consumers. For 'use by', respect the date and follow the storage instructions. For 'best before', use your senses: look, smell and taste a little before you decide. Combined with sensible shopping, this small piece of knowledge can reduce food waste without putting anyone's health at risk."], "qs": [{"t": "Main idea", "q": "What is the main purpose of the passage?", "o": ["To explain the difference between two types of date label.", "To advertise a supermarket.", "To argue that all dates should be removed.", "To describe how bacteria grow."], "a": "A", "e": "The passage explains 'use by' and 'best before', shows why confusion causes waste and gives a rule.", "p": [1, 6]}, {"t": "Detail", "q": "What do most shoppers assume about the date on a packet?", "o": ["It shows when the food was made.", "It is only for supermarkets.", "The food becomes dangerous after it.", "It shows the price."], "a": "C", "e": "Paragraph 1: <i>assume that the food becomes dangerous the day after.</i>", "p": [1]}, {"t": "Detail", "q": "What is a 'use by' date about?", "o": ["Safety.", "Price.", "Flavour.", "Appearance."], "a": "A", "e": "Paragraph 2: <i>This is about safety.</i>", "p": [2]}, {"t": "Detail", "q": "Why should food not be eaten after its use-by date even if it smells fine?", "o": ["It will taste bad.", "It has lost its vitamins.", "It is against the law.", "Many dangerous bacteria cannot be seen or smelled."], "a": "D", "e": "Paragraph 2: <i>many dangerous bacteria cannot be seen or smelled.</i>", "p": [2]}, {"t": "Detail", "q": "Which food is most likely to have a 'best before' date?", "o": ["Dry pasta.", "Ready-made salad.", "Fresh fish.", "Fresh milk."], "a": "A", "e": "Paragraph 3 lists <i>rice, pasta, biscuits, tinned food and many snacks.</i>", "p": [3]}, {"t": "Inference", "q": "What can be inferred about a biscuit a week after its best-before date?", "o": ["It is dangerous.", "It may be less crisp but is probably safe.", "It must be frozen.", "It must be returned to the shop."], "a": "B", "e": "Paragraph 3: <i>may … become a little less crisp, but it is generally still safe to eat.</i>", "p": [3]}, {"t": "Detail", "q": "What have surveys found?", "o": ["Many people treat both dates in the same way.", "Most people understand both dates.", "People never read dates.", "Supermarkets remove all dates."], "a": "A", "e": "Paragraph 4: <i>a large proportion of people treat both dates in the same way.</i>", "p": [4]}, {"t": "Detail", "q": "Which response by supermarkets is NOT mentioned?", "o": ["Removing best-before dates from fresh produce.", "Paying customers to return old food.", "Giving food to charities.", "Selling food close to its date at lower prices."], "a": "B", "e": "Paragraph 5 mentions the first three; paying customers to return food is not mentioned.", "p": [5]}, {"t": "Vocabulary", "q": "In paragraph 5, 'judgement' is closest in meaning to ____.", "o": ["shopping list", "legal decision", "ability to decide sensibly", "memory"], "a": "C", "e": "Customers are encouraged to decide for themselves whether fruit is still good: <b>judgement</b> = the ability to make sensible decisions.", "p": [5]}, {"t": "Detail", "q": "What does the expert rule say about 'best before' foods?", "o": ["Always throw them away after the date.", "Check them with your senses before deciding.", "Freeze them immediately.", "Never buy them."], "a": "B", "e": "Paragraph 6: <i>For 'best before', use your senses: look, smell and taste a little before you decide.</i>", "p": [6]}]});
-exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "435 words · 10 questions · 15 minutes", "title": "Feeding the future", "paras": ["Over the coming decades, the world will need to feed more people than ever before. At the same time, farmers face hotter summers, longer droughts and more frequent floods. For governments, the question of food security, meaning that everyone has reliable access to enough safe and nutritious food, has moved from the agriculture ministry to the centre of national planning.", "The obvious answer seems to be to grow more. New varieties of rice and wheat that resist heat and disease have already helped many farmers. However, experts warn that producing more is only part of the solution. A considerable amount of food is lost between the farm and the shop, especially in hot countries, where fruit and vegetables spoil during long journeys without refrigeration. In some regions, farmers also lose part of their harvest to pests or to poor storage in damp conditions. Reducing these losses can increase the food supply without using a single extra hectare of land.", "A second solution concerns consumption. In wealthier societies, people tend to eat more meat and processed food than they need, and they throw away a significant share of what they buy. Producing meat requires much more land and water than producing the same amount of food from plants. A modest shift in diet, together with less waste at home, would therefore reduce pressure on farmland. Experts are careful to point out, however, that no single diet suits every person or every culture.", "Technology is also changing the way food moves. Traceability systems record where a product was grown, how it was transported and how long it was stored. If a batch of vegetables is found to be contaminated, the system allows it to be removed from every shop within hours instead of days. Such systems also help supermarkets predict demand more accurately, which reduces the surplus that must be thrown away.", "Not everyone is convinced that technology is the answer. Small farmers often cannot afford new equipment, and critics worry that large companies will control the data. They argue that local markets, fair prices for farmers and public storage facilities are just as important as digital tools. They also point out that traditional knowledge, such as growing several different crops on the same land, can make farms more resilient to bad weather.", "What most experts agree on is that there is no single solution. Food security depends on farmers, transport companies, shops, governments and consumers. Each link in the chain can be strengthened, and the strongest systems are likely to be those that combine new technology with simple measures such as better storage and less waste."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Growing more food is the only way to achieve food security.", "Food security requires a combination of solutions across the food chain.", "Technology will solve all food problems.", "Meat should be banned."], "a": "B", "e": "Paragraph 6: <i>there is no single solution … the strongest systems … combine new technology with simple measures.</i>", "p": [6]}, {"t": "Vocabulary", "q": "According to paragraph 1, 'food security' means ____.", "o": ["everyone having reliable access to enough safe, nutritious food", "protecting farms from thieves", "keeping food in locked stores", "selling food at high prices"], "a": "A", "e": "Paragraph 1 defines it: <i>meaning that everyone has reliable access to enough safe and nutritious food.</i>", "p": [1]}, {"t": "Detail", "q": "Why is producing more food only part of the solution?", "o": ["Farmers do not want to grow more.", "A lot of food is lost between the farm and the shop.", "There is no more land.", "New rice varieties do not work."], "a": "B", "e": "Paragraph 2: <i>A considerable amount of food is lost between the farm and the shop.</i>", "p": [2]}, {"t": "Inference", "q": "What can be inferred about reducing losses after harvest?", "o": ["It requires more farmland.", "It makes food more expensive.", "It is impossible in hot countries.", "It can increase supply without extra land."], "a": "D", "e": "Paragraph 2: <i>can increase the food supply without using a single extra hectare of land.</i>", "p": [2]}, {"t": "Detail", "q": "Why would eating less meat reduce pressure on farmland?", "o": ["Meat is imported.", "Meat is processed food.", "Plants grow faster in cities.", "Meat production needs more land and water than plant food."], "a": "D", "e": "Paragraph 3: <i>Producing meat requires much more land and water than producing the same amount of food from plants.</i>", "p": [3]}, {"t": "Attitude", "q": "How do the experts in paragraph 3 present dietary change?", "o": ["As the same for everyone.", "As unnecessary.", "As useful but with care, since no single diet suits everybody.", "As the only solution."], "a": "C", "e": "Paragraph 3: <i>Experts are careful to point out, however, that no single diet suits every person or every culture.</i>", "p": [3]}, {"t": "Detail", "q": "What does a traceability system record?", "o": ["The price paid by consumers.", "Where a product was grown, transported and stored.", "The name of the shop assistant.", "The recipe for the product."], "a": "B", "e": "Paragraph 4: <i>record where a product was grown, how it was transported and how long it was stored.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'allows it to be removed' refers to ____.", "o": ["a batch of contaminated vegetables", "the system", "the shop", "the supermarket"], "a": "A", "e": "<i>If a batch of vegetables is found to be contaminated, the system allows <b>it</b> to be removed …</i>", "p": [4]}, {"t": "Detail", "q": "What are critics of technology worried about?", "o": ["That food will become too cheap.", "That traceability is too slow.", "That shops will close.", "That small farmers cannot afford it and big companies will control the data."], "a": "D", "e": "Paragraph 5: <i>Small farmers often cannot afford new equipment, and critics worry that large companies will control the data.</i>", "p": [5]}, {"t": "Purpose", "q": "Why does the writer mention farmers, transport companies, shops, governments and consumers in paragraph 6?", "o": ["To list the people who use technology.", "To blame them for food waste.", "To show that food security depends on every part of the food chain.", "To show who pays for food."], "a": "C", "e": "Paragraph 6: <i>Food security depends on … Each link in the chain can be strengthened.</i>", "p": [6]}]});
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "431 words · 10 questions · 15 minutes", "title": "Why good food ends up in the bin", "paras": ["Ask most people whether they waste food, and they will say no. They finish their plates, they do not throw away bread, and they think of food waste as a problem caused by restaurants and supermarkets. Yet when researchers ask families to weigh everything they put in the bin for a week, the results usually surprise them. In many cities, households turn out to be one of the largest sources of food waste, and a large share of what they throw away was perfectly good to eat when it was bought.", "The first reason is simple: people buy more than they need. Supermarkets encourage this with special offers such as 'buy two, get one free', and large packs often cost less per kilo than small ones. A family that buys a big bag of carrots to save money may use only half of it before the rest goes soft. The money saved at the checkout is then lost in the bin, but because the loss happens slowly, few people notice it.", "The second reason is poor planning. Many people shop when they are hungry or tired and choose food without thinking about what they will actually cook during the week. Plans also change: friends invite them out, or they work late and buy a take-away instead. Meanwhile, the fresh vegetables and meat in the fridge do not wait. Perishable foods have only a few days before they must be eaten or thrown away.", "A third reason is confusion about dates on packets. Some people throw food away as soon as the date has passed, even when the date is only a guide to quality. Yogurt, cheese and bread are often still safe and pleasant to eat a day or two later, yet they end up in the bin because people are not sure what the label means.", "Finally, people are often unsure what to do with leftovers. A small amount of rice or half a portion of soup does not look like a meal, so it is pushed to the back of the fridge and forgotten. Families who regularly plan a 'leftovers night' once a week tend to waste noticeably less, because they have a clear moment to use up what is there.", "None of these habits is a sign of carelessness. They are the result of busy lives, attractive offers and unclear information. That is why experts believe that small, practical changes, such as writing a shopping list, checking the fridge before going out and understanding date labels, are more effective than simply telling people that wasting food is wrong."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Restaurants are the main cause of food waste.", "People should stop shopping in supermarkets.", "Households waste a lot of food for several understandable reasons.", "Most food in bins is unsafe to eat."], "a": "C", "e": "The passage shows that households waste a surprising amount of food and explains four reasons, then says these habits are not a sign of carelessness.", "p": [1, 6]}, {"t": "Detail", "q": "What usually surprises families who weigh their food waste?", "o": ["How little they throw away.", "How much restaurants waste.", "How expensive bins are.", "How much good food they throw away."], "a": "D", "e": "Paragraph 1: <i>the results usually surprise them … a large share of what they throw away was perfectly good to eat.</i>", "p": [1]}, {"t": "Detail", "q": "How do supermarkets encourage people to buy more than they need?", "o": ["By offering deals and cheaper large packs.", "By selling only small packs.", "By closing early.", "By putting dates on packets."], "a": "A", "e": "Paragraph 2: <i>special offers such as 'buy two, get one free', and large packs often cost less per kilo.</i>", "p": [2]}, {"t": "Inference", "q": "Why do few people notice the money they lose through food waste?", "o": ["Because food is very cheap.", "Because the loss happens gradually.", "Because supermarkets give refunds.", "Because they never buy carrots."], "a": "B", "e": "Paragraph 2: <i>because the loss happens slowly, few people notice it.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'perishable' is closest in meaning to ____.", "o": ["likely to go bad quickly", "expensive", "difficult to cook", "imported"], "a": "A", "e": "Paragraph 3: perishable foods <i>have only a few days before they must be eaten or thrown away.</i>", "p": [3]}, {"t": "Detail", "q": "According to paragraph 3, why do plans for meals often change?", "o": ["Shops run out of food.", "Recipes are too difficult.", "People are invited out or work late.", "Fridges break down."], "a": "C", "e": "Paragraph 3: <i>friends invite them out, or they work late and buy a take-away instead.</i>", "p": [3]}, {"t": "Detail", "q": "What mistake do some people make with dates on packets?", "o": ["They throw food away as soon as a quality date has passed.", "They eat food long after the date.", "They never read them.", "They change the dates."], "a": "A", "e": "Paragraph 4: <i>throw food away as soon as the date has passed, even when the date is only a guide to quality.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'it' in 'it is pushed to the back of the fridge' refers to ____.", "o": ["the fridge", "a small amount of leftover food", "a meal at a restaurant", "the leftovers night"], "a": "B", "e": "<i>A small amount of rice or half a portion of soup does not look like a meal, so <b>it</b> is pushed to the back …</i>", "p": [5]}, {"t": "Detail", "q": "What helps families waste less, according to paragraph 5?", "o": ["Buying a bigger fridge.", "Eating out more often.", "Cooking larger portions.", "Having a regular 'leftovers night'."], "a": "D", "e": "Paragraph 5: <i>Families who regularly plan a 'leftovers night' once a week tend to waste noticeably less.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's view in the final paragraph?", "o": ["People who waste food are careless.", "Practical changes work better than blaming people.", "Governments should ban special offers.", "Food waste cannot be reduced."], "a": "B", "e": "Paragraph 6: <i>small, practical changes … are more effective than simply telling people that wasting food is wrong.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "430 words · 10 questions · 15 minutes", "title": "The school lunch experiment", "paras": ["When a secondary school in a medium-sized town decided to change its lunch menu, the head teacher expected complaints. For years, the canteen had served fried chicken, chips and sweet drinks, and the students loved them. The new menu offered rice, fish, tofu, plenty of vegetables and fruit for dessert. Sweet drinks were replaced by water and unsweetened tea.", "The first month was difficult. The number of students buying lunch in the canteen fell by almost a third, and some parents wrote to the school to say that their children were coming home hungry. Some students said the fish smelled too strong, and others simply missed the taste of fried food. A number of older students started buying snacks from shops outside the school gate instead. The cook, Mrs Tam, admitted that the new dishes were not always palatable. 'Healthy food is easy to make,' she said, 'but healthy food that teenagers actually want to eat is much harder.'", "Instead of giving up, the school asked the students for help. A group of volunteers from each class met the cook every two weeks to taste new recipes and vote for their favourites. They suggested small changes that made a big difference: crispy baked fish instead of boiled fish, a little chilli sauce on the side, and fruit cut into pieces rather than served whole. Students also designed colourful posters that explained what a balanced diet looks like.", "The school made practical changes too. Lunch had been served in only fifteen minutes, so students chose whatever was quickest. The break was extended to thirty minutes, and a second serving point was opened to reduce queues. Portions were offered in two sizes, so younger students could take less and come back for more if they were still hungry. Teachers also agreed to eat in the canteen with students twice a week, which helped to make the new dishes seem normal rather than strange.", "By the end of the year, the number of students eating in the canteen had returned to its old level, and the amount of food left on plates had fallen considerably. Teachers also reported that students seemed less tired in afternoon lessons, although the school admits that this observation was not measured scientifically.", "The head teacher believes the most important lesson is not about food at all. 'We made the mistake of changing everything for the students instead of with them,' he said. 'Once they had a voice, they became our best supporters.' Several other schools in the region are now visiting the canteen to learn from the experiment."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Why teenagers prefer fried chicken.", "How a school made a healthy lunch menu successful by involving students.", "Why school canteens should close.", "How to cook baked fish."], "a": "B", "e": "The passage describes the difficult start and how working with students made the new menu succeed.", "p": [1, 3, 6]}, {"t": "Detail", "q": "What happened during the first month of the new menu?", "o": ["More students bought lunch.", "The cook left the school.", "Parents praised the school.", "Fewer students bought lunch in the canteen."], "a": "D", "e": "Paragraph 2: <i>The number of students buying lunch in the canteen fell by almost a third.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'palatable' is closest in meaning to ____.", "o": ["cheap", "pleasant to eat", "quick to cook", "healthy"], "a": "B", "e": "Mrs Tam contrasts healthy food with healthy food <i>that teenagers actually want to eat</i>, i.e. food that tastes good.", "p": [2]}, {"t": "Detail", "q": "What did the student volunteers do?", "o": ["Cooked lunch every day.", "Sold snacks outside the school.", "Tasted new recipes and voted for their favourites.", "Wrote letters to parents."], "a": "C", "e": "Paragraph 3: <i>met the cook every two weeks to taste new recipes and vote for their favourites.</i>", "p": [3]}, {"t": "Detail", "q": "Which change did the students suggest?", "o": ["Boiling the fish.", "Bringing back sweet drinks.", "Serving fruit in pieces.", "Removing vegetables."], "a": "C", "e": "Paragraph 3: <i>fruit cut into pieces rather than served whole.</i>", "p": [3]}, {"t": "Inference", "q": "Why had students chosen 'whatever was quickest' before?", "o": ["The lunch break was very short.", "They did not like the cook.", "Quick food was cheaper.", "Teachers told them to."], "a": "A", "e": "Paragraph 4: <i>Lunch had been served in only fifteen minutes, so students chose whatever was quickest.</i>", "p": [4]}, {"t": "Purpose", "q": "Why were portions offered in two sizes?", "o": ["To make more money.", "Because the cook was busy.", "To shorten the queues.", "So younger students could take less and avoid waste."], "a": "D", "e": "Paragraph 4: <i>so younger students could take less and come back for more if they were still hungry.</i>", "p": [4]}, {"t": "Detail", "q": "What was the result by the end of the year?", "o": ["Fewer students ate in the canteen.", "The school closed the canteen.", "Student numbers returned and less food was left on plates.", "Students stopped eating vegetables."], "a": "C", "e": "Paragraph 5: <i>had returned to its old level, and the amount of food left on plates had fallen considerably.</i>", "p": [5]}, {"t": "Detail", "q": "What does the school say about students being less tired?", "o": ["It was proved by a scientific study.", "It was caused by sweet drinks.", "It was not measured scientifically.", "Teachers did not notice any change."], "a": "C", "e": "Paragraph 5: <i>the school admits that this observation was not measured scientifically.</i>", "p": [5]}, {"t": "Detail", "q": "What does the head teacher consider the most important lesson?", "o": ["Changes should be made together with students.", "Healthy food is cheap.", "Fried food should be banned.", "Schools need bigger canteens."], "a": "A", "e": "Paragraph 6: <i>We made the mistake of changing everything for the students instead of with them.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "439 words · 10 questions · 15 minutes", "title": "Best before or use by?", "paras": ["Pick up almost any packet of food and you will find a date printed on it. Most shoppers glance at it and assume that the food becomes dangerous the day after. In fact, in many countries there are two quite different kinds of date, and confusing them is one of the reasons why perfectly good food is thrown away.", "The first kind is the 'use by' date. This is about safety. It appears on highly perishable foods such as fresh meat, fish, milk and ready-made salads, which can contain harmful bacteria if they are kept too long. Food should not be eaten after its use-by date, even if it looks and smells fine, because many dangerous bacteria cannot be seen or smelled. Before the date, the food can usually be frozen to make it last longer. Freezing does not kill bacteria, but it stops them from growing while the food stays frozen.", "The second kind is the 'best before' date. This is about quality, not safety. It appears on foods such as rice, pasta, biscuits, tinned food and many snacks. After the best-before date, the food may lose some of its flavour or become a little less crisp, but it is generally still safe to eat if it has been stored correctly and the packet is not damaged. A packet of dry rice that is one month past its best-before date is almost always perfectly good.", "Unfortunately, many shoppers do not know the difference. Surveys in several countries have found that a large proportion of people treat both dates in the same way. As a result, tins, dry goods and snacks are thrown away while they are still good, and households lose money on food they never eat. Many people also store food in the wrong place, for example by keeping bread in a warm kitchen or milk in the door of the fridge, where the temperature changes each time the door is opened.", "Some supermarkets have begun to respond. A few have removed best-before dates from fresh fruit and vegetables entirely, encouraging customers to use their own judgement. Others sell products that are close to their date at reduced prices, or give them to charities. Some food producers have also changed the design of their labels so that the two kinds of date look clearly different.", "Experts suggest a simple rule for consumers. For 'use by', respect the date and follow the storage instructions. For 'best before', use your senses: look, smell and taste a little before you decide. Combined with sensible shopping, this small piece of knowledge can reduce food waste without putting anyone's health at risk."], "qs": [{"t": "Main idea", "q": "What is the main purpose of the passage?", "o": ["To explain the difference between two types of date label.", "To advertise a supermarket.", "To argue that all dates should be removed.", "To describe how bacteria grow."], "a": "A", "e": "The passage explains 'use by' and 'best before', shows why confusion causes waste and gives a rule.", "p": [1, 6]}, {"t": "Detail", "q": "What do most shoppers assume about the date on a packet?", "o": ["It shows when the food was made.", "The food becomes dangerous after it.", "It is only for supermarkets.", "It shows the price."], "a": "B", "e": "Paragraph 1: <i>assume that the food becomes dangerous the day after.</i>", "p": [1]}, {"t": "Detail", "q": "What is a 'use by' date about?", "o": ["Flavour.", "Price.", "Safety.", "Appearance."], "a": "C", "e": "Paragraph 2: <i>This is about safety.</i>", "p": [2]}, {"t": "Detail", "q": "Why should food not be eaten after its use-by date even if it smells fine?", "o": ["It will taste bad.", "It is against the law.", "Many dangerous bacteria cannot be seen or smelled.", "It has lost its vitamins."], "a": "C", "e": "Paragraph 2: <i>many dangerous bacteria cannot be seen or smelled.</i>", "p": [2]}, {"t": "Detail", "q": "Which food is most likely to have a 'best before' date?", "o": ["Fresh fish.", "Dry pasta.", "Ready-made salad.", "Fresh milk."], "a": "B", "e": "Paragraph 3 lists <i>rice, pasta, biscuits, tinned food and many snacks.</i>", "p": [3]}, {"t": "Inference", "q": "What can be inferred about a biscuit a week after its best-before date?", "o": ["It is dangerous.", "It must be frozen.", "It may be less crisp but is probably safe.", "It must be returned to the shop."], "a": "C", "e": "Paragraph 3: <i>may … become a little less crisp, but it is generally still safe to eat.</i>", "p": [3]}, {"t": "Detail", "q": "What have surveys found?", "o": ["Many people treat both dates in the same way.", "Most people understand both dates.", "People never read dates.", "Supermarkets remove all dates."], "a": "A", "e": "Paragraph 4: <i>a large proportion of people treat both dates in the same way.</i>", "p": [4]}, {"t": "Detail", "q": "Which response by supermarkets is NOT mentioned?", "o": ["Removing best-before dates from fresh produce.", "Selling food close to its date at lower prices.", "Giving food to charities.", "Paying customers to return old food."], "a": "D", "e": "Paragraph 5 mentions the first three; paying customers to return food is not mentioned.", "p": [5]}, {"t": "Vocabulary", "q": "In paragraph 5, 'judgement' is closest in meaning to ____.", "o": ["legal decision", "ability to decide sensibly", "shopping list", "memory"], "a": "B", "e": "Customers are encouraged to decide for themselves whether fruit is still good: <b>judgement</b> = the ability to make sensible decisions.", "p": [5]}, {"t": "Detail", "q": "What does the expert rule say about 'best before' foods?", "o": ["Check them with your senses before deciding.", "Always throw them away after the date.", "Freeze them immediately.", "Never buy them."], "a": "A", "e": "Paragraph 6: <i>For 'best before', use your senses: look, smell and taste a little before you decide.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "435 words · 10 questions · 15 minutes", "title": "Feeding the future", "paras": ["Over the coming decades, the world will need to feed more people than ever before. At the same time, farmers face hotter summers, longer droughts and more frequent floods. For governments, the question of food security, meaning that everyone has reliable access to enough safe and nutritious food, has moved from the agriculture ministry to the centre of national planning.", "The obvious answer seems to be to grow more. New varieties of rice and wheat that resist heat and disease have already helped many farmers. However, experts warn that producing more is only part of the solution. A considerable amount of food is lost between the farm and the shop, especially in hot countries, where fruit and vegetables spoil during long journeys without refrigeration. In some regions, farmers also lose part of their harvest to pests or to poor storage in damp conditions. Reducing these losses can increase the food supply without using a single extra hectare of land.", "A second solution concerns consumption. In wealthier societies, people tend to eat more meat and processed food than they need, and they throw away a significant share of what they buy. Producing meat requires much more land and water than producing the same amount of food from plants. A modest shift in diet, together with less waste at home, would therefore reduce pressure on farmland. Experts are careful to point out, however, that no single diet suits every person or every culture.", "Technology is also changing the way food moves. Traceability systems record where a product was grown, how it was transported and how long it was stored. If a batch of vegetables is found to be contaminated, the system allows it to be removed from every shop within hours instead of days. Such systems also help supermarkets predict demand more accurately, which reduces the surplus that must be thrown away.", "Not everyone is convinced that technology is the answer. Small farmers often cannot afford new equipment, and critics worry that large companies will control the data. They argue that local markets, fair prices for farmers and public storage facilities are just as important as digital tools. They also point out that traditional knowledge, such as growing several different crops on the same land, can make farms more resilient to bad weather.", "What most experts agree on is that there is no single solution. Food security depends on farmers, transport companies, shops, governments and consumers. Each link in the chain can be strengthened, and the strongest systems are likely to be those that combine new technology with simple measures such as better storage and less waste."], "qs": [{"t": "Main idea", "q": "What is the main idea of the passage?", "o": ["Growing more food is the only way to achieve food security.", "Meat should be banned.", "Technology will solve all food problems.", "Food security requires a combination of solutions across the food chain."], "a": "D", "e": "Paragraph 6: <i>there is no single solution … the strongest systems … combine new technology with simple measures.</i>", "p": [6]}, {"t": "Vocabulary", "q": "According to paragraph 1, 'food security' means ____.", "o": ["protecting farms from thieves", "selling food at high prices", "keeping food in locked stores", "everyone having reliable access to enough safe, nutritious food"], "a": "D", "e": "Paragraph 1 defines it: <i>meaning that everyone has reliable access to enough safe and nutritious food.</i>", "p": [1]}, {"t": "Detail", "q": "Why is producing more food only part of the solution?", "o": ["Farmers do not want to grow more.", "There is no more land.", "A lot of food is lost between the farm and the shop.", "New rice varieties do not work."], "a": "C", "e": "Paragraph 2: <i>A considerable amount of food is lost between the farm and the shop.</i>", "p": [2]}, {"t": "Inference", "q": "What can be inferred about reducing losses after harvest?", "o": ["It requires more farmland.", "It can increase supply without extra land.", "It is impossible in hot countries.", "It makes food more expensive."], "a": "B", "e": "Paragraph 2: <i>can increase the food supply without using a single extra hectare of land.</i>", "p": [2]}, {"t": "Detail", "q": "Why would eating less meat reduce pressure on farmland?", "o": ["Meat is imported.", "Meat is processed food.", "Plants grow faster in cities.", "Meat production needs more land and water than plant food."], "a": "D", "e": "Paragraph 3: <i>Producing meat requires much more land and water than producing the same amount of food from plants.</i>", "p": [3]}, {"t": "Attitude", "q": "How do the experts in paragraph 3 present dietary change?", "o": ["As useful but with care, since no single diet suits everybody.", "As the same for everyone.", "As unnecessary.", "As the only solution."], "a": "A", "e": "Paragraph 3: <i>Experts are careful to point out, however, that no single diet suits every person or every culture.</i>", "p": [3]}, {"t": "Detail", "q": "What does a traceability system record?", "o": ["Where a product was grown, transported and stored.", "The price paid by consumers.", "The name of the shop assistant.", "The recipe for the product."], "a": "A", "e": "Paragraph 4: <i>record where a product was grown, how it was transported and how long it was stored.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'it' in 'allows it to be removed' refers to ____.", "o": ["the system", "the supermarket", "the shop", "a batch of contaminated vegetables"], "a": "D", "e": "<i>If a batch of vegetables is found to be contaminated, the system allows <b>it</b> to be removed …</i>", "p": [4]}, {"t": "Detail", "q": "What are critics of technology worried about?", "o": ["That food will become too cheap.", "That small farmers cannot afford it and big companies will control the data.", "That shops will close.", "That traceability is too slow."], "a": "B", "e": "Paragraph 5: <i>Small farmers often cannot afford new equipment, and critics worry that large companies will control the data.</i>", "p": [5]}, {"t": "Purpose", "q": "Why does the writer mention farmers, transport companies, shops, governments and consumers in paragraph 6?", "o": ["To show who pays for food.", "To blame them for food waste.", "To list the people who use technology.", "To show that food security depends on every part of the food chain."], "a": "D", "e": "Paragraph 6: <i>Food security depends on … Each link in the chain can be strengthened.</i>", "p": [6]}]});
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
@@ -1762,7 +1762,7 @@ seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep07-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep07-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[{"q": "Before you start cooking, make sure you have all the ____.", "o": ["recipes", "portions", "ingredients", "meals"], "a": "C", "e": "<b>ingredients</b>: the foods you need to make a dish."}, {"q": "I found a ____ for fish soup on the internet and followed it step by step.", "o": ["snack", "meal", "recipe", "taste"], "a": "C", "e": "<b>recipe</b>: instructions for cooking a dish."}, {"q": "We usually eat our main ____ of the day in the evening.", "o": ["portion", "snack", "taste", "meal"], "a": "D", "e": "<b>meal</b>: breakfast, lunch or dinner."}, {"q": "The ____ at this restaurant are so big that I can never finish my plate.", "o": ["recipes", "ingredients", "tastes", "portions"], "a": "D", "e": "<b>portion</b>: the amount of food served to one person."}, {"q": "Children often want a ____ when they come home from school.", "o": ["snack", "recipe", "catering", "intake"], "a": "A", "e": "<b>snack</b>: a small amount of food between meals."}, {"q": "These tomatoes aren't ____; they've been in the fridge for two weeks.", "o": ["spicy", "processed", "fresh", "fried"], "a": "C", "e": "<b>fresh</b>: recently picked or made."}, {"q": "Thai food is often ____ because it contains a lot of chilli.", "o": ["fresh", "spicy", "nutritious", "boiled"], "a": "B", "e": "<b>spicy</b>: with a hot, strong flavour."}, {"q": "Please ____ some water for tea.", "o": ["fry", "taste", "boil", "snack"], "a": "C", "e": "<b>boil</b> water: heat it until it bubbles."}, {"q": "Don't ____ the fish in too much oil; it isn't healthy.", "o": ["taste", "boil", "fry", "serve"], "a": "C", "e": "<b>fry</b>: cook in hot oil."}, {"q": "This soup has a strange ____. Did you add too much salt?", "o": ["portion", "recipe", "intake", "taste"], "a": "D", "e": "<b>taste</b> (noun): the flavour of food."}, {"q": "Eating a ____ means eating the right amounts of different kinds of food.", "o": ["processed food", "balanced diet", "food waste", "snack"], "a": "B", "e": "<b>balanced diet</b>: a healthy mix of foods."}, {"q": "Beans, eggs and green vegetables are cheap but very ____.", "o": ["fried", "nutritious", "processed", "spicy"], "a": "B", "e": "<b>nutritious</b>: full of things the body needs."}, {"q": "____ food often contains a lot of salt, sugar and fat.", "o": ["Fresh", "Processed", "Nutritious", "Balanced"], "a": "B", "e": "<b>processed</b> food: changed in a factory, e.g. sausages, crisps."}, {"q": "Most adults should limit their daily sugar ____.", "o": ["intake", "portion", "recipe", "catering"], "a": "A", "e": "<b>intake</b>: the amount you eat or drink."}, {"q": "Supermarkets are trying to reduce ____ by selling old fruit at lower prices.", "o": ["catering", "food waste", "dietary requirements", "intake"], "a": "B", "e": "<b>food waste</b>: food that is thrown away."}, {"q": "We had a lot of ____ after the party, so we ate them for lunch the next day.", "o": ["ingredients", "leftovers", "recipes", "intakes"], "a": "B", "e": "<b>leftovers</b>: food that is not eaten at a meal."}, {"q": "The company that provides the ____ for the wedding cooked for 200 guests.", "o": ["intake", "taste", "catering", "portion"], "a": "C", "e": "<b>catering</b>: providing food for events or organisations."}, {"q": "Guests with special ____ should tell the hotel before they arrive.", "o": ["dietary requirements", "recipes", "snacks", "leftovers"], "a": "A", "e": "<b>dietary requirements</b>: food a person can or cannot eat."}, {"q": "Taste the sauce before you serve it, and add more salt if necessary. Here 'taste' is a ____.", "o": ["verb", "noun", "adjective", "adverb"], "a": "A", "e": "<i>taste the sauce</i>: <b>taste</b> is a verb (= try the flavour)."}, {"q": "Let's buy ____ vegetables from the market instead of frozen ones.", "o": ["fresh", "fried", "processed", "spicy"], "a": "A", "e": "<b>fresh</b> is the opposite of <i>frozen / old</i> here."}, {"q": "Keep the ____ in a closed box in the fridge and eat them within two days.", "o": ["portions", "recipes", "leftovers", "ingredients"], "a": "C", "e": "<b>leftovers</b> are stored and eaten later."}, {"q": "Our school ____ service now offers a vegetarian option every day.", "o": ["catering", "intake", "snack", "recipe"], "a": "A", "e": "<b>school catering</b>: the service that provides school meals."}, {"q": "Nuts are a healthy ____ to take to work.", "o": ["intake", "meal", "catering", "snack"], "a": "D", "e": "<b>snack</b>: a small amount of food between meals."}, {"q": "Instant noodles are cheap and quick, but they are not very ____.", "o": ["nutritious", "spicy", "fresh", "fried"], "a": "A", "e": "<b>nutritious</b>: healthy, full of nutrients."}, {"q": "The chef reduced the ____ of rice, and much less food was thrown away.", "o": ["recipes", "taste", "intake", "portion size"], "a": "D", "e": "Smaller <b>portion size</b> → less food waste."}, {"q": "I'd like ____ information about the menu, please.", "o": ["some", "an", "many", "a few"], "a": "A", "e": "<i>information</i> is uncountable: <b>some</b> information."}, {"q": "There ____ a lot of rice in the cupboard.", "o": ["is", "are", "were", "have"], "a": "A", "e": "<i>rice</i> is uncountable → <b>is</b>."}, {"q": "How ____ water do you drink every day?", "o": ["many", "much", "few", "a few"], "a": "B", "e": "Uncountable noun → <b>How much</b>."}, {"q": "We have ____ apples left. Let's buy some more.", "o": ["a little", "much", "few", "little"], "a": "C", "e": "<b>few</b> + plural noun = not many (so we need more)."}, {"q": "There's ____ coffee left: enough for one cup.", "o": ["few", "a few", "a little", "many"], "a": "C", "e": "<b>a little</b> + uncountable = a small but useful amount."}, {"q": "Can I have two ____ of water, please?", "o": ["glass", "glasses", "pieces", "loaves"], "a": "B", "e": "Count uncountable nouns with units: <b>two glasses of</b> water."}, {"q": "She bought a ____ of bread and a carton of milk.", "o": ["piece", "bar", "slice of", "loaf"], "a": "D", "e": "<b>a loaf of</b> bread."}, {"q": "There aren't ____ vegetables in this soup.", "o": ["much", "any", "little", "a little"], "a": "B", "e": "Negative + plural countable → <b>any</b> (or <i>many</i>)."}, {"q": "____ of the students in my class eat lunch at school.", "o": ["Most", "Much", "Every", "A little"], "a": "A", "e": "<b>Most of the</b> + plural noun."}, {"q": "The news about food prices ____ worrying.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "<i>news</i> looks plural but is uncountable → <b>is</b>."}, {"q": "Fish and chips ____ a popular dish in Britain.", "o": ["are", "were", "is", "have been"], "a": "C", "e": "One dish (a single idea) → singular verb <b>is</b>."}, {"q": "Every student ____ a free bottle of water.", "o": ["get", "are getting", "gets", "have got"], "a": "C", "e": "<b>Every</b> + singular noun → singular verb."}, {"q": "A number of restaurants ____ started to give leftovers to charities.", "o": ["has", "was", "is", "have"], "a": "D", "e": "<b>A number of</b> + plural noun → plural verb <b>have</b>."}, {"q": "The number of fast-food restaurants in the city ____ doubled.", "o": ["have", "are", "has", "were"], "a": "C", "e": "<b>The number of</b> … → singular verb <b>has</b>."}, {"q": "One of my favourite dishes ____ fried rice.", "o": ["are", "is", "were", "be"], "a": "B", "e": "<b>One of</b> + plural noun → singular verb."}, {"q": "Neither the soup nor the salads ____ fresh.", "o": ["was", "is", "has been", "were"], "a": "D", "e": "<b>neither … nor</b>: the verb agrees with the nearer subject (<i>salads</i> → <b>were</b>)."}, {"q": "The vegetables in this market ____ grown locally.", "o": ["is", "are", "was", "has been"], "a": "B", "e": "Subject = <i>The vegetables</i> (plural), not <i>this market</i> → <b>are</b>."}, {"q": "Twenty kilos of rice ____ enough for the whole month.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "An amount of money, weight or time is treated as one quantity → singular <b>is</b>."}, {"q": "Eating too ____ sugar is bad for your teeth.", "o": ["many", "little", "few", "much"], "a": "D", "e": "Review of Unit 6 · <b>too much</b> + uncountable noun."}, {"q": "There are too ____ people in the canteen at noon.", "o": ["much", "little", "many", "few of"], "a": "C", "e": "Review of Unit 6 · <b>too many</b> + plural noun."}, {"q": "We don't have ____ chairs for all the guests.", "o": ["enough", "too", "so", "much"], "a": "A", "e": "Review of Unit 6 · <b>enough</b> + noun."}, {"q": "I had ____ egg and ____ cup of tea for breakfast.", "o": ["an / a", "a / an", "an / an", "some / a"], "a": "A", "e": "Review of Unit 5 · <b>an</b> egg (vowel sound) · <b>a</b> cup."}, {"q": "____ milk is good for children's bones.", "o": ["Ø (no article)", "An", "The", "A"], "a": "A", "e": "Review of Unit 5 · uncountable noun used in general → no article."}, {"q": "There are ____ good restaurants near here, so we have a lot of choice.", "o": ["a little", "much", "plenty of", "a great deal of"], "a": "C", "e": "<b>plenty of</b> + plural or uncountable noun. <i>a great deal of / much</i> go with uncountable nouns."}, {"q": "Choose the correct sentence.", "o": ["I need some advices about my diet.", "I need an advice about my diet.", "I need many advice about my diet.", "I need some advice about my diet."], "a": "D", "e": "<i>advice</i> is uncountable: <b>some advice</b>, <b>a piece of advice</b>."}];
+const TEST=[{"q": "Before you start cooking, make sure you have all the ____.", "o": ["recipes", "portions", "ingredients", "meals"], "a": "C", "e": "<b>ingredients</b>: the foods you need to make a dish."}, {"q": "I found a ____ for fish soup on the internet and followed it step by step.", "o": ["snack", "meal", "recipe", "taste"], "a": "C", "e": "<b>recipe</b>: instructions for cooking a dish."}, {"q": "We usually eat our main ____ of the day in the evening.", "o": ["portion", "meal", "snack", "taste"], "a": "B", "e": "<b>meal</b>: breakfast, lunch or dinner."}, {"q": "The ____ at this restaurant are so big that I can never finish my plate.", "o": ["recipes", "ingredients", "portions", "tastes"], "a": "C", "e": "<b>portion</b>: the amount of food served to one person."}, {"q": "Children often want a ____ when they come home from school.", "o": ["intake", "recipe", "catering", "snack"], "a": "D", "e": "<b>snack</b>: a small amount of food between meals."}, {"q": "These tomatoes aren't ____; they've been in the fridge for two weeks.", "o": ["fresh", "spicy", "processed", "fried"], "a": "A", "e": "<b>fresh</b>: recently picked or made."}, {"q": "Thai food is often ____ because it contains a lot of chilli.", "o": ["fresh", "nutritious", "boiled", "spicy"], "a": "D", "e": "<b>spicy</b>: with a hot, strong flavour."}, {"q": "Please ____ some water for tea.", "o": ["fry", "boil", "taste", "snack"], "a": "B", "e": "<b>boil</b> water: heat it until it bubbles."}, {"q": "Don't ____ the fish in too much oil; it isn't healthy.", "o": ["fry", "boil", "taste", "serve"], "a": "A", "e": "<b>fry</b>: cook in hot oil."}, {"q": "This soup has a strange ____. Did you add too much salt?", "o": ["portion", "recipe", "taste", "intake"], "a": "C", "e": "<b>taste</b> (noun): the flavour of food."}, {"q": "Eating a ____ means eating the right amounts of different kinds of food.", "o": ["processed food", "snack", "food waste", "balanced diet"], "a": "D", "e": "<b>balanced diet</b>: a healthy mix of foods."}, {"q": "Beans, eggs and green vegetables are cheap but very ____.", "o": ["nutritious", "processed", "fried", "spicy"], "a": "A", "e": "<b>nutritious</b>: full of things the body needs."}, {"q": "____ food often contains a lot of salt, sugar and fat.", "o": ["Fresh", "Processed", "Nutritious", "Balanced"], "a": "B", "e": "<b>processed</b> food: changed in a factory, e.g. sausages, crisps."}, {"q": "Most adults should limit their daily sugar ____.", "o": ["portion", "intake", "recipe", "catering"], "a": "B", "e": "<b>intake</b>: the amount you eat or drink."}, {"q": "Supermarkets are trying to reduce ____ by selling old fruit at lower prices.", "o": ["catering", "intake", "food waste", "dietary requirements"], "a": "C", "e": "<b>food waste</b>: food that is thrown away."}, {"q": "We had a lot of ____ after the party, so we ate them for lunch the next day.", "o": ["ingredients", "recipes", "leftovers", "intakes"], "a": "C", "e": "<b>leftovers</b>: food that is not eaten at a meal."}, {"q": "The company that provides the ____ for the wedding cooked for 200 guests.", "o": ["portion", "taste", "intake", "catering"], "a": "D", "e": "<b>catering</b>: providing food for events or organisations."}, {"q": "Guests with special ____ should tell the hotel before they arrive.", "o": ["snacks", "dietary requirements", "recipes", "leftovers"], "a": "B", "e": "<b>dietary requirements</b>: food a person can or cannot eat."}, {"q": "Taste the sauce before you serve it, and add more salt if necessary. Here 'taste' is a ____.", "o": ["verb", "noun", "adjective", "adverb"], "a": "A", "e": "<i>taste the sauce</i>: <b>taste</b> is a verb (= try the flavour)."}, {"q": "Let's buy ____ vegetables from the market instead of frozen ones.", "o": ["spicy", "fried", "processed", "fresh"], "a": "D", "e": "<b>fresh</b> is the opposite of <i>frozen / old</i> here."}, {"q": "Keep the ____ in a closed box in the fridge and eat them within two days.", "o": ["leftovers", "recipes", "portions", "ingredients"], "a": "A", "e": "<b>leftovers</b> are stored and eaten later."}, {"q": "Our school ____ service now offers a vegetarian option every day.", "o": ["intake", "recipe", "snack", "catering"], "a": "D", "e": "<b>school catering</b>: the service that provides school meals."}, {"q": "Nuts are a healthy ____ to take to work.", "o": ["snack", "meal", "catering", "intake"], "a": "A", "e": "<b>snack</b>: a small amount of food between meals."}, {"q": "Instant noodles are cheap and quick, but they are not very ____.", "o": ["fresh", "nutritious", "spicy", "fried"], "a": "B", "e": "<b>nutritious</b>: healthy, full of nutrients."}, {"q": "The chef reduced the ____ of rice, and much less food was thrown away.", "o": ["recipes", "taste", "intake", "portion size"], "a": "D", "e": "Smaller <b>portion size</b> → less food waste."}, {"q": "I'd like ____ information about the menu, please.", "o": ["an", "some", "many", "a few"], "a": "B", "e": "<i>information</i> is uncountable: <b>some</b> information."}, {"q": "There ____ a lot of rice in the cupboard.", "o": ["are", "were", "is", "have"], "a": "C", "e": "<i>rice</i> is uncountable → <b>is</b>."}, {"q": "How ____ water do you drink every day?", "o": ["many", "few", "much", "a few"], "a": "C", "e": "Uncountable noun → <b>How much</b>."}, {"q": "We have ____ apples left. Let's buy some more.", "o": ["a little", "little", "much", "few"], "a": "D", "e": "<b>few</b> + plural noun = not many (so we need more)."}, {"q": "There's ____ coffee left: enough for one cup.", "o": ["a little", "a few", "few", "many"], "a": "A", "e": "<b>a little</b> + uncountable = a small but useful amount."}, {"q": "Can I have two ____ of water, please?", "o": ["glasses", "glass", "pieces", "loaves"], "a": "A", "e": "Count uncountable nouns with units: <b>two glasses of</b> water."}, {"q": "She bought a ____ of bread and a carton of milk.", "o": ["piece", "loaf", "bar", "slice of"], "a": "B", "e": "<b>a loaf of</b> bread."}, {"q": "There aren't ____ vegetables in this soup.", "o": ["any", "much", "little", "a little"], "a": "A", "e": "Negative + plural countable → <b>any</b> (or <i>many</i>)."}, {"q": "____ of the students in my class eat lunch at school.", "o": ["Every", "Much", "Most", "A little"], "a": "C", "e": "<b>Most of the</b> + plural noun."}, {"q": "The news about food prices ____ worrying.", "o": ["are", "were", "have been", "is"], "a": "D", "e": "<i>news</i> looks plural but is uncountable → <b>is</b>."}, {"q": "Fish and chips ____ a popular dish in Britain.", "o": ["are", "have been", "were", "is"], "a": "D", "e": "One dish (a single idea) → singular verb <b>is</b>."}, {"q": "Every student ____ a free bottle of water.", "o": ["get", "are getting", "have got", "gets"], "a": "D", "e": "<b>Every</b> + singular noun → singular verb."}, {"q": "A number of restaurants ____ started to give leftovers to charities.", "o": ["has", "is", "have", "was"], "a": "C", "e": "<b>A number of</b> + plural noun → plural verb <b>have</b>."}, {"q": "The number of fast-food restaurants in the city ____ doubled.", "o": ["have", "are", "has", "were"], "a": "C", "e": "<b>The number of</b> … → singular verb <b>has</b>."}, {"q": "One of my favourite dishes ____ fried rice.", "o": ["is", "are", "were", "be"], "a": "A", "e": "<b>One of</b> + plural noun → singular verb."}, {"q": "Neither the soup nor the salads ____ fresh.", "o": ["was", "were", "is", "has been"], "a": "B", "e": "<b>neither … nor</b>: the verb agrees with the nearer subject (<i>salads</i> → <b>were</b>)."}, {"q": "The vegetables in this market ____ grown locally.", "o": ["is", "has been", "was", "are"], "a": "D", "e": "Subject = <i>The vegetables</i> (plural), not <i>this market</i> → <b>are</b>."}, {"q": "Twenty kilos of rice ____ enough for the whole month.", "o": ["are", "is", "were", "have been"], "a": "B", "e": "An amount of money, weight or time is treated as one quantity → singular <b>is</b>."}, {"q": "Eating too ____ sugar is bad for your teeth.", "o": ["many", "much", "few", "little"], "a": "B", "e": "Review of Unit 6 · <b>too much</b> + uncountable noun."}, {"q": "There are too ____ people in the canteen at noon.", "o": ["much", "little", "many", "few of"], "a": "C", "e": "Review of Unit 6 · <b>too many</b> + plural noun."}, {"q": "We don't have ____ chairs for all the guests.", "o": ["too", "enough", "so", "much"], "a": "B", "e": "Review of Unit 6 · <b>enough</b> + noun."}, {"q": "I had ____ egg and ____ cup of tea for breakfast.", "o": ["an / a", "a / an", "an / an", "some / a"], "a": "A", "e": "Review of Unit 5 · <b>an</b> egg (vowel sound) · <b>a</b> cup."}, {"q": "____ milk is good for children's bones.", "o": ["Ø (no article)", "An", "The", "A"], "a": "A", "e": "Review of Unit 5 · uncountable noun used in general → no article."}, {"q": "There are ____ good restaurants near here, so we have a lot of choice.", "o": ["a great deal of", "much", "a little", "plenty of"], "a": "D", "e": "<b>plenty of</b> + plural or uncountable noun. <i>a great deal of / much</i> go with uncountable nouns."}, {"q": "Choose the correct sentence.", "o": ["I need some advice about my diet.", "I need an advice about my diet.", "I need some advices about my diet.", "I need many advice about my diet."], "a": "A", "e": "<i>advice</i> is uncountable: <b>some advice</b>, <b>a piece of advice</b>."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);

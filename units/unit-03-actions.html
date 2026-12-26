@@ -965,18 +965,7 @@ $("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
 $("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
 
 /* ================= GRAMMAR ================= */
-const GM=[
- {q:"At 8 a.m. yesterday, the volunteers ____ the tables.",o:["arranged","were arranging","had arranged","arrange"],a:"B",e:"An action in progress at a past time → <b>were arranging</b>."},
- {q:"While we were carrying the boxes, one of them suddenly ____.",o:["was falling","fell","had fallen","falls"],a:"B",e:"A short action that interrupts a longer one → past simple <b>fell</b>."},
- {q:"When I arrived at the hall, the meeting ____ already ____.",o:["has / started","was / starting","had / started","did / start"],a:"C",e:"It started before I arrived → past perfect <b>had already started</b>."},
- {q:"____ you notice anything unusual last night?",o:["Were","Had","Do","Did"],a:"D",e:"Past simple question → <b>Did</b> + S + base verb."},
- {q:"She didn't ____ the mistake until the next morning.",o:["noticed","notice","noticing","notices"],a:"B",e:"<b>didn't + base verb</b> → notice."},
- {q:"First, we checked the exits. Then we ____ the doors.",o:["opened","were opening","had opened","open"],a:"A",e:"Finished actions in order (first, then) → past simple <b>opened</b>."},
- {q:"____ the instructions, the new volunteer started work.",o:["Read","Having read","Had read","Reading had"],a:"B",e:"<b>Having + V3</b>: the same person read first, then started."},
- {q:"The lights went out while the students ____ their exam.",o:["did","were doing","had done","do"],a:"B",e:"Background action in progress → <b>were doing</b>."},
- {q:"By the time the ambulance arrived, a teacher ____ first aid.",o:["gave","was giving","had given","gives"],a:"C",e:"<i>By the time</i> + an earlier finished action → <b>had given</b>."},
- {q:"They ____ because they had missed the last bus.",o:["are walking home","walked home","had walked home","walk home"],a:"B",e:"Main event → past simple <b>walked</b>; the earlier reason uses the past perfect."}
-];
+const GM=[{"q": "At 8 a.m. yesterday, the volunteers ____ the tables.", "o": ["arranged", "were arranging", "had arranged", "arrange"], "a": "B", "e": "An action in progress at a past time → <b>were arranging</b>."}, {"q": "While we were carrying the boxes, one of them suddenly ____.", "o": ["was falling", "had fallen", "fell", "falls"], "a": "C", "e": "A short action that interrupts a longer one → past simple <b>fell</b>."}, {"q": "When I arrived at the hall, the meeting ____ already ____.", "o": ["has / started", "had / started", "was / starting", "did / start"], "a": "B", "e": "It started before I arrived → past perfect <b>had already started</b>."}, {"q": "____ you notice anything unusual last night?", "o": ["Were", "Had", "Do", "Did"], "a": "D", "e": "Past simple question → <b>Did</b> + S + base verb."}, {"q": "She didn't ____ the mistake until the next morning.", "o": ["noticed", "noticing", "notice", "notices"], "a": "C", "e": "<b>didn't + base verb</b> → notice."}, {"q": "First, we checked the exits. Then we ____ the doors.", "o": ["were opening", "opened", "had opened", "open"], "a": "B", "e": "Finished actions in order (first, then) → past simple <b>opened</b>."}, {"q": "____ the instructions, the new volunteer started work.", "o": ["Read", "Reading had", "Had read", "Having read"], "a": "D", "e": "<b>Having + V3</b>: the same person read first, then started."}, {"q": "The lights went out while the students ____ their exam.", "o": ["did", "had done", "were doing", "do"], "a": "C", "e": "Background action in progress → <b>were doing</b>."}, {"q": "By the time the ambulance arrived, a teacher ____ first aid.", "o": ["had given", "was giving", "gave", "gives"], "a": "A", "e": "<i>By the time</i> + an earlier finished action → <b>had given</b>."}, {"q": "They ____ because they had missed the last bus.", "o": ["walked home", "are walking home", "had walked home", "walk home"], "a": "A", "e": "Main event → past simple <b>walked</b>; the earlier reason uses the past perfect."}];
 const G=mcq("#gMcq",GM,{id:"gm"});
 $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
@@ -1038,12 +1027,12 @@ const LS={
    "q": {
     "q": "What does Linh ask the volunteer to do?",
     "o": [
-     "Bring some boxes.",
-     "Open the doors at nine.",
      "Arrive earlier than planned.",
+     "Open the doors at nine.",
+     "Bring some boxes.",
      "Stay later after the event."
     ],
-    "a": "C",
+    "a": "A",
     "e": "<i>Could you arrive at seven thirty instead of eight?</i>"
    }
   },
@@ -1086,10 +1075,10 @@ const LS={
     "o": [
      "Gloves.",
      "Rubbish bags.",
-     "Breakfast.",
-     "A water bottle."
+     "A water bottle.",
+     "Breakfast."
     ],
-    "a": "D",
+    "a": "C",
     "e": "<i>Gloves and rubbish bags will be provided, but please bring your own water bottle.</i>"
    }
   },
@@ -1109,10 +1098,10 @@ const LS={
     "o": [
      "Wear a swimming cap.",
      "Stay out of the deep water.",
-     "Be with an adult in the water.",
-     "Leave before six o'clock."
+     "Leave before six o'clock.",
+     "Be with an adult in the water."
     ],
-    "a": "C",
+    "a": "D",
     "e": "<i>Children under eight must be with an adult in the water at all times.</i>"
    }
   },
@@ -1130,12 +1119,12 @@ const LS={
    "q": {
     "q": "What will Duc help to do?",
     "o": [
-     "Drive the delivery truck.",
      "Carry boxes from the truck.",
+     "Drive the delivery truck.",
      "Cook food for visitors.",
      "Buy comfortable shoes."
     ],
-    "a": "B",
+    "a": "A",
     "e": "<i>We need someone to help carry boxes from the delivery truck.</i>"
    }
   },
@@ -1176,12 +1165,12 @@ const LS={
    "q": {
     "q": "What should students do if they feel unsafe intervening?",
     "o": [
-     "Ignore the situation.",
-     "Call the police.",
      "Tell a teacher or use the online form.",
+     "Call the police.",
+     "Ignore the situation.",
      "Ask the bully to stop."
     ],
-    "a": "C",
+    "a": "A",
     "e": "<i>You don't have to intervene yourself if you feel unsafe. Instead, tell a teacher you trust, or use the online form.</i>"
    }
   }
@@ -1236,10 +1225,10 @@ const LS={
      "o": [
       "Sleeping on the bus.",
       "Talking to a friend.",
-      "Reading on her phone.",
-      "Buying a ticket."
+      "Buying a ticket.",
+      "Reading on her phone."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>I was reading something on my phone while the bus was moving.</i>"
     },
     {
@@ -1257,22 +1246,22 @@ const LS={
      "q": "Where is the wallet now?",
      "o": [
       "Under a bus seat.",
-      "At the man's house.",
+      "At the bus station.",
       "With Minh.",
-      "At the bus station."
+      "At the man's house."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>He had found the wallet under a seat and had taken it to the bus station.</i>"
     },
     {
      "q": "What was missing from the wallet?",
      "o": [
       "Her money.",
-      "Her bus ticket.",
       "Her ID card.",
+      "Her bus ticket.",
       "Nothing at all."
      ],
-     "a": "B",
+     "a": "C",
      "e": "<i>Everything except my bus ticket.</i>"
     }
    ]
@@ -1321,11 +1310,11 @@ const LS={
      "q": "What mistake did Kim make?",
      "o": [
       "She missed a meeting.",
-      "She sent the wrong price list to a client.",
+      "She lost an important file.",
       "She forgot to reply to a client.",
-      "She lost an important file."
+      "She sent the wrong price list to a client."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>I sent the wrong price list to our biggest client this morning.</i>"
     },
     {
@@ -1342,23 +1331,23 @@ const LS={
     {
      "q": "What does Bao advise Kim to do?",
      "o": [
-      "Call the client, explain, and send the correct file.",
       "Send the right file without saying anything.",
+      "Call the client, explain, and send the correct file.",
       "Wait for the client to reply.",
       "Ask the manager to call the client."
      ],
-     "a": "A",
+     "a": "B",
      "e": "<i>It's better to take responsibility. Call them, explain what happened, and then send the correct file.</i>"
     },
     {
      "q": "What does Bao suggest for the future?",
      "o": [
-      "Working more slowly.",
+      "Asking someone to check important emails.",
       "Using a different email program.",
       "Sending all emails at the end of the day.",
-      "Asking someone to check important emails."
+      "Working more slowly."
      ],
-     "a": "D",
+     "a": "A",
      "e": "<i>maybe ask someone to check important emails before you send them next time.</i>"
     }
    ]
@@ -1407,11 +1396,11 @@ const LS={
      "q": "How many people have signed up so far?",
      "o": [
       "Twenty.",
-      "Thirty-two.",
+      "Fifty.",
       "Six.",
-      "Fifty."
+      "Thirty-two."
      ],
-     "a": "B",
+     "a": "D",
      "e": "<i>Thirty-two so far, which is more than last year.</i>"
     },
     {
@@ -1419,10 +1408,10 @@ const LS={
      "o": [
       "They do not have enough bags.",
       "They do not have enough volunteers.",
-      "They do not have enough gloves.",
-      "The car park is closed."
+      "The car park is closed.",
+      "They do not have enough gloves."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>We have enough bags, but only twenty pairs of gloves.</i>"
     },
     {
@@ -1440,11 +1429,11 @@ const LS={
      "q": "What will happen if it rains?",
      "o": [
       "The clean-up will be cancelled.",
-      "They will meet in the afternoon.",
+      "The clean-up will move to Sunday morning.",
       "Volunteers will clean the car park.",
-      "The clean-up will move to Sunday morning."
+      "They will meet in the afternoon."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>Then we'll move it to Sunday morning at the same time.</i>"
     }
    ]
@@ -1479,22 +1468,22 @@ const LS={
      "q": "How long has the speaker worked as a safety trainer?",
      "o": [
       "Two years.",
-      "Five years.",
+      "Twelve years.",
       "Ten years.",
-      "Twelve years."
+      "Five years."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>I've worked as a safety trainer for twelve years.</i>"
     },
     {
      "q": "What is the speaker mainly talking about?",
      "o": [
-      "Why people hesitate in emergencies and how practice helps.",
-      "How to save computer files quickly.",
       "The history of fire drills.",
+      "How to save computer files quickly.",
+      "Why people hesitate in emergencies and how practice helps.",
       "How to become a safety trainer."
      ],
-     "a": "A",
+     "a": "C",
      "e": "The talk explains <i>why people hesitate</i> and <i>why regular drills are so important</i>."
     },
     {
@@ -1502,10 +1491,10 @@ const LS={
      "o": [
       "They used the lifts.",
       "They called their families.",
-      "They stopped to save their files.",
-      "They helped other people leave."
+      "They helped other people leave.",
+      "They stopped to save their files."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>Several office workers stopped to save their computer files before they left the building.</i>"
     },
     {
@@ -1524,10 +1513,10 @@ const LS={
      "o": [
       "A real fire drill.",
       "A test on safety rules.",
-      "A visit to the car park.",
-      "First aid practice in small groups."
+      "First aid practice in small groups.",
+      "A visit to the car park."
      ],
-     "a": "D",
+     "a": "C",
      "e": "<i>We'll practise basic first aid in small groups.</i>"
     }
    ]
@@ -1559,12 +1548,12 @@ const LS={
     {
      "q": "What is the bystander effect?",
      "o": [
-      "People feel less responsible to help when many others are present.",
+      "People prefer to help their friends.",
       "People always help more when there are many witnesses.",
       "People are afraid of doctors.",
-      "People prefer to help their friends."
+      "People feel less responsible to help when many others are present."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>When many people are present, each person tends to feel less responsible.</i>"
     },
     {
@@ -1593,22 +1582,22 @@ const LS={
      "q": "Why does giving a clear instruction to one person work?",
      "o": [
       "It is faster than shouting.",
-      "It makes the crowd leave.",
+      "It makes that person feel responsible.",
       "It is required by law.",
-      "It makes that person feel responsible."
+      "It makes the crowd leave."
      ],
-     "a": "D",
+     "a": "B",
      "e": "<i>This makes that person feel responsible, and they are much more likely to act.</i>"
     },
     {
      "q": "What will the next session be about?",
      "o": [
-      "Giving clear information to emergency services.",
       "Basic first aid.",
+      "Giving clear information to emergency services.",
       "Choosing a safe place to stand.",
       "The history of psychology."
      ],
-     "a": "A",
+     "a": "B",
      "e": "<i>In the next session, we'll look at how to give clear information to emergency services.</i>"
     }
    ]
@@ -1644,12 +1633,12 @@ const LS={
     {
      "q": "What is the speaker's job?",
      "o": [
-      "A doctor.",
       "A firefighter.",
+      "A doctor.",
       "A police officer.",
       "A teacher."
      ],
-     "a": "B",
+     "a": "A",
      "e": "<i>I'm a firefighter.</i>"
     },
     {
@@ -1657,10 +1646,10 @@ const LS={
      "o": [
       "113.",
       "115.",
-      "114.",
-      "911."
+      "911.",
+      "114."
      ],
-     "a": "C",
+     "a": "D",
      "e": "<i>In Vietnam, the number is one one four.</i>"
     },
     {
@@ -1668,21 +1657,21 @@ const LS={
      "o": [
       "Knock on neighbours' doors.",
       "Call the fire service.",
-      "Give your exact address.",
-      "Go inside a burning building."
+      "Go inside a burning building.",
+      "Give your exact address."
      ],
-     "a": "D",
+     "a": "C",
      "e": "<i>never go inside a burning building to look for people or belongings.</i>"
     },
     {
      "q": "Why should you tell firefighters about elderly people or children inside?",
      "o": [
-      "It helps them decide where to search first.",
+      "It helps them find the fire extinguisher.",
       "It means they can call an ambulance.",
       "It is the law.",
-      "It helps them find the fire extinguisher."
+      "It helps them decide where to search first."
      ],
-     "a": "A",
+     "a": "D",
      "e": "<i>This information helps us decide where to search first.</i>"
     },
     {
@@ -1884,82 +1873,10 @@ function exam(host,cfg){
   $(`#${id}Sb`).onclick=submit;
   $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
 }
-exam($("#exam1"),{id:"ra",part:"Part 1",meta:"483 words · 10 questions · 15 minutes",title:"The ten minutes before opening",
- paras:[
-"At a community book exchange, the most important work happened before the first visitor entered. The volunteers had spent Friday arranging tables and sorting donated books. On Saturday morning, everything appeared ready. Then a delivery driver left three additional boxes beside the main doorway. At the same time, two volunteers called to say that their bus had broken down. The coordinator, Linh, now had fewer helpers and an entrance that people could not use comfortably.",
-"For a moment, everyone continued with their own task. One person was counting bookmarks; another was writing price labels, although the books were free. Linh noticed that people were busy without necessarily doing what mattered most. She asked them to stop for a minute. Together, they identified the immediate problem: visitors needed a clear route into the hall. Finishing decorations could wait. Two volunteers moved the boxes to a storage area while a third removed the unnecessary labels.",
-"A new volunteer, Ben, offered to direct arrivals outside. Linh thanked him but checked that he knew where visitors should queue. He did not. Instead of sending him out with a vague instruction, she walked to the entrance with him and showed him the route. They also agreed that he should ask for help if the queue blocked the neighbouring shop. This conversation took less than two minutes. Later, Ben said that it had made him feel trusted rather than tested.",
-"Inside, the team discovered another problem. Some children's books had been placed on a high shelf that younger visitors could not reach. Moving every shelf would have delayed the opening, so the volunteers brought one low table forward and placed a selection of books on it. They kept the remaining books nearby for adults to fetch when requested. The solution was imperfect, but it dealt with the immediate difficulty without creating a larger one. Linh wrote down the shelf problem so it could be addressed properly before the next event.",
-"The doors opened only five minutes late. Most visitors did not notice the changes that had taken place. Afterwards, the volunteers reviewed the morning. Nobody suggested that working faster would have solved everything. Several said that they had needed a clearer sense of priorities. Others wanted written roles before the event, particularly when experienced volunteers were absent. Linh accepted responsibility for the unclear instructions instead of blaming the people who had followed them.",
-"For the next exchange, the team prepared a short opening checklist. It covered safe access, visible signs and reachable books before decorative details. Each task had a named person, but volunteers were encouraged to ask whether another job had become more urgent. The checklist was intended to support judgement, not replace it. Linh knew that unexpected deliveries or travel problems could happen again. What mattered was whether the group could notice a change, cooperate and adjust its actions before a small inconvenience became a serious obstacle."],
- qs:[
- {t:"Purpose",q:"What is the main purpose of the passage?",o:["To show how clear priorities and cooperation helped an event open.","To argue that volunteers should work alone.","To explain how to repair a broken bus.","To compare the prices of donated books."],a:"A",e:"The whole passage is about coordinating actions when problems appear.",p:[]},
- {t:"Detail",q:"What created an access problem?",o:["A missing set of bookmarks.","A damaged bookshelf outside.","Boxes left beside the main doorway.","A visitor who refused to queue."],a:"C",e:"Paragraph 1: <i>three additional boxes beside the main doorway</i>.",p:[1]},
- {t:"Detail",q:"Why did Linh ask everyone to stop?",o:["To finish every decoration.","To cancel the book exchange.","To wait for all the missing volunteers.","To decide which task needed attention first."],a:"D",e:"Paragraph 2: they identified the entrance as the most urgent problem.",p:[2]},
- {t:"Detail",q:"Why were some labels removed?",o:["The books did not have prices because they were free.","Their spelling was incorrect.","The labels belonged to another event.","Visitors could not read the language."],a:"A",e:"Paragraph 2 mentions <i>price labels, although the books were free</i>.",p:[2]},
- {t:"Reference",q:"What does 'it' in 'it had made him feel trusted' refer to?",o:["The late bus.","The written price label.","The brief conversation about his task.","The neighbouring shop."],a:"C",e:"Paragraph 3: <i>This conversation took less than two minutes.</i>",p:[3]},
- {t:"Detail",q:"How did volunteers help children reach books?",o:["They asked children to bring their own books.","They placed a selection on a low table.","They cancelled the children's section.","They rebuilt every shelf before opening."],a:"B",e:"Paragraph 4: <i>one low table … a selection of books</i>.",p:[4]},
- {t:"Vocabulary",q:"In paragraph 4, 'addressed' most nearly means ____.",o:["dealt with","posted","described aloud","sent away"],a:"A",e:"To <i>address a problem</i> means to deal with it.",p:[4]},
- {t:"Inference",q:"What can be inferred about Linh?",o:["She thought every mistake was caused by late volunteers.","She saw unclear instructions as partly her responsibility.","She considered decorations the highest priority.","She refused to consider feedback."],a:"B",e:"Paragraph 5: <i>Linh accepted responsibility for the unclear instructions</i>.",p:[5]},
- {t:"Detail",q:"Which item was included in the next opening checklist?",o:["Bus repair arrangements.","Safe access.","Prizes for the fastest worker.","Book sale targets."],a:"B",e:"Paragraph 6 lists <i>safe access, visible signs and reachable books</i>.",p:[6]},
- {t:"Inference",q:"How was the checklist intended to be used?",o:["As a replacement for all discussion.","As a rule forbidding changes of priority.","As a record of visitors' private details.","As guidance that still allowed people to adapt."],a:"D",e:"Paragraph 6: <i>to support judgement, not replace it</i>.",p:[6]}]});
-exam($("#exam2"),{id:"rb",part:"Part 2",meta:"442 words · 10 questions · 15 minutes",title:"When the lights went out",
- paras:[
-"It was just after six in the evening, and the local sports centre was busier than usual. A junior badminton tournament was taking place on the main courts, while a yoga class was meeting in a smaller room upstairs. Parents were sitting in the stands, and a few children were running along the corridor. Then, without warning, every light in the building went out.",
-"For a few seconds, nobody moved. The emergency lights had not switched on, and the only light came from people's phones. Somebody shouted that there was a fire, and several parents started pushing towards the main door. Thanh, a twenty-year-old student who was working part-time at the reception desk, later said that his first instinct was to hide behind the counter. Instead, he remembered the safety training he had completed only two weeks earlier.",
-"Thanh climbed onto a chair and asked everyone, loudly but calmly, to stop and listen. He explained that there was no smoke and no sign of fire, so the safest thing was to walk slowly. He asked people with phones to turn on their torches and point them at the floor. Then he asked two of the badminton coaches, whom he recognised, to stand at the two exits and guide people out in small groups. Within a few minutes, the crowd had stopped pushing.",
-"Upstairs, the yoga teacher had kept her class sitting on their mats instead of sending them into the dark corridor. When Thanh reached the room, she had already counted her students and found that one was missing. It turned out that the woman had gone to the changing room just before the power cut. Thanh found her there, slightly frightened but unhurt, and led her down the stairs.",
-"The electricity came back forty minutes later. An engineer discovered that a storm had damaged a cable outside the building, and that the emergency lights had failed because their batteries had not been checked for over a year. The manager of the centre did not try to hide this. In a message to members the next day, she apologised, explained what had gone wrong and promised that all batteries would be tested every month.",
-"Several parents wrote to thank Thanh, and the local newspaper described him as a hero. Thanh himself disagreed. He pointed out that the coaches and the yoga teacher had acted just as sensibly, and that the training had given him a simple plan to follow. \"I was scared too,\" he said. \"The difference was that I knew what the first step was.\" The centre now runs the same training for all its part-time staff, not just reception workers."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How staff and visitors responded calmly when a power cut caused panic.","The final match of a junior badminton tournament.","Why storms often damage sports centres.","How to get a part-time job at a reception desk."],a:"A",e:"The passage describes the power cut, the panic and how Thanh and others restored calm.",p:[]},
- {t:"Detail",q:"What were the parents doing when the lights went out?",o:["Running along the corridor.","Taking part in a yoga class.","Sitting in the stands.","Pushing towards the main door."],a:"C",e:"Paragraph 1: <i>Parents were sitting in the stands</i>. They started pushing only after someone shouted.",p:[1]},
- {t:"Detail",q:"Why did some people start pushing towards the main door?",o:["The fire alarm rang.","Someone shouted that there was a fire.","The coaches told them to leave quickly.","They saw smoke in the corridor."],a:"B",e:"Paragraph 2: <i>Somebody shouted that there was a fire</i>.",p:[2]},
- {t:"Detail",q:"What helped Thanh decide what to do?",o:["A phone call from the manager.","Advice from a parent.","The emergency lights.","The safety training he had done recently."],a:"D",e:"Paragraph 2: <i>he remembered the safety training he had completed only two weeks earlier</i>.",p:[2]},
- {t:"Detail",q:"What did Thanh ask people with phones to do?",o:["Call the emergency services.","Film what was happening.","Turn on their torches and point them at the floor.","Leave the building immediately."],a:"C",e:"Paragraph 3: <i>turn on their torches and point them at the floor</i>.",p:[3]},
- {t:"Reference",q:"In paragraph 4, 'her' in 'Thanh found her there' refers to ____.",o:["the yoga teacher","the student who had gone to the changing room","a parent","the manager"],a:"B",e:"The missing student <i>had gone to the changing room just before the power cut</i>.",p:[4]},
- {t:"Vocabulary",q:"In paragraph 2, 'instinct' is closest in meaning to ____.",o:["natural reaction","careful plan","written rule","special skill"],a:"A",e:"His first <i>instinct</i> was what he wanted to do without thinking: a natural reaction.",p:[2]},
- {t:"Inference",q:"Why had the emergency lights failed?",o:["The storm had damaged them.","Thanh had switched them off.","They had been installed the day before.","Their batteries had not been checked for a long time."],a:"D",e:"Paragraph 5: <i>their batteries had not been checked for over a year</i>.",p:[5]},
- {t:"Attitude",q:"How did the manager respond to the problem?",o:["She tried to hide what had happened.","She blamed Thanh for the panic.","She took responsibility and promised to act.","She closed the centre for a month."],a:"C",e:"Paragraph 5: she apologised, explained and promised monthly battery tests.",p:[5]},
- {t:"Inference",q:"Why did Thanh disagree with being called a hero?",o:["He had not been at work that evening.","He thought others had also acted sensibly and his training had helped him.","He believed the newspaper had made a mistake about the date.","He wanted the manager to receive all the credit."],a:"B",e:"Paragraph 6: the coaches and the yoga teacher <i>had acted just as sensibly</i>, and the training gave him a plan.",p:[6]}]});
-exam($("#exam3"),{id:"rc",part:"Part 3",meta:"467 words · 10 questions · 15 minutes",title:"The art of saying sorry",
- paras:[
-"On a busy Saturday evening, a family of six waited almost an hour for their food at a popular restaurant in Hue. When the dishes finally arrived, two of them were wrong. The father asked to speak to the manager, expecting an argument. Instead, the manager, Mr Tri, listened without interrupting, apologised clearly and explained what had happened: a new cook had misread several orders. He offered to replace the dishes immediately and did not charge the family for their drinks. The family left satisfied and, a week later, came back.",
-"Mr Tri says that the way a mistake is handled often matters more to customers than the mistake itself. In his experience, most people understand that things sometimes go wrong. What makes them angry is feeling ignored, blamed or lied to. \"When staff make excuses or say that it's not their fault,\" he explains, \"customers feel that nobody is taking them seriously.\"",
-"For this reason, he trains his staff to follow three simple steps when something goes wrong. First, they should acknowledge the problem honestly, without blaming another colleague in front of the customer. Second, they should apologise in plain words, such as \"I'm sorry, that was our mistake,\" rather than vague phrases like \"Sorry if you were unhappy.\" Third, and most importantly, they should explain what they will do to put things right.",
-"Not everyone in the restaurant business agrees with this approach. Some owners worry that admitting mistakes too openly could damage their reputation, especially if customers post about the problem online. Others feel that offering free food or drinks after every complaint is too expensive and may encourage people to complain unfairly. Mr Tri accepts that these concerns are reasonable. He does not give something free every time; instead, he lets experienced staff decide what is fair in each situation.",
-"Inside the kitchen, mistakes are treated in a similar way. After the evening with the family, Mr Tri did not punish the new cook. Instead, the team looked at why the orders had been misread. They found that the handwriting on the order slips was often difficult to read during busy periods. The restaurant now uses printed order tickets, and the number of wrong dishes has fallen noticeably. \"If I had only blamed the cook,\" Mr Tri says, \"we would never have found the real problem.\"",
-"Taking responsibility, of course, does not mean accepting every complaint without question. Occasionally, customers are rude or make demands that are clearly unreasonable. In those cases, staff are allowed to refuse politely and ask a manager for support. But for ordinary mistakes, Mr Tri believes that a sincere apology followed by quick action is one of the most effective tools a business has. It costs little, and it often turns an unhappy customer into a loyal one."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How a restaurant manager handles mistakes by taking responsibility.","Why restaurants should never give free food.","How to become a cook in a busy restaurant.","Why customers complain online."],a:"A",e:"The passage describes Mr Tri's approach to mistakes, with customers and in the kitchen.",p:[]},
- {t:"Detail",q:"What did the family's father expect when he asked for the manager?",o:["A free meal.","An argument.","A long explanation.","A new table."],a:"B",e:"Paragraph 1: <i>The father asked to speak to the manager, expecting an argument.</i>",p:[1]},
- {t:"Detail",q:"According to Mr Tri, what makes customers angry?",o:["Waiting a short time for food.","Small mistakes with their orders.","Feeling ignored, blamed or lied to.","High prices."],a:"C",e:"Paragraph 2: <i>What makes them angry is feeling ignored, blamed or lied to.</i>",p:[2]},
- {t:"Detail",q:"Which is NOT one of the three steps in Mr Tri's training?",o:["Acknowledging the problem honestly.","Apologising in plain words.","Explaining how they will put things right.","Blaming the colleague who made the mistake."],a:"D",e:"Paragraph 3: staff should acknowledge the problem <i>without blaming another colleague</i>.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 3, 'vague' is closest in meaning to ____.",o:["polite","not clear","very short","rude"],a:"B",e:"<i>vague phrases like \"Sorry if you were unhappy\"</i> are not clear about who made a mistake.",p:[3]},
- {t:"Detail",q:"What concern do some other restaurant owners have?",o:["Admitting mistakes openly could damage their reputation.","Staff do not want to apologise.","Customers prefer printed menus.","Kitchens are too small."],a:"A",e:"Paragraph 4: <i>admitting mistakes too openly could damage their reputation</i>.",p:[4]},
- {t:"Reference",q:"In paragraph 4, 'these concerns' refers to ____.",o:["the family's complaints","the cook's mistakes","other owners' worries about reputation and cost","printed order tickets"],a:"C",e:"The previous sentences describe other owners' worries about reputation and the cost of free food.",p:[4]},
- {t:"Detail",q:"What was the real cause of the wrong dishes?",o:["The cook was lazy.","The customers ordered too quickly.","There were not enough cooks.","The handwriting on the order slips was hard to read."],a:"D",e:"Paragraph 5: <i>the handwriting on the order slips was often difficult to read during busy periods</i>.",p:[5]},
- {t:"Inference",q:"What can be inferred from Mr Tri's comment about blaming the cook?",o:["Looking for the cause of a mistake is more useful than punishing someone.","The cook should have been punished.","The restaurant should hire more experienced cooks.","Printed tickets are too expensive."],a:"A",e:"Paragraph 5: <i>If I had only blamed the cook, we would never have found the real problem.</i>",p:[5]},
- {t:"Attitude",q:"What is Mr Tri's view of taking responsibility?",o:["Staff must accept every complaint without question.","It should only be done by managers.","For ordinary mistakes, a sincere apology and quick action are very effective.","It is too expensive for most businesses."],a:"C",e:"Paragraph 6: <i>a sincere apology followed by quick action is one of the most effective tools a business has</i>.",p:[6]}]});
-exam($("#exam4"),{id:"rd",part:"Part 4",meta:"468 words · 10 questions · 15 minutes",title:"A list that saves lives",
- paras:[
-"Experienced professionals rarely fail because they do not know what to do. More often, they fail because, under pressure, they overlook a step that they know perfectly well. A pilot may forget to check a setting during a busy take-off; a nurse may not confirm a patient's allergy during a long shift. These are not failures of knowledge but failures of attention, and they can have serious consequences.",
-"One simple tool has become widely used to reduce such errors: the checklist. In aviation, checklists have been standard for decades. Before take-off, pilots work through a short list of essential items, reading each one aloud and confirming it. The idea is not that pilots are incapable of remembering. It is that even the most skilled people are human, and memory becomes less reliable when they are tired, distracted or rushed.",
-"In 2008, the World Health Organization introduced a surgical safety checklist designed for operating theatres around the world. It contains a small number of checks at three key moments: before the patient is given anaesthetic, before the first cut is made, and before the patient leaves the operating room. The team confirms basic information, such as the patient's identity and the planned procedure, and every member introduces themselves by name and role. Hospitals in many countries have since adopted versions of the list.",
-"The introduction of checklists has not always been smooth. Some experienced staff initially saw them as unnecessary or even insulting, suggesting that they could not be trusted to do their jobs. Others worried that filling in forms would take time away from patients. Supporters respond that a good checklist is short and focuses only on steps that are easy to miss and dangerous if forgotten. A list that tries to include everything, they warn, quickly becomes a burden that people ignore.",
-"Interestingly, some of the benefits of checklists seem to come not only from the items themselves but from the conversations they create. When every member of a surgical team introduces themselves, a junior nurse may feel more able to speak up if she notices a problem. In this sense, the checklist changes the culture of the team, making it more acceptable to question a decision or to admit uncertainty. Where staff feel unable to raise concerns, a checklist completed in silence may achieve far less.",
-"The lesson extends beyond hospitals and aircraft. Any activity that involves several steps, time pressure and serious consequences, from organising a large event to preparing medicine at home, may benefit from a simple written list. A checklist does not replace skill or judgement; it supports them by catching the small, predictable errors that skill alone cannot always prevent. Its value lies in a modest idea: that admitting we can make mistakes is the first step towards making fewer of them."],
- qs:[
- {t:"Main idea",q:"What is the passage mainly about?",o:["How checklists help skilled people avoid mistakes.","How to become a pilot.","Why nurses work long shifts.","The history of the World Health Organization."],a:"A",e:"The passage explains why checklists reduce errors in aviation, surgery and other activities.",p:[]},
- {t:"Detail",q:"According to paragraph 1, why do experienced professionals often fail?",o:["They do not have enough training.","They overlook a step they know well when under pressure.","They are not interested in their work.","They use the wrong equipment."],a:"B",e:"Paragraph 1: <i>under pressure, they overlook a step that they know perfectly well</i>.",p:[1]},
- {t:"Detail",q:"Why do pilots use checklists, according to the writer?",o:["Pilots cannot remember anything.","The law requires them to read aloud.","Memory becomes less reliable when people are tired, distracted or rushed.","Checklists make flights shorter."],a:"C",e:"Paragraph 2: <i>memory becomes less reliable when they are tired, distracted or rushed</i>.",p:[2]},
- {t:"Detail",q:"Which is NOT mentioned as a moment when the surgical checklist is used?",o:["Before the patient is given anaesthetic.","Before the first cut is made.","Before the patient leaves the operating room.","When the patient arrives at the hospital."],a:"D",e:"Paragraph 3 lists anaesthetic, the first cut and leaving the operating room. Arriving at the hospital is <b>not</b> mentioned.",p:[3]},
- {t:"Vocabulary",q:"In paragraph 4, 'insulting' is closest in meaning to ____.",o:["helpful","expensive","rude and offensive","difficult"],a:"C",e:"Some staff felt the lists suggested <i>they could not be trusted</i>, which felt rude and offensive.",p:[4]},
- {t:"Detail",q:"According to supporters, what makes a good checklist?",o:["It is short and focuses on steps that are easy to miss and dangerous.","It includes every possible step.","It is completed by managers only.","It is changed every day."],a:"A",e:"Paragraph 4: <i>a good checklist is short and focuses only on steps that are easy to miss and dangerous if forgotten</i>.",p:[4]},
- {t:"Reference",q:"In paragraph 4, 'they' in 'they warn' refers to ____.",o:["patients","supporters of checklists","experienced staff who disliked checklists","forms"],a:"B",e:"<i>Supporters respond that … A list that tries to include everything, they warn, …</i>: they = supporters.",p:[4]},
- {t:"Inference",q:"Why might a junior nurse feel more able to speak up?",o:["She has more experience than the surgeon.","She is paid more.","The checklist removes all problems.","Team members have introduced themselves, which changes the team culture."],a:"D",e:"Paragraph 5: when everyone introduces themselves, a junior nurse <i>may feel more able to speak up</i>.",p:[5]},
- {t:"Detail",q:"When might a checklist achieve far less, according to paragraph 5?",o:["When it is too short.","When staff feel unable to raise concerns.","When it is read aloud.","When it is used in aviation."],a:"B",e:"Paragraph 5: <i>Where staff feel unable to raise concerns, a checklist completed in silence may achieve far less.</i>",p:[5]},
- {t:"Attitude",q:"What is the writer's main conclusion?",o:["Checklists can replace skill and judgement.","Checklists are only useful in hospitals.","Checklists support skill by catching predictable errors, and accepting we make mistakes helps us make fewer.","Checklists are a waste of time."],a:"C",e:"Paragraph 6: <i>A checklist does not replace skill or judgement; it supports them … admitting we can make mistakes is the first step towards making fewer of them.</i>",p:[6]}]});
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "483 words · 10 questions · 15 minutes", "title": "The ten minutes before opening", "paras": ["At a community book exchange, the most important work happened before the first visitor entered. The volunteers had spent Friday arranging tables and sorting donated books. On Saturday morning, everything appeared ready. Then a delivery driver left three additional boxes beside the main doorway. At the same time, two volunteers called to say that their bus had broken down. The coordinator, Linh, now had fewer helpers and an entrance that people could not use comfortably.", "For a moment, everyone continued with their own task. One person was counting bookmarks; another was writing price labels, although the books were free. Linh noticed that people were busy without necessarily doing what mattered most. She asked them to stop for a minute. Together, they identified the immediate problem: visitors needed a clear route into the hall. Finishing decorations could wait. Two volunteers moved the boxes to a storage area while a third removed the unnecessary labels.", "A new volunteer, Ben, offered to direct arrivals outside. Linh thanked him but checked that he knew where visitors should queue. He did not. Instead of sending him out with a vague instruction, she walked to the entrance with him and showed him the route. They also agreed that he should ask for help if the queue blocked the neighbouring shop. This conversation took less than two minutes. Later, Ben said that it had made him feel trusted rather than tested.", "Inside, the team discovered another problem. Some children's books had been placed on a high shelf that younger visitors could not reach. Moving every shelf would have delayed the opening, so the volunteers brought one low table forward and placed a selection of books on it. They kept the remaining books nearby for adults to fetch when requested. The solution was imperfect, but it dealt with the immediate difficulty without creating a larger one. Linh wrote down the shelf problem so it could be addressed properly before the next event.", "The doors opened only five minutes late. Most visitors did not notice the changes that had taken place. Afterwards, the volunteers reviewed the morning. Nobody suggested that working faster would have solved everything. Several said that they had needed a clearer sense of priorities. Others wanted written roles before the event, particularly when experienced volunteers were absent. Linh accepted responsibility for the unclear instructions instead of blaming the people who had followed them.", "For the next exchange, the team prepared a short opening checklist. It covered safe access, visible signs and reachable books before decorative details. Each task had a named person, but volunteers were encouraged to ask whether another job had become more urgent. The checklist was intended to support judgement, not replace it. Linh knew that unexpected deliveries or travel problems could happen again. What mattered was whether the group could notice a change, cooperate and adjust its actions before a small inconvenience became a serious obstacle."], "qs": [{"t": "Purpose", "q": "What is the main purpose of the passage?", "o": ["To argue that volunteers should work alone.", "To show how clear priorities and cooperation helped an event open.", "To explain how to repair a broken bus.", "To compare the prices of donated books."], "a": "B", "e": "The whole passage is about coordinating actions when problems appear.", "p": []}, {"t": "Detail", "q": "What created an access problem?", "o": ["A missing set of bookmarks.", "A damaged bookshelf outside.", "A visitor who refused to queue.", "Boxes left beside the main doorway."], "a": "D", "e": "Paragraph 1: <i>three additional boxes beside the main doorway</i>.", "p": [1]}, {"t": "Detail", "q": "Why did Linh ask everyone to stop?", "o": ["To finish every decoration.", "To cancel the book exchange.", "To decide which task needed attention first.", "To wait for all the missing volunteers."], "a": "C", "e": "Paragraph 2: they identified the entrance as the most urgent problem.", "p": [2]}, {"t": "Detail", "q": "Why were some labels removed?", "o": ["Visitors could not read the language.", "Their spelling was incorrect.", "The labels belonged to another event.", "The books did not have prices because they were free."], "a": "D", "e": "Paragraph 2 mentions <i>price labels, although the books were free</i>.", "p": [2]}, {"t": "Reference", "q": "What does 'it' in 'it had made him feel trusted' refer to?", "o": ["The late bus.", "The written price label.", "The neighbouring shop.", "The brief conversation about his task."], "a": "D", "e": "Paragraph 3: <i>This conversation took less than two minutes.</i>", "p": [3]}, {"t": "Detail", "q": "How did volunteers help children reach books?", "o": ["They placed a selection on a low table.", "They asked children to bring their own books.", "They cancelled the children's section.", "They rebuilt every shelf before opening."], "a": "A", "e": "Paragraph 4: <i>one low table … a selection of books</i>.", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 4, 'addressed' most nearly means ____.", "o": ["sent away", "posted", "described aloud", "dealt with"], "a": "D", "e": "To <i>address a problem</i> means to deal with it.", "p": [4]}, {"t": "Inference", "q": "What can be inferred about Linh?", "o": ["She thought every mistake was caused by late volunteers.", "She considered decorations the highest priority.", "She saw unclear instructions as partly her responsibility.", "She refused to consider feedback."], "a": "C", "e": "Paragraph 5: <i>Linh accepted responsibility for the unclear instructions</i>.", "p": [5]}, {"t": "Detail", "q": "Which item was included in the next opening checklist?", "o": ["Safe access.", "Bus repair arrangements.", "Prizes for the fastest worker.", "Book sale targets."], "a": "A", "e": "Paragraph 6 lists <i>safe access, visible signs and reachable books</i>.", "p": [6]}, {"t": "Inference", "q": "How was the checklist intended to be used?", "o": ["As a replacement for all discussion.", "As a rule forbidding changes of priority.", "As a record of visitors' private details.", "As guidance that still allowed people to adapt."], "a": "D", "e": "Paragraph 6: <i>to support judgement, not replace it</i>.", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "442 words · 10 questions · 15 minutes", "title": "When the lights went out", "paras": ["It was just after six in the evening, and the local sports centre was busier than usual. A junior badminton tournament was taking place on the main courts, while a yoga class was meeting in a smaller room upstairs. Parents were sitting in the stands, and a few children were running along the corridor. Then, without warning, every light in the building went out.", "For a few seconds, nobody moved. The emergency lights had not switched on, and the only light came from people's phones. Somebody shouted that there was a fire, and several parents started pushing towards the main door. Thanh, a twenty-year-old student who was working part-time at the reception desk, later said that his first instinct was to hide behind the counter. Instead, he remembered the safety training he had completed only two weeks earlier.", "Thanh climbed onto a chair and asked everyone, loudly but calmly, to stop and listen. He explained that there was no smoke and no sign of fire, so the safest thing was to walk slowly. He asked people with phones to turn on their torches and point them at the floor. Then he asked two of the badminton coaches, whom he recognised, to stand at the two exits and guide people out in small groups. Within a few minutes, the crowd had stopped pushing.", "Upstairs, the yoga teacher had kept her class sitting on their mats instead of sending them into the dark corridor. When Thanh reached the room, she had already counted her students and found that one was missing. It turned out that the woman had gone to the changing room just before the power cut. Thanh found her there, slightly frightened but unhurt, and led her down the stairs.", "The electricity came back forty minutes later. An engineer discovered that a storm had damaged a cable outside the building, and that the emergency lights had failed because their batteries had not been checked for over a year. The manager of the centre did not try to hide this. In a message to members the next day, she apologised, explained what had gone wrong and promised that all batteries would be tested every month.", "Several parents wrote to thank Thanh, and the local newspaper described him as a hero. Thanh himself disagreed. He pointed out that the coaches and the yoga teacher had acted just as sensibly, and that the training had given him a simple plan to follow. \"I was scared too,\" he said. \"The difference was that I knew what the first step was.\" The centre now runs the same training for all its part-time staff, not just reception workers."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The final match of a junior badminton tournament.", "How staff and visitors responded calmly when a power cut caused panic.", "Why storms often damage sports centres.", "How to get a part-time job at a reception desk."], "a": "B", "e": "The passage describes the power cut, the panic and how Thanh and others restored calm.", "p": []}, {"t": "Detail", "q": "What were the parents doing when the lights went out?", "o": ["Running along the corridor.", "Taking part in a yoga class.", "Sitting in the stands.", "Pushing towards the main door."], "a": "C", "e": "Paragraph 1: <i>Parents were sitting in the stands</i>. They started pushing only after someone shouted.", "p": [1]}, {"t": "Detail", "q": "Why did some people start pushing towards the main door?", "o": ["Someone shouted that there was a fire.", "The fire alarm rang.", "The coaches told them to leave quickly.", "They saw smoke in the corridor."], "a": "A", "e": "Paragraph 2: <i>Somebody shouted that there was a fire</i>.", "p": [2]}, {"t": "Detail", "q": "What helped Thanh decide what to do?", "o": ["The safety training he had done recently.", "Advice from a parent.", "The emergency lights.", "A phone call from the manager."], "a": "A", "e": "Paragraph 2: <i>he remembered the safety training he had completed only two weeks earlier</i>.", "p": [2]}, {"t": "Detail", "q": "What did Thanh ask people with phones to do?", "o": ["Call the emergency services.", "Turn on their torches and point them at the floor.", "Film what was happening.", "Leave the building immediately."], "a": "B", "e": "Paragraph 3: <i>turn on their torches and point them at the floor</i>.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'her' in 'Thanh found her there' refers to ____.", "o": ["the yoga teacher", "the manager", "a parent", "the student who had gone to the changing room"], "a": "D", "e": "The missing student <i>had gone to the changing room just before the power cut</i>.", "p": [4]}, {"t": "Vocabulary", "q": "In paragraph 2, 'instinct' is closest in meaning to ____.", "o": ["careful plan", "natural reaction", "written rule", "special skill"], "a": "B", "e": "His first <i>instinct</i> was what he wanted to do without thinking: a natural reaction.", "p": [2]}, {"t": "Inference", "q": "Why had the emergency lights failed?", "o": ["The storm had damaged them.", "Thanh had switched them off.", "Their batteries had not been checked for a long time.", "They had been installed the day before."], "a": "C", "e": "Paragraph 5: <i>their batteries had not been checked for over a year</i>.", "p": [5]}, {"t": "Attitude", "q": "How did the manager respond to the problem?", "o": ["She tried to hide what had happened.", "She took responsibility and promised to act.", "She blamed Thanh for the panic.", "She closed the centre for a month."], "a": "B", "e": "Paragraph 5: she apologised, explained and promised monthly battery tests.", "p": [5]}, {"t": "Inference", "q": "Why did Thanh disagree with being called a hero?", "o": ["He had not been at work that evening.", "He thought others had also acted sensibly and his training had helped him.", "He believed the newspaper had made a mistake about the date.", "He wanted the manager to receive all the credit."], "a": "B", "e": "Paragraph 6: the coaches and the yoga teacher <i>had acted just as sensibly</i>, and the training gave him a plan.", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "467 words · 10 questions · 15 minutes", "title": "The art of saying sorry", "paras": ["On a busy Saturday evening, a family of six waited almost an hour for their food at a popular restaurant in Hue. When the dishes finally arrived, two of them were wrong. The father asked to speak to the manager, expecting an argument. Instead, the manager, Mr Tri, listened without interrupting, apologised clearly and explained what had happened: a new cook had misread several orders. He offered to replace the dishes immediately and did not charge the family for their drinks. The family left satisfied and, a week later, came back.", "Mr Tri says that the way a mistake is handled often matters more to customers than the mistake itself. In his experience, most people understand that things sometimes go wrong. What makes them angry is feeling ignored, blamed or lied to. \"When staff make excuses or say that it's not their fault,\" he explains, \"customers feel that nobody is taking them seriously.\"", "For this reason, he trains his staff to follow three simple steps when something goes wrong. First, they should acknowledge the problem honestly, without blaming another colleague in front of the customer. Second, they should apologise in plain words, such as \"I'm sorry, that was our mistake,\" rather than vague phrases like \"Sorry if you were unhappy.\" Third, and most importantly, they should explain what they will do to put things right.", "Not everyone in the restaurant business agrees with this approach. Some owners worry that admitting mistakes too openly could damage their reputation, especially if customers post about the problem online. Others feel that offering free food or drinks after every complaint is too expensive and may encourage people to complain unfairly. Mr Tri accepts that these concerns are reasonable. He does not give something free every time; instead, he lets experienced staff decide what is fair in each situation.", "Inside the kitchen, mistakes are treated in a similar way. After the evening with the family, Mr Tri did not punish the new cook. Instead, the team looked at why the orders had been misread. They found that the handwriting on the order slips was often difficult to read during busy periods. The restaurant now uses printed order tickets, and the number of wrong dishes has fallen noticeably. \"If I had only blamed the cook,\" Mr Tri says, \"we would never have found the real problem.\"", "Taking responsibility, of course, does not mean accepting every complaint without question. Occasionally, customers are rude or make demands that are clearly unreasonable. In those cases, staff are allowed to refuse politely and ask a manager for support. But for ordinary mistakes, Mr Tri believes that a sincere apology followed by quick action is one of the most effective tools a business has. It costs little, and it often turns an unhappy customer into a loyal one."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How a restaurant manager handles mistakes by taking responsibility.", "Why restaurants should never give free food.", "How to become a cook in a busy restaurant.", "Why customers complain online."], "a": "A", "e": "The passage describes Mr Tri's approach to mistakes, with customers and in the kitchen.", "p": []}, {"t": "Detail", "q": "What did the family's father expect when he asked for the manager?", "o": ["A free meal.", "A long explanation.", "An argument.", "A new table."], "a": "C", "e": "Paragraph 1: <i>The father asked to speak to the manager, expecting an argument.</i>", "p": [1]}, {"t": "Detail", "q": "According to Mr Tri, what makes customers angry?", "o": ["Waiting a short time for food.", "Feeling ignored, blamed or lied to.", "Small mistakes with their orders.", "High prices."], "a": "B", "e": "Paragraph 2: <i>What makes them angry is feeling ignored, blamed or lied to.</i>", "p": [2]}, {"t": "Detail", "q": "Which is NOT one of the three steps in Mr Tri's training?", "o": ["Acknowledging the problem honestly.", "Apologising in plain words.", "Explaining how they will put things right.", "Blaming the colleague who made the mistake."], "a": "D", "e": "Paragraph 3: staff should acknowledge the problem <i>without blaming another colleague</i>.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 3, 'vague' is closest in meaning to ____.", "o": ["polite", "rude", "very short", "not clear"], "a": "D", "e": "<i>vague phrases like \"Sorry if you were unhappy\"</i> are not clear about who made a mistake.", "p": [3]}, {"t": "Detail", "q": "What concern do some other restaurant owners have?", "o": ["Admitting mistakes openly could damage their reputation.", "Staff do not want to apologise.", "Customers prefer printed menus.", "Kitchens are too small."], "a": "A", "e": "Paragraph 4: <i>admitting mistakes too openly could damage their reputation</i>.", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'these concerns' refers to ____.", "o": ["the family's complaints", "the cook's mistakes", "other owners' worries about reputation and cost", "printed order tickets"], "a": "C", "e": "The previous sentences describe other owners' worries about reputation and the cost of free food.", "p": [4]}, {"t": "Detail", "q": "What was the real cause of the wrong dishes?", "o": ["The handwriting on the order slips was hard to read.", "The customers ordered too quickly.", "There were not enough cooks.", "The cook was lazy."], "a": "A", "e": "Paragraph 5: <i>the handwriting on the order slips was often difficult to read during busy periods</i>.", "p": [5]}, {"t": "Inference", "q": "What can be inferred from Mr Tri's comment about blaming the cook?", "o": ["Printed tickets are too expensive.", "The cook should have been punished.", "The restaurant should hire more experienced cooks.", "Looking for the cause of a mistake is more useful than punishing someone."], "a": "D", "e": "Paragraph 5: <i>If I had only blamed the cook, we would never have found the real problem.</i>", "p": [5]}, {"t": "Attitude", "q": "What is Mr Tri's view of taking responsibility?", "o": ["Staff must accept every complaint without question.", "It should only be done by managers.", "For ordinary mistakes, a sincere apology and quick action are very effective.", "It is too expensive for most businesses."], "a": "C", "e": "Paragraph 6: <i>a sincere apology followed by quick action is one of the most effective tools a business has</i>.", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "468 words · 10 questions · 15 minutes", "title": "A list that saves lives", "paras": ["Experienced professionals rarely fail because they do not know what to do. More often, they fail because, under pressure, they overlook a step that they know perfectly well. A pilot may forget to check a setting during a busy take-off; a nurse may not confirm a patient's allergy during a long shift. These are not failures of knowledge but failures of attention, and they can have serious consequences.", "One simple tool has become widely used to reduce such errors: the checklist. In aviation, checklists have been standard for decades. Before take-off, pilots work through a short list of essential items, reading each one aloud and confirming it. The idea is not that pilots are incapable of remembering. It is that even the most skilled people are human, and memory becomes less reliable when they are tired, distracted or rushed.", "In 2008, the World Health Organization introduced a surgical safety checklist designed for operating theatres around the world. It contains a small number of checks at three key moments: before the patient is given anaesthetic, before the first cut is made, and before the patient leaves the operating room. The team confirms basic information, such as the patient's identity and the planned procedure, and every member introduces themselves by name and role. Hospitals in many countries have since adopted versions of the list.", "The introduction of checklists has not always been smooth. Some experienced staff initially saw them as unnecessary or even insulting, suggesting that they could not be trusted to do their jobs. Others worried that filling in forms would take time away from patients. Supporters respond that a good checklist is short and focuses only on steps that are easy to miss and dangerous if forgotten. A list that tries to include everything, they warn, quickly becomes a burden that people ignore.", "Interestingly, some of the benefits of checklists seem to come not only from the items themselves but from the conversations they create. When every member of a surgical team introduces themselves, a junior nurse may feel more able to speak up if she notices a problem. In this sense, the checklist changes the culture of the team, making it more acceptable to question a decision or to admit uncertainty. Where staff feel unable to raise concerns, a checklist completed in silence may achieve far less.", "The lesson extends beyond hospitals and aircraft. Any activity that involves several steps, time pressure and serious consequences, from organising a large event to preparing medicine at home, may benefit from a simple written list. A checklist does not replace skill or judgement; it supports them by catching the small, predictable errors that skill alone cannot always prevent. Its value lies in a modest idea: that admitting we can make mistakes is the first step towards making fewer of them."], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How checklists help skilled people avoid mistakes.", "How to become a pilot.", "Why nurses work long shifts.", "The history of the World Health Organization."], "a": "A", "e": "The passage explains why checklists reduce errors in aviation, surgery and other activities.", "p": []}, {"t": "Detail", "q": "According to paragraph 1, why do experienced professionals often fail?", "o": ["They do not have enough training.", "They use the wrong equipment.", "They are not interested in their work.", "They overlook a step they know well when under pressure."], "a": "D", "e": "Paragraph 1: <i>under pressure, they overlook a step that they know perfectly well</i>.", "p": [1]}, {"t": "Detail", "q": "Why do pilots use checklists, according to the writer?", "o": ["Pilots cannot remember anything.", "Memory becomes less reliable when people are tired, distracted or rushed.", "The law requires them to read aloud.", "Checklists make flights shorter."], "a": "B", "e": "Paragraph 2: <i>memory becomes less reliable when they are tired, distracted or rushed</i>.", "p": [2]}, {"t": "Detail", "q": "Which is NOT mentioned as a moment when the surgical checklist is used?", "o": ["When the patient arrives at the hospital.", "Before the first cut is made.", "Before the patient leaves the operating room.", "Before the patient is given anaesthetic."], "a": "A", "e": "Paragraph 3 lists anaesthetic, the first cut and leaving the operating room. Arriving at the hospital is <b>not</b> mentioned.", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'insulting' is closest in meaning to ____.", "o": ["helpful", "expensive", "rude and offensive", "difficult"], "a": "C", "e": "Some staff felt the lists suggested <i>they could not be trusted</i>, which felt rude and offensive.", "p": [4]}, {"t": "Detail", "q": "According to supporters, what makes a good checklist?", "o": ["It includes every possible step.", "It is short and focuses on steps that are easy to miss and dangerous.", "It is completed by managers only.", "It is changed every day."], "a": "B", "e": "Paragraph 4: <i>a good checklist is short and focuses only on steps that are easy to miss and dangerous if forgotten</i>.", "p": [4]}, {"t": "Reference", "q": "In paragraph 4, 'they' in 'they warn' refers to ____.", "o": ["supporters of checklists", "patients", "experienced staff who disliked checklists", "forms"], "a": "A", "e": "<i>Supporters respond that … A list that tries to include everything, they warn, …</i>: they = supporters.", "p": [4]}, {"t": "Inference", "q": "Why might a junior nurse feel more able to speak up?", "o": ["She has more experience than the surgeon.", "Team members have introduced themselves, which changes the team culture.", "The checklist removes all problems.", "She is paid more."], "a": "B", "e": "Paragraph 5: when everyone introduces themselves, a junior nurse <i>may feel more able to speak up</i>.", "p": [5]}, {"t": "Detail", "q": "When might a checklist achieve far less, according to paragraph 5?", "o": ["When it is too short.", "When it is read aloud.", "When staff feel unable to raise concerns.", "When it is used in aviation."], "a": "C", "e": "Paragraph 5: <i>Where staff feel unable to raise concerns, a checklist completed in silence may achieve far less.</i>", "p": [5]}, {"t": "Attitude", "q": "What is the writer's main conclusion?", "o": ["Checklists can replace skill and judgement.", "Checklists are only useful in hospitals.", "Checklists support skill by catching predictable errors, and accepting we make mistakes helps us make fewer.", "Checklists are a waste of time."], "a": "C", "e": "Paragraph 6: <i>A checklist does not replace skill or judgement; it supports them … admitting we can make mistakes is the first step towards making fewer of them.</i>", "p": [6]}]});
 seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
 
 /* ================= WRITING ================= */
@@ -1971,7 +1888,7 @@ seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
 $$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep03-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep03-"+c.id,c.checked?"1":"0"));});
 
 /* ================= UNIT TEST ================= */
-const TEST=[{"q": "Working jointly towards the same goal means to ____.", "o": ["interrupt", "withdraw", "cooperate", "compete"], "a": "C", "e": "<b>cooperate</b> (with someone): to work together."}, {"q": "The supervisor stepped in to stop an argument. She decided to ____.", "o": ["disappear", "hesitate", "intervene", "overlook"], "a": "C", "e": "<b>intervene</b>: to step into a situation to change it."}, {"q": "The group agreed to ____ a survey next week.", "o": ["give away", "carry out", "look after", "drop off"], "a": "B", "e": "<b>carry out</b> a survey: to do it."}, {"q": "The volunteers helped the organiser ____ pressure calmly.", "o": ["cope with", "belong with", "depend of", "look into"], "a": "A", "e": "<b>cope with</b>: to deal with a difficult situation."}, {"q": "Did you ____ that the door was open when you left?", "o": ["notice", "avoid", "drop", "reach"], "a": "A", "e": "<b>notice</b>: see or become aware of something."}, {"q": "Please ____ your rubbish and put it in the bin.", "o": ["help out", "carry out", "take part", "pick up"], "a": "D", "e": "<b>pick up</b>: lift something from the ground."}, {"q": "Be careful not to ____ the glasses – they break easily.", "o": ["drop", "follow", "reach", "notice"], "a": "A", "e": "<b>drop</b>: let something fall by accident."}, {"q": "Could you help me ____ these heavy boxes upstairs?", "o": ["avoid", "carry", "respond", "notice"], "a": "B", "e": "<b>carry</b>: hold something and take it somewhere."}, {"q": "The traffic was terrible, and it took us two hours to ____ the airport.", "o": ["come", "arrive", "get", "reach"], "a": "D", "e": "<b>reach</b> + place (no preposition): arrive at."}, {"q": "New volunteers should ____ the instructions carefully.", "o": ["avoid", "intervene", "drop", "follow"], "a": "D", "e": "<b>follow</b> instructions: do what they say."}, {"q": "We left early to ____ the rush-hour traffic.", "o": ["reach", "avoid", "follow", "carry"], "a": "B", "e": "<b>avoid</b>: stay away from something unpleasant."}, {"q": "My sister often ____ at the animal shelter at weekends.", "o": ["picks up", "takes part", "helps out", "carries out"], "a": "C", "e": "<b>help out</b>: help, especially in a busy situation."}, {"q": "More than a hundred students ____ in the charity run.", "o": ["carried", "helped out", "made", "took part"], "a": "D", "e": "<b>take part in</b>: join an activity."}, {"q": "There was no time to ask anyone, so she had to ____ a decision quickly.", "o": ["make", "do", "take part", "have"], "a": "A", "e": "The collocation is <b>make a decision</b>."}, {"q": "The company did not ____ to my email for two weeks.", "o": ["notice", "respond", "follow", "overlook"], "a": "B", "e": "<b>respond to</b>: reply or react."}, {"q": "When the alarm rang, she didn't ____; she led everyone outside at once.", "o": ["cooperate", "hesitate", "notice", "respond"], "a": "B", "e": "<b>hesitate</b>: pause before doing something because you are unsure."}, {"q": "The manager decided to ____ for the mistake instead of blaming her team.", "o": ["take responsibility", "take part", "take care", "take place"], "a": "A", "e": "<b>take responsibility for</b>: accept that something is your fault or duty."}, {"q": "It is easy to ____ small details when you are in a hurry.", "o": ["overcome", "overtake", "overlook", "look over"], "a": "C", "e": "<b>overlook</b>: fail to notice."}, {"q": "Which word is closest in meaning to 'overlook'?", "o": ["miss", "repair", "check", "notice"], "a": "A", "e": "<b>overlook</b> = miss / fail to notice."}, {"q": "Which phrase means 'deal successfully with a difficult situation'?", "o": ["pick up", "drop off", "look after", "cope with"], "a": "D", "e": "<b>cope with</b> a difficult situation."}, {"q": "After a long discussion, we finally made a ____.", "o": ["decided", "decide", "decisive", "decision"], "a": "D", "e": "After <i>made a</i> we need a noun: <b>decision</b>."}, {"q": "Looking after a pet is a big ____.", "o": ["responsible", "respond", "responsibly", "responsibility"], "a": "D", "e": "After <i>a big</i> we need a noun: <b>responsibility</b>."}, {"q": "We are still waiting for a ____ from the council.", "o": ["respond", "responsive", "response", "responded"], "a": "C", "e": "After <i>a</i> we need a noun: <b>response</b>."}, {"q": "Thanks to everyone's ____, the event was a great success.", "o": ["cooperation", "cooperative", "cooperated", "cooperate"], "a": "A", "e": "After <i>everyone's</i> we need a noun: <b>cooperation</b>."}, {"q": "You should avoid ____ in crowded places during the festival.", "o": ["drive", "driving", "to drive", "drove"], "a": "B", "e": "<b>avoid + V-ing</b>."}, {"q": "At eight yesterday, we ____ the room for the event.", "o": ["were preparing", "have prepare", "prepare", "are preparing"], "a": "A", "e": "<b>were preparing</b>: a past time + an action in progress."}, {"q": "The hall was empty because everyone ____ home before we arrived.", "o": ["goes", "has go", "had gone", "is going"], "a": "C", "e": "<b>had gone</b>: going home happened before we arrived."}, {"q": "Did the organiser ____ the mistake?", "o": ["noticed", "notice", "notices", "noticing"], "a": "B", "e": "<b>notice</b>: <i>Did</i> + base verb."}, {"q": "While she was checking names, a visitor ____ for directions.", "o": ["was ask", "asking", "asked", "has ask"], "a": "C", "e": "<b>asked</b>: the main action interrupts the background."}, {"q": "Having ____ the plan, they began the work.", "o": ["to revise", "revise", "revising", "revised"], "a": "D", "e": "<b>revised</b>: Having + V3."}, {"q": "Our team usually ____ quickly to requests.", "o": ["responding", "respond", "is respond", "responds"], "a": "D", "e": "<b>responds</b>: a habit, and <i>team</i> is singular (review of Unit 1)."}, {"q": "I ____ my old teacher at the supermarket yesterday.", "o": ["meet", "had met", "was meeting", "met"], "a": "D", "e": "A finished action at a past time → past simple <b>met</b>."}, {"q": "At nine o'clock last night, I ____ a film.", "o": ["was watching", "watched", "had watched", "watch"], "a": "A", "e": "An action in progress at a past time → <b>was watching</b>."}, {"q": "While we ____ dinner, the lights went out.", "o": ["had", "had had", "have had", "were having"], "a": "D", "e": "Longer background action → past continuous <b>were having</b>."}, {"q": "She ____ her leg while she was playing football.", "o": ["broke", "had broken", "was breaking", "breaks"], "a": "A", "e": "A short action that interrupts a longer one → past simple <b>broke</b>."}, {"q": "When we arrived at the station, the train ____.", "o": ["already left", "was already leaving", "had already left", "has already left"], "a": "C", "e": "The train left before we arrived → past perfect <b>had already left</b>."}, {"q": "They ____ the instructions, so they made several mistakes.", "o": ["hadn't follow", "didn't followed", "weren't follow", "didn't follow"], "a": "D", "e": "<b>didn't + base verb</b>."}, {"q": "What ____ you ____ when the fire alarm rang?", "o": ["did / do", "had / done", "were / doing", "do / do"], "a": "C", "e": "Asking about an action in progress at a past moment → <b>were you doing</b>."}, {"q": "____ you take part in the clean-up last Sunday?", "o": ["Did", "Had", "Were", "Do"], "a": "A", "e": "Past simple question → <b>Did</b> + S + V."}, {"q": "By the time the ambulance arrived, a teacher ____ first aid.", "o": ["gave", "was giving", "gives", "had given"], "a": "D", "e": "<i>By the time</i> + an earlier completed action → <b>had given</b>."}, {"q": "First, we checked the exits. Then we ____ the doors.", "o": ["opened", "were opening", "had opened", "open"], "a": "A", "e": "Actions in order (<i>first … then</i>) → past simple <b>opened</b>."}, {"q": "____ the room, she switched off the lights.", "o": ["Leaving had", "Left", "Having leave", "Having left"], "a": "D", "e": "<b>Having + V3</b>: one action finished before the next (same subject)."}, {"q": "I couldn't get in because I ____ my keys.", "o": ["lose", "had lost", "was losing", "have lost"], "a": "B", "e": "Lost the keys before trying to get in → <b>had lost</b>."}, {"q": "The children ____ in the garden when it started to rain.", "o": ["played", "were playing", "play", "had played"], "a": "B", "e": "Background action in progress → <b>were playing</b>."}, {"q": "He ____ the email before he noticed the mistake.", "o": ["has sent", "had sent", "was sending", "sends"], "a": "B", "e": "Sending happened before noticing → <b>had sent</b>."}, {"q": "We ____ to help, but the bus had already gone.", "o": ["had hurried", "were hurry", "hurried", "hurry"], "a": "C", "e": "Main event in the story → past simple <b>hurried</b>."}, {"q": "She ____ not hear the alarm because she was wearing headphones.", "o": ["was", "had", "did", "does"], "a": "C", "e": "Past simple negative → <b>did not</b> + base verb."}, {"q": "While I ____ home, I saw an accident.", "o": ["walked", "had walked", "was walking", "walk"], "a": "C", "e": "<i>While</i> + background action → <b>was walking</b>."}, {"q": "Had they ever ____ a fire drill before last week?", "o": ["do", "done", "did", "doing"], "a": "B", "e": "Past perfect question → <b>Had + S + V3</b>: done."}, {"q": "Every Saturday, our club ____ litter in the park.", "o": ["is picking up", "picks up", "picked up", "had picked up"], "a": "B", "e": "A regular habit → present simple <b>picks up</b> (review of Unit 1)."}];
+const TEST=[{"q": "Working jointly towards the same goal means to ____.", "o": ["interrupt", "withdraw", "cooperate", "compete"], "a": "C", "e": "<b>cooperate</b> (with someone): to work together."}, {"q": "The supervisor stepped in to stop an argument. She decided to ____.", "o": ["intervene", "hesitate", "disappear", "overlook"], "a": "A", "e": "<b>intervene</b>: to step into a situation to change it."}, {"q": "The group agreed to ____ a survey next week.", "o": ["carry out", "look after", "give away", "drop off"], "a": "A", "e": "<b>carry out</b> a survey: to do it."}, {"q": "The volunteers helped the organiser ____ pressure calmly.", "o": ["cope with", "belong with", "depend of", "look into"], "a": "A", "e": "<b>cope with</b>: to deal with a difficult situation."}, {"q": "Did you ____ that the door was open when you left?", "o": ["avoid", "drop", "notice", "reach"], "a": "C", "e": "<b>notice</b>: see or become aware of something."}, {"q": "Please ____ your rubbish and put it in the bin.", "o": ["help out", "pick up", "take part", "carry out"], "a": "B", "e": "<b>pick up</b>: lift something from the ground."}, {"q": "Be careful not to ____ the glasses – they break easily.", "o": ["reach", "drop", "follow", "notice"], "a": "B", "e": "<b>drop</b>: let something fall by accident."}, {"q": "Could you help me ____ these heavy boxes upstairs?", "o": ["avoid", "notice", "respond", "carry"], "a": "D", "e": "<b>carry</b>: hold something and take it somewhere."}, {"q": "The traffic was terrible, and it took us two hours to ____ the airport.", "o": ["get", "arrive", "reach", "come"], "a": "C", "e": "<b>reach</b> + place (no preposition): arrive at."}, {"q": "New volunteers should ____ the instructions carefully.", "o": ["follow", "avoid", "drop", "intervene"], "a": "A", "e": "<b>follow</b> instructions: do what they say."}, {"q": "We left early to ____ the rush-hour traffic.", "o": ["reach", "follow", "avoid", "carry"], "a": "C", "e": "<b>avoid</b>: stay away from something unpleasant."}, {"q": "My sister often ____ at the animal shelter at weekends.", "o": ["helps out", "takes part", "carries out", "picks up"], "a": "A", "e": "<b>help out</b>: help, especially in a busy situation."}, {"q": "More than a hundred students ____ in the charity run.", "o": ["took part", "helped out", "made", "carried"], "a": "A", "e": "<b>take part in</b>: join an activity."}, {"q": "There was no time to ask anyone, so she had to ____ a decision quickly.", "o": ["do", "make", "take part", "have"], "a": "B", "e": "The collocation is <b>make a decision</b>."}, {"q": "The company did not ____ to my email for two weeks.", "o": ["respond", "follow", "notice", "overlook"], "a": "A", "e": "<b>respond to</b>: reply or react."}, {"q": "When the alarm rang, she didn't ____; she led everyone outside at once.", "o": ["cooperate", "respond", "hesitate", "notice"], "a": "C", "e": "<b>hesitate</b>: pause before doing something because you are unsure."}, {"q": "The manager decided to ____ for the mistake instead of blaming her team.", "o": ["take place", "take part", "take care", "take responsibility"], "a": "D", "e": "<b>take responsibility for</b>: accept that something is your fault or duty."}, {"q": "It is easy to ____ small details when you are in a hurry.", "o": ["overcome", "look over", "overtake", "overlook"], "a": "D", "e": "<b>overlook</b>: fail to notice."}, {"q": "Which word is closest in meaning to 'overlook'?", "o": ["check", "repair", "miss", "notice"], "a": "C", "e": "<b>overlook</b> = miss / fail to notice."}, {"q": "Which phrase means 'deal successfully with a difficult situation'?", "o": ["pick up", "cope with", "look after", "drop off"], "a": "B", "e": "<b>cope with</b> a difficult situation."}, {"q": "After a long discussion, we finally made a ____.", "o": ["decide", "decision", "decisive", "decided"], "a": "B", "e": "After <i>made a</i> we need a noun: <b>decision</b>."}, {"q": "Looking after a pet is a big ____.", "o": ["responsible", "respond", "responsibly", "responsibility"], "a": "D", "e": "After <i>a big</i> we need a noun: <b>responsibility</b>."}, {"q": "We are still waiting for a ____ from the council.", "o": ["respond", "responsive", "responded", "response"], "a": "D", "e": "After <i>a</i> we need a noun: <b>response</b>."}, {"q": "Thanks to everyone's ____, the event was a great success.", "o": ["cooperate", "cooperation", "cooperated", "cooperative"], "a": "B", "e": "After <i>everyone's</i> we need a noun: <b>cooperation</b>."}, {"q": "You should avoid ____ in crowded places during the festival.", "o": ["drove", "drive", "to drive", "driving"], "a": "D", "e": "<b>avoid + V-ing</b>."}, {"q": "At eight yesterday, we ____ the room for the event.", "o": ["are preparing", "have prepare", "prepare", "were preparing"], "a": "D", "e": "<b>were preparing</b>: a past time + an action in progress."}, {"q": "The hall was empty because everyone ____ home before we arrived.", "o": ["goes", "has go", "had gone", "is going"], "a": "C", "e": "<b>had gone</b>: going home happened before we arrived."}, {"q": "Did the organiser ____ the mistake?", "o": ["notice", "notices", "noticed", "noticing"], "a": "A", "e": "<b>notice</b>: <i>Did</i> + base verb."}, {"q": "While she was checking names, a visitor ____ for directions.", "o": ["was ask", "asking", "asked", "has ask"], "a": "C", "e": "<b>asked</b>: the main action interrupts the background."}, {"q": "Having ____ the plan, they began the work.", "o": ["revise", "revised", "revising", "to revise"], "a": "B", "e": "<b>revised</b>: Having + V3."}, {"q": "Our team usually ____ quickly to requests.", "o": ["responding", "respond", "is respond", "responds"], "a": "D", "e": "<b>responds</b>: a habit, and <i>team</i> is singular (review of Unit 1)."}, {"q": "I ____ my old teacher at the supermarket yesterday.", "o": ["meet", "met", "was meeting", "had met"], "a": "B", "e": "A finished action at a past time → past simple <b>met</b>."}, {"q": "At nine o'clock last night, I ____ a film.", "o": ["had watched", "watched", "was watching", "watch"], "a": "C", "e": "An action in progress at a past time → <b>was watching</b>."}, {"q": "While we ____ dinner, the lights went out.", "o": ["were having", "had", "have had", "had had"], "a": "A", "e": "Longer background action → past continuous <b>were having</b>."}, {"q": "She ____ her leg while she was playing football.", "o": ["was breaking", "broke", "had broken", "breaks"], "a": "B", "e": "A short action that interrupts a longer one → past simple <b>broke</b>."}, {"q": "When we arrived at the station, the train ____.", "o": ["already left", "was already leaving", "has already left", "had already left"], "a": "D", "e": "The train left before we arrived → past perfect <b>had already left</b>."}, {"q": "They ____ the instructions, so they made several mistakes.", "o": ["hadn't follow", "didn't followed", "weren't follow", "didn't follow"], "a": "D", "e": "<b>didn't + base verb</b>."}, {"q": "What ____ you ____ when the fire alarm rang?", "o": ["did / do", "had / done", "were / doing", "do / do"], "a": "C", "e": "Asking about an action in progress at a past moment → <b>were you doing</b>."}, {"q": "____ you take part in the clean-up last Sunday?", "o": ["Did", "Had", "Were", "Do"], "a": "A", "e": "Past simple question → <b>Did</b> + S + V."}, {"q": "By the time the ambulance arrived, a teacher ____ first aid.", "o": ["gave", "was giving", "gives", "had given"], "a": "D", "e": "<i>By the time</i> + an earlier completed action → <b>had given</b>."}, {"q": "First, we checked the exits. Then we ____ the doors.", "o": ["open", "were opening", "had opened", "opened"], "a": "D", "e": "Actions in order (<i>first … then</i>) → past simple <b>opened</b>."}, {"q": "____ the room, she switched off the lights.", "o": ["Leaving had", "Having left", "Having leave", "Left"], "a": "B", "e": "<b>Having + V3</b>: one action finished before the next (same subject)."}, {"q": "I couldn't get in because I ____ my keys.", "o": ["lose", "had lost", "was losing", "have lost"], "a": "B", "e": "Lost the keys before trying to get in → <b>had lost</b>."}, {"q": "The children ____ in the garden when it started to rain.", "o": ["played", "had played", "play", "were playing"], "a": "D", "e": "Background action in progress → <b>were playing</b>."}, {"q": "He ____ the email before he noticed the mistake.", "o": ["had sent", "has sent", "was sending", "sends"], "a": "A", "e": "Sending happened before noticing → <b>had sent</b>."}, {"q": "We ____ to help, but the bus had already gone.", "o": ["hurried", "had hurried", "were hurry", "hurry"], "a": "A", "e": "Main event in the story → past simple <b>hurried</b>."}, {"q": "She ____ not hear the alarm because she was wearing headphones.", "o": ["did", "had", "was", "does"], "a": "A", "e": "Past simple negative → <b>did not</b> + base verb."}, {"q": "While I ____ home, I saw an accident.", "o": ["walked", "had walked", "was walking", "walk"], "a": "C", "e": "<i>While</i> + background action → <b>was walking</b>."}, {"q": "Had they ever ____ a fire drill before last week?", "o": ["do", "done", "did", "doing"], "a": "B", "e": "Past perfect question → <b>Had + S + V3</b>: done."}, {"q": "Every Saturday, our club ____ litter in the park.", "o": ["is picking up", "picked up", "picks up", "had picked up"], "a": "C", "e": "A regular habit → present simple <b>picks up</b> (review of Unit 1)."}];
 const NV=25;
 const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
 $("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
