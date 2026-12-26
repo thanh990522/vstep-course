@@ -33,7 +33,10 @@ Ghi âm cần HTTPS hoặc localhost và quyền dùng micro. Tính năng chuy�
 
 Dữ liệu được nhập từ `thanh990522/vstep-b1-speaking-lab` (`549b263`, gồm cả dữ liệu Writing) và `thanh990522/vstep-b1-writing` (`715ed30`, giao diện Writing). Các thay đổi sau này ở hai repo gốc không tự đồng bộ.
 
-## Định dạng bài học theo đề VSTEP (từ Unit 6)
+## Định dạng bài học theo đề VSTEP
+
+Áp dụng cho mọi unit. Unit 1–5 (bài gốc của giáo viên) đã được cập nhật theo định dạng này;
+riêng 4 bài đọc của Unit 1–5 giữ nguyên bản gốc, dài 442–515 từ.
 
 | Kỹ năng | Định dạng |
 |---|---|
@@ -42,6 +45,9 @@ Dữ liệu được nhập từ `thanh990522/vstep-b1-speaking-lab` (`549b263`,
 | Speaking | Part 1 · 2 chủ đề × 3 câu; Part 2 · tình huống, chọn 1 trong 3 phương án; Part 3 · chủ đề có sơ đồ ý + câu hỏi phụ |
 | Writing | 4 đề: **Task 1A, 1B** là thư / email (ít nhất 120 từ, khoảng 20 phút), hai dạng khác nhau (ví dụ thân mật và trang trọng); **Task 2A, 2B** là bài luận (ít nhất 250 từ, khoảng 40 phút), hai dạng khác nhau (opinion, discussion, advantages – disadvantages, causes – solutions, two-part question) |
 | Unit Test | 50 câu: 25 từ vựng chỉ dùng Set 1–2 (không dùng từ Set 3, kể cả làm phương án nhiễu) + 25 ngữ pháp |
+
+Vị trí đáp án trắc nghiệm (Listening, Reading, bài tập ngữ pháp, Unit Test): mỗi unit một bộ đáp án riêng;
+bốn chữ A–D xuất hiện đều nhau, không quá 3 câu liền nhau cùng một đáp án và không lặp theo chu kỳ kiểu ABCD.
 
 Lời dẫn đề Writing theo khuôn VSTEP: thời gian gợi ý, số từ tối thiểu và câu
 "Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar."
