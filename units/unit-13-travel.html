@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 13 · Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 13</span><h1><span class="hl">Travel</span></h1><span class="vi-t">Du lịch</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Prepositions of time and movement · purpose · so that</h2><p class="lead">Give clear <b>times</b> and <b>places</b> when you plan a trip, describe <b>routes</b>, and explain <b>why</b> you do things. Review: future forms, time clauses and the first conditional.</p></div>
+
+  <div class="box">
+    <h3>1 · Prepositions of time</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Preposition</th><th>Use</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>at</td><td><span class="fml f-pos">clock times · night · the weekend</span></td>
+          <td><span class="eg">Our flight leaves <b>at</b> 6.45.</span><span class="eg">The market is busiest <b>at</b> night.</span></td></tr>
+        <tr><td>on</td><td><span class="fml f-q">days · dates · day + part of the day</span></td>
+          <td><span class="eg">We're leaving <b>on</b> 30 April.</span><span class="eg">The tour starts <b>on</b> Saturday morning.</span></td></tr>
+        <tr><td>in</td><td><span class="fml f-pos">months · seasons · years · parts of the day · after a period</span></td>
+          <td><span class="eg">Prices are higher <b>in</b> July.</span><span class="eg">We'll be back <b>in</b> two hours.</span></td></tr>
+        <tr><td>by · until</td><td><span class="fml f-neg">by = not later than (a deadline)</span><span class="fml f-q">until = continuing up to a time</span></td>
+          <td><span class="eg">Please check out <b>by</b> 11 a.m.</span><span class="eg">The pool is open <b>until</b> 10 p.m.</span></td></tr>
+        <tr><td>for · during · from … to</td><td><span class="fml f-pos">for + a length of time · during + a period or event</span><span class="fml f-q">from … to / until: start and end</span></td>
+          <td><span class="eg">We stayed <b>for</b> five days.</span><span class="eg">I slept <b>during</b> the flight.</span><span class="eg">It's open <b>from</b> 8 a.m. <b>to</b> 5 p.m.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">on the morning</span> → <b>in the morning</b> (but <b>on Friday morning</b>) · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">on next Monday</span> → <b>next Monday</b> (no preposition before <i>next, last, this, every</i>) · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">during three days</span> → <b>for three days</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Prepositions of movement · transport</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Preposition</th><th>Meaning</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>to · towards</td><td><span class="fml f-pos">to = the destination · towards = in the direction of</span></td>
+          <td><span class="eg">We're going <b>to</b> Hue.</span><span class="eg">Walk <b>towards</b> the station.</span></td></tr>
+        <tr><td>get on / off · get into / out of</td><td><span class="fml f-q">on / off: bus, train, plane, boat, bike</span><span class="fml f-pos">into / out of: car, taxi, a room</span></td>
+          <td><span class="eg"><b>Get off</b> the bus at the third stop.</span><span class="eg">We <b>got into</b> a taxi.</span></td></tr>
+        <tr><td>across · along · through · past · over · up · down</td><td><span class="fml f-pos">across = from one side to the other · along = following a line · through = from one end to the other, inside · past = going by</span></td>
+          <td><span class="eg">Walk <b>across</b> the bridge, then <b>along</b> the river.</span><span class="eg">The train goes <b>through</b> a tunnel and <b>past</b> rice fields.</span></td></tr>
+        <tr><td>arrive in · arrive at</td><td><span class="fml f-neg">in + city or country · at + building, station, airport</span></td>
+          <td><span class="eg">We <b>arrived in</b> Da Nang at noon.</span><span class="eg">We <b>arrived at</b> the hotel at two.</span></td></tr>
+        <tr><td>by + transport · on foot</td><td><span class="fml f-q">by bus / train / plane / car / boat</span></td>
+          <td><span class="eg">We went <b>by</b> train and came back <b>by</b> plane.</span><span class="eg">The old town is best explored <b>on foot</b>.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">arrive to Da Nang</span> → <b>arrive in Da Nang</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">get off the taxi</span> → <b>get out of the taxi</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">by foot</span> → <b>on foot</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">go to home</span> → <b>go home</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box">
+    <h3>3 · Purpose: to · in order to · so as to · so that · for</h3>
+    <div class="tablewrap"><table class="gtable">
+      <thead><tr><th>Form</th><th>Use</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>to + verb</td><td><span class="fml f-pos">the most common way to give a purpose</span></td>
+          <td><span class="eg">I went to the station <b>to buy</b> a ticket.</span></td></tr>
+        <tr><td>in order to · so as to + verb</td><td><span class="fml f-q">more formal · negative: in order not to / so as not to</span></td>
+          <td><span class="eg">We left early <b>in order to avoid</b> the traffic.</span><span class="eg">We booked early <b>so as not to miss</b> the boat.</span></td></tr>
+        <tr><td>so that + subject + verb</td><td><span class="fml f-pos">present / future: can · will · don't</span><span class="fml f-neg">past: could · would · didn't</span></td>
+          <td><span class="eg">I'll send you the itinerary <b>so that</b> you <b>can</b> plan your day.</span><span class="eg">We left early <b>so that</b> we <b>wouldn't</b> miss the boat.</span></td></tr>
+        <tr><td>for + noun</td><td><span class="fml f-q">purpose with a noun</span></td>
+          <td><span class="eg">We stopped <b>for</b> lunch.</span><span class="eg">I went to the agency <b>for</b> some information.</span></td></tr>
+        <tr><td>Watch out</td><td colspan="2"><span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">I went there for buy a ticket.</span> → <b>to buy a ticket</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">in order to not miss</span> → <b>in order not to miss</b> · <span class="eg" style="display:inline;text-decoration:line-through;color:var(--muted)">so that to arrive early</span> → <b>so that we arrive early</b> / <b>to arrive early</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box" style="background:var(--bg)"><b>Review:</b> future forms (Unit 11) <span class="eg" style="display:inline">Our train <b>leaves</b> at 7.30. · We<b>'re meeting</b> the guide at nine. · I think it<b>'ll be</b> crowded.</span> · time clauses <span class="eg" style="display:inline">I'll call you <b>as soon as</b> I <b>arrive</b>. · We'll wait <b>until</b> the rain <b>stops</b>.</span> · first conditional <span class="eg" style="display:inline"><b>If</b> the flight <b>is</b> delayed, we<b>'ll miss</b> our connection.</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Prepositions, purpose and verb forms: complete the email</h3>
+    <p class="lead">Complete Mai's email about a weekend trip. Write the missing word or words: a <b>preposition</b>, a <b>purpose</b> form or a <b>verb form</b>, as the hint in brackets says. Type only the missing words.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Travel and holidays</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Getting around</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A group of six visitors is coming to your city for two days. They have different budgets, and one of them uses a wheelchair. Three plans have been suggested. Choose the best plan, with two main activities, leave time for possible <b>delays</b>, and explain the purpose of each arrangement.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3"/><path d="M8 14.5h.01M16 14.5h.01"/></svg>a guided tour by accessible minibus</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>a self-guided trip by public bus and on foot</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 15h18l-2 4H5z"/><path d="M12 3v12"/><path d="M12 4l6 8h-6"/></svg>a river boat trip and a cooking class</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">jobs and income</div>
+        <div class="center">The effects of tourism</div>
+        <div class="br">the environment</div>
+        <div class="br">local culture and customs</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Leave room for the unexpected</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A village that welcomes visitors, but not too many</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Travelling with reduced mobility</button>
+      <button data-r="4" aria-pressed="false">Part 4 · The slow way: travelling by train</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Informal email · change of plans</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal email · request</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Advantages and disadvantages</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Causes and solutions</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal email · explaining a revised travel plan after a delay · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You are flying to Da Nang to spend the weekend with your friend Hai. This morning, you received this message from the airline.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>FLIGHT CHANGE NOTICE</b></p><p>Dear passenger, we are sorry to inform you that flight 512 from Hanoi to Da Nang on Saturday has been delayed because of a technical problem. New departure time: <b>3.15 p.m.</b> (instead of 9.40 a.m.). New arrival time: <b>4.35 p.m.</b> We apologise for any inconvenience.</p></div><p>Write an email to Hai. In your email, you should: <b>explain</b> the delay and give your new arrival time and a meeting place; <b>tell</b> Hai how you want to change your weekend plans and why; <b>say</b> what you will do if there is another delay.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi Hai, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words (aim for 120–150).</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Informal greeting and ending (Hi Hai / See you soon! / Love).</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>The delay and the new arrival time are clear.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Clear times and places with the right prepositions (at 4.35, on Saturday, at the airport).</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>A revised plan for the weekend.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Two purposes explained (to …, so that … can …, in order to …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>What I will do if there is another delay (If …, I'll …).</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Friendly tone; short forms are fine.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Travel vocabulary: delay, arrival, itinerary, book, trip.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · about 150 words</div>
+            <div class="letter">
+              <p>Hi Hai,</p>
+              <p>Bad news, I'm afraid! The airline has just told me that my flight has been <b>delayed</b> because of a technical problem. It will now leave Hanoi <b>at</b> 3.15 p.m. and arrive in Da Nang <b>at</b> 4.35, so please don't go to the airport in the morning. Can you meet me outside the <b>arrivals</b> hall at about five?</p>
+              <p>Because I'll arrive so late, we'll need to change our <b>itinerary</b>. Let's move the trip to the Marble Mountains from Saturday afternoon to Sunday morning. We could leave at seven <b>so that</b> we can walk around before it gets too hot. On Saturday evening, we could go for a walk along the beach and then have dinner at your favourite seafood restaurant <b>to</b> celebrate my visit.</p>
+              <p>If my flight is delayed again, I'll message you straight away, and I'll take a taxi to your house.</p>
+              <p>See you soon!</p>
+              <p>Love,<br>Lan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal email · changing a hotel reservation and making requests · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have booked rooms for a family holiday. You have received this confirmation email from the hotel.</p><div class="letter" style="margin:10px 0;font-size:16px"><p><b>LANTERN RIVER HOTEL · Reservation confirmed</b></p><p>Thank you for choosing the Lantern River Hotel. Your reservation: 2 double rooms · 3 nights, from 12 to 15 July · breakfast included.</p><p>If you would like to change your booking or have any special requests, please contact our Reservations Manager, Ms Linda Hoang.</p></div><p>Write an email to Ms Hoang. In your email, you should: <b>ask</b> to change the dates of your reservation and explain why; <b>request</b> a room that is suitable for your grandmother, who uses a wheelchair; <b>ask</b> about transport from the airport to the hotel.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Ms Hoang, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Formal greeting and ending (Dear Ms Hoang / Yours sincerely).</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>The reason for writing is clear in the first sentence.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>The new dates are clear (from … to …) and the reason is explained.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>The room request is clear and polite (I would be grateful if …).</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>A polite indirect question about airport transport (Could you tell me whether …?).</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Purpose forms used correctly (in order to …, so that …).</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Formal tone; no short forms.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Travel vocabulary: reservation, book, arrival, departure, delay.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal email of request · about 165 words</div>
+            <div class="letter">
+              <p>Dear Ms Hoang,</p>
+              <p>I am writing about my <b>reservation</b> for two double rooms from 12 to 15 July, and I would like to ask whether it would be possible to change the dates.</p>
+              <p>Unfortunately, my father has to attend an important meeting on 12 July, so we will not be able to travel until the following day. Could we <b>book</b> the same rooms for three nights <b>from</b> 13 <b>to</b> 16 July instead?</p>
+              <p>I would also be grateful if one of the rooms could be suitable for my grandmother, who uses a wheelchair. Ideally, it should be on the ground floor or near a lift, with a wide door and a shower without a step.</p>
+              <p>Finally, could you tell me whether the hotel offers transport from the airport? Our flight is due to land at 2.30 p.m., and we would like to arrange a car in advance <b>so that</b> we do not have to wait.</p>
+              <p>I look forward to hearing from you.</p>
+              <p>Yours sincerely,<br>Tran Bao Ngoc</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Essay · advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">These days, more and more people are choosing to spend their holidays in their own country instead of travelling abroad. What are the advantages and disadvantages of this trend?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="In recent years, …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>The introduction paraphrases the topic and says what the essay will discuss.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Body 1 explains at least two advantages, with examples.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Body 2 explains at least two disadvantages, with examples.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>The advantages and the disadvantages are balanced.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>The conclusion sums up both sides (and may give a short opinion).</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Linkers: one major advantage, in addition, however, another drawback, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>At least 4 words from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Purpose forms and prepositions used correctly (in order to …, so that …, during the peak season).</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages essay · about 290 words</div>
+            <div class="letter">
+              <p>In recent years, a growing number of people have decided to spend their holidays in their own country rather than travel <b>abroad</b>. This trend has several clear benefits for travellers and for the country, but it also has some drawbacks.</p>
+              <p><b>One major advantage</b> is that holidays at home are usually cheaper and easier to organise. Travellers do not need a passport or a visa, and they can often reach their <b>destination</b> by bus or train instead of an expensive flight. There is no language barrier, so it is easier to <b>book</b> rooms, ask for directions and deal with problems such as a <b>delay</b>. <b>In addition</b>, money spent on domestic holidays stays in the country. Small hotels, restaurants and guides in rural areas benefit, which creates jobs and supports local communities. Many people also discover beautiful places <b>off the beaten track</b> that they had never heard of before.</p>
+              <p><b>However</b>, this trend also has disadvantages. <b>The main drawback</b> is that popular places at home can become extremely crowded, especially in the <b>peak season</b>. When millions of people travel during the same holidays, transport is full, hotel prices rise and beaches are covered in rubbish. <b>Another drawback</b> is that travellers miss the chance to experience other cultures. Visiting another country teaches people about different <b>local customs</b>, languages and ways of life, and it can make them more open-minded. Someone who only travels at home may not have these experiences.</p>
+              <p><b>In conclusion</b>, spending holidays in one's own country saves money, avoids many practical problems and supports the local economy, but it can lead to overcrowding and fewer opportunities to learn about the world. In my view, the best approach is to explore one's own country while also travelling abroad from time to time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Essay · causes and solutions · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay to an educated reader to discuss the following topic:</p><p style="margin:8px 0;font-weight:600">Many famous tourist destinations are now overcrowded, especially during the peak season. What are the causes of this problem, and what can be done to solve it?</p><p>Include reasons and any relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Famous tourist destinations …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>The introduction paraphrases the problem and says that the essay will give causes and solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Body 1 explains at least two causes, with examples.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Body 2 gives at least two solutions that match the causes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Each solution says who should act (the government, local authorities, tourists).</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>The conclusion sums up the causes and the solutions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Linkers: the main reason, another cause, to tackle this, furthermore, in conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>At least 4 words from this unit (Set 3 words such as overtourism or infrastructure are welcome).</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Purpose forms used correctly (in order to …, so that … can …, so as not to …).</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Spelling and punctuation checked.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · causes and solutions essay · about 280 words</div>
+            <div class="letter">
+              <p>Famous tourist <b>destinations</b> around the world are becoming more and more crowded, particularly in the <b>peak season</b>. This problem, often called <b>overtourism</b>, has several causes, but there are also practical ways to reduce it.</p>
+              <p><b>The main reason</b> is that travel has become much cheaper and easier. Budget airlines, online booking and home-sharing websites allow millions of people to plan a <b>trip</b> in minutes. <b>Another cause</b> is social media. When a photo of a beach or a viewpoint goes viral, huge numbers of visitors want to take the same picture, and they all arrive at the same small places. Large cruise ships and tour buses can also bring thousands of visitors to a small town at the same time. <b>Furthermore</b>, many people can only travel during school and public holidays, so the crowds are concentrated in a few weeks of the year.</p>
+              <p><b>To tackle</b> this problem, local authorities can manage the number of visitors. Some popular sites already use online tickets with a daily limit, and others charge higher prices at the busiest times. The money can be spent on <b>infrastructure</b> and <b>conservation</b>, <b>so that</b> local people also benefit. In addition, governments and travel companies should promote less famous places in order to spread visitors more evenly. Finally, tourists themselves can help by travelling outside the peak season, staying longer in one place and choosing <b>sustainable tourism</b>, such as small family-run homestays.</p>
+              <p><b>In conclusion</b>, overcrowding is caused by cheap travel, social media and the concentration of holidays in the same weeks. If authorities limit visitor numbers, promote other destinations and invest the income wisely, and if tourists travel more responsibly, famous places can remain enjoyable for both visitors and residents.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep13-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"pinmap": "<path d=\"M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z\"/><circle cx=\"12\" cy=\"9\" r=\"2.5\"/>", "route": "<circle cx=\"5\" cy=\"18\" r=\"2\"/><circle cx=\"19\" cy=\"6\" r=\"2\"/><path d=\"M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "suitcase": "<rect x=\"5\" y=\"7\" width=\"14\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3\"/><path d=\"M9 11v5M15 11v5\"/><path d=\"M8 20v1M16 20v1\"/>", "ticket": "<path d=\"M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z\"/><path d=\"M14 7v2M14 11v2M14 15v2\"/>", "takeoff": "<path d=\"M3 21h18\"/><path d=\"M4 15l2.5 2.5L21 11a1.8 1.8 0 0 0-1.5-3L15 9.5 8 5.5 6 6.5l4.5 4.5L7 12.5 4.5 11 3 12z\"/>", "landing": "<path d=\"M3 21h18\"/><path d=\"M4 7l1.5-1 3 3L13 9l-3-6 2-.5 5.5 6.5 3.2 1a1.8 1.8 0 0 1-.9 3.4L5 11z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "geton": "<rect x=\"12\" y=\"3\" width=\"9\" height=\"18\" rx=\"1\"/><path d=\"M3 12h11M11 9l3 3-3 3\"/>", "getoff": "<rect x=\"3\" y=\"3\" width=\"9\" height=\"18\" rx=\"1\"/><path d=\"M9 12h12M18 9l3 3-3 3\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12\"/><path d=\"M4 6h.01M4 12h.01M4 18h.01\"/>", "calcheck": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M9 15.5l2 2 4-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "stopover": "<circle cx=\"4\" cy=\"12\" r=\"2\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 12h3M15 12h3\"/>", "leaf": "<path d=\"M5 19c0-8 5-14 15-14 0 10-6 15-14 15\"/><path d=\"M5 19l7-7\"/>", "lantern": "<path d=\"M10 3h4M12 3v2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"6\" ry=\"7\"/><path d=\"M8.5 6.5c-2 3-2 8 0 11M15.5 6.5c2 3 2 8 0 11\"/><path d=\"M12 19v2\"/>", "crowd": "<circle cx=\"6\" cy=\"8\" r=\"2\"/><circle cx=\"12\" cy=\"7\" r=\"2.5\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><path d=\"M2 18c0-2.5 1.8-4 4-4M22 18c0-2.5-1.8-4-4-4M7 19c0-3 2.2-5 5-5s5 2 5 5\"/>", "bridge": "<path d=\"M6 4v16M18 4v16\"/><path d=\"M2 15h20\"/><path d=\"M2 8c2 0 3-1 4-3c2 5 10 5 12 0c1 2 2 3 4 3\"/><path d=\"M10 8.5v6.5M14 8.5v6.5\"/>", "chat": "<path d=\"M3 5h12v8H8l-4 3v-3H3z\"/><path d=\"M15 9h6v8h-1v3l-4-3h-5v-4\"/>", "wheelchair": "<circle cx=\"10\" cy=\"4\" r=\"1.5\"/><path d=\"M10 7v6h6l2 5\"/><path d=\"M10 10h5\"/><path d=\"M7 11.5A5 5 0 1 0 14.5 18\"/>", "temple": "<path d=\"M3 9l9-5 9 5z\"/><path d=\"M5 9v9M9.5 9v9M14.5 9v9M19 9v9\"/><path d=\"M3 18h18M3 21h18\"/>", "seal": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M9 9l2 2 4-4\"/><path d=\"M8.5 14l-1.5 7 5-3 5 3-1.5-7\"/>", "bus": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 11h16M8 18v3M16 18v3\"/><path d=\"M8 14.5h.01M16 14.5h.01\"/>", "map": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "boat": "<path d=\"M3 15h18l-2 4H5z\"/><path d=\"M12 3v12\"/><path d=\"M12 4l6 8h-6\"/>"});
+const SETS=[{"words": [["destination", "n", "điểm đến", "reach a destination", "pinmap"], ["journey", "n", "chuyến đi từ nơi này đến nơi khác", "a long journey", "route"], ["trip", "n", "chuyến đi gồm đi và về", "a weekend trip", "camera"], ["luggage", "n", "hành lý", "hand luggage", "suitcase"], ["book", "v", "đặt chỗ", "book accommodation", "ticket"], ["departure", "n", "sự khởi hành", "departure time", "takeoff"], ["arrival", "n", "sự đến nơi", "arrival information", "landing"], ["abroad", "adv", "ở hoặc ra nước ngoài", "travel abroad", "globe"], ["get on", "phr v", "lên phương tiện công cộng", "get on a bus", "geton"], ["get off", "phr v", "xuống phương tiện công cộng", "get off the train", "getoff"]], "gaps": [{"s": "After a ten-hour drive, we finally reached our ___: a small hotel by the sea.", "a": ["destination"]}, {"s": "The ___ from my village to the city takes three hours by bus.", "a": ["journey"]}, {"s": "We're going on a weekend ___ to the beach: we'll leave on Saturday and come back on Sunday.", "a": ["trip"]}, {"s": "You can take one small bag as hand ___ on the plane.", "a": ["luggage"]}, {"s": "It's a good idea to ___ accommodation early if you travel during the holidays.", "a": ["book"]}, {"s": "Please check the ___ time on your ticket and arrive at the station twenty minutes early.", "a": ["departure"]}, {"s": "According to the ___ information on the airport website, the flight from Seoul has just landed.", "a": ["arrival", "arrivals"]}, {"s": "My cousin is studying ___, in Japan, and comes home once a year.", "a": ["abroad"]}, {"s": "Make sure you have your ticket ready before you ___ the bus.", "a": ["get on"]}, {"s": "You need to ___ the train at the third stop, then walk to the museum.", "a": ["get off"]}]}, {"words": [["itinerary", "n", "lịch trình", "a detailed itinerary", "list"], ["reservation", "n", "việc đặt chỗ", "confirm a reservation", "calcheck"], ["delay", "n v", "sự chậm trễ hoặc trì hoãn", "a flight delay", "clock"], ["stopover", "n", "điểm dừng giữa hành trình", "an overnight stopover", "stopover"], ["off the beaten track", "phr", "ít du khách biết đến", "travel off the beaten track", "mountain"], ["sustainable tourism", "n phr", "du lịch bền vững", "promote sustainable tourism", "leaf"], ["peak season", "n phr", "mùa cao điểm", "travel in peak season", "sun"], ["local custom", "n phr", "phong tục địa phương", "respect local customs", "lantern"]], "gaps": [{"s": "The travel agent sent us a detailed ___ with times and places for each day of the tour.", "a": ["itinerary"]}, {"s": "I called the restaurant to confirm our ___ for eight people on Saturday evening.", "a": ["reservation"]}, {"s": "Because of the storm, there was a two-hour ___ before our plane could take off.", "a": ["delay"]}, {"s": "Our flight to Paris has an overnight ___ in Dubai, so we'll stay in a hotel near the airport.", "a": ["stopover"]}, {"s": "We wanted to avoid the crowds, so we stayed in a small village ___.", "a": ["off the beaten track"], "wide": true}, {"s": "The region promotes ___ by employing local guides and protecting its forests.", "a": ["sustainable tourism"], "wide": true}, {"s": "Hotel prices are much higher in ___, when schools are on holiday.", "a": ["peak season", "the peak season"], "wide": true}, {"s": "Visitors should respect ___, such as taking off their shoes before entering a home.", "a": ["local customs"], "wide": true}]}, {"words": [["overtourism", "n", "du lịch quá tải", "the effects of overtourism", "crowd"], ["infrastructure", "n", "cơ sở hạ tầng", "tourism infrastructure", "bridge"], ["intercultural", "adj", "giữa các nền văn hóa", "intercultural understanding", "chat"], ["mobility", "n", "khả năng di chuyển", "reduced mobility", "wheelchair"], ["conservation", "n", "sự bảo tồn", "heritage conservation", "temple"], ["authenticity", "n", "tính chân thực", "cultural authenticity", "seal"]], "gaps": [{"s": "The old town suffers from ___: there are so many visitors that local people are moving away.", "a": ["overtourism"]}, {"s": "The province is investing in tourism ___, such as new roads, a bigger airport and better water supplies.", "a": ["infrastructure"]}, {"s": "Exchange programmes help young people develop ___ understanding.", "a": ["intercultural"]}, {"s": "The museum has lifts and ramps for visitors with reduced ___.", "a": ["mobility"]}, {"s": "Part of the ticket price is used for the ___ of the ancient temple.", "a": ["conservation"]}, {"s": "Some travellers feel that dance shows made only for tourists lack ___.", "a": ["authenticity"]}]}];
+const IPA={"destination": "/ˌdestɪˈneɪʃn/", "journey": "/ˈdʒɜːni/", "trip": "/trɪp/", "luggage": "/ˈlʌɡɪdʒ/", "book": "/bʊk/", "departure": "/dɪˈpɑːtʃə(r)/", "arrival": "/əˈraɪvl/", "abroad": "/əˈbrɔːd/", "get on": "/ˌɡet ˈɒn/", "get off": "/ˌɡet ˈɒf/", "itinerary": "/aɪˈtɪnərəri/", "reservation": "/ˌrezəˈveɪʃn/", "delay": "/dɪˈleɪ/", "stopover": "/ˈstɒpəʊvə(r)/", "off the beaten track": "/ˌɒf ðə ˌbiːtn ˈtræk/", "sustainable tourism": "/səˌsteɪnəbl ˈtʊərɪzəm/", "peak season": "/ˌpiːk ˈsiːzn/", "local custom": "/ˌləʊkl ˈkʌstəm/", "overtourism": "/ˌəʊvəˈtʊərɪzəm/", "infrastructure": "/ˈɪnfrəstrʌktʃə(r)/", "intercultural": "/ˌɪntəˈkʌltʃərəl/", "mobility": "/məʊˈbɪləti/", "conservation": "/ˌkɒnsəˈveɪʃn/", "authenticity": "/ˌɔːθenˈtɪsəti/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Our flight leaves ____ 6.45 a.m., so we need to be at the airport by five.", "o": ["on", "at", "in", "by"], "a": "B", "e": "<b>at</b> + clock time: at 6.45."}, {"q": "We're travelling to Da Lat ____ 30 April.", "o": ["since", "in", "at", "on"], "a": "D", "e": "<b>on</b> + date or day: on 30 April, on Friday."}, {"q": "____ the journey, we stopped twice for food and drinks.", "o": ["While", "For", "During", "Since"], "a": "C", "e": "<b>during</b> + a period or an event: during the journey. (<i>while</i> is followed by a clause: <i>while we were travelling</i>.)"}, {"q": "Please check out of your room ____ 11 a.m. After that, you will have to pay for another night.", "o": ["by", "until", "since", "for"], "a": "A", "e": "<b>by</b> = not later than (a deadline). <i>until</i> means the action continues up to that time."}, {"q": "The museum is open ____ 8 a.m. ____ 5 p.m.", "o": ["at … until", "since … to", "from … to", "in … till"], "a": "C", "e": "<b>from … to / until</b>: the start and the end of a period."}, {"q": "When the bus stopped outside the hotel, we ____ and collected our bags.", "o": ["went off", "got away", "got over", "got off"], "a": "D", "e": "<b>get off</b> a bus, train, plane or boat. (<i>get out of</i> a car or taxi.)"}, {"q": "Our plane arrived ____ Noi Bai Airport twenty minutes late.", "o": ["at", "in", "to", "on"], "a": "A", "e": "<b>arrive at</b> + a building, station or airport; <b>arrive in</b> + a city or country. Never <i>arrive to</i>."}, {"q": "We walked ____ the bridge to get to the other side of the river.", "o": ["along", "across", "through", "into"], "a": "B", "e": "<b>across</b> = from one side to the other."}, {"q": "I'm saving money ____ travel abroad next year.", "o": ["so that", "for", "to", "because"], "a": "C", "e": "Purpose: <b>to + verb</b> (= in order to travel). <i>for</i> is followed by a noun: <i>for a trip</i>."}, {"q": "Let's book the tickets online ____ we don't have to queue at the station.", "o": ["so that", "in order to", "for", "so as to"], "a": "A", "e": "<b>so that + subject + verb</b>: so that we don't have to queue. <i>in order to / so as to</i> are followed by a verb, not a subject."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Hi everyone! Here's the plan for our trip. Our train leaves Hanoi at 7.30 p.m.", "preposition · day", "on", ["on"], "<b>on</b> + day: on Friday."], ["Friday, so please be at the station", "preposition · not later than", "by", ["by"], "<b>by</b> + time = not later than: by 7 p.m."], ["7 p.m. We've booked beds in a sleeper carriage", "purpose · sleep", "so that we can sleep", ["so that we can sleep", "so we can sleep", "to sleep", "in order to sleep", "so as to sleep"], "Purpose: <b>so that + subject + can + verb</b> (or <b>to + verb</b>)."], ["on the train, and we'll arrive", "preposition · city", "in", ["in"], "<b>arrive in</b> + a city or country; <b>arrive at</b> + a building, station or airport."], ["Hue at about nine the next morning. As soon as we", "get · time clause", "get", ["get"], "A time clause (<i>as soon as</i>) about the future: <b>present simple</b>, not <i>will</i>."], ["off the train, a minibus will take us to the hotel. After lunch, we're going to take a boat", "movement · following the river", "along", ["along", "up", "down"], "<b>along</b> = following the line of something: along the river."], ["the Perfume River", "purpose · visit", "to visit", ["to visit", "in order to visit", "so as to visit"], "Purpose: <b>to + verb</b> (= in order to visit)."], ["Thien Mu Pagoda. On Saturday evening, we can walk", "movement · from one side to the other", "across", ["across", "over"], "<b>across</b> = from one side to the other: across the bridge."], ["Truong Tien Bridge and visit the night market. We'll stay in Hue", "preposition · up to a time", "until", ["until", "till"], "<b>until</b> = continuing up to a point in time: until Sunday afternoon."], ["Sunday afternoon. If the train", "be · first conditional", "is", ["is"], "First conditional: <b>If + present simple</b>, … <b>will</b> …"]];
+$("#gConj").innerHTML="<p><i>Email · Our weekend in Hue: the plan</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" late, I'll message everyone, so please keep your phones on. See you on Friday!</p><p style='margin-top:6px'><i>Mai</i></p>";
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Airport announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Attention, please. This is an announcement for passengers on flight 237 to Singapore. The departure gate has changed. The flight will now leave from Gate 14, not Gate 9. Boarding will begin at ten twenty. Please have your boarding pass and passport ready."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Which gate will the flight leave from now?",
+    "o": [
+     "Gate 9.",
+     "Gate 4.",
+     "Gate 14.",
+     "Gate 19."
+    ],
+    "a": "C",
+    "e": "<i>The flight will now leave from Gate 14, not Gate 9.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Train station announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The eight fifteen train to Hai Phong is running about twenty-five minutes late because of a signal problem. We now expect it to arrive at platform 2 at eight forty. We apologise for the delay."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why is the train late?",
+    "o": [
+     "Because of bad weather.",
+     "Because of a strike.",
+     "Because of a signal problem.",
+     "Because there are too many passengers."
+    ],
+    "a": "C",
+    "e": "<i>because of a signal problem.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Voicemail from a hotel",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hello, this is Lien from Sea Breeze Hotel, calling about your reservation for next weekend. Unfortunately, the sea-view room you booked is not available because of repairs. We can offer you a garden-view room at the same price, with free breakfast. Please call us back to confirm."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the hotel offer?",
+    "o": [
+     "A full refund.",
+     "A cheaper sea-view room.",
+     "A garden-view room at the same price, with free breakfast.",
+     "A free extra night."
+    ],
+    "a": "C",
+    "e": "<i>We can offer you a garden-view room at the same price, with free breakfast.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Tour guide's instructions",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "OK, everyone, we'll stop here for forty-five minutes so that you can look around the market and buy some souvenirs. Please be back at the bus by eleven thirty. If you get lost, just call me. My number is on your itinerary."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why is the group stopping?",
+    "o": [
+     "To have lunch.",
+     "To wait for another bus.",
+     "So that people can look around the market.",
+     "To change drivers."
+    ],
+    "a": "C",
+    "e": "<i>we'll stop here for forty-five minutes so that you can look around the market and buy some souvenirs.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Travel news on the radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "And now the travel news. Because of heavy rain, the main road over the mountain pass is closed this afternoon. Drivers are advised to use the valley road instead, which will add about an hour to the journey. The mountain road is expected to reopen tomorrow morning."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What are drivers advised to do?",
+    "o": [
+     "Wait until tomorrow morning.",
+     "Take the train.",
+     "Drive more slowly over the pass.",
+     "Use the valley road."
+    ],
+    "a": "D",
+    "e": "<i>Drivers are advised to use the valley road instead</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Message from a friend",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Linh, it's Ha. My bus has been delayed, so I won't get to the station until six fifteen. Don't wait for me inside the station. Meet me at the café opposite the main entrance. If the bus is later than that, I'll send you a message."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where should Linh meet Ha?",
+    "o": [
+     "Inside the station.",
+     "At Ha's house.",
+     "At the bus stop.",
+     "At the café opposite the main entrance."
+    ],
+    "a": "D",
+    "e": "<i>Meet me at the café opposite the main entrance.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Museum information line",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Thank you for calling the City History Museum. The museum is open from eight a.m. to five p.m., Tuesday to Sunday. It is closed on Mondays. Guided tours in English start at ten a.m. and two p.m. Tickets can be bought online or at the entrance."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When is the museum closed?",
+    "o": [
+     "On Sundays.",
+     "Every afternoon.",
+     "On Tuesday mornings.",
+     "On Mondays."
+    ],
+    "a": "D",
+    "e": "<i>It is closed on Mondays.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Travel tip on the radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Here's today's travel tip. Before you travel abroad, take a photo of your passport and save it in your email. If you lose your passport, having a copy will make it much easier to get a new one."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the speaker advise travellers to do?",
+    "o": [
+     "Carry two passports.",
+     "Save a photo of their passport.",
+     "Leave their passport at the hotel.",
+     "Buy a new passport before each trip."
+    ],
+    "a": "B",
+    "e": "<i>take a photo of your passport and save it in your email.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · At a travel agency",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Agent",
+      "Good afternoon. How can I help you?"
+     ],
+     [
+      "Customer",
+      "Hi. My friend and I would like to go somewhere quiet for four days in July. We don't want crowded beaches."
+     ],
+     [
+      "Agent",
+      "July is peak season, so the popular beaches will be very busy. Have you thought about Pearl Island? Pearl Island is much quieter. It's off the beaten track, but there are a few small hotels and homestays."
+     ],
+     [
+      "Customer",
+      "That sounds perfect. How do we get there?"
+     ],
+     [
+      "Agent",
+      "You take a coach to the port, which takes about four hours, and then a ferry. The ferry takes about an hour and a half, and there are two a day, at nine and at two."
+     ],
+     [
+      "Customer",
+      "We'd like to arrive early, so we'll take the morning ferry. Can you book a homestay for us?"
+     ],
+     [
+      "Agent",
+      "Of course. I'll need a deposit of thirty per cent to confirm the reservation. You can pay the rest when you arrive."
+     ],
+     [
+      "Customer",
+      "Fine. Is there anything else we should know about the island?"
+     ],
+     [
+      "Agent",
+      "There's no ATM there, so bring enough cash. And the weather can change quickly, so if the sea is rough, the ferry may be cancelled."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the agent suggest Pearl Island?",
+     "o": [
+      "It has the cheapest hotels.",
+      "It is much quieter than the popular beaches in peak season.",
+      "It has a famous night market.",
+      "It is close to the city."
+     ],
+     "a": "B",
+     "e": "<i>July is peak season, so the popular beaches will be very busy. … Pearl Island is much quieter.</i>"
+    },
+    {
+     "q": "How long does the ferry journey take?",
+     "o": [
+      "About an hour.",
+      "About two hours.",
+      "About an hour and a half.",
+      "About four hours."
+     ],
+     "a": "C",
+     "e": "<i>The ferry takes about an hour and a half</i>"
+    },
+    {
+     "q": "What must the customer pay to confirm the reservation?",
+     "o": [
+      "The full price.",
+      "A booking fee for the ferry.",
+      "Nothing until they arrive.",
+      "A thirty per cent deposit."
+     ],
+     "a": "D",
+     "e": "<i>I'll need a deposit of thirty per cent to confirm the reservation.</i>"
+    },
+    {
+     "q": "Why should the customers bring enough cash?",
+     "o": [
+      "Cards are not accepted on the ferry.",
+      "Cash is cheaper.",
+      "There is no ATM on the island.",
+      "The homestay is very expensive."
+     ],
+     "a": "C",
+     "e": "<i>There's no ATM there, so bring enough cash.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A problem at hotel reception",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Receptionist",
+      "Good evening. Welcome to the Green Hill Hotel. Do you have a reservation?"
+     ],
+     [
+      "Guest",
+      "Yes, it's under the name Tran Minh Duc. I booked a double room for three nights."
+     ],
+     [
+      "Receptionist",
+      "Let me check. I'm sorry, Mr Duc, I can see your booking, but it's for next week, from the twentieth to the twenty-third."
+     ],
+     [
+      "Guest",
+      "Next week? That's impossible. I booked it online for tonight. Here's the confirmation email."
+     ],
+     [
+      "Receptionist",
+      "You're right. The email says the thirteenth. It must be a mistake in our system. I do apologise."
+     ],
+     [
+      "Guest",
+      "So do you have a room tonight? It's nearly ten o'clock, and I'm exhausted."
+     ],
+     [
+      "Receptionist",
+      "We're almost full because of the festival, but we have a family room on the top floor. It's larger, and I'll give it to you at the same price as the double."
+     ],
+     [
+      "Guest",
+      "That's very kind. Is breakfast included?"
+     ],
+     [
+      "Receptionist",
+      "Yes. Breakfast is served from six thirty to ten in the restaurant on the ground floor. And to apologise, we'd like to offer you a free dinner tomorrow evening."
+     ],
+     [
+      "Guest",
+      "Thank you. That's very generous."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What was the problem with the guest's booking?",
+     "o": [
+      "The guest had not paid.",
+      "The hotel's system showed the wrong dates.",
+      "The guest arrived a day early.",
+      "The room was not clean."
+     ],
+     "a": "B",
+     "e": "<i>I can see your booking, but it's for next week … It must be a mistake in our system.</i>"
+    },
+    {
+     "q": "Why is the hotel almost full?",
+     "o": [
+      "Because of a conference.",
+      "Because of the festival.",
+      "Because of a wedding.",
+      "Because it is a public holiday."
+     ],
+     "a": "B",
+     "e": "<i>We're almost full because of the festival</i>"
+    },
+    {
+     "q": "Which room does the guest get?",
+     "o": [
+      "A smaller single room.",
+      "A larger family room at the price of a double.",
+      "A double room on the ground floor.",
+      "A room in another hotel."
+     ],
+     "a": "B",
+     "e": "<i>we have a family room on the top floor. It's larger, and I'll give it to you at the same price as the double.</i>"
+    },
+    {
+     "q": "What does the hotel offer to apologise?",
+     "o": [
+      "A free dinner tomorrow evening.",
+      "A free breakfast.",
+      "A free extra night.",
+      "A free taxi to the airport."
+     ],
+     "a": "A",
+     "e": "<i>to apologise, we'd like to offer you a free dinner tomorrow evening.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · Changing plans after a delay",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "Thu",
+      "Hi, Nam. Where are you? Your flight was supposed to land at five."
+     ],
+     [
+      "Nam",
+      "I'm still in Hanoi. The flight's been delayed because of a technical problem. The new departure time is seven fifteen, so I'll land in Da Nang at about eight thirty."
+     ],
+     [
+      "Thu",
+      "Oh no. We were going to have dinner with my parents at seven."
+     ],
+     [
+      "Nam",
+      "I know. I'm really sorry. Could you ask them if we can have dinner tomorrow instead?"
+     ],
+     [
+      "Thu",
+      "I'll ask, but my mum has already cooked. Maybe I'll bring you some food when I pick you up."
+     ],
+     [
+      "Nam",
+      "Actually, don't drive to the airport. It's late, and the traffic will be terrible. I'll take a taxi to your house."
+     ],
+     [
+      "Thu",
+      "Are you sure? OK. But send me a message as soon as you land, so that I know you're safe."
+     ],
+     [
+      "Nam",
+      "I will. And if the flight is delayed again, I'll call you straight away."
+     ],
+     [
+      "Thu",
+      "OK. Tomorrow we can still go to the Marble Mountains in the morning, as we planned."
+     ],
+     [
+      "Nam",
+      "Great. Let's leave early so that we avoid the heat."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why has Nam's flight been delayed?",
+     "o": [
+      "Because of bad weather.",
+      "Because Nam arrived late.",
+      "Because the airport is closed.",
+      "Because of a technical problem."
+     ],
+     "a": "D",
+     "e": "<i>The flight's been delayed because of a technical problem.</i>"
+    },
+    {
+     "q": "What time will Nam land in Da Nang?",
+     "o": [
+      "At about five.",
+      "At about eight thirty.",
+      "At about seven fifteen.",
+      "At about ten."
+     ],
+     "a": "B",
+     "e": "<i>I'll land in Da Nang at about eight thirty.</i>"
+    },
+    {
+     "q": "How will Nam get to Thu's house?",
+     "o": [
+      "Thu will drive to the airport.",
+      "By taxi.",
+      "By bus.",
+      "Thu's parents will pick Nam up."
+     ],
+     "a": "B",
+     "e": "<i>I'll take a taxi to your house.</i>"
+    },
+    {
+     "q": "What will Nam do if the flight is delayed again?",
+     "o": [
+      "Stay at a hotel in Hanoi.",
+      "Call Thu straight away.",
+      "Send an email.",
+      "Take a train instead."
+     ],
+     "a": "B",
+     "e": "<i>if the flight is delayed again, I'll call you straight away.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Packing light",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Hello, everyone. I've travelled to more than thirty countries, and the most common mistake I see is people carrying far too much luggage. So today I'd like to share some advice on packing light. First, make a list before you start. Check the weather at your destination and plan what you will wear each day. Choose clothes in two or three colours that go well together, so that you can wear everything with everything else. Second, take only one extra pair of shoes. Shoes are heavy and take up a lot of space, so wear the biggest pair on the plane instead of putting them in your suitcase. Third, think about what you can buy or borrow when you arrive. Most hotels provide soap and shampoo, and you can buy things like sun cream almost anywhere. If possible, travel with hand luggage only. You'll save money on baggage fees, you won't have to wait at the baggage belt, and there's no risk of the airline losing your bag. Finally, always pack the most important things in your hand luggage: your passport, your medicine, your phone charger and a change of clothes. If your suitcase is delayed, you'll still have everything you need for the first day. Remember: you'll carry your luggage up stairs, onto trains and along busy streets. Every kilogram counts."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the most common mistake the speaker sees?",
+     "o": [
+      "Forgetting a passport.",
+      "Arriving late at the airport.",
+      "Carrying far too much luggage.",
+      "Not checking the weather."
+     ],
+     "a": "C",
+     "e": "<i>the most common mistake I see is people carrying far too much luggage.</i>"
+    },
+    {
+     "q": "Why should travellers choose clothes in two or three colours?",
+     "o": [
+      "So that they can wear everything with everything else.",
+      "They are cheaper.",
+      "They are easier to wash.",
+      "They look more formal."
+     ],
+     "a": "A",
+     "e": "<i>so that you can wear everything with everything else.</i>"
+    },
+    {
+     "q": "What does the speaker say about shoes?",
+     "o": [
+      "Wear the biggest pair on the plane.",
+      "Take three pairs.",
+      "Buy new shoes when you arrive.",
+      "Put them at the bottom of the suitcase."
+     ],
+     "a": "A",
+     "e": "<i>wear the biggest pair on the plane instead of putting them in your suitcase.</i>"
+    },
+    {
+     "q": "Which advantage of travelling with hand luggage only is NOT mentioned?",
+     "o": [
+      "Saving money on baggage fees.",
+      "Not waiting at the baggage belt.",
+      "No risk of the airline losing your bag.",
+      "Getting a better seat on the plane."
+     ],
+     "a": "D",
+     "e": "<i>You'll save money on baggage fees, you won't have to wait at the baggage belt, and there's no risk of the airline losing your bag.</i> A better seat is not mentioned."
+    },
+    {
+     "q": "Why should important things be packed in hand luggage?",
+     "o": [
+      "Because hand luggage is checked less carefully.",
+      "Because suitcases are always lost.",
+      "So that travellers have what they need if their suitcase is delayed.",
+      "So that the suitcase is lighter."
+     ],
+     "a": "C",
+     "e": "<i>If your suitcase is delayed, you'll still have everything you need for the first day.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · A guide's welcome to a mountain village",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good morning, everyone, and welcome to Ban Mo village. My name is Sung, and I grew up here. Before we start our walk, I'd like to explain a few local customs, so that you can enjoy your visit and our community can enjoy having you here. First, if you see a green branch hanging over the gate of a house, please don't go in. It means the family is holding a ceremony or someone is ill, and they don't want visitors. Second, please ask before you take photos of people, especially older people and children. Most people are happy to say yes, but they like to be asked first. Third, if a family invites you into their home, take off your shoes at the door, and don't sit with your feet pointing towards the family altar. Our village started welcoming visitors eight years ago. At first, large tour groups came for an hour, took photos and left, and the village got very little money. Now we have a different system. Groups are limited to twelve people, and every visit includes a local guide, a meal in a family home and a craft workshop. Part of the ticket price goes into a village fund, which has paid for a new bridge and solar lights for the school. We are happy to share our culture, but we also want to protect it. So please buy souvenirs directly from the people who made them, and take your rubbish back with you. Right, let's start walking. The path is steep in places, so take your time."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does Sung explain local customs before the walk?",
+     "o": [
+      "Because visitors must pass a test.",
+      "So that visitors can enjoy the visit and the community can enjoy having them.",
+      "Because the walk is very short.",
+      "So that visitors can take more photos."
+     ],
+     "a": "B",
+     "e": "<i>so that you can enjoy your visit and our community can enjoy having you here.</i>"
+    },
+    {
+     "q": "What does a green branch over a gate mean?",
+     "o": [
+      "The family does not want visitors.",
+      "The family sells souvenirs.",
+      "The house is a homestay.",
+      "Visitors must take off their shoes."
+     ],
+     "a": "A",
+     "e": "<i>It means the family is holding a ceremony or someone is ill, and they don't want visitors.</i>"
+    },
+    {
+     "q": "What should visitors do before taking photos of people?",
+     "o": [
+      "Ask first.",
+      "Pay a small fee.",
+      "Ask the guide to take them.",
+      "Wait until the end of the walk."
+     ],
+     "a": "A",
+     "e": "<i>please ask before you take photos of people</i>"
+    },
+    {
+     "q": "What has the village fund paid for?",
+     "o": [
+      "A new hotel.",
+      "A new road to the city.",
+      "A bigger car park.",
+      "A new bridge and solar lights for the school."
+     ],
+     "a": "D",
+     "e": "<i>which has paid for a new bridge and solar lights for the school.</i>"
+    },
+    {
+     "q": "Where does Sung ask visitors to buy souvenirs?",
+     "o": [
+      "At the airport.",
+      "From the tour company.",
+      "Directly from the people who made them.",
+      "In the city market."
+     ],
+     "a": "C",
+     "e": "<i>buy souvenirs directly from the people who made them</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Planning for delays",
+    "meta": "One speaker · about 2 minutes",
+    "lines": [
+     [
+      "",
+      "Good evening. Anyone who travels regularly will experience a delay sooner or later. Tonight I'd like to talk about how to plan for delays and what to do when they happen. The best protection is a good itinerary. Don't plan your connections too tightly. If you have to change planes, leave at least two or three hours between flights, especially if you need to collect your luggage and check in again. And if you have an important event, such as a wedding or a job interview, try to arrive a day early. Before you leave home, download your airline's app and turn on notifications, so that you hear about changes immediately. Save the phone numbers of your hotel and any transport you have booked, because you may need to tell them that you'll arrive late. If your flight is delayed, go to the airline's desk or check the app as soon as possible, and ask what help is available. Many airlines provide meals or a hotel room during long delays, but you often have to ask. Keep all your receipts, because you may be able to claim the money back later, either from the airline or from your travel insurance. Finally, stay calm and be polite. The staff at the desk didn't cause the problem, and being friendly usually makes it easier to get help. A delay can be annoying, but with a little planning, it doesn't have to ruin your trip."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does the speaker advise about connecting flights?",
+     "o": [
+      "Leave at least two or three hours between flights.",
+      "Book the shortest connection possible.",
+      "Always fly with the same airline.",
+      "Avoid connections at night."
+     ],
+     "a": "A",
+     "e": "<i>leave at least two or three hours between flights</i>"
+    },
+    {
+     "q": "What should travellers do if they have an important event?",
+     "o": [
+      "Travel by train.",
+      "Take an evening flight.",
+      "Buy a first-class ticket.",
+      "Try to arrive a day early."
+     ],
+     "a": "D",
+     "e": "<i>try to arrive a day early.</i>"
+    },
+    {
+     "q": "Why should travellers turn on notifications in the airline's app?",
+     "o": [
+      "To get discounts.",
+      "So that they can check in earlier.",
+      "To choose their seat.",
+      "So that they hear about changes immediately."
+     ],
+     "a": "D",
+     "e": "<i>so that you hear about changes immediately.</i>"
+    },
+    {
+     "q": "Why should travellers keep their receipts?",
+     "o": [
+      "They may be able to claim the money back later.",
+      "To show them at the hotel.",
+      "The airline always asks for them.",
+      "To plan their next trip."
+     ],
+     "a": "A",
+     "e": "<i>Keep all your receipts, because you may be able to claim the money back later</i>"
+    },
+    {
+     "q": "What is the speaker's advice about dealing with the staff at the desk?",
+     "o": [
+      "Stay calm and be polite.",
+      "Ask to speak to a manager.",
+      "Complain loudly.",
+      "Write a complaint online."
+     ],
+     "a": "A",
+     "e": "<i>stay calm and be polite.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","How often do you travel, and where do you usually go?",["two or three times a year", "during the summer holidays", "in my hometown", "the beach", "the mountains", "a weekend trip"],[["Answer", "I travel about … times a year."], ["Where", "I usually go to … because …"], ["When", "We usually go during … / in …"]],"<p>I travel about two or three times a year. In the summer holidays, my family usually goes to the beach for a few days, because my parents love seafood. I also go on short weekend <b>trips</b> with my friends, usually to the mountains, where it's cooler and quieter.</p>")+
+ sq("Q2","Tell me about the last trip you went on.",["last month", "we went to", "by coach / by train", "the journey took", "we stayed", "the best part was"],[["When and where", "Last …, I went to … with …"], ["How", "We went by … and the journey took …"], ["What", "We stayed … and visited …"], ["Best part", "The best part was …"]],"<p>Last month, I went to Hue with two classmates. We went by train, and the <b>journey</b> took about thirteen hours, so we slept on the way. We stayed in a small guesthouse near the river and visited the Imperial City and several pagodas. The best part was a boat trip on the Perfume River at sunset.</p>")+
+ sq("Q3","Do you prefer to plan everything before a trip or to decide when you get there?",["I prefer to", "a detailed itinerary", "book in advance", "peak season", "leave some free time", "so that"],[["Answer", "I prefer to plan …, but …"], ["Reason", "I always book … in advance, so that …"], ["Balance", "But I leave some free time to …"]],"<p>I prefer to plan the main things, but not every hour. I always <b>book</b> my transport and hotel in advance, especially in the <b>peak season</b>, so that I don't end up without a room. But I don't like a very detailed <b>itinerary</b>. I leave some free time to explore and to follow advice from local people.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","How do you usually get to work or school?",["by motorbike", "it takes about", "the traffic", "sometimes", "by bus", "on foot"],[["Answer", "I usually go by …"], ["Time", "It takes about … minutes."], ["Other ways", "Sometimes, when …, I …"]],"<p>I usually go to work by motorbike. It takes about twenty-five minutes, but in the rush hour it can take forty because of the traffic. When it rains heavily, I take the bus instead, and on Saturdays I walk to my English class, because it's only ten minutes away on foot.</p>")+
+ sq("Q5","What do you think of public transport in your city?",["cheap", "crowded", "not frequent enough", "get on / get off", "it would be better if", "I'd like to see"],[["Opinion", "In my opinion, public transport in my city is …"], ["Good point", "It's …, and …"], ["Problem", "However, …"], ["Wish", "I'd like to see more …"]],"<p>In my opinion, public transport in my city is cheap but not very convenient. The buses are clean and comfortable, and a ticket costs less than a cup of coffee. However, they're often crowded in the rush hour, and on some routes you have to wait twenty minutes. It's also difficult for older people to <b>get on</b> and <b>get off</b>. I'd like to see more frequent buses and better bus stops.</p>")+
+ sq("Q6","Would you like to travel abroad in the future? Where would you go?",["I'd love to", "abroad", "I've always wanted to", "local customs", "save money", "so that"],[["Answer", "Yes, I'd love to travel abroad."], ["Where", "I've always wanted to go to …"], ["Why", "I'd like to … / I'm interested in …"], ["Plan", "I'm saving money so that …"]],"<p>Yes, I'd love to travel <b>abroad</b>. I've always wanted to go to Japan, because I'm interested in its food, its gardens and its <b>local customs</b>, such as tea ceremonies. I'd also like to practise my English with people from other countries. I'm saving a little money every month so that I can go there in two or three years.</p>");
+
+$("#sp2").innerHTML=sq("Q","Which plan would you choose, and why?",["the best plan", "accessible", "wheelchair", "budget", "so that", "in order to", "leave time for delays", "itinerary", "on the first day", "at eight o'clock", "If …, we'll …", "all things considered"],[["Choose", "In my opinion, the best plan for this group is …"], ["Activity 1", "On the first day, we'll … so that …"], ["Activity 2", "On the second day, we'll … in order to …"], ["Delays", "I'd leave an hour free … so that …; if …, we'll …"], ["Budgets", "To suit different budgets, …"], ["Other plans", "The self-guided trip …, but … The boat trip …, but …"], ["Conclude", "All things considered, …"]],"<p>In my opinion, the best plan for this group is <b>the guided tour by accessible minibus</b>, because everyone can travel together, including the visitor who uses a wheelchair.</p><p>On the first day, we'll leave the hotel at eight o'clock so that we arrive in the old town before it gets crowded and hot. We'll visit the main sights in the morning and have lunch at a restaurant with step-free access. On the second day, we'll drive to a craft village outside the city in order to see how traditional pottery is made.</p><p>I'd also leave an hour free after lunch on both days, so that small <b>delays</b>, like traffic or a long queue, don't spoil the <b>itinerary</b>. If we're late, we'll simply skip the shopping stop. To suit different budgets, the tour price covers transport and tickets, and the visitors can choose cheap street food or a nicer restaurant for dinner.</p><p>The self-guided trip is the cheapest, but many buses and pavements aren't suitable for a wheelchair. The boat trip and the cooking class sound fun, but getting on and off a boat could be difficult, and the class is quite expensive.</p><p>All things considered, the minibus tour is the most comfortable and reliable choice for everyone.</p>");
+
+$("#sp3").innerHTML=sq("Q","Develop the topic. Choose two ideas from the mind map and add examples.",["sustainable tourism", "peak season", "local customs", "destination", "off the beaten track", "homestay", "in order to", "so that", "in my view", "overall"],[["Opening", "Today I'd like to talk about the effects of tourism. In my view, …"], ["Point 1", "First of all, tourism creates jobs and income. …"], ["Example 1", "In my hometown, …"], ["Point 2", "Second, however, tourism can damage the environment. …"], ["Example 2", "During the peak season, …"], ["Point 3", "Tourism also affects local customs. …"], ["Conclusion", "Overall, I believe that …"]],"<p>Today I'd like to talk about the effects of tourism. In my view, tourism can bring great benefits to a place, but only if it is managed carefully.</p><p>First of all, tourism creates jobs and income. In my hometown, many families have opened homestays and small restaurants, and young people work as tour guides instead of moving to the city to find work. Visitors also buy local products, such as handmade baskets and tea, so the money stays in the community.</p><p>Second, however, tourism can damage the environment. During the <b>peak season</b>, beaches and mountain paths are crowded, and there is a lot of plastic rubbish. Some popular places have even had to close for a while in order to recover.</p><p>Tourism also affects <b>local customs</b>. Sometimes traditions become shows for visitors and lose their meaning. On the other hand, tourism can encourage young people to keep traditional crafts and festivals alive.</p><p>Overall, I believe that <b>sustainable tourism</b>, with smaller groups, local guides and clear rules, is the best way to make sure that tourism really helps local people.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Should tourists learn about local customs before they visit a place?",["definitely", "local customs", "show respect", "for example", "take off your shoes", "ask before"],[["Answer", "Yes, definitely."], ["Reason", "It shows respect and …"], ["Examples", "For example, …"], ["Result", "If tourists …, local people will …"]],"<p>Yes, definitely. Learning a little about <b>local customs</b> shows respect, and it helps visitors avoid embarrassing mistakes. For example, in many places you should dress modestly when you visit a temple, take off your shoes before entering someone's home, and ask before you take photos of people. If tourists make this small effort, local people will usually be much more welcoming.</p>")+
+ sq("F2","Is it better to travel with a tour group or independently?",["it depends on", "convenient", "flexible", "off the beaten track", "a detailed itinerary", "for a first trip abroad"],[["Answer", "It depends on …"], ["Tour group", "A tour group is convenient because …"], ["Independent", "Travelling independently is more flexible …"], ["Me", "Personally, I prefer …"]],"<p>It depends on the traveller and the place. A tour group is convenient, especially for a first trip <b>abroad</b>: the guide <b>books</b> everything and deals with any problems. Travelling independently is cheaper and more flexible, and you can go <b>off the beaten track</b> instead of following the crowds. Personally, I prefer to travel independently, but with a detailed <b>itinerary</b> for the first day or two.</p>")+
+ sq("F3","Do you think people will travel more or less in the future?",["I think people will", "afford", "online booking", "the environment", "closer destinations", "by train"],[["Answer", "I think people will travel more, but …"], ["Reason", "More people can afford …"], ["However", "However, …"], ["Prediction", "I expect …"]],"<p>I think people will travel more, but perhaps in a different way. More people can afford a holiday than in the past, and booking a trip online takes only a few minutes. However, many travellers are starting to worry about the environment, so I expect more people to choose closer <b>destinations</b>, travel by train when possible and stay longer in one place instead of taking lots of short flights.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Greeting + the bad news", ["the flight is delayed: technical problem", "new times: leaves 3.15 p.m., arrives 4.35", "don't go to the airport in the morning"], ["Bad news, I'm afraid!", "It will now leave … at … and arrive in … at …"]], ["Paragraph 1", "Meeting place", ["outside the arrivals hall", "at about five"], ["Can you meet me … at about …?"]], ["Paragraph 2", "The new plan + two purposes", ["move the Marble Mountains to Sunday morning; leave at seven → walk before it gets hot", "Saturday evening: walk along the beach + dinner → celebrate"], ["Let's move … from … to …", "We could … so that we can …", "… to + verb"]], ["Paragraph 3", "If there is another delay", ["message you straight away", "take a taxi to your house"], ["If my flight is delayed again, I'll …"]], ["Closing", "Friendly ending", ["see you soon", "Love, + name"], ["See you soon!", "Love,"]]]);
+outline($("#w3Outline"),[["Opening", "Reason for writing", ["the reservation: two double rooms, 12–15 July", "ask to change the dates"], ["I am writing about my reservation for …", "I would like to ask whether it would be possible to …"]], ["Paragraph 1", "New dates + the reason", ["father has an important meeting on 12 July", "new dates: from 13 to 16 July, same rooms"], ["Unfortunately, …, so we will not be able to … until …", "Could we book … from … to … instead?"]], ["Paragraph 2", "Room request", ["a room suitable for a grandmother who uses a wheelchair", "ground floor or near a lift; wide door; shower without a step"], ["I would also be grateful if …", "Ideally, it should be …"]], ["Paragraph 3", "Airport transport", ["does the hotel offer transport from the airport?", "flight lands at 2.30 p.m.; arrange a car in advance → no waiting"], ["Finally, could you tell me whether …?", "… so that we do not have to …"]], ["Closing", "Formal ending", ["look forward to a reply", "Yours sincerely, + full name (because you know the name)"], ["I look forward to hearing from you.", "Yours sincerely,"]]]);
+outline($("#w2Outline"),[["Introduction", "Paraphrase + plan", ["more people spend their holidays in their own country rather than abroad", "clear benefits, but also some drawbacks"], ["In recent years, a growing number of people have …", "This trend has several clear benefits …, but it also has some drawbacks."]], ["Body 1", "Advantages", ["cheaper, easier: no passport or visa; bus or train instead of a flight", "no language barrier → book rooms, ask for directions, deal with a delay", "money stays in the country: jobs in rural areas; places off the beaten track"], ["One major advantage is that …", "In addition, …", "Many people also …"]], ["Body 2", "Disadvantages", ["popular places are crowded in the peak season: full transport, higher prices, rubbish", "miss the chance to experience other cultures: local customs, languages"], ["However, this trend also has disadvantages.", "The main drawback is that …", "Another drawback is that …"]], ["Conclusion", "Sum up both sides + short opinion", ["saves money, fewer problems, local economy", "but crowding and fewer chances to learn about the world", "best: explore your own country + travel abroad sometimes"], ["In conclusion, …, but …", "In my view, the best approach is …"]]]);
+outline($("#w4Outline"),[["Introduction", "Paraphrase + plan", ["famous destinations are crowded, especially in the peak season (overtourism)", "several causes + practical solutions"], ["… are becoming more and more crowded, particularly …", "This problem … has several causes, but there are also practical ways to …"]], ["Body 1", "Causes", ["cheap, easy travel: budget airlines, online booking, home-sharing", "social media: viral photos → everyone goes to the same places", "cruise ships and tour buses → thousands of visitors at once", "holidays at the same time → crowds in a few weeks"], ["The main reason is that …", "Another cause is …", "Furthermore, …"]], ["Body 2", "Solutions", ["authorities: online tickets with a daily limit; higher prices at busy times → money for infrastructure and conservation", "promote less famous places → spread visitors", "tourists: travel off-season, stay longer, choose sustainable tourism"], ["To tackle this problem, …", "… so that local people also benefit.", "… in order to spread visitors more evenly.", "Finally, tourists themselves can help by …"]], ["Conclusion", "Sum up causes + solutions", ["cheap travel, social media, holidays at the same time", "limit numbers, promote other places, invest income + responsible tourists"], ["In conclusion, … is caused by …", "If …, and if …, … can …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "441 words · 10 questions · 15 minutes", "title": "Leave room for the unexpected", "paras": ["Many travellers plan every hour of their holiday. They book trains, tours and restaurants weeks in advance and try to see as many famous places as possible. A detailed itinerary can certainly save time and money, especially in the peak season, when popular hotels and tours are often fully booked. But a plan that is too tight has a serious weakness: it leaves no room for the unexpected.", "Ms Hoang Anh, a teacher from Hai Phong, learned this on her first trip abroad. She had planned a five-day tour of three cities, with a train journey almost every day. On the second day, her train was delayed by three hours because of a storm. 'One delay ruined everything,' she says. 'I missed a boat trip that I had already paid for, and I arrived at my next hotel after midnight. For the rest of the trip, I was tired and stressed.'", "Travel experts say that experiences like this are common. Delays, closures, bad weather and illness are a normal part of travel, not rare accidents. Their advice is to build 'buffer time' into an itinerary: a few free hours, or even a free day, that can absorb problems when they happen. If nothing goes wrong, the free time is not wasted. It becomes a chance to rest, explore a quiet street or follow a recommendation from a local person.", "Another useful idea is to plan by priority. Instead of listing ten activities as if they were all equally important, travellers can choose the two or three things they really want to do and book those in advance. Everything else becomes optional. 'When something goes wrong, you simply drop the optional activities,' explains Peter Lowe, a travel writer who has visited more than forty countries. 'You don't lose the things that matter most.'", "Practical choices help, too. Flexible tickets cost a little more, but they can usually be changed without buying a new ticket. Staying two or three nights in each place, rather than one, means less packing and fewer journeys, so there are fewer things that can go wrong. It is also wise to save the phone numbers of hotels and tour companies, so that you can tell them quickly if you are going to arrive late.", "On her next trip, Ms Hoang Anh did things differently. She visited only two cities in five days, booked one guided tour in each and left every afternoon free. When heavy rain closed a mountain road, she simply moved her tour to the next day. 'It was the best holiday I've ever had,' she says. 'I saw fewer places, but I actually enjoyed them.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How to find cheap train tickets.", "The best cities to visit in five days.", "Why travel plans should include free time and flexibility.", "How storms affect train services."], "a": "C", "e": "The passage explains why tight itineraries fail and gives advice: buffer time, planning by priority and flexible choices.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "According to paragraph 1, when is a detailed itinerary especially useful?", "o": ["When travelling alone.", "In the peak season, when hotels and tours are often fully booked.", "When the weather is bad.", "When travelling by train."], "a": "B", "e": "Paragraph 1: <i>especially in the peak season, when popular hotels and tours are often fully booked.</i>", "p": [1]}, {"t": "Detail", "q": "What happened on the second day of Ms Hoang Anh's first trip abroad?", "o": ["A passport was lost.", "The hotel was closed.", "The train was delayed by three hours.", "The tour company cancelled the boat trip."], "a": "C", "e": "Paragraph 2: <i>On the second day, her train was delayed by three hours because of a storm.</i>", "p": [2]}, {"t": "Inference", "q": "Why did one delay ruin Ms Hoang Anh's whole trip?", "o": ["The plan had no free time, so one problem affected everything after it.", "The train company refused to help.", "The storm lasted five days.", "The hotels were too expensive."], "a": "A", "e": "Paragraph 2: <i>I missed a boat trip that I had already paid for, and I arrived at my next hotel after midnight.</i> With a train journey almost every day, there was no time to recover.", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 3, 'absorb' is closest in meaning to ____.", "o": ["report", "create", "take in and deal with", "ignore"], "a": "C", "e": "<i>a few free hours, or even a free day, that can absorb problems when they happen</i>: the free time takes in the problem so that the rest of the plan is not affected.", "p": [3]}, {"t": "Detail", "q": "According to paragraph 3, what happens to buffer time if nothing goes wrong?", "o": ["It is wasted.", "It is used for travelling.", "Travellers must pay for it.", "It becomes a chance to rest or explore."], "a": "D", "e": "Paragraph 3: <i>If nothing goes wrong, the free time is not wasted. It becomes a chance to rest, explore a quiet street or follow a recommendation from a local person.</i>", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'those' in 'book those in advance' refers to ____.", "o": ["the two or three things travellers really want to do", "ten activities", "travel writers", "optional activities"], "a": "A", "e": "<i>travellers can choose <b>the two or three things they really want to do</b> and book <b>those</b> in advance.</i>", "p": [4]}, {"t": "Detail", "q": "What is an advantage of flexible tickets?", "o": ["They are cheaper.", "They give travellers better seats.", "They include meals.", "They can usually be changed without buying a new ticket."], "a": "D", "e": "Paragraph 5: <i>Flexible tickets cost a little more, but they can usually be changed without buying a new ticket.</i>", "p": [5]}, {"t": "Detail", "q": "Which piece of advice is NOT given in paragraph 5?", "o": ["Buy flexible tickets.", "Stay two or three nights in each place.", "Travel only at night to avoid traffic.", "Save the phone numbers of hotels and tour companies."], "a": "C", "e": "Paragraph 5 mentions flexible tickets, staying two or three nights in each place and saving phone numbers. Travelling at night is not mentioned.", "p": [5]}, {"t": "Inference", "q": "What does Ms Hoang Anh's final comment show?", "o": ["Rain always spoils holidays.", "Seeing fewer places can make a trip more enjoyable.", "Guided tours are too expensive.", "Two cities are not enough for five days."], "a": "B", "e": "Paragraph 6: <i>I saw fewer places, but I actually enjoyed them.</i>", "p": [6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "445 words · 10 questions · 15 minutes", "title": "A village that welcomes visitors, but not too many", "paras": ["Ten years ago, very few tourists had heard of Pine Hill, a village of about ninety families in the mountains of northern Vietnam. Today it receives several thousand visitors a year. Yet it has avoided many of the problems that tourism has brought to more famous destinations, such as traffic jams, ugly new buildings and rising prices for local people.", "The difference began with a village meeting. When the first visitors arrived, the residents decided to agree on some rules before outside companies could build hotels. All accommodation would be in family homestays, and no new building could be more than two floors high. Tour groups would be limited to ten people, and visitors who wanted to walk the forest trails would have to be accompanied by a local guide.", "These rules have brought clear benefits. Homestay families now earn more from tourism in the busy months than from farming, and many young people who once moved to the city for work have returned to become guides or cooks. Every visitor pays a small fee, which goes into a village fund. So far, the fund has repaired the school roof, improved the road to the next town and paid local people to protect the forest.", "Respecting local customs is an important part of the system. Before their visit, guests receive a short guide which explains how to dress, when to ask before taking photos and how to behave at ceremonies. Loud music is not allowed after ten o'clock at night, and guests who wish can help with daily tasks, such as feeding the animals or picking tea. 'We want guests to see how we really live,' says Ms Lo Thi Dua, who runs one of the oldest homestays. 'We don't want to perform a show for them.'", "The system is not perfect. In the peak season, especially during the summer holidays, there are more visitors who want to stay than there are beds, and some families have asked to build larger guesthouses. This has caused disagreements in the village. Plastic waste was another problem, so the village now bans single-use plastic water bottles in homestays and provides free water refill stations instead.", "Tourism experts often describe Pine Hill as a good example of sustainable tourism, but they also point out that it is small and that its success depends on residents working together. Leaders from other villages in the region have come to study the system. Whether the same model could work in a large town is uncertain. For the people of Pine Hill, however, the aim is simple. As one resident puts it, 'Tourism should help the village, not turn it into something else.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["How a village manages tourism so that it helps local people without changing the village too much.", "How to build a homestay.", "Why tourists prefer famous destinations.", "The history of farming in northern Vietnam."], "a": "A", "e": "The passage describes Pine Hill's rules, their benefits, the importance of local customs and the remaining problems.", "p": [1, 2, 3, 5]}, {"t": "Detail", "q": "According to paragraph 1, which problem has Pine Hill avoided?", "o": ["A lack of visitors.", "Bad weather.", "Ugly new buildings.", "A shortage of guides."], "a": "C", "e": "Paragraph 1: <i>such as traffic jams, ugly new buildings and rising prices for local people.</i>", "p": [1]}, {"t": "Detail", "q": "What is the maximum size of a tour group in Pine Hill?", "o": ["Five people.", "Ninety people.", "Twelve people.", "Ten people."], "a": "D", "e": "Paragraph 2: <i>Tour groups would be limited to ten people</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 2, 'accompanied by' is closest in meaning to ____.", "o": ["going together with", "paid by", "replaced by", "warned by"], "a": "A", "e": "<i>visitors who wanted to walk the forest trails would have to be accompanied by a local guide</i>: a guide must go with them.", "p": [2]}, {"t": "Detail", "q": "What has happened to many young people from the village?", "o": ["They have moved to the city.", "They have stopped working.", "They have opened hotels in the city.", "They have returned to work as guides or cooks."], "a": "D", "e": "Paragraph 3: <i>many young people who once moved to the city for work have returned to become guides or cooks.</i>", "p": [3]}, {"t": "Detail", "q": "What has the village fund NOT paid for?", "o": ["Repairing the school roof.", "Improving the road to the next town.", "Paying local people to protect the forest.", "Building a new hotel."], "a": "D", "e": "Paragraph 3: the fund <i>has repaired the school roof, improved the road to the next town and paid local people to protect the forest.</i> A new hotel is not mentioned.", "p": [3]}, {"t": "Reference", "q": "In paragraph 4, 'which' in 'a short guide which explains how to dress' refers to ____.", "o": ["the visit", "the ceremony", "the short guide", "the homestay"], "a": "C", "e": "<i>guests receive <b>a short guide which</b> explains how to dress</i>.", "p": [4]}, {"t": "Inference", "q": "What does Ms Lo Thi Dua mean when she says, 'We don't want to perform a show for them'?", "o": ["The village has no theatre.", "Visitors should see real village life, not something prepared for tourists.", "Guests are not allowed to watch ceremonies.", "Homestay owners are too busy to talk to guests."], "a": "B", "e": "Paragraph 4: <i>We want guests to see how we really live … We don't want to perform a show for them.</i>", "p": [4]}, {"t": "Detail", "q": "What problem happens in the peak season?", "o": ["The forest trails are closed.", "There are more visitors who want to stay than there are beds.", "There are not enough guides.", "Homestay prices fall."], "a": "B", "e": "Paragraph 5: <i>there are more visitors who want to stay than there are beds</i>", "p": [5]}, {"t": "Inference", "q": "What does the last paragraph suggest about the Pine Hill model?", "o": ["It works in Pine Hill, but it may not work in a large town.", "It will work in every town.", "It has failed.", "Experts think it is a bad idea."], "a": "A", "e": "Paragraph 6: <i>Whether the same model could work in a large town is uncertain.</i>", "p": [6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "446 words · 10 questions · 15 minutes", "title": "Travelling with reduced mobility", "paras": ["For most people, a few steps at a station entrance or a narrow bathroom door are a small detail. But for travellers who use a wheelchair, walk with a stick or cannot walk long distances, details like these can decide whether a trip is possible at all. As the number of older travellers grows, more and more people are affected, and the travel industry is slowly starting to pay attention.", "Mr Vu Hoang, a 34-year-old software engineer from Hanoi, has used a wheelchair since a motorbike accident when he was twenty. He loves travelling and has visited nine countries, but he says that planning a trip takes him at least twice as long as it takes his friends. Before booking a hotel, he asks for photos of the bathroom, checks the width of the doors by email and finds out which metro stations have lifts. He also checks whether nearby restaurants have steps at the entrance.", "Flying is often easier than people expect. In many countries, airports and airlines must provide free help for passengers with reduced mobility, such as a wheelchair and an assistant from the check-in desk to the plane. Passengers are usually asked to request this help at least 48 hours before the flight. Mr Hoang's experiences have mostly been good, although his own wheelchair was once damaged in the hold, and it took two weeks to repair.", "The bigger challenges often begin after arrival. Many old towns have narrow, uneven pavements and steps everywhere, and historic buildings rarely have lifts. Public transport can be another obstacle: in many cities, only some buses have ramps, and taxis that can carry a wheelchair are often hard to find without booking in advance. Some hotels advertise 'accessible' rooms that are not really accessible, for example because there is a step into the shower. 'The word means different things to different people,' Mr Hoang says. 'That's why I always ask for exact measurements and photos.'", "There are signs of progress. Some cities have introduced low-floor buses and added ramps at popular attractions, and some websites now give detailed information about access, with photos and measurements. A few tour companies even specialise in trips for people with reduced mobility. These changes help many other travellers too, including parents with young children in pushchairs and anyone pulling a heavy suitcase.", "Mr Hoang's advice to other wheelchair users is to research carefully, contact hotels directly rather than relying only on booking websites, and buy travel insurance that covers equipment. 'The world is not fully accessible yet,' he says, 'but every trip shows me that it is getting better. And the more of us travel, the faster it will change.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["The difficulties of travel for people with reduced mobility, and the improvements being made.", "How to repair a wheelchair.", "Why older people travel more than young people.", "How to become a software engineer."], "a": "A", "e": "The passage describes the challenges of travelling with reduced mobility, using Mr Hoang's experience, and the signs of progress.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "According to paragraph 1, why are more people affected?", "o": ["Because travel is cheaper.", "Because hotels are smaller.", "Because the number of older travellers is growing.", "Because there are more steps in stations."], "a": "C", "e": "Paragraph 1: <i>As the number of older travellers grows, more and more people are affected</i>", "p": [1]}, {"t": "Detail", "q": "How does Mr Hoang check a hotel before booking it?", "o": ["By asking for photos of the bathroom and checking the width of the doors.", "By visiting the hotel first.", "By reading online reviews only.", "By asking friends to stay there first."], "a": "A", "e": "Paragraph 2: <i>he asks for photos of the bathroom, checks the width of the doors by email</i>", "p": [2]}, {"t": "Detail", "q": "When are passengers usually asked to request help at the airport?", "o": ["After they board the plane.", "When they arrive at the airport.", "One week before the flight.", "At least 48 hours before the flight."], "a": "D", "e": "Paragraph 3: <i>Passengers are usually asked to request this help at least 48 hours before the flight.</i>", "p": [3]}, {"t": "Detail", "q": "What problem did Mr Hoang once have when flying?", "o": ["The wheelchair was damaged in the hold.", "The flight was cancelled.", "No assistant came to help.", "The airline charged for help."], "a": "A", "e": "Paragraph 3: <i>his own wheelchair was once damaged in the hold, and it took two weeks to repair.</i>", "p": [3]}, {"t": "Vocabulary", "q": "In paragraph 4, 'uneven' is closest in meaning to ____.", "o": ["very wide", "not flat or smooth", "very clean", "very busy"], "a": "B", "e": "<i>narrow, uneven pavements</i>: pavements whose surface is not flat, which is difficult for a wheelchair.", "p": [4]}, {"t": "Inference", "q": "Why does Mr Hoang always ask for exact measurements and photos?", "o": ["Because 'accessible' can mean different things to different hotels.", "Because photos are cheaper than phone calls.", "Because hotels never answer emails.", "Because booking websites require them."], "a": "A", "e": "Paragraph 4: <i>The word means different things to different people … That's why I always ask for exact measurements and photos.</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'These changes' refers to ____.", "o": ["changes in airline prices", "low-floor buses, ramps, detailed access information and specialist tours", "new hotel rooms", "changes in Mr Hoang's travel plans"], "a": "B", "e": "Paragraph 5 lists <i>low-floor buses</i>, <i>ramps at popular attractions</i>, <i>detailed information about access</i> and specialist tour companies; then <i>These changes help many other travellers too</i>.", "p": [5]}, {"t": "Detail", "q": "According to paragraph 5, who else benefits from these changes?", "o": ["Only hotel owners.", "Only wheelchair users.", "Parents with young children in pushchairs.", "Bus drivers."], "a": "C", "e": "Paragraph 5: <i>including parents with young children in pushchairs and anyone pulling a heavy suitcase.</i>", "p": [5]}, {"t": "Attitude", "q": "How does Mr Hoang feel about the future of accessible travel?", "o": ["Angry.", "Hopeful.", "Uninterested.", "Hopeless."], "a": "B", "e": "Paragraph 6: <i>every trip shows me that it is getting better. And the more of us travel, the faster it will change.</i>", "p": [6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "443 words · 10 questions · 15 minutes", "title": "The slow way: travelling by train", "paras": ["In an age of cheap flights, choosing a train for a long journey may seem strange. Why spend more than a day on a train when you could fly in two hours? Yet some travellers are deliberately choosing to travel more slowly, and they say that the journey itself has become one of the best parts of their holiday.", "Ms Ngoc Lan, a photographer from Ho Chi Minh City, took the train to Hanoi last spring. The flight takes around two hours, while the train journey takes well over a day. 'Everyone thought I was crazy,' she laughs. But she has no regrets. Through the window, she watched rice fields, fishing villages and mountains go past, and in her compartment she shared food with a family travelling to a wedding. At several stations, she got off for a few minutes to stretch her legs and buy local snacks. 'I learned more about my country on that journey than in ten years of flying,' she says.", "People choose trains for different reasons. Many are worried about the environment: in general, travelling by train produces much less carbon dioxide per passenger than flying the same distance. Others prefer the comfort. On a train, there are no long security queues, passengers can usually take more luggage, and they can get up and walk around whenever they like. Trains also tend to arrive in the city centre, while airports are often far outside.", "Of course, slow travel has disadvantages. The most obvious is time: a person with only a few days of holiday may not want to spend two of them travelling. Train tickets are sometimes more expensive than flights with budget airlines, and sleeping on a moving train is not easy for everyone. Booking can be harder, too: around public holidays, sleeper tickets on popular routes can sell out weeks in advance. Long rail journeys can also be affected by delays, especially in bad weather.", "For many supporters, slow travel is about more than trains. It also means staying longer in one place, travelling overland when possible and getting to know local life instead of rushing between famous sights. This approach is closely connected to sustainable tourism, because travellers spend money in smaller towns along the way, not only in the most popular destinations. It also tends to be calmer, because travellers have fewer deadlines and more time to enjoy each place.", "Ms Ngoc Lan says she will still fly when she is in a hurry, for example for work. But for holidays, she plans to take the train whenever she can. 'On a plane, you simply arrive,' she says. 'On a train, you really travel.'"], "qs": [{"t": "Main idea", "q": "What is the passage mainly about?", "o": ["Why flights are cheaper than trains.", "Why some people choose slow travel by train, and its advantages and disadvantages.", "How to take good photos from a train.", "The history of the railway in Vietnam."], "a": "B", "e": "The passage explains why some travellers choose trains, describes the advantages and disadvantages and links slow travel to sustainable tourism.", "p": [1, 3, 4, 5]}, {"t": "Detail", "q": "According to the passage, how long does the flight from Ho Chi Minh City to Hanoi take?", "o": ["Around two hours.", "Around five hours.", "Well over a day.", "Around ten hours."], "a": "A", "e": "Paragraph 2: <i>The flight takes around two hours</i>", "p": [2]}, {"t": "Inference", "q": "Why did everyone think Ms Ngoc Lan was crazy?", "o": ["The train was very expensive.", "The train journey takes much longer than the flight.", "Trains are dangerous.", "There is no train to Hanoi."], "a": "B", "e": "Paragraph 2: <i>The flight takes around two hours, while the train journey takes well over a day.</i>", "p": [2]}, {"t": "Detail", "q": "What happened in Ms Ngoc Lan's compartment?", "o": ["A photographer took pictures of the passengers.", "Everyone worked on laptops.", "Nobody spoke for the whole journey.", "A family shared food with Ms Ngoc Lan."], "a": "D", "e": "Paragraph 2: <i>in her compartment she shared food with a family travelling to a wedding.</i>", "p": [2]}, {"t": "Vocabulary", "q": "In paragraph 1, 'deliberately' is closest in meaning to ____.", "o": ["rarely", "by accident", "quickly", "on purpose"], "a": "D", "e": "<i>some travellers are deliberately choosing to travel more slowly</i>: they choose it on purpose.", "p": [1]}, {"t": "Detail", "q": "According to paragraph 3, why do some people choose trains for environmental reasons?", "o": ["Trains are always electric.", "Trains use no fuel.", "Train travel generally produces much less carbon dioxide per passenger than flying.", "Planes are not allowed on short routes."], "a": "C", "e": "Paragraph 3: <i>in general, travelling by train produces much less carbon dioxide per passenger than flying the same distance.</i>", "p": [3]}, {"t": "Detail", "q": "Which advantage of trains is NOT mentioned in paragraph 3?", "o": ["No long security queues.", "Meals are free for all passengers.", "Passengers can walk around.", "Passengers can take more luggage."], "a": "B", "e": "Paragraph 3 mentions no security queues, more luggage, walking around and arriving in the city centre. Free meals are not mentioned.", "p": [3]}, {"t": "Detail", "q": "Which disadvantage of slow travel is mentioned in paragraph 4?", "o": ["It takes a lot of time.", "Trains have no beds.", "Stations are far from cities.", "Trains are never on time."], "a": "A", "e": "Paragraph 4: <i>The most obvious is time</i>", "p": [4]}, {"t": "Reference", "q": "In paragraph 5, 'This approach' refers to ____.", "o": ["flying between famous sights", "sleeping on trains", "budget airlines", "slow travel: staying longer, travelling overland and getting to know local life"], "a": "D", "e": "<i>slow travel … means <b>staying longer in one place, travelling overland when possible and getting to know local life</b> … <b>This approach</b> is closely connected to sustainable tourism</i>", "p": [5]}, {"t": "Inference", "q": "What does Ms Ngoc Lan mean by 'On a train, you really travel'?", "o": ["Train tickets are always cheaper.", "Trains are faster than planes.", "The journey itself becomes part of the experience.", "Planes are uncomfortable."], "a": "C", "e": "Paragraph 6: <i>On a plane, you simply arrive … On a train, you really travel.</i> On a train, the journey is part of the holiday, as paragraph 1 says.", "p": [6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep13-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep13-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep13-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep13-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Hoi An is a popular ____ for both Vietnamese and foreign tourists.", "o": ["delay", "departure", "destination", "luggage"], "a": "C", "e": "<b>destination</b>: the place you are travelling to."}, {"q": "The train ____ from Hanoi to Ho Chi Minh City takes more than a day.", "o": ["reservation", "luggage", "journey", "arrival"], "a": "C", "e": "<b>journey</b>: travelling from one place to another."}, {"q": "We went on a day ____ to Ha Long Bay and came back in the evening.", "o": ["itinerary", "luggage", "departure", "trip"], "a": "D", "e": "<b>trip</b>: a visit to a place and back again."}, {"q": "Each passenger can take one piece of hand ____ weighing up to seven kilograms.", "o": ["destination", "reservation", "journey", "luggage"], "a": "D", "e": "hand <b>luggage</b>: the bags you take with you onto the plane."}, {"q": "We ____ a hotel room online two months before the holiday.", "o": ["booked", "delayed", "departed", "arrived"], "a": "A", "e": "<b>book</b>: arrange to have a room, seat or ticket."}, {"q": "The ____ time of the bus has changed from 8.00 to 8.30.", "o": ["luggage", "destination", "departure", "stopover"], "a": "C", "e": "<b>departure</b>: the act of leaving."}, {"q": "Please check the ____ information before you go to the airport to meet your friends.", "o": ["luggage", "arrival", "abroad", "stopover"], "a": "B", "e": "<b>arrival</b>: the act of reaching a place."}, {"q": "My cousin went ____ to work in Australia for two years.", "o": ["foreign", "aboard", "abroad", "outdoor"], "a": "C", "e": "<b>abroad</b>: in or to another country. (<i>aboard</i> = on a ship, plane or train.)"}, {"q": "Hurry up! We need to ____ the bus before it leaves.", "o": ["get over", "get off", "get on", "get up"], "a": "C", "e": "<b>get on</b> a bus, train or plane."}, {"q": "We ____ the train at Hue station and took a taxi to our hotel.", "o": ["got up", "got on", "got over", "got off"], "a": "D", "e": "<b>get off</b> a bus, train or plane."}, {"q": "The tour guide gave each of us a copy of the ____, which showed what we would do every day.", "o": ["luggage", "itinerary", "stopover", "peak season"], "a": "B", "e": "<b>itinerary</b>: a plan of a journey, with times and places."}, {"q": "I'd like to make a ____ for a table for four at seven o'clock.", "o": ["delay", "reservation", "departure", "journey"], "a": "B", "e": "make a <b>reservation</b>: book a table, room or seat."}, {"q": "There was a three-hour ____ because of bad weather, so we missed our connecting flight.", "o": ["stopover", "delay", "reservation", "departure"], "a": "B", "e": "<b>delay</b>: a period of waiting because something is late."}, {"q": "On the way to London, we had a two-day ____ in Singapore to see the city.", "o": ["stopover", "destination", "itinerary", "arrival"], "a": "A", "e": "<b>stopover</b>: a short stay somewhere in the middle of a long journey."}, {"q": "If you want to avoid other tourists, choose places that are off the ____ track.", "o": ["beating", "beaten", "beat", "broken"], "a": "B", "e": "<b>off the beaten track</b>: far from the places that most tourists visit."}, {"q": "____ aims to protect the environment and support local people.", "o": ["Peak season", "Sustainable tourism", "A stopover", "An itinerary"], "a": "B", "e": "<b>sustainable tourism</b>: tourism that does not harm the environment or local communities."}, {"q": "Flights are very expensive in the ____, so we usually travel in October.", "o": ["departure", "stopover", "peak season", "luggage"], "a": "C", "e": "<b>peak season</b>: the busiest time of year for travel."}, {"q": "In many Asian countries, it is a ____ to give and receive gifts with both hands.", "o": ["local custom", "stopover", "reservation", "departure"], "a": "A", "e": "<b>local custom</b>: a traditional way of behaving in a place."}, {"q": "The flight was ____ for two hours because of heavy fog.", "o": ["delayed", "booked", "departed", "arrived"], "a": "A", "e": "<b>delay</b> (v): make something happen later than planned."}, {"q": "Don't forget to ____ a taxi to take us to the airport at 5 a.m.", "o": ["book", "delay", "arrive", "depart"], "a": "A", "e": "<b>book</b> a taxi, a room or a ticket."}, {"q": "Please keep your ____ with you at all times in the station.", "o": ["destination", "departure", "luggage", "arrival"], "a": "C", "e": "<b>luggage</b>: bags and suitcases."}, {"q": "Da Lat is my favourite holiday ____ because it's cool all year round.", "o": ["destination", "journey", "reservation", "delay"], "a": "A", "e": "holiday <b>destination</b>."}, {"q": "The hotel sent an email to confirm our ____ for three nights.", "o": ["departure", "journey", "arrival", "reservation"], "a": "D", "e": "confirm a <b>reservation</b>."}, {"q": "We made a detailed ____ so that we wouldn't waste time during the trip.", "o": ["itinerary", "luggage", "stopover", "delay"], "a": "A", "e": "a detailed <b>itinerary</b>."}, {"q": "Before visiting a temple, find out about ____, such as what clothes to wear.", "o": ["departures", "peak seasons", "stopovers", "local customs"], "a": "D", "e": "respect <b>local customs</b>."}, {"q": "The museum opens ____ 9 a.m. every day.", "o": ["at", "on", "in", "for"], "a": "A", "e": "<b>at</b> + clock time."}, {"q": "We're flying to Bangkok ____ Friday morning.", "o": ["on", "in", "at", "since"], "a": "A", "e": "<b>on</b> + day + part of the day: on Friday morning (but <i>in the morning</i>)."}, {"q": "Tet usually falls ____ January or February.", "o": ["on", "in", "at", "for"], "a": "B", "e": "<b>in</b> + month."}, {"q": "You must check in ____ 10 a.m. at the latest.", "o": ["since", "until", "by", "during"], "a": "C", "e": "<b>by</b> = not later than."}, {"q": "We waited at the station ____ midnight, but the train never came.", "o": ["since", "by", "until", "in"], "a": "C", "e": "<b>until</b>: the waiting continued up to midnight."}, {"q": "I fell asleep ____ the flight and woke up when we landed.", "o": ["while", "during", "for", "since"], "a": "B", "e": "<b>during</b> + noun (the flight). <i>while</i> + clause: <i>while we were flying</i>."}, {"q": "We stayed in Da Nang ____ five days.", "o": ["while", "during", "since", "for"], "a": "D", "e": "<b>for</b> + a length of time."}, {"q": "We got ____ the taxi outside the hotel.", "o": ["on", "into", "onto", "at"], "a": "B", "e": "<b>get into / get out of</b> a car or taxi; <i>get on / get off</i> a bus or train."}, {"q": "Please wait until the train stops before you get ____.", "o": ["off", "out of", "over", "away"], "a": "A", "e": "<b>get off</b> a train (no object needed here)."}, {"q": "We walked ____ the beach from one end to the other, watching the sunset.", "o": ["across", "along", "through", "into"], "a": "B", "e": "<b>along</b> = following the length of something."}, {"q": "The train goes ____ a long tunnel under the mountain.", "o": ["along", "across", "through", "over"], "a": "C", "e": "<b>through</b> = into one end and out of the other."}, {"q": "Our plane arrived ____ Tan Son Nhat Airport an hour late.", "o": ["to", "in", "at", "on"], "a": "C", "e": "<b>arrive at</b> + airport, station or building."}, {"q": "When did you arrive ____ Japan?", "o": ["on", "at", "to", "in"], "a": "D", "e": "<b>arrive in</b> + city or country."}, {"q": "We usually go to the countryside ____ car, but this time we went ____ train.", "o": ["in … on", "with … with", "by … by", "on … by"], "a": "C", "e": "<b>by</b> + means of transport: by car, by train (but <i>on foot</i>)."}, {"q": "I went to the station early ____ buy a ticket.", "o": ["for", "to", "so that", "in order"], "a": "B", "e": "Purpose: <b>to + verb</b>."}, {"q": "We left at 5 a.m. ____ avoid the traffic.", "o": ["because", "so that", "for", "in order to"], "a": "D", "e": "Purpose: <b>in order to + verb</b>."}, {"q": "I'll write down the address ____ you don't get lost.", "o": ["in order to", "so that", "to", "for"], "a": "B", "e": "<b>so that + subject + verb</b>."}, {"q": "I took a map with me so that I ____ find the way.", "o": ["can't", "could", "will", "must"], "a": "B", "e": "<b>so that … could</b> after a past verb (took)."}, {"q": "We went to the travel agency ____ some information about tours.", "o": ["in order", "to", "so that", "for"], "a": "D", "e": "Purpose: <b>for + noun</b> (for some information)."}, {"q": "Choose the correct sentence.", "o": ["We left early for not missing the boat.", "We left early so that not miss the boat.", "We left early so that we wouldn't miss the boat.", "We left early in order not miss the boat."], "a": "C", "e": "<b>so that + subject + wouldn't + verb</b> (or <i>in order not to miss</i>)."}, {"q": "Look at those dark clouds! It ____ rain.", "o": ["is going to", "will to", "rains", "is raining to"], "a": "A", "e": "Review · Unit 11: prediction from what we can see: <b>be going to</b>."}, {"q": "I'll call you as soon as I ____ at the hotel.", "o": ["arrive", "will arrive", "arrived", "am arriving"], "a": "A", "e": "Review · time clause about the future: <b>present simple</b> after <i>as soon as</i>."}, {"q": "We won't leave until everyone ____ on the bus.", "o": ["is", "will be", "was", "be"], "a": "A", "e": "Review · time clause: <b>until + present simple</b>."}, {"q": "If the flight is delayed, we ____ our connection in Singapore.", "o": ["would miss", "missed", "will miss", "had missed"], "a": "C", "e": "Review · first conditional: <b>If + present simple, will + verb</b>."}, {"q": "Our train ____ at 6.15 tomorrow morning, so don't be late.", "o": ["leaving", "is leave", "left", "leaves"], "a": "D", "e": "Review · Unit 11: timetables: <b>present simple</b>."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep13-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
