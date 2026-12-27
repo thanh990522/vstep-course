@@ -266,7 +266,7 @@ ul.frames li + li{margin-top:4px}
 .lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
 .lgroup .lab{margin-bottom:8px;color:var(--accent)}
 .lgroup + .mcq{border-top:0}
-@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
 .tscript + .tscript{margin-top:10px}
@@ -919,8 +919,12 @@ $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScor
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
 const CONJ=[["Hi everyone! Here's the plan for our trip. Our train leaves Hanoi at 7.30 p.m.", "preposition · day", "on", ["on"], "<b>on</b> + day: on Friday."], ["Friday, so please be at the station", "preposition · not later than", "by", ["by"], "<b>by</b> + time = not later than: by 7 p.m."], ["7 p.m. We've booked beds in a sleeper carriage", "purpose · sleep", "so that we can sleep", ["so that we can sleep", "so we can sleep", "to sleep", "in order to sleep", "so as to sleep"], "Purpose: <b>so that + subject + can + verb</b> (or <b>to + verb</b>)."], ["on the train, and we'll arrive", "preposition · city", "in", ["in"], "<b>arrive in</b> + a city or country; <b>arrive at</b> + a building, station or airport."], ["Hue at about nine the next morning. As soon as we", "get · time clause", "get", ["get"], "A time clause (<i>as soon as</i>) about the future: <b>present simple</b>, not <i>will</i>."], ["off the train, a minibus will take us to the hotel. After lunch, we're going to take a boat", "movement · following the river", "along", ["along", "up", "down"], "<b>along</b> = following the line of something: along the river."], ["the Perfume River", "purpose · visit", "to visit", ["to visit", "in order to visit", "so as to visit"], "Purpose: <b>to + verb</b> (= in order to visit)."], ["Thien Mu Pagoda. On Saturday evening, we can walk", "movement · from one side to the other", "across", ["across", "over"], "<b>across</b> = from one side to the other: across the bridge."], ["Truong Tien Bridge and visit the night market. We'll stay in Hue", "preposition · up to a time", "until", ["until", "till"], "<b>until</b> = continuing up to a point in time: until Sunday afternoon."], ["Sunday afternoon. If the train", "be · first conditional", "is", ["is"], "First conditional: <b>If + present simple</b>, … <b>will</b> …"]];
 $("#gConj").innerHTML="<p><i>Email · Our weekend in Hue: the plan</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" late, I'll message everyone, so please keep your phones on. See you on Friday!</p><p style='margin-top:6px'><i>Mai</i></p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
 function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
-  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
   if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
   $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
@@ -1639,7 +1643,8 @@ const LS={
       const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
       const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
       u.pitch=(c.k>0&&voices.length<2)?0.8:1;
-      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
       u.onerror=()=>{if(my!==token)return;C.pos++;next();};
       speechSynthesis.speak(u);};
     next();
@@ -1696,6 +1701,7 @@ const LS={
   $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
   seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
   $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
 })();
 
 /* ================= SPEAKING ================= */

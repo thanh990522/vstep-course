@@ -242,6 +242,14 @@ textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-famil
 ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
 ul.frames li + li{margin-top:4px}
 .ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
 .player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
 .pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
 .pbtn.on{background:var(--coral)}
@@ -258,7 +266,7 @@ ul.frames li + li{margin-top:4px}
 .lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
 .lgroup .lab{margin-bottom:8px;color:var(--accent)}
 .lgroup + .mcq{border-top:0}
-@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
 .tscript + .tscript{margin-top:10px}
@@ -400,20 +408,19 @@ ul.frames li + li{margin-top:4px}
       </ul>
     </div>
   </div>
-  <div class="cols2">
-    <div class="box">
-      <h3>Practice 1 · Multiple choice</h3>
-      <p class="lead">Choose the best answer A, B, C or D.</p>
-      <div id="gMcq"></div>
-      <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
-    </div>
-    <div class="box">
-      <h3>Practice 2 · Put the verbs in the correct form</h3>
-      <p class="lead">Use the present simple or the present continuous. Type only the verb form.</p>
-      <div class="qline" id="gConj"></div>
-      <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
-      <div id="gConjFb"></div>
-    </div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Put the verbs in the correct form</h3>
+    <p class="lead">Use the present simple or the present continuous. Type only the verb form.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
   </div>
 </section>
 
@@ -944,9 +951,13 @@ const CONJ=[
  ["– by the way,","you / remember","Do you remember",["do you remember"],"<i>Remember</i> is a state verb → present simple question."],
  ["my old boss? He still","not / understand","doesn't understand",["doesn't understand"],"<i>Understand</i> is a state verb → present simple negative."]
 ];
-$("#gConj").innerHTML="<p><i>Hi Mai,</i></p><p style='margin-top:6px'>I want to tell you about my new colleague, Huong. "+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Verb ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" how to motivate people!</p><p style='margin-top:6px'><i>Write soon, Nam</i></p>";
+$("#gConj").innerHTML="<p><i>Hi Mai,</i></p><p style='margin-top:6px'>I want to tell you about my new colleague, Huong. "+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" how to motivate people!</p><p style='margin-top:6px'><i>Write soon, Nam</i></p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
 function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
-  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"");const ok=c[3].some(a=>norm(a)===v);if(ok)s++;
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
   if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
   $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
@@ -1689,7 +1700,8 @@ const LS={
       const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
       const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
       u.pitch=(c.k>0&&voices.length<2)?0.8:1;
-      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
       u.onerror=()=>{if(my!==token)return;C.pos++;next();};
       speechSynthesis.speak(u);};
     next();
@@ -1746,11 +1758,11 @@ const LS={
   $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
   seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
   $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
 })();
 
 /* ================= SPEAKING ================= */
 let qid=0;
-/* struct = [[label, frame], ...] */
 function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
  <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
  <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
@@ -1778,12 +1790,10 @@ $("#sp1b").innerHTML=
   "<p>To some extent, I think first impressions are important, especially in job interviews. This is because the interviewer only has a few minutes to <b>get to know</b> you, so the way you dress and speak really matters. However, first impressions are not always <b>accurate</b>. Someone who seems shy at first may actually be very friendly and funny once you know them better. So in my view, it's fairer to <b>judge</b> people by their <b>behaviour</b> over time.</p>")+
  sq("Q5","How do you try to make a good impression when you meet new people?",["for the first time","smile","make eye contact","make an effort to","listen carefully","polite","natural","rather than"],
   [["Answer","When I meet someone for the first time, I usually try to + V …"],["Reason","… because it shows that I'm …"],["Add","I also make an effort to + V …, since most people …"],["Conclude","Above all, I think it's important to …, rather than + V-ing …"]],
-  "<p>When I meet someone for the first time, I usually try to <b>smile</b> and <b>make eye contact</b>, because it shows that I'm friendly and <b>confident</b>. I also make an effort to <b>listen carefully</b> and ask a few questions about their interests, since most people enjoy talking about themselves. Above all, I think it's important to be <b>polite</b> and <b>natural</b>, rather than pretending to be someone I'm not.</p>");
-
-$("#sp1b").insertAdjacentHTML("beforeend",
+  "<p>When I meet someone for the first time, I usually try to <b>smile</b> and <b>make eye contact</b>, because it shows that I'm friendly and <b>confident</b>. I also make an effort to <b>listen carefully</b> and ask a few questions about their interests, since most people enjoy talking about themselves. Above all, I think it's important to be <b>polite</b> and <b>natural</b>, rather than pretending to be someone I'm not.</p>")+
  sq("Q6","Tell me about a time when your first impression of someone was wrong.",["at first","seemed","turned out to be","get to know","actually","since then","lesson"],
   [["Situation","When I first met …, I thought he / she was … because …"],["What changed","However, when I got to know him / her, …"],["Example","For example, one day he / she …"],["Lesson","Since then, I've learnt that … / I try not to …"]],
-  "<p>When I first met my roommate at university, I thought she was quite unfriendly, because she hardly spoke and always wore headphones. However, when I got to know her better, she turned out to be very <b>considerate</b> and funny. For example, one evening when I was ill, she cooked soup for me and helped me finish my assignment. Since then, I've learnt that quiet people are not always unfriendly, and I try not to <b>judge</b> people too quickly.</p>"));
+  "<p>When I first met my roommate at university, I thought she was quite unfriendly, because she hardly spoke and always wore headphones. However, when I got to know her better, she turned out to be very <b>considerate</b> and funny. For example, one evening when I was ill, she cooked soup for me and helped me finish my assignment. Since then, I've learnt that quiet people are not always unfriendly, and I try not to <b>judge</b> people too quickly.</p>");
 
 $("#sp2").innerHTML=sq("Q","Which candidate would you choose to lead the reading club?",
   ["most suitable","empathetic","patient","feel comfortable","as a result","notice problems early","make a good impression","interrupt","reliable","keep good records","taking everything into account"],
@@ -1807,7 +1817,7 @@ $("#sp3f").innerHTML=
 seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
 let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
 
-/* writing outlines: [[paragraph, purpose, keywords[], frames[]], ...] */
+/* writing outlines */
 function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
 outline($("#w1Outline"),[["Opening", "Greet + say why you are writing", ["ask how your friend is", "new colleague: Huong, joined last month"], ["Hi Linh,", "How are things?", "I'm writing to tell you about…"]], ["Paragraph 1", "Usual trait + two examples", ["trait: reliable", "example 1: checks every detail → few mistakes", "example 2: considerate → asks quiet members' opinions"], ["one of the most … people", "tends to + V", "For example, whenever…"]], ["Paragraph 2", "Temporary action", ["now: unusually quiet", "reason: preparing a presentation", "you: help her practise"], ["At the moment, though,", "is being + adj", "I'm trying to…"]], ["Paragraph 3", "How you work together", ["share tasks fairly", "you: clients · she: planning"], ["We get on well because…", "while"]], ["Closing", "End in a friendly way", ["hope you meet her", "ask for news"], ["Write back soon!", "Best wishes,"]]]);
 outline($("#w3Outline"),[["Opening", "Reason for writing + how you know the person", ["recommend Ms Le Minh Chau as reading club leader", "classmates for six years"], ["I am writing to recommend … for the position of …", "I have known her for … as …"]], ["Paragraph 1", "Two traits + examples (present simple)", ["reliable: always on time, never forgets a promise", "patient: helps neighbours' children every Sunday, never gets angry"], ["… is one of the most … people I know.", "For example, she …"]], ["Paragraph 2", "What the person is doing now (present continuous)", ["studying to become an English teacher", "taking a course in children's literature → reading books for teenagers"], ["At the moment, she is …", "…, so she is …"]], ["Closing", "Recommendation + formal ending", ["an excellent club leader", "contact me for more information", "Yours sincerely, + full name"], ["I am sure that she would make …", "Please do not hesitate to contact me …"]]]);

@@ -266,7 +266,7 @@ ul.frames li + li{margin-top:4px}
 .lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
 .lgroup .lab{margin-bottom:8px;color:var(--accent)}
 .lgroup + .mcq{border-top:0}
-@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
 .tscript + .tscript{margin-top:10px}
@@ -912,8 +912,12 @@ $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScor
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
 const CONJ=[["Hi Khanh, welcome to Lotus Bookshop! Your first shift", "start · present simple (timetable)", "starts", ["starts"], "Timetables and schedules: <b>present simple</b>; third person singular: <b>starts</b>."], ["at 8 a.m. next Monday. On that day, I", "meet · present continuous (arrangement)", "am meeting", ["am meeting", "'m meeting"], "A fixed arrangement: <b>present continuous</b> (I am meeting)."], ["you at the staff entrance at 7.45. Our deputy manager, Mr Son,", "show · be going to (plan)", "is going to show", ["is going to show", "'s going to show"], "A plan decided before now: <b>be going to</b> (is going to show)."], ["you how the till works. All employees", "arrive · be expected to", "are expected to arrive", ["are expected to arrive"], "<b>be expected to + verb</b>; plural subject → <b>are expected to arrive</b>."], ["ten minutes before their shift starts. You", "wear · have to", "have to wear", ["have to wear"], "Obligation from a rule: <b>have to + verb</b>."], ["the green shirt that we will give you, but you", "wear · not have to", "don't have to wear", ["don't have to wear", "do not have to wear"], "Not necessary: <b>don't have to</b>."], ["formal trousers – jeans are fine. However, you", "use · must not", "mustn't use", ["mustn't use", "must not use"], "Not allowed: <b>mustn't (must not) + verb</b>."], ["your phone on the shop floor. Next week will be busy, because a famous author", "visit · present continuous (arrangement)", "is visiting", ["is visiting", "'s visiting"], "An arranged event: <b>present continuous</b> (is visiting)."], ["the shop on Saturday to sign books. I think it", "be · will (prediction)", "will be", ["will be", "'ll be", "it'll be"], "Prediction with <i>I think</i>: <b>will</b>."], ["very crowded, but don't worry: new employees", "work · not be expected to", "are not expected to work", ["are not expected to work", "aren't expected to work"], "Negative: <b>are not (aren't) expected to + verb</b>."]];
 $("#gConj").innerHTML="<p><i>Email · Welcome to the team</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" on the till alone during their first month. See you on Monday!</p><p style='margin-top:6px'><i>Ha Nguyen, Store Manager</i></p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
 function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
-  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
   if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
   $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
@@ -1628,7 +1632,8 @@ const LS={
       const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
       const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
       u.pitch=(c.k>0&&voices.length<2)?0.8:1;
-      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
       u.onerror=()=>{if(my!==token)return;C.pos++;next();};
       speechSynthesis.speak(u);};
     next();
@@ -1685,6 +1690,7 @@ const LS={
   $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
   seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
   $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
 })();
 
 /* ================= SPEAKING ================= */

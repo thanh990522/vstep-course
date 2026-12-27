@@ -266,7 +266,7 @@ ul.frames li + li{margin-top:4px}
 .lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
 .lgroup .lab{margin-bottom:8px;color:var(--accent)}
 .lgroup + .mcq{border-top:0}
-@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
 .tscript + .tscript{margin-top:10px}
@@ -995,9 +995,13 @@ const CONJ=[
  ["so much since then. Have you","hear","heard",["heard"],"<i>Have you</i> + V3 → <b>heard</b>."],
  ["from Minh recently? I","lose touch","have lost touch",["have lost touch","'ve lost touch"],"A past action with a result now → present perfect."]
 ];
-$("#gConj").innerHTML="<p><i>Hi Hoa,</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Verb ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" with him, unfortunately. Let's meet up when I visit Hanoi next month!</p><p style='margin-top:6px'><i>Love, Mai</i></p>";
+$("#gConj").innerHTML="<p><i>Hi Hoa,</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" with him, unfortunately. Let's meet up when I visit Hanoi next month!</p><p style='margin-top:6px'><i>Love, Mai</i></p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
 function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
-  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
   if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
   $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
@@ -1744,7 +1748,8 @@ const LS={
       const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
       const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
       u.pitch=(c.k>0&&voices.length<2)?0.8:1;
-      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
       u.onerror=()=>{if(my!==token)return;C.pos++;next();};
       speechSynthesis.speak(u);};
     next();
@@ -1801,6 +1806,7 @@ const LS={
   $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
   seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
   $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
 })();
 
 /* ================= SPEAKING ================= */
@@ -1832,12 +1838,10 @@ $("#sp1b").innerHTML=
   "<p>Yes, quite well. We've lived next to the same family for about eight years, so we know each other well. We always say hello and sometimes help each other. For example, last month, when my family went on holiday, our <b>neighbours</b> watered our plants and fed our cat. I think good neighbours are important because they are the first people you can ask for help in an emergency.</p>")+
  sq("Q5","How has your relationship with your parents changed since you were a child?",["used to","strict","have become","closer","understand","share","support"],
   [["Answer","It has changed quite a lot."],["Past","When I was a child, my parents used to …"],["Now","These days, we've become …, and I …"],["Reason","I think this is because …"]],
-  "<p>It has changed quite a lot. When I was a child, my parents <b>used to</b> be quite strict. They decided almost everything for me, even what I wore. These days, we've become much closer, and they treat me more like an adult. I often <b>share</b> my problems with them, and they <b>support</b> my decisions. I think this is because I've shown them that I can be responsible.</p>");
-
-$("#sp1b").insertAdjacentHTML("beforeend",
+  "<p>It has changed quite a lot. When I was a child, my parents <b>used to</b> be quite strict. They decided almost everything for me, even what I wore. These days, we've become much closer, and they treat me more like an adult. I often <b>share</b> my problems with them, and they <b>support</b> my decisions. I think this is because I've shown them that I can be responsible.</p>")+
  sq("Q6","Do you think neighbours today are as close as they were in the past?",["not as close as","used to","drop by","these days","busy","keep to themselves","have lived"],
   [["Answer","In my opinion, neighbours today are not as close as they used to be."],["Past","In the past, people used to …"],["Now","These days, many people …, so …"],["Personal example","In my building, for example, I have lived there for … years, but …"]],
-  "<p>In my opinion, neighbours today are not as close as they used to be. In the past, people <b>used to</b> drop by without calling first, and they often shared food or looked after each other's children. These days, many people work long hours and live in apartment buildings, so they tend to keep to themselves. In my building, for example, I have lived there for five years, but I only know the names of two families on my floor. However, when there is a problem, such as a power cut, neighbours still <b>support</b> each other.</p>"));
+  "<p>In my opinion, neighbours today are not as close as they used to be. In the past, people <b>used to</b> drop by without calling first, and they often shared food or looked after each other's children. These days, many people work long hours and live in apartment buildings, so they tend to keep to themselves. In my building, for example, I have lived there for five years, but I only know the names of two families on my floor. However, when there is a problem, such as a power cut, neighbours still <b>support</b> each other.</p>");
 
 $("#sp2").innerHTML=sq("Q","Which option is the best way to maintain the friendship?",
   ["most suitable","a weekly call","catch up properly","busy","as a result","daily messages","pressure","occasional visits","expensive","keep in touch","taking everything into account"],

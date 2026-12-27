@@ -59,6 +59,24 @@ Lời dẫn đề Writing theo khuôn VSTEP: thời gian gợi ý, số từ t�
 
 Thẻ unit đó trên trang chủ và trang đề cương sẽ tự chuyển từ "Sắp có" sang "Vào học".
 
+## Kiểm thử bài học
+
+Các file HTML vẫn chạy độc lập. Khi sửa giao diện hoặc chức năng dùng chung, đối chiếu với
+[Unit 13 · Travel](units/unit-13-travel.html). Giữ nội dung, thứ tự đáp án và tiền tố lưu dữ liệu
+của từng bài (ví dụ `vstep01-` cho Unit 1).
+
+Để chạy kiểm thử, dùng Node.js và Playwright tại thư mục gốc của repo.
+
+```bash
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+node tools/test_lessons.cjs
+```
+
+Bộ kiểm thử so sánh CSS và các đoạn mã dùng chung, kiểm tra liên kết từ trang chủ và đề cương,
+rồi thử 7 phần của mỗi bài trên Chromium, bao gồm chấm điểm, lưu nháp và bố cục màn hình nhỏ.
+Phần nghe mô phỏng dịch vụ đọc văn bản để kiểm tra các nút điều khiển. Chất lượng giọng đọc phụ thuộc thiết bị.
+
 ## Cập nhật đề cương
 
 File Excel gốc nằm ở `data/Syllabus_VSTEP_21_unit.xlsx`. Khi sửa file này, chạy lại:

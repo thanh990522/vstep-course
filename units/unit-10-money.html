@@ -266,7 +266,7 @@ ul.frames li + li{margin-top:4px}
 .lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
 .lgroup .lab{margin-bottom:8px;color:var(--accent)}
 .lgroup + .mcq{border-top:0}
-@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
 .tscript + .tscript{margin-top:10px}
@@ -907,8 +907,12 @@ $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScor
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
 const CONJ=[["Hi Lan, I've finally made a budget for next term. If I", "spend · present simple", "spend", ["spend"], "If-clause in a first conditional: <b>present simple</b> (I spend)."], ["less than 1.5 million dong a month on food, I", "save · will", "will save", ["will save", "'ll save"], "Main clause of a first conditional: <b>will + verb</b>."], ["about 400,000 dong. I", "put · will", "will put", ["will put", "'ll put"], "Main clause of a first conditional: <b>will put</b>."], ["that money into my emergency fund every month unless something unexpected", "happen · present simple", "happens", ["happens"], "<b>unless</b> (= if … not) + present simple; third person singular: <b>happens</b>."], ["– that's the plan. I", "pay · will", "will pay", ["will pay", "'ll pay"], "Main clause about the future: <b>will pay</b>."], ["the rent for the whole term as soon as my scholarship", "arrive · present simple", "arrives", ["arrives"], "Time clause about the future: <b>as soon as + present simple</b> (not <i>will arrive</i>)."], ["and then I won't have to worry about it. Of course, if you", "eat · present simple", "eat", ["eat"], "Zero conditional (a general truth): <b>if + present simple</b>."], ["out every day, money", "disappear · present simple", "disappears", ["disappears"], "Zero conditional, main clause: <b>present simple</b>, not <i>will</i>, because it is always true."], ["very quickly – that's just a fact! So I", "not buy · will", "won't buy", ["won't buy", "will not buy"], "Negative future: <b>won't (will not) buy</b>."], ["any new clothes until the term", "finish · present simple", "finishes", ["finishes", "ends"], "Time clause with <b>until</b>: present simple, <b>finishes</b>."]];
 $("#gConj").innerHTML="<p><i>Email · Minh's budget plan for next term</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+". I'll tell you if my plan works!</p><p style='margin-top:6px'><i>Minh</i></p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
 function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
-  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
   if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
   $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
@@ -1627,7 +1631,8 @@ const LS={
       const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
       const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
       u.pitch=(c.k>0&&voices.length<2)?0.8:1;
-      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
       u.onerror=()=>{if(my!==token)return;C.pos++;next();};
       speechSynthesis.speak(u);};
     next();
@@ -1684,6 +1689,7 @@ const LS={
   $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
   seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
   $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
 })();
 
 /* ================= SPEAKING ================= */

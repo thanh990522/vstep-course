@@ -266,7 +266,7 @@ ul.frames li + li{margin-top:4px}
 .lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
 .lgroup .lab{margin-bottom:8px;color:var(--accent)}
 .lgroup + .mcq{border-top:0}
-@media (max-width:520px){.ptime{min-width:0}.pskip{padding:2px 5px}}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
 .tscript + .tscript{margin-top:10px}
@@ -911,8 +911,12 @@ $("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScor
 $("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
 const CONJ=[["Last month I replaced my old school bag with the Trekka 20 backpack, and it is far", "good → comparative", "better", ["better"], "Irregular adjective: good → <b>better</b>. <i>Far</i> makes the difference bigger."], ["than my old one. At 650 grams, it is also one of", "light → superlative", "the lightest", ["the lightest"], "<b>one of + the + superlative + plural noun</b>: one of <b>the lightest</b> bags."], ["bags in its price range. However, it is not", "large → not as … as", "as large as", ["as large as", "as big as"], "<b>not as + adjective + as</b> = less large than."], ["my old bag, so on sports days my laptop and my trainers do not fit together. The main pocket is simply", "small → too", "too small", ["too small"], "<b>too + adjective</b>: more than is acceptable, with a negative result."], ["for both. On the positive side, the straps are", "comfortable → so", "so comfortable", ["so comfortable"], "<b>so + adjective + that</b>: the result follows in the that-clause."], ["that I can carry the bag for an hour without any pain. The bag is made of", "tough material → such", "such tough material", ["such tough material"], "<b>such + adjective + uncountable noun</b>: no <i>a / an</i> before <i>material</i> (review of Unit 5)."], ["that it kept my books dry in a heavy storm. The frame is also", "strong → enough", "strong enough", ["strong enough"], "<b>adjective + enough + to-infinitive</b>."], ["to protect a laptop if the bag is dropped. The more I use it,", "happy → the + comparative", "the happier", ["the happier"], "<b>The + comparative …, the + comparative …</b>: happy → <b>the happier</b> (y → i + -er)."], ["I am with my choice. My only complaint is the price: at 1.2 million dong, it was", "expensive → a bit + comparative", "a bit more expensive", ["a bit more expensive", "slightly more expensive", "a little more expensive"], "Small difference: <b>a bit / slightly + comparative</b>. Long adjective → <b>more expensive</b>."], ["than similar bags. Still, it was", "a good buy → such", "such a good buy", ["such a good buy"], "<b>such a + adjective + singular noun + that</b>."]];
 $("#gConj").innerHTML="<p><i>Customer review · Trekka 20 backpack · ★★★★☆</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" that I have already recommended it to two friends.</p><p style='margin-top:6px'><i>Reviewed by Minh Chau, Ha Noi</i></p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
 function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
-  const v=norm(inp.value).replace(/^(i|we|you|they|he|she|it)\s+/,"").replace(/^'ve /,"have ");const ok=c[3].some(a=>norm(a).replace(/^'ve /,"have ")===v);if(ok)s++;
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
   if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
   $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
 $("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
@@ -1687,7 +1691,8 @@ const LS={
       const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
       const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
       u.pitch=(c.k>0&&voices.length<2)?0.8:1;
-      u.onend=()=>{if(my!==token)return;const nx=C.chunks[C.pos+1];C.pos++;setTimeout(next,nx&&nx.li!==c.li?380:80);};
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
       u.onerror=()=>{if(my!==token)return;C.pos++;next();};
       speechSynthesis.speak(u);};
     next();
@@ -1744,6 +1749,7 @@ const LS={
   $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
   seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
   $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
 })();
 
 /* ================= SPEAKING ================= */
