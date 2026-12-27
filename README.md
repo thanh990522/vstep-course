@@ -5,18 +5,24 @@ Khóa luyện thi VSTEP dạng web tĩnh (HTML thuần, không cần build).
 ## Cấu trúc
 
 ```
-index.html                  Trang chủ: đủ 21 unit theo 3 giai đoạn (unit có bài thì vào học được)
+index.html                  Trang chủ với 21 bài học theo 3 giai đoạn
 syllabus.html               Đề cương 21 unit: mục tiêu, ngữ pháp, 24 từ vựng, số buổi
 data/syllabus.js            Dữ liệu 21 unit, sinh tự động từ sheet "Syllabus 21 unit"
 data/Syllabus_VSTEP_21_unit.xlsx  File Excel đề cương gốc (đủ 7 sheet)
-data/lessons.js             Danh sách unit đã có bài học (sửa tay)
+data/lessons.js             Đường dẫn đến từng bài học
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
-units/                      Các bài học (Unit 1–13)
+units/                      Các bài học (Unit 1–21)
 practice/speaking/          Luyện nói B1 theo Part 1, 2 và 3
 practice/writing/           Lý thuyết Task 1, Task 2 và luyện viết có chấm điểm
 ```
 
-Mỗi bài gồm 7 phần: Vocabulary · Grammar · Listening · Speaking · Reading · Writing · Unit Test.
+Mỗi bài gồm 7 phần Vocabulary · Grammar · Listening · Speaking · Reading · Writing · Unit Test.
+
+Unit 14–21 dùng giao diện và các chức năng của [Unit 13 · Travel](units/unit-13-travel.html).
+Mỗi bài giữ 24 mục từ, nghĩa tiếng Việt, cụm từ ví dụ và tiêu đề bài đọc đầu tiên theo
+[đề cương Excel](data/Syllabus_VSTEP_21_unit.xlsx). Các bài đọc, kịch bản nghe, câu hỏi và bài mẫu
+được biên soạn mới theo mục tiêu và trọng tâm ngữ pháp của từng unit. Phần Listening dùng
+giọng đọc của trình duyệt và có bản chép lời.
 
 ## Practice · Luyện kỹ năng B1
 
@@ -52,12 +58,10 @@ bốn chữ A–D xuất hiện đều nhau, không quá 3 câu liền nhau cùn
 Lời dẫn đề Writing theo khuôn VSTEP: thời gian gợi ý, số từ tối thiểu và câu
 "Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar."
 
-## Thêm bài học mới (ví dụ Unit 14)
+## Cập nhật bài học
 
-1. Đặt file vào `units/` (ví dụ `units/unit-14-....html`).
-2. Thêm một dòng vào `data/lessons.js`: `14:"units/unit-14-....html",`
-
-Thẻ unit đó trên trang chủ và trang đề cương sẽ tự chuyển từ "Sắp có" sang "Vào học".
+Chỉnh file HTML tương ứng trong `units/`. Nếu đổi tên file, cập nhật đường dẫn trong
+`data/lessons.js` để trang chủ và trang đề cương cùng mở đúng bài.
 
 ## Kiểm thử bài học
 
@@ -74,7 +78,8 @@ node tools/test_lessons.cjs
 ```
 
 Bộ kiểm thử so sánh CSS và các đoạn mã dùng chung, kiểm tra liên kết từ trang chủ và đề cương,
-rồi thử 7 phần của mỗi bài trên Chromium, bao gồm chấm điểm, lưu nháp và bố cục màn hình nhỏ.
+đối chiếu tiêu đề và từng nhóm từ với đề cương, rồi thử 7 phần của mỗi bài trên Chromium.
+Các bước kiểm tra bao gồm độ dài bài đọc và bài viết mẫu, chấm điểm, lưu nháp và bố cục màn hình nhỏ.
 Phần nghe mô phỏng dịch vụ đọc văn bản để kiểm tra các nút điều khiển. Chất lượng giọng đọc phụ thuộc thiết bị.
 
 ## Cập nhật đề cương

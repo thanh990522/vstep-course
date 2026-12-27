@@ -12,5 +12,13 @@ window.LESSONS={
   10:"units/unit-10-money.html",
   11:"units/unit-11-work.html",
   12:"units/unit-12-education.html",
-  13:"units/unit-13-travel.html"
+  13:"units/unit-13-travel.html",
+  14:"units/unit-14-body-and-health.html",
+  15:"units/unit-15-communication.html",
+  16:"units/unit-16-technology.html",
+  17:"units/unit-17-arts-and-media.html",
+  18:"units/unit-18-animals.html",
+  19:"units/unit-19-the-natural-world.html",
+  20:"units/unit-20-politics-and-governance.html",
+  21:"units/unit-21-crime-and-community-safety.html"
 };

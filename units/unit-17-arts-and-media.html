@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 17 · Arts and Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 17</span><h1><span class="hl">Arts and Media</span></h1><span class="vi-t">Nghệ thuật và truyền thông</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Contrast, concession and emphasis</h2><p class="lead">Connect a criticism to a strength and use cleft sentences to highlight the part of a review that matters most.</p></div>
+  <div class="box"><h3>1 · Concession and contrast</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Contrast</td><td><span class="fml f-pos">although + clause / despite + noun</span><br>Although introduces a clause with a subject and verb. Despite takes a noun phrase or an -ing form.</td><td><span class="eg">We stayed <b>despite</b> the noise.</span></td></tr>
+    <tr><td>Longer concession</td><td><span class="fml f-q">in spite of + noun or -ing</span><br>Keep all three words together before a noun or an -ing form.</td><td><span class="eg">She performed well <b>in spite of</b> feeling nervous.</span></td></tr>
+    <tr><td>Linking sentences</td><td><span class="fml f-neg">However, + clause</span><br>However can link two contrasting sentences. It is followed by a comma in this position.</td><td><span class="eg">The seats were cheap. <b>However</b>, few were sold.</span></td></tr>
+    <tr><td>Contrasting two facts</td><td><span class="fml f-pos">whereas + clause</span><br>Use whereas to compare two different people, things or viewpoints in one sentence.</td><td><span class="eg">The review praises the script, <b>whereas</b> the audience prefers the music.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Emphasis and comparison</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>It-clefts</td><td><span class="fml f-q">It was + focus + that + clause</span><br>Use it as the introductory subject to emphasise one element.</td><td><span class="eg"><b>It</b> was on Friday that we saw the show.</span></td></tr>
+    <tr><td>What-clefts</td><td><span class="fml f-neg">What + clause + be + focus</span><br>What means the thing that. The opening clause acts as the subject.</td><td><span class="eg"><b>What</b> made the film special was its use of colour.</span></td></tr>
+    <tr><td>Comparison</td><td><span class="fml f-pos">comparative + than</span><br>A comparative links two things. Use clearer or more convincing, never a double comparative.</td><td><span class="eg">Her latest portrait looks <b>more convincing</b> than the earlier one.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Connecting ideas in a review</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Relative clauses</td><td><span class="fml f-q">whose + noun</span><br>Whose marks possession and introduces a noun such as work or photographs.</td><td><span class="eg">I met a reporter <b>whose</b> articles you like.</span></td></tr>
+    <tr><td>Reporting opinions</td><td><span class="fml f-neg">said that / told someone that</span><br>Name the source of an opinion. Said can introduce a clause directly, while told normally needs a listener.</td><td><span class="eg">Lan <b>told</b> me that the show was worth seeing.</span></td></tr>
+    <tr><td>Reduced concession</td><td><span class="fml f-pos">despite + verb-ing</span><br>Use an -ing clause when the understood subject matches the main subject.</td><td><span class="eg">Despite <b>having</b> no formal training, she paints beautifully.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · A review for the student paper</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Watching and reading</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Culture in your area</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your school is planning a cultural day for students and families. Choose one activity, comparing educational value and access. Acknowledge one drawback.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>a film discussion</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>a local art exhibition</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>student performances</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">a clear focus</div>
+        <div class="center">What makes a review useful to readers?</div>
+        <div class="br">evidence from the work</div>
+        <div class="br">a balanced opinion</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · The photograph outside its frame</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A gallery you can touch</button>
+      <button data-r="3" aria-pressed="false">Part 3 · A review before the curtain falls</button>
+      <button data-r="4" aria-pressed="false">Part 4 · What a small radio station saves</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Informal email · documentary review</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal letter · reporting an error</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Opinion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Causes and solutions</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal email · documentary review · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your friend Hanh is choosing a documentary for a film club. Write to Hanh reviewing an imaginary documentary. Summarise its focus, evaluate two strengths and one limitation, and recommend whether to screen it. Use concession and a cleft sentence.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi Hanh, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Introduce the film.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Evaluate two strengths.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Concede a limitation.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Recommend a screening.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check contrast, concession and emphasis.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · documentary review · 127 words</div>
+            <div class="letter">
+              <p>Hi Hanh,</p>
+              <p>I think our film club should watch Before Sunrise at the Market. It's a short documentary about three porters who carry fruit from boats to market stalls while most of the city is asleep.</p>
+              <p><b>What impressed me most was</b> the honesty of the interviews. One porter talks about saving money for his daughter's education. I also loved the natural sound of the boats and the sellers calling to each other. It made me feel I was actually there.</p>
+              <p><b>Although</b> the camera work is beautiful, the map at the beginning disappears too quickly. I sometimes lost track of where the workers were going.</p>
+              <p>I'd still recommend showing it. We could ask everyone which everyday job they would like to film in our neighbourhood.</p>
+              <p>Best wishes,<br>Trang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal letter · reporting an error · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You organised a student exhibition. A local paper has published an inaccurate caption under a photograph. Write to the editor, Ms Ly. Explain the error, provide evidence and ask for a correction.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Ms Ly, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Identify the publication.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Correct the claim.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Provide evidence.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Request specific action.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check contrast, concession and emphasis.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter · reporting an error · 129 words</div>
+            <div class="letter">
+              <p>Dear Ms Ly,</p>
+              <p>I am writing about the photograph of our student exhibition on the arts page of Monday's newspaper. I organised the event and would like to draw your attention to an error.</p>
+              <p>The caption says that very few people attended the opening. <b>In fact</b>, the photograph shows students arranging their paintings two hours before the doors opened. The public had not yet been admitted.</p>
+              <p>I have attached the photographer's original caption and a copy of the entrance report. These records show that more than two hundred visitors attended the opening afternoon.</p>
+              <p>Could you please correct the online caption and publish a brief note in the next print edition? This would give readers a fairer picture of the students' work and the support they received.</p>
+              <p>Yours sincerely,<br>Hai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Opinion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Some people say that public money should support local artists even when their work attracts only a small audience. To what extent do you agree or disagree?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="A crowded theatre is an easy sign …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the opinion format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>State a qualified opinion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain cultural value.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Address costs.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Restate conditions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check contrast, concession and emphasis.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion · 267 words</div>
+            <div class="letter">
+              <p>A crowded theatre is an easy sign of public interest, but it is a poor guide to the value of every artistic project. I agree that some public funding should be available to local artists with small audiences, provided that the purpose of the work is clear and the amount requested is reasonable.</p>
+              <p>One reason to support these artists is that they can preserve experiences which have little commercial appeal. Imagine a photographer spending a year recording the last workshops in a district where handmade tools are disappearing. An exhibition of the photographs might attract only a few hundred visitors. Nevertheless, the pictures could be used by local schools for many years, and families might recognise details of their own history that have never appeared in a textbook. What matters in this case is the lasting record created by the artist.</p>
+              <p>There is a serious argument on the other side. A town that spends money on a private exhibition may have less available for a library or a sports programme used by thousands. For this reason, I would favour small grants awarded through an open process. Applicants could explain who would benefit and how local people could see the finished work. A musician, for instance, might offer a free workshop alongside a concert, while a photographer could provide a selection of prints for a public collection.</p>
+              <p>In my view, the size of the audience should be considered alongside educational value, local relevance and cost. A modest grant can be justified when it gives residents access to something worth keeping that ordinary ticket sales would struggle to support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Causes and solutions · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Online news headlines sometimes give readers a misleading impression of the story. Why does this happen, and what can editors and readers do about it?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="For many people, the first contact with …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the causes and solutions format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Describe the effect of a headline.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Analyse two causes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Suggest actions for both groups.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Explain the aim.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check contrast, concession and emphasis.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · causes and solutions · 264 words</div>
+            <div class="letter">
+              <p>For many people, the first contact with a news story is a short line of text on a phone. Some readers share that line before opening the article. A misleading headline can therefore travel much further than the information that would correct it. Space limits and competition for attention both contribute to this problem.</p>
+              <p>A long report may describe a proposal that is still being discussed, together with several conditions that must be met before it can happen. When a writer reduces this material to a few words, a small but important expression such as “may” can disappear. A possible change to school hours then sounds like a final decision. There is also pressure to attract readers. An unusual comment from one angry spectator may generate more interest than a careful account of a performance enjoyed by most of the audience.</p>
+              <p>Editors could reduce these problems by checking whether the headline would still be fair if it were the only part of the story somebody read. They should keep words expressing uncertainty and identify the source of an opinion. Readers have a role too. Before sharing news about a local event, they can read the opening paragraphs, check the publication date and compare the story with an announcement from the organiser. This takes a little time but may prevent considerable confusion.</p>
+              <p>A headline needs to attract interest, and no short sentence can include every detail. However, accuracy should guide the choice of what to leave out. Careful editing and a habit of checking before sharing would help readers form a more reliable first impression.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep17-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"crowd": "<circle cx=\"6\" cy=\"8\" r=\"2\"/><circle cx=\"12\" cy=\"7\" r=\"2.5\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><path d=\"M2 18c0-2.5 1.8-4 4-4M22 18c0-2.5-1.8-4-4-4M7 19c0-3 2.2-5 5-5s5 2 5 5\"/>", "landmark": "<path d=\"M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M3 10l9-7 9 7\"/>", "pattern": "<path d=\"M12 2l3 5-3 5-3-5zM12 12l3 5-3 5-3-5zM2 12l5-3 5 3-5 3zM12 12l5-3 5 3-5 3z\"/>", "book": "<path d=\"M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z\"/><path d=\"M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z\"/>", "doc": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M15 2v5h5\"/><path d=\"M9 12h7M9 16h5\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01M15 9h.01\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "cash": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 9v.01M18 15v.01\"/>", "lens": "<circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"M21 21l-6-6\"/><path d=\"M8 8.5a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.2v.5M10 14h.01\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.5\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "route": "<circle cx=\"5\" cy=\"18\" r=\"2\"/><circle cx=\"19\" cy=\"6\" r=\"2\"/><path d=\"M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6\"/>"});
+const SETS=[{"words": [["audience", "n", "khán giả", "a live audience", "crowd"], ["performance", "n", "buổi biểu diễn", "a live performance", "star"], ["exhibition", "n", "triển lãm", "visit an exhibition", "landmark"], ["painting", "n", "bức tranh", "an oil painting", "pattern"], ["novel", "n", "tiểu thuyết", "read a novel", "book"], ["review", "n v", "bài đánh giá hoặc đánh giá", "write a review", "pencil"], ["headline", "n", "tiêu đề tin", "read a headline", "doc"], ["broadcast", "v n", "phát sóng hoặc chương trình phát", "broadcast a concert", "mic"], ["entertainment", "n", "giải trí", "popular entertainment", "smile"], ["advertisement", "n", "quảng cáo", "a television advertisement", "megaphone"]], "gaps": [{"s": "The ___ clapped for five minutes after the play ended.", "a": ["audience"], "wide": false}, {"s": "She turned her short story into a six-hundred-page ___.", "a": ["novel"], "wide": false}, {"s": "The radio station will ___ the match live.", "a": ["broadcast"], "wide": false}, {"s": "This oil ___ shows two fishermen at dawn.", "a": ["painting"], "wide": false}, {"s": "The museum is hosting an ___ of old photographs.", "a": ["exhibition"], "wide": false}, {"s": "The bold ___ above the article caught my attention.", "a": ["headline"], "wide": false}, {"s": "The dancer gave her final ___ on Saturday night.", "a": ["performance"], "wide": false}, {"s": "The hotel offers evening ___ including comedy and games.", "a": ["entertainment"], "wide": false}, {"s": "I read a newspaper ___ of the film before buying tickets.", "a": ["review"], "wide": false}, {"s": "The company paid for a television ___ for its new juice.", "a": ["advertisement"], "wide": false}]}, {"words": [["portray", "v", "khắc họa", "portray a character", "camera"], ["representation", "n", "cách thể hiện đại diện", "cultural representation", "users"], ["bias", "n", "thiên kiến", "recognise media bias", "scales"], ["coverage", "n", "việc đưa tin", "news coverage", "globe"], ["commercial", "adj", "thuộc thương mại", "commercial success", "cash"], ["creativity", "n", "sự sáng tạo", "encourage creativity", "bulb"], ["censorship", "n", "sự kiểm duyệt", "debate censorship", "wall"], ["critical review", "n phr", "bài đánh giá có phân tích", "a critical review", "lens"]], "gaps": [{"s": "Giving only one side a chance to speak can reveal media ___.", "a": ["bias"], "wide": false}, {"s": "Inventing an entirely new ending requires ___.", "a": ["creativity"], "wide": false}, {"s": "How does the director ___ the young musician in the film?", "a": ["portray"], "wide": false}, {"s": "Official ___ prevented the newspaper from printing the cartoon.", "a": ["censorship"], "wide": false}, {"s": "The journal published a detailed ___ examining both the evidence and the weaknesses of the documentary.", "a": ["critical review"], "wide": false}, {"s": "Local newspapers gave extensive ___ to the festival.", "a": ["coverage"], "wide": false}, {"s": "The film was a ___ success, earning twice its budget.", "a": ["commercial"], "wide": false}, {"s": "The lack of older characters raises questions about age ___ on screen.", "a": ["representation"], "wide": false}]}, {"words": [["commodification", "n", "việc biến thành hàng hóa", "cultural commodification", "tag"], ["sensationalism", "n", "lối đưa tin giật gân", "avoid sensationalism", "bolt"], ["editorial independence", "n phr", "sự độc lập biên tập", "protect editorial independence", "shield"], ["interpretation", "n", "sự diễn giải", "an alternative interpretation", "eye"], ["aesthetic", "adj", "thuộc thẩm mỹ", "aesthetic value", "sparkles"], ["provenance", "n", "nguồn gốc và lịch sử sở hữu", "establish provenance", "route"]], "gaps": [{"s": "Records of former owners helped establish the painting's ___.", "a": ["provenance"], "wide": false}, {"s": "Another ___ of the ending is that she never left home.", "a": ["interpretation"], "wide": false}, {"s": "Using shocking claims to attract readers is a form of ___.", "a": ["sensationalism"], "wide": false}, {"s": "The shape of the building has great ___ appeal.", "a": ["aesthetic"], "wide": false}, {"s": "Reporters need ___ to make decisions without pressure from advertisers.", "a": ["editorial independence"], "wide": true}, {"s": "Turning a sacred local ceremony into a product for tourists is an example of ___.", "a": ["commodification"], "wide": false}]}];
+const IPA={"audience": "/ˈɔːdiəns/", "performance": "/pəˈfɔːməns/", "exhibition": "/ˌeksɪˈbɪʃn/", "painting": "/ˈpeɪntɪŋ/", "novel": "/ˈnɒvl/", "review": "/rɪˈvjuː/", "headline": "/ˈhedlaɪn/", "broadcast": "/ˈbrɔːdkɑːst/", "entertainment": "/ˌentəˈteɪnmənt/", "advertisement": "/ədˈvɜːtɪsmənt/", "portray": "/pɔːˈtreɪ/", "representation": "/ˌreprɪzenˈteɪʃn/", "bias": "/ˈbaɪəs/", "coverage": "/ˈkʌvərɪdʒ/", "commercial": "/kəˈmɜːʃl/", "creativity": "/ˌkriːeɪˈtɪvəti/", "censorship": "/ˈsensəʃɪp/", "critical review": "/ˌkrɪtɪkl rɪˈvjuː/", "commodification": "/kəˌmɒdɪfɪˈkeɪʃn/", "sensationalism": "/senˈseɪʃənəlɪzəm/", "editorial independence": "/ˌedɪˈtɔːriəl ˌɪndɪˈpendəns/", "interpretation": "/ɪnˌtɜːprɪˈteɪʃn/", "aesthetic": "/iːsˈθetɪk/", "provenance": "/ˈprɒvənəns/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "The film was popular ____ critics disliked it.", "o": ["despite", "although", "because of", "but"], "a": "B", "e": "Although introduces a clause with a subject and verb. Despite takes a noun phrase or an -ing form. The film was popular <b>although</b> critics disliked it."}, {"q": "The concert continued ____ the rain.", "o": ["despite of", "although", "in spite of", "in spite"], "a": "C", "e": "Keep all three words together before a noun or an -ing form. The concert continued <b>in spite of</b> the rain."}, {"q": "The title is dull. ____, the story is exciting.", "o": ["Despite", "However", "Although", "Whereas"], "a": "B", "e": "However can link two contrasting sentences. It is followed by a comma in this position. The title is dull. <b>However</b>, the story is exciting."}, {"q": "My brother prefers films, ____ I enjoy plays.", "o": ["however", "in spite of", "despite", "whereas"], "a": "D", "e": "Use whereas to compare two different people, things or viewpoints in one sentence. My brother prefers films, <b>whereas</b> I enjoy plays."}, {"q": "____ was the lighting that impressed me.", "o": ["There", "What", "Which", "It"], "a": "D", "e": "Use it as the introductory subject to emphasise one element. <b>It</b> was the lighting that impressed me."}, {"q": "____ I noticed first was the silence.", "o": ["Which", "What", "That", "It"], "a": "B", "e": "What means the thing that. The opening clause acts as the subject. <b>What</b> I noticed first was the silence."}, {"q": "The second review is ____ than the first.", "o": ["most convincing", "as convincing", "more convincing", "more convincingly"], "a": "C", "e": "A comparative links two things. Use clearer or more convincing, never a double comparative. The second review is <b>more convincing</b> than the first."}, {"q": "The artist ____ work won is only nineteen.", "o": ["whom", "which", "whose", "who"], "a": "C", "e": "Whose marks possession and introduces a noun such as work or photographs. The artist <b>whose</b> work won is only nineteen."}, {"q": "The critic ____ that the ending was weak.", "o": ["said", "explained to", "asked", "told"], "a": "A", "e": "Name the source of an opinion. Said can introduce a clause directly, while told normally needs a listener. The critic <b>said</b> that the ending was weak."}, {"q": "Despite ____ little money, the team made a fine film.", "o": ["having", "had", "have", "has"], "a": "A", "e": "Use an -ing clause when the understood subject matches the main subject. Despite <b>having</b> little money, the team made a fine film."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["", "concession · one word", "Although", ["Although", "Though"], "Although introduces a clause with a subject and verb. Despite takes a noun phrase or an -ing form."], [" the gallery is small, it contains a remarkable collection. The first room is crowded,", "contrast · w", "whereas", ["whereas", "while"], "However can link two contrasting sentences. It is followed by a comma in this position."], [" the last is empty.", "the thing that", "What", ["What"], "Use it as the introductory subject to emphasise one element."], [" I remember best is a picture of a singer", "possession", "whose", ["whose"], "Whose marks possession and introduces a noun such as work or photographs."], [" hands are shaking.", "cleft subject", "It", ["It"], "Use it as the introductory subject to emphasise one element."], [" was the light that drew me closer. The guide", "tell · past", "told", ["told"], "Name the source of an opinion. Said can introduce a clause directly, while told normally needs a listener."], [" us that the singer was a student. Despite", "have", "having", ["having"], "Use an -ing clause when the understood subject matches the main subject."], [" no title, the painting seems", "convincing · comparative", "more convincing", ["more convincing"], "A comparative links two things. Use clearer or more convincing, never a double comparative."], [" than the official portrait. I liked the show", "concession · three words", "in spite of", ["in spite of"], "Keep all three words together before a noun or an -ing form."], [" the crowds.", "contrast · H", "However", ["However"], "However can link two contrasting sentences. It is followed by a comma in this position."]];
+$("#gConj").innerHTML="<p><i>A review for the student paper</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+", I would visit earlier next time.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Theatre notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Tonight's performance will start fifteen minutes late because the previous rehearsal has just finished. Please wait in the café until the doors open at seven. The play begins at seven fifteen."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When will the play start?",
+    "o": [
+     "7.30",
+     "6.45",
+     "7.15",
+     "7.00"
+    ],
+    "a": "C",
+    "e": "<b>7.15</b>. <i>Tonight's performance will start fifteen minutes late because the previous rehearsal has just finished. Please wait in the café until the doors open at seven. The play begins at seven fifteen.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Gallery guide",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "You may sketch any work in this room using a pencil. Please leave paints and ink pens in your bag. Drawing boards can be borrowed from the desk near the stairs."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What may visitors draw with?",
+    "o": [
+     "Chalk",
+     "Paint",
+     "An ink pen",
+     "A pencil"
+    ],
+    "a": "D",
+    "e": "<b>A pencil</b>. <i>You may sketch any work in this room using a pencil. Please leave paints and ink pens in your bag. Drawing boards can be borrowed from the desk near the stairs.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Radio correction",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Yesterday we called the festival a new event. In fact, it began ten years ago. What is new this year is the competition for short documentaries made by local students."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is new this year?",
+    "o": [
+     "A student documentary contest",
+     "The radio station",
+     "A festival for local radio presenters",
+     "The entire festival"
+    ],
+    "a": "A",
+    "e": "<b>A student documentary contest</b>. <i>Yesterday we called the festival a new event. In fact, it began ten years ago. What is new this year is the competition for short documentaries made by local students.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Club voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Mai. I've bought our cinema tickets online. They're on my phone, so meet me by the poster outside. Don't wait in the ticket queue with the others."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where should Mai wait?",
+    "o": [
+     "In the ticket queue",
+     "Beside the poster",
+     "At the snack counter",
+     "Inside the screen room"
+    ],
+    "a": "B",
+    "e": "<b>Beside the poster</b>. <i>Hi Mai. I've bought our cinema tickets online. They're on my phone, so meet me by the poster outside. Don't wait in the ticket queue with the others.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Museum event",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The talk on landscape painting has moved to the second floor. There is no change to the portrait workshop, which is still in the garden studio at two."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What remains in the garden studio?",
+    "o": [
+     "The ticket office",
+     "The portrait workshop",
+     "The landscape talk",
+     "The film screening"
+    ],
+    "a": "B",
+    "e": "<b>The portrait workshop</b>. <i>The talk on landscape painting has moved to the second floor. There is no change to the portrait workshop, which is still in the garden studio at two.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Bookshop announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The novelist will sign books after the interview. You're welcome to bring a copy from home. Because time is limited, please choose just one book for her to sign."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What restriction applies?",
+    "o": [
+     "One signed copy per visitor",
+     "No books from home",
+     "Only new books are accepted",
+     "Only staff can attend"
+    ],
+    "a": "A",
+    "e": "<b>One signed copy per visitor</b>. <i>The novelist will sign books after the interview. You're welcome to bring a copy from home. Because time is limited, please choose just one book for her to sign.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Newsroom reminder",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Before submitting your festival article, check the spelling of each performer's name against the official programme. The early posters contain two mistakes that were corrected last week."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Which source should writers consult?",
+    "o": [
+     "A previous review",
+     "The official programme",
+     "A ticket receipt",
+     "The early posters"
+    ],
+    "a": "B",
+    "e": "<b>The official programme</b>. <i>Before submitting your festival article, check the spelling of each performer's name against the official programme. The early posters contain two mistakes that were corrected last week.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Street concert",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Tonight's open-air concert will go ahead. Rain is unlikely, but the grass is still wet from yesterday. We recommend bringing something waterproof to sit on."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should listeners bring?",
+    "o": [
+     "A printed song list",
+     "A spare ticket",
+     "A waterproof seat cover",
+     "An instrument"
+    ],
+    "a": "C",
+    "e": "<b>A waterproof seat cover</b>. <i>Tonight's open-air concert will go ahead. Rain is unlikely, but the grass is still wet from yesterday. We recommend bringing something waterproof to sit on.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Choosing a photograph",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I've got two possible photos for the school paper. This one shows the actor crying and that one shows the whole stage."
+     ],
+     [
+      "B",
+      "The close one is powerful, but without the other characters people might think he was genuinely upset."
+     ],
+     [
+      "A",
+      "We could add a caption saying he was performing the final scene. The photographer has given permission for the printed edition."
+     ],
+     [
+      "B",
+      "Does that include the website? Our online article goes up before the paper comes out on Friday."
+     ],
+     [
+      "A",
+      "No, I'll ask her this afternoon. Which picture would you choose for the front page?"
+     ],
+     [
+      "B",
+      "The wider one. Readers can see the set that our students built from old doors. That's what the article is about."
+     ],
+     [
+      "A",
+      "Agreed. We can use the close one inside if we have room."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What could readers misunderstand?",
+     "o": [
+      "The date of the show",
+      "The name of the play",
+      "The actor's emotions",
+      "The price of tickets"
+     ],
+     "a": "C",
+     "e": "<b>The actor's emotions</b>. <i>The close one is powerful, but without the other characters people might think he was genuinely upset.</i>"
+    },
+    {
+     "q": "What use has already been approved?",
+     "o": [
+      "Print publication",
+      "A public exhibition",
+      "The website",
+      "A television advert"
+     ],
+     "a": "A",
+     "e": "<b>Print publication</b>. <i>We could add a caption saying he was performing the final scene. The photographer has given permission for the printed edition.</i>"
+    },
+    {
+     "q": "What will the first speaker do later?",
+     "o": [
+      "Interview the actor",
+      "Buy a camera",
+      "Seek permission for web use",
+      "Prepare the scenery for a performance"
+     ],
+     "a": "C",
+     "e": "<b>Seek permission for web use</b>. <i>No, I'll ask her this afternoon. Which picture would you choose for the front page?</i>"
+    },
+    {
+     "q": "Why choose the wider image?",
+     "o": [
+      "It was taken on Friday",
+      "It hides the characters",
+      "It includes the students' set",
+      "It focuses on the expression of the actor"
+     ],
+     "a": "C",
+     "e": "<b>It includes the students' set</b>. <i>The wider one. Readers can see the set that our students built from old doors. That's what the article is about.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A review for the magazine",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I liked your review of the dance performance. The part about the two dancers moving like reflections was especially clear."
+     ],
+     [
+      "B",
+      "Thanks. The editor wants me to shorten it by a hundred words. I don't know what to cut."
+     ],
+     [
+      "A",
+      "You spend almost half the first page telling us how the company was formed. Could you keep just the year it started?"
+     ],
+     [
+      "B",
+      "Probably. I also say the music was disappointing, but I haven't explained why."
+     ],
+     [
+      "A",
+      "Was it too loud? I remember some people near the speakers covering their ears."
+     ],
+     [
+      "B",
+      "For me the problem was that the same tune returned in every scene. I'll give an example and remove most of the background history."
+     ],
+     [
+      "A",
+      "That should make the review more useful for someone deciding whether to go."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Which description received praise?",
+     "o": [
+      "The building's design",
+      "The company's history",
+      "The colours of the costumes in the opening scene",
+      "The dancers moving like reflections"
+     ],
+     "a": "D",
+     "e": "<b>The dancers moving like reflections</b>. <i>I liked your review of the dance performance. The part about the two dancers moving like reflections was especially clear.</i>"
+    },
+    {
+     "q": "What has the editor requested?",
+     "o": [
+      "A longer conclusion",
+      "A second interview",
+      "Adding a hundred words of background",
+      "Cutting a hundred words"
+     ],
+     "a": "D",
+     "e": "<b>Cutting a hundred words</b>. <i>Thanks. The editor wants me to shorten it by a hundred words. I don't know what to cut.</i>"
+    },
+    {
+     "q": "What could be shortened?",
+     "o": [
+      "The performance itself",
+      "The example of movement",
+      "The editor's introduction",
+      "The history of the company"
+     ],
+     "a": "D",
+     "e": "<b>The history of the company</b>. <i>You spend almost half the first page telling us how the company was formed. Could you keep just the year it started?</i>"
+    },
+    {
+     "q": "Why did the writer dislike the music?",
+     "o": [
+      "It was repetitive",
+      "It ended too early",
+      "It was too loud",
+      "It was difficult to hear"
+     ],
+     "a": "A",
+     "e": "<b>It was repetitive</b>. <i>For me the problem was that the same tune returned in every scene. I'll give an example and remove most of the background history.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · An accessible exhibition",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "How are plans for the school exhibition going? Have you chosen the upstairs hall?"
+     ],
+     [
+      "B",
+      "We changed to the ground-floor library. The hall has more space but the lift won't be repaired until next month."
+     ],
+     [
+      "A",
+      "That makes sense. What about the student films? The library has a rule about noise."
+     ],
+     [
+      "B",
+      "We'll offer headphones and add written captions. Two volunteers have offered to check the spelling of names."
+     ],
+     [
+      "A",
+      "And the paintings? I heard some parents wanted to buy them."
+     ],
+     [
+      "B",
+      "The originals belong to the students. We'll sell postcards with their permission and use the money to pay for next year's materials."
+     ],
+     [
+      "A",
+      "Let me know when the postcards arrive. I'd like to get one for my art teacher."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why was the library chosen?",
+     "o": [
+      "The hall lift is unavailable",
+      "The library is larger",
+      "The library has more windows",
+      "The hall costs too much"
+     ],
+     "a": "A",
+     "e": "<b>The hall lift is unavailable</b>. <i>We changed to the ground-floor library. The hall has more space but the lift won't be repaired until next month.</i>"
+    },
+    {
+     "q": "What restriction affects the films?",
+     "o": [
+      "Noise control",
+      "School uniforms",
+      "Internet use",
+      "Opening dates"
+     ],
+     "a": "A",
+     "e": "<b>Noise control</b>. <i>That makes sense. What about the student films? The library has a rule about noise.</i>"
+    },
+    {
+     "q": "What will volunteers check?",
+     "o": [
+      "Headphone prices",
+      "Names in captions",
+      "Visitor ages",
+      "Painting sizes"
+     ],
+     "a": "B",
+     "e": "<b>Names in captions</b>. <i>We'll offer headphones and add written captions. Two volunteers have offered to check the spelling of names.</i>"
+    },
+    {
+     "q": "What will sales support?",
+     "o": [
+      "Student transport",
+      "Future art materials",
+      "Lift repairs",
+      "Library books"
+     ],
+     "a": "B",
+     "e": "<b>Future art materials</b>. <i>The originals belong to the students. We'll sell postcards with their permission and use the money to pay for next year's materials.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Reading a film advertisement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Today we're going to look at the short quotations that appear on film posters. They often come from much longer reviews written for newspapers or websites."
+     ],
+     [
+      "",
+      "A reviewer might write that the opening scene was a remarkable achievement but that the rest of the film failed to maintain interest. Only the words about the achievement may appear in the advertisement."
+     ],
+     [
+      "",
+      "The selected words are genuine. The problem is the impression created when a comment on one scene appears to describe the entire film. A reader needs the wider context to judge the reviewer's view."
+     ],
+     [
+      "",
+      "In class, each group will receive a poster and the original article. Mark the quoted words and underline anything nearby that changes their meaning. Pay attention to words such as although and however."
+     ],
+     [
+      "",
+      "Finally, design another advertisement using a different sentence from the same article. Your challenge is to attract an audience while representing the writer's overall opinion fairly."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Where do the poster quotations often originate?",
+     "o": [
+      "School diaries",
+      "Actor contracts",
+      "Longer reviews",
+      "Ticket forms"
+     ],
+     "a": "C",
+     "e": "<b>Longer reviews</b>. <i>Today we're going to look at the short quotations that appear on film posters. They often come from much longer reviews written for newspapers or websites.</i>"
+    },
+    {
+     "q": "Which part did the example reviewer admire?",
+     "o": [
+      "The opening scene",
+      "The whole film",
+      "The ending",
+      "The advertising"
+     ],
+     "a": "A",
+     "e": "<b>The opening scene</b>. <i>A reviewer might write that the opening scene was a remarkable achievement but that the rest of the film failed to maintain interest. Only the words about the achievement may appear in the advertisement.</i>"
+    },
+    {
+     "q": "What can be misleading?",
+     "o": [
+      "Showing an actor's face",
+      "Naming the original writer",
+      "Applying praise for one scene to everything",
+      "Printing a real quotation in small letters"
+     ],
+     "a": "C",
+     "e": "<b>Applying praise for one scene to everything</b>. <i>The selected words are genuine. The problem is the impression created when a comment on one scene appears to describe the entire film. A reader needs the wider context to judge the reviewer's view.</i>"
+    },
+    {
+     "q": "What should groups identify near a quotation?",
+     "o": [
+      "The price of a newspaper",
+      "Words affecting the quotation",
+      "Names of classmates",
+      "Details of the newspaper's readers"
+     ],
+     "a": "B",
+     "e": "<b>Words affecting the quotation</b>. <i>In class, each group will receive a poster and the original article. Mark the quoted words and underline anything nearby that changes their meaning. Pay attention to words such as although and however.</i>"
+    },
+    {
+     "q": "What is the final task?",
+     "o": [
+      "Write a full review of the performance",
+      "Make a balanced advertisement",
+      "Write a complaint",
+      "Interview a critic"
+     ],
+     "a": "B",
+     "e": "<b>Make a balanced advertisement</b>. <i>Finally, design another advertisement using a different sentence from the same article. Your challenge is to attract an audience while representing the writer's overall opinion fairly.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · The sound of an old street",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "My first documentary began with a picture of a busy street market taken by my grandfather. I wanted viewers to imagine walking between the stalls, but a photograph could tell them very little about the sounds."
+     ],
+     [
+      "",
+      "I interviewed three people who had worked there. One remembered bicycle bells. Another spoke about the call of a woman selling soup. The third remembered rain hitting the metal roof above his head."
+     ],
+     [
+      "",
+      "We recorded similar sounds at a market that is still open today. I was careful to explain this in the film because the new recordings were a reconstruction, not material from my grandfather's time."
+     ],
+     [
+      "",
+      "At an early screening, several viewers said the background noise made the interviews difficult to understand. We lowered the sound whenever somebody spoke and left longer pauses between the voices."
+     ],
+     [
+      "",
+      "The final version ends in silence, with the original photograph on screen. I wanted people to have a moment to imagine which sounds they would have noticed themselves."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What inspired the project?",
+     "o": [
+      "A theatre ticket",
+      "A recent election",
+      "A television advert",
+      "A family photograph"
+     ],
+     "a": "D",
+     "e": "<b>A family photograph</b>. <i>My first documentary began with a picture of a busy street market taken by my grandfather. I wanted viewers to imagine walking between the stalls, but a photograph could tell them very little about the sounds.</i>"
+    },
+    {
+     "q": "What did the third person remember?",
+     "o": [
+      "A soup seller",
+      "Bicycle bells",
+      "Children singing",
+      "Rain on a roof"
+     ],
+     "a": "D",
+     "e": "<b>Rain on a roof</b>. <i>I interviewed three people who had worked there. One remembered bicycle bells. Another spoke about the call of a woman selling soup. The third remembered rain hitting the metal roof above his head.</i>"
+    },
+    {
+     "q": "Why explain the source of the sounds?",
+     "o": [
+      "They belonged to another film",
+      "They were recorded much later",
+      "The market owner demanded payment",
+      "The equipment was expensive"
+     ],
+     "a": "B",
+     "e": "<b>They were recorded much later</b>. <i>We recorded similar sounds at a market that is still open today. I was careful to explain this in the film because the new recordings were a reconstruction, not material from my grandfather's time.</i>"
+    },
+    {
+     "q": "What did early viewers find difficult?",
+     "o": [
+      "Hearing the interviews",
+      "Recognising the photograph",
+      "Finding the cinema",
+      "Reading subtitles"
+     ],
+     "a": "A",
+     "e": "<b>Hearing the interviews</b>. <i>At an early screening, several viewers said the background noise made the interviews difficult to understand. We lowered the sound whenever somebody spoke and left longer pauses between the voices.</i>"
+    },
+    {
+     "q": "Why end in silence?",
+     "o": [
+      "To announce another speaker",
+      "To shorten the programme",
+      "To invite personal reflection",
+      "To cover a recording fault"
+     ],
+     "a": "C",
+     "e": "<b>To invite personal reflection</b>. <i>The final version ends in silence, with the original photograph on screen. I wanted people to have a moment to imagine which sounds they would have noticed themselves.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Our newspaper's two pages",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our student newspaper has separate pages for news and opinion. Until last term both looked almost identical, and the difference between them was easy to miss on a phone."
+     ],
+     [
+      "",
+      "We discovered the problem when readers thought a student's suggestion for free theatre tickets was an official school decision. Several families called the office to ask when tickets would be available."
+     ],
+     [
+      "",
+      "Our first response was to place the word opinion above each comment piece. We also asked news writers to name the source of factual claims and make it clear when a quotation represented one person's view."
+     ],
+     [
+      "",
+      "The changes did not mean that writers had to remove every interesting idea from the news page. They could still compare figures, describe disagreements and ask difficult questions about decisions."
+     ],
+     [
+      "",
+      "Next term we plan to invite readers to report unclear headlines through a short form. Our aim is to find out where confusion begins, rather than waiting for somebody to phone the school office."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Where was the distinction particularly hard to see?",
+     "o": [
+      "In a library catalogue",
+      "On the radio",
+      "On a phone",
+      "In the school hall"
+     ],
+     "a": "C",
+     "e": "<b>On a phone</b>. <i>Our student newspaper has separate pages for news and opinion. Until last term both looked almost identical, and the difference between them was easy to miss on a phone.</i>"
+    },
+    {
+     "q": "What was mistaken for official policy?",
+     "o": [
+      "A change to the school's performance timetable",
+      "A longer holiday",
+      "A change of teachers",
+      "A student's free ticket suggestion"
+     ],
+     "a": "D",
+     "e": "<b>A student's free ticket suggestion</b>. <i>We discovered the problem when readers thought a student's suggestion for free theatre tickets was an official school decision. Several families called the office to ask when tickets would be available.</i>"
+    },
+    {
+     "q": "What must news writers now identify?",
+     "o": [
+      "Sources of factual claims",
+      "Their favourite actors",
+      "Every reader's address",
+      "Printing costs"
+     ],
+     "a": "A",
+     "e": "<b>Sources of factual claims</b>. <i>Our first response was to place the word opinion above each comment piece. We also asked news writers to name the source of factual claims and make it clear when a quotation represented one person's view.</i>"
+    },
+    {
+     "q": "What is still allowed on the news page?",
+     "o": [
+      "Inventing quotations",
+      "Removing all sources",
+      "Presenting a proposal as approved",
+      "Comparing figures"
+     ],
+     "a": "D",
+     "e": "<b>Comparing figures</b>. <i>The changes did not mean that writers had to remove every interesting idea from the news page. They could still compare figures, describe disagreements and ask difficult questions about decisions.</i>"
+    },
+    {
+     "q": "How will readers flag unclear headlines?",
+     "o": [
+      "Through a drawing competition",
+      "By buying tickets",
+      "By attending a concert",
+      "Through a form"
+     ],
+     "a": "D",
+     "e": "<b>Through a form</b>. <i>Next term we plan to invite readers to report unclear headlines through a short form. Our aim is to find out where confusion begins, rather than waiting for somebody to phone the school office.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What kind of films do you enjoy?",["short documentaries", "see a familiar place differently"],[["Answer", "I enjoy short …"], ["Develop", "A recent one showed how a …"], ["Detail", "It helped me see …"]],"<p>I enjoy <b>short documentaries</b> about everyday work. A recent one showed how a family runs a floating market stall. It helped me <b>see a familiar place differently</b>.</p>")+
+ sq("Q2","Do you read reviews before choosing a book?",["two contrasting reviews", "give away the ending"],[["Answer", "Sometimes I read two contrasting …"], ["Develop", "I skip the final paragraphs because I …"]],"<p>Sometimes I read <b>two contrasting reviews</b> to see why people disagree. I skip the final paragraphs because I don't want anyone to <b>give away the ending</b>.</p>")+
+ sq("Q3","Where do you get local news?",["check a local newspaper", "read the full article"],[["Answer", "I usually check a …"], ["Develop", "Friends also send headlines, but I prefer …"]],"<p>I usually <b>check a local newspaper</b> on my phone. Friends also send headlines, but I prefer to <b>read the full article</b> before I share anything myself.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Have you ever visited an art exhibition?",["photography exhibition", "at different times"],[["Answer", "Yes, I went to a …"], ["Develop", "What I enjoyed most was seeing the …"], ["Detail", "I recognised my grandmother's …"]],"<p>Yes, I went to a <b>photography exhibition</b> at the library. What I enjoyed most was seeing the same street <b>at different times</b> of day. I recognised my grandmother's house in one picture.</p>")+
+ sq("Q5","Would you like to perform in public?",["going on stage", "a group performance"],[["Answer", "I'd be nervous about …"], ["Develop", "However, I would enjoy a …"], ["Detail", "My friends could help …"]],"<p>I'd be nervous about <b>going on stage</b> alone. However, I would enjoy a small part in <b>a group performance</b>. My friends could help if I forgot a line.</p>")+
+ sq("Q6","What cultural event would you recommend to visitors?",["weekend craft fair", "watch artists at work"],[["Answer", "I'd take them to …"], ["Develop", "Although the market is crowded, visitors can …"]],"<p>I'd take them to the <b>weekend craft fair</b>. Although the market is crowded, visitors can <b>watch artists at work</b> and ask about local materials.</p>");
+$("#sp2").innerHTML=
+ sq("Q","Which activity would you organise?",["a local art exhibition", "visit at different times", "spoken descriptions"],[["Choice", "I'd organise a local art …"], ["Benefit", "Students could interview artists and write short …"], ["Example", "Families could visit at different times, which …"], ["Compare", "A film discussion might encourage debate, while …"], ["Limit", "One drawback is that some works may …"], ["Decision", "I'd arrange spoken descriptions and ask artists …"]],"<p>I'd organise <b>a local art exhibition</b> in the ground-floor library. Students could interview artists and write short labels explaining the materials and stories behind the work. Families could <b>visit at different times</b>, which would help parents who work on Saturdays. A film discussion might encourage debate, while student performances could build confidence, but both require an audience at a fixed hour. One drawback is that some works may be difficult for visitors with limited vision to appreciate. I'd arrange <b>spoken descriptions</b> and ask artists for permission to offer a few samples people can touch.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["make an informed choice", "support each judgement", "name the intended audience"],[["Position", "A useful review helps a …"], ["First point", "It should first explain what the work …"], ["Example", "For a documentary about a village, for …"], ["Second point", "I would then support each judgement with …"], ["Detail", "Although a reviewer may love the film …"], ["Own idea", "My own advice is to name the …"]],"<p>A useful review helps a reader <b>make an informed choice</b>. It should first explain what the work is about without revealing every surprising moment. For a documentary about a village, for example, I would identify the central question and the people interviewed. I would then <b>support each judgement</b> with a detail, such as a scene where the camera stays with one worker throughout a difficult task. Although a reviewer may love the film, mentioning a limitation can help other viewers decide whether it suits them. My own advice is to <b>name the intended audience</b>, because children and experienced researchers may want different things.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Can an accurate photograph mislead people?",["empty seats", "the time and place"],[["Answer", "Yes …"], ["Develop", "A picture of empty seats before …"], ["Detail", "A caption giving the time and …"]],"<p>Yes. A picture of <b>empty seats</b> before a concert could suggest that nobody attended. A caption giving <b>the time and place</b> would help readers understand it.</p>")+
+ sq("F2","Should museums be free?",["free entry", "charge a small fee"],[["Answer", "I favour free entry to permanent …"], ["Develop", "Special exhibitions could still charge a …"]],"<p>I favour <b>free entry</b> to permanent collections so more families can visit. Special exhibitions could still <b>charge a small fee</b> to cover transport and insurance.</p>")+
+ sq("F3","How can students recognise a biased report?",["whose voices are missing", "supported by the evidence"],[["Answer", "They can check whose voices are missing …"], ["Develop", "A strong headline should also be …"]],"<p>They can check <b>whose voices are missing</b> and compare the story with other reports. A strong headline should also be <b>supported by the evidence</b> in the article.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Introduce the film", ["market porters"], ["I think our film club should …", "It's a short documentary about three porters …"]], ["Paragraph 1", "Evaluate two strengths", ["personal interviews", "natural sound"], ["What impressed me most was …", "One porter talks about saving …"]], ["Paragraph 2", "Concede a limitation", ["unclear map"], ["Although the camera work is beautiful, the …", "I sometimes lost track of …"]], ["Closing", "Recommend a screening", ["discussion question"], ["I'd still …", "We could ask everyone which everyday job …"]]]);
+outline($("#w3Outline"),[["Opening", "Identify the publication", ["Monday arts page"], ["I am writing about the photograph of …", "I organised the event and would like …"]], ["Paragraph 1", "Correct the claim", ["rehearsal versus opening"], ["The caption says that very …", "In fact, the photograph shows students arranging …"]], ["Paragraph 2", "Provide evidence", ["original caption", "ticket report"], ["I have attached the photographer's original caption …", "These records show that more than …"]], ["Closing", "Request specific action", ["online and print"], ["Could you please correct the online caption …", "This would give readers a fairer picture …"]]]);
+outline($("#w2Outline"),[["Introduction", "State a qualified opinion", ["value beyond ticket sales"], ["A crowded theatre is an easy sign …", "I agree that some public funding should …"]], ["Body 1", "Explain cultural value", ["small audience", "local memory"], ["One reason to support these artists is …", "Imagine a photographer spending a year recording …"]], ["Body 2", "Address costs", ["selection", "public access"], ["There is a serious …", "A town that spends money on a …"]], ["Conclusion", "Restate conditions", ["proportionate support"], ["In my view, the size of the …", "A modest grant can be justified when …"]]]);
+outline($("#w4Outline"),[["Introduction", "Describe the effect of a headline", ["first impressions"], ["For many people, the first contact with …", "Some readers share that …"]], ["Body 1", "Analyse two causes", ["space", "competition for attention"], ["A long report may describe a proposal …", "When a writer reduces this material to …"]], ["Body 2", "Suggest actions for both groups", ["precise wording", "check sources"], ["Editors could reduce these problems by checking …", "They should keep words expressing uncertainty …"]], ["Conclusion", "Explain the aim", ["interest with accuracy"], ["A headline needs to attract interest, and …", "However, accuracy should guide the …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "409 words · 10 questions · 15 minutes", "title": "The photograph outside its frame", "paras": ["On a wet evening in November, a photograph of a boy standing alone on a stage appeared on a neighbourhood news page. His arms hung by his sides and the rows of seats in front of him were empty. The headline suggested that local families had lost interest in the annual children's theatre festival. By breakfast the picture had been shared hundreds of times, often with angry comments about the cost of tickets.", "The photographer, a college student named Binh, saw the post on his way to class. He recognised the boy and the blue curtain behind him, but he did not recognise the event described in the headline. He had taken the picture at four in the afternoon during a sound check. The first performance was scheduled for seven, and every available ticket had been sold a week earlier.", "Binh opened the original photograph on his laptop. On the left, a technician was adjusting a microphone. On the right, two girls were waiting with musical instruments. The news page had cut these people out to fit a narrow space on a phone screen. The remaining picture accurately showed what had stood in front of the camera. It also made an incorrect explanation of the scene remarkably easy to believe.", "The editor responded quickly when Binh contacted her. She had received the photograph from a volunteer who assumed it showed the evening performance. She replaced the headline, restored the wider image and added a note explaining the error. She also contacted several groups that had shared the original story. Some corrected their posts, but others had saved the picture and added captions of their own.", "A week later, Binh showed both versions to a media class. Before explaining the situation, he asked students to write down three things they could see and one thing they thought had happened. Several wrote that the boy was disappointed. When asked which visible detail proved this, one student pointed to his arms. Another suggested that he might simply be waiting for instructions. The boy later confirmed that he was listening for a signal.", "Binh now sends an extra line with every photograph he submits for publication. It gives the date, the place and the activity taking place at the time. These few words cannot control every future use of an image. They can, however, give a careful editor something to check before turning an interesting moment into a story about an entire community."], "qs": [{"q": "What did the headline suggest?", "o": ["A fall in interest in children's theatre", "A rise in the number of young people performing", "A shortage of performers", "A successful opening night"], "a": "A", "e": "<b>A fall in interest in children's theatre</b>. Paragraph 1 · <i>His arms hung by his sides and the rows of seats in front of him were empty. The headline suggested that local families had lost interest in the annual children's theatre festival. By breakfast the picture had been shared hundreds of times, often with angry comments about the cost of tickets.</i>", "t": "Detail", "p": [1]}, {"q": "When was the photograph taken?", "o": ["After the final performance", "During a morning class", "At the ticket sale", "During an afternoon sound check"], "a": "D", "e": "<b>During an afternoon sound check</b>. Paragraph 2 · <i>He recognised the boy and the blue curtain behind him, but he did not recognise the event described in the headline. He had taken the picture at four in the afternoon during a sound check. The first performance was scheduled for seven, and every available ticket had been sold a week earlier.</i>", "t": "Detail", "p": [2]}, {"q": "Which fact challenges the original headline?", "o": ["Parents had organised a second event", "The weather was wet", "The curtain was blue", "Tickets had sold out"], "a": "D", "e": "<b>Tickets had sold out</b>. Paragraph 2 · <i>He had taken the picture at four in the afternoon during a sound check. The first performance was scheduled for seven, and every available ticket had been sold a week earlier.</i>", "t": "Detail", "p": [2]}, {"q": "Why was part of the photograph removed?", "o": ["To show a longer stage", "To protect a teacher's identity", "To hide a broken instrument", "To fit a phone display"], "a": "D", "e": "<b>To fit a phone display</b>. Paragraph 3 · <i>On the right, two girls were waiting with musical instruments. The news page had cut these people out to fit a narrow space on a phone screen. The remaining picture accurately showed what had stood in front of the camera.</i>", "t": "Detail", "p": [3]}, {"q": "Who does “these people” refer to in paragraph 3?", "o": ["The technician and two girls", "The festival audience", "The boy's family", "The editor and her staff"], "a": "A", "e": "<b>The technician and two girls</b>. Paragraph 3 · <i>On the left, a technician was adjusting a microphone. On the right, two girls were waiting with musical instruments. The news page had cut these people out to fit a narrow space on a phone screen.</i>", "t": "Reference", "p": [3]}, {"q": "The expression “restored” in paragraph 4 is closest in meaning to ____.", "o": ["paid for", "drew attention away from", "brought back", "removed again"], "a": "C", "e": "<b>brought back</b>. Paragraph 4 · <i>She had received the photograph from a volunteer who assumed it showed the evening performance. She replaced the headline, restored the wider image and added a note explaining the error. She also contacted several groups that had shared the original story.</i>", "t": "Vocabulary", "p": [4]}, {"q": "Why did the correction have limited reach?", "o": ["The editor refused to publish it", "Copies had spread separately", "Binh had deleted the original", "The editor corrected only the printed edition"], "a": "B", "e": "<b>Copies had spread separately</b>. Paragraph 4 · <i>The editor responded quickly when Binh contacted her. She had received the photograph from a volunteer who assumed it showed the evening performance. She replaced the headline, restored the wider image and added a note explaining the error.</i>", "t": "Detail", "p": [4]}, {"q": "Why did Binh ask students to list visible details?", "o": ["To choose a festival winner", "To test their knowledge of music", "To distinguish facts from interpretations", "To compare the technical quality of the two pictures"], "a": "C", "e": "<b>To distinguish facts from interpretations</b>. Paragraph 5 · <i>A week later, Binh showed both versions to a media class. Before explaining the situation, he asked students to write down three things they could see and one thing they thought had happened.</i>", "t": "Detail", "p": [5]}, {"q": "What was the boy doing?", "o": ["Looking for his parents", "Thinking about ticket prices", "Showing disappointment", "Waiting for a signal"], "a": "D", "e": "<b>Waiting for a signal</b>. Paragraph 5 · <i>Another suggested that he might simply be waiting for instructions. The boy later confirmed that he was listening for a signal.</i>", "t": "Detail", "p": [5]}, {"q": "What is the central idea?", "o": ["Online photographs should always be narrow", "Missing context can make a true image misleading", "Local news should avoid the arts", "A wider image always reveals exactly how people feel"], "a": "B", "e": "The best answer is <b>“Missing context can make a true image misleading”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "421 words · 10 questions · 15 minutes", "title": "A gallery you can touch", "paras": ["At most exhibitions the instruction that visitors notice first is a request to keep their hands away from the objects. At a small gallery beside the railway station, the opposite invitation appears above a wooden table. Visitors are asked to close their eyes, reach into a cloth bag and describe whatever they find inside. On my first visit I found a piece of clay shaped like a folded leaf.", "The gallery was established by three artists who wanted people with different levels of vision to experience the same exhibition together. Their first plan was to make small copies of famous statues. After several workshops with local residents, they decided that copying existing work was less interesting than asking artists to design objects specifically for hands to explore. The change affected everything from the choice of material to the height of the tables.", "One artist made a series of boxes that become warmer the longer a visitor holds them. Another joined smooth stones with lengths of soft rope. Picking up a single stone changes the position of several others, producing a quiet sound as they come together. A child beside me described the work as a family trying to get comfortable on a small sofa. I had been thinking about boats tied together in a storm.", "The labels are unusual too. Instead of naming the subject immediately, they offer questions in large print, raised dots and recorded speech. Which part feels heaviest? Does the surface change near the edge? Visitors who want to know the artist's intention can lift a cover to find a short explanation. The artists say that the cover gives people time to develop an interpretation of their own.", "There are limits to the experiment. Some materials wear out quickly, and cleaning delicate surfaces between groups takes time. When a rope broke during a busy weekend, the gallery closed the stone display for three days. One visitor suggested keeping a second version ready for use. The artist preferred to repair the original because the marks left by earlier hands had become part of the work.", "I returned with a friend who usually walks through exhibitions faster than I do. This time we spent nearly twenty minutes discussing a single box. We disagreed about whether the warmth felt welcoming or slightly uncomfortable. On the train home, I realised that neither of us had looked for the artist's explanation. For once, the most memorable part of a gallery visit was a conversation that continued long after we had left the room."], "qs": [{"q": "What are visitors invited to do first?", "o": ["Identify an object by touch", "Photograph a statue", "Draw the station", "Read a long description"], "a": "A", "e": "<b>Identify an object by touch</b>. Paragraph 1 · <i>At most exhibitions the instruction that visitors notice first is a request to keep their hands away from the objects. At a small gallery beside the railway station, the opposite invitation appears above a wooden table.</i>", "t": "Detail", "p": [1]}, {"q": "Why did the artists change their original plan?", "o": ["Residents wanted paintings", "The station needed new furniture", "Residents wanted exact copies of familiar sculptures", "Residents inspired designs made for touch"], "a": "D", "e": "<b>Residents inspired designs made for touch</b>. Paragraph 2 · <i>Their first plan was to make small copies of famous statues. After several workshops with local residents, they decided that copying existing work was less interesting than asking artists to design objects specifically for hands to explore. The change affected everything from the choice of material to the height of the tables.</i>", "t": "Detail", "p": [2]}, {"q": "How does the stone work produce sound?", "o": ["Visitors sing into a box", "The stones contain batteries", "Moving one stone affects others", "A speaker plays music"], "a": "C", "e": "<b>Moving one stone affects others</b>. Paragraph 3 · <i>Another joined smooth stones with lengths of soft rope. Picking up a single stone changes the position of several others, producing a quiet sound as they come together. A child beside me described the work as a family trying to get comfortable on a small sofa.</i>", "t": "Detail", "p": [3]}, {"q": "What does the child's comment illustrate?", "o": ["Children need simpler labels", "One work can inspire different ideas", "The sofa was part of the display", "A child's interpretation depends on reading a label"], "a": "B", "e": "<b>One work can inspire different ideas</b>. Paragraph 3 · <i>Picking up a single stone changes the position of several others, producing a quiet sound as they come together. A child beside me described the work as a family trying to get comfortable on a small sofa. I had been thinking about boats tied together in a storm.</i>", "t": "Inference", "p": [3]}, {"q": "What does “they” refer to in paragraph 4?", "o": ["The tables", "The materials", "The labels", "The visitors"], "a": "C", "e": "<b>The labels</b>. Paragraph 4 · <i>The labels are unusual too. Instead of naming the subject immediately, they offer questions in large print, raised dots and recorded speech.</i>", "t": "Reference", "p": [4]}, {"q": "What is the purpose of the cover?", "o": ["To display train times", "To prevent questions from distracting the artist", "To let visitors form their own ideas", "To protect visitors' hands"], "a": "C", "e": "<b>To let visitors form their own ideas</b>. Paragraph 4 · <i>Visitors who want to know the artist's intention can lift a cover to find a short explanation. The artists say that the cover gives people time to develop an interpretation of their own.</i>", "t": "Purpose", "p": [4]}, {"q": "The expression “delicate” in paragraph 5 is closest in meaning to ____.", "o": ["brightly coloured", "very old", "easily damaged", "heavy"], "a": "C", "e": "<b>easily damaged</b>. Paragraph 5 · <i>There are limits to the experiment. Some materials wear out quickly, and cleaning delicate surfaces between groups takes time. When a rope broke during a busy weekend, the gallery closed the stone display for three days.</i>", "t": "Vocabulary", "p": [5]}, {"q": "Why did the artist want the original repaired?", "o": ["A copy would be much larger", "The artist wanted to test a completely different material", "The gallery lacked tables", "Earlier visitors had left meaningful marks"], "a": "D", "e": "<b>Earlier visitors had left meaningful marks</b>. Paragraph 5 · <i>One visitor suggested keeping a second version ready for use. The artist preferred to repair the original because the marks left by earlier hands had become part of the work.</i>", "t": "Detail", "p": [5]}, {"q": "What did the writer especially remember?", "o": ["Reading the artist's notes", "Sharing opinions with a friend", "Missing the train", "Hearing the artist explain a favourite piece"], "a": "B", "e": "<b>Sharing opinions with a friend</b>. Paragraph 6 · <i>I returned with a friend who usually walks through exhibitions faster than I do. This time we spent nearly twenty minutes discussing a single box.</i>", "t": "Detail", "p": [6]}, {"q": "How would the writer probably describe the gallery?", "o": ["Engaging despite practical difficulties", "Successful only for young children", "Uninteresting because explanations are hidden", "Too traditional to be useful"], "a": "A", "e": "The best answer is <b>“Engaging despite practical difficulties”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "421 words · 10 questions · 15 minutes", "title": "A review before the curtain falls", "paras": ["A theatre critic usually watches a finished performance, goes home and writes about it for people who are deciding whether to buy a ticket. In one coastal town, a group of young reviewers has been invited into the theatre several weeks earlier. They sit in the front row during rehearsals, take notes and deliver their first reviews directly to the people on stage.", "The idea came from a director who was preparing a play about a family leaving a fishing village. She had grown up in a city and worried that some scenes might seem strange to people familiar with life beside the sea. She invited six students from local families to watch an early rehearsal. The students were given bus fares and a meal, but they were free to say whatever they thought.", "Their first comments concerned small physical details. A character carried a heavy net as if it were a shopping bag. Two brothers spoke politely to each other even while arguing over money. The students demonstrated how their own relatives might have moved or spoken. The actors tried several suggestions, keeping some and dropping others. A short argument that had previously sounded formal suddenly made the whole room laugh.", "One disagreement lasted much longer. The students wanted the youngest daughter to stay in the village at the end of the play. The director felt that her departure was essential to the story. Instead of asking the group to vote, she asked what made the departure difficult to accept. The students explained that the daughter had hardly mentioned her plans before the final scene. A brief conversation added near the beginning made her later decision easier to understand.", "When the play opened, the students wrote individual reviews for a local website. Each began with a note describing their earlier involvement. One praised the changes to the dialogue but criticised the slow movement between scenes. Another admitted that he found it hard to judge a joke fairly after hearing it in six different versions. The editor published both comments without asking the theatre for approval.", "Can somebody who helped shape a play review it independently? The editor believes readers should have enough information to decide that for themselves. She also commissioned a review from a visitor who knew nothing about the rehearsals. The two kinds of writing served different purposes. One described what a paying audience might experience on a first visit. The other showed how many decisions, disagreements and experiments can lie behind an apparently natural moment on stage."], "qs": [{"q": "What is unusual about the first reviews?", "o": ["They reach performers during rehearsals", "They are written by actors", "They are printed on tickets", "They appear after the theatre closes"], "a": "A", "e": "<b>They reach performers during rehearsals</b>. Paragraph 1 · <i>In one coastal town, a group of young reviewers has been invited into the theatre several weeks earlier. They sit in the front row during rehearsals, take notes and deliver their first reviews directly to the people on stage.</i>", "t": "Detail", "p": [1]}, {"q": "Why did the director invite local students?", "o": ["To choose actors who had grown up beside the sea", "To advertise city life", "To assess the realism of the play", "To replace absent actors"], "a": "C", "e": "<b>To assess the realism of the play</b>. Paragraph 2 · <i>The idea came from a director who was preparing a play about a family leaving a fishing village. She had grown up in a city and worried that some scenes might seem strange to people familiar with life beside the sea.</i>", "t": "Detail", "p": [2]}, {"q": "What seemed unrealistic about the net?", "o": ["It was the wrong colour", "It was missing from the stage", "It was carried too casually", "It had no holes"], "a": "C", "e": "<b>It was carried too casually</b>. Paragraph 3 · <i>Their first comments concerned small physical details. A character carried a heavy net as if it were a shopping bag. Two brothers spoke politely to each other even while arguing over money.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “previously” in paragraph 3 is closest in meaning to ____.", "o": ["slowly", "before", "secretly", "occasionally"], "a": "B", "e": "<b>before</b>. Paragraph 3 · <i>The actors tried several suggestions, keeping some and dropping others. A short argument that had previously sounded formal suddenly made the whole room laugh.</i>", "t": "Vocabulary", "p": [3]}, {"q": "How was the dispute about the daughter resolved?", "o": ["The students voted to keep her home", "An earlier scene explained her plans", "The last scene was removed", "Her brothers left instead"], "a": "B", "e": "<b>An earlier scene explained her plans</b>. Paragraph 4 · <i>Instead of asking the group to vote, she asked what made the departure difficult to accept. The students explained that the daughter had hardly mentioned her plans before the final scene. A brief conversation added near the beginning made her later decision easier to understand.</i>", "t": "Detail", "p": [4]}, {"q": "In paragraph 4, who does “her” refer to in “her departure”?", "o": ["A student critic", "The youngest daughter", "The editor", "The director"], "a": "B", "e": "<b>The youngest daughter</b>. Paragraph 4 · <i>One disagreement lasted much longer. The students wanted the youngest daughter to stay in the village at the end of the play. The director felt that her departure was essential to the story.</i>", "t": "Reference", "p": [4]}, {"q": "What did each published review disclose?", "o": ["The writer's earlier involvement", "The director's private comments on each scene", "The ending of the play", "The production budget"], "a": "A", "e": "<b>The writer's earlier involvement</b>. Paragraph 5 · <i>When the play opened, the students wrote individual reviews for a local website. Each began with a note describing their earlier involvement. One praised the changes to the dialogue but criticised the slow movement between scenes.</i>", "t": "Detail", "p": [5]}, {"q": "Why was one student unsure about a joke?", "o": ["The actors spoke too quietly", "He had heard many versions", "He had missed the scene", "The editor disliked it"], "a": "B", "e": "<b>He had heard many versions</b>. Paragraph 5 · <i>One praised the changes to the dialogue but criticised the slow movement between scenes. Another admitted that he found it hard to judge a joke fairly after hearing it in six different versions. The editor published both comments without asking the theatre for approval.</i>", "t": "Detail", "p": [5]}, {"q": "Why was an outside reviewer added?", "o": ["To give a first-time viewer's perspective", "To settle the argument by voting", "To promote the director's next play", "To teach the students grammar"], "a": "A", "e": "<b>To give a first-time viewer's perspective</b>. Paragraph 6 · <i>The two kinds of writing served different purposes. One described what a paying audience might experience on a first visit. The other showed how many decisions, disagreements and experiments can lie behind an apparently natural moment on stage.</i>", "t": "Detail", "p": [6]}, {"q": "Which issue does the article explore?", "o": ["The financial risks of touring theatres", "How local audiences should select a theatre director", "The value of online ticket sales", "How involvement can affect a review"], "a": "D", "e": "The best answer is <b>“How involvement can affect a review”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "411 words · 10 questions · 15 minutes", "title": "What a small radio station saves", "paras": ["A wooden cupboard in the office of Hill Street Radio contains forty years of local history. The shelves hold boxes of recordings made at school concerts, public meetings, football matches and street markets. Some boxes carry detailed labels. Others give only a date or a first name. When the station decided to move to a smaller building, the cupboard became the subject of a surprisingly difficult discussion.", "The station could afford to turn only a quarter of the recordings into digital files before the move. An early proposal gave priority to interviews with well-known visitors. Such recordings, the station manager argued, would attract attention and might encourage people to donate money for the rest of the collection. A retired presenter raised a different question. How many other stations already had interviews with those same visitors?", "To explore her point, the team played two recordings at a public meeting. The first was a clear interview with a famous actor who had given almost identical answers on national television. The second was a noisy report from a market that had closed twenty years ago. Behind the reporter's voice, a woman could be heard calling out the prices of vegetables. Several listeners immediately recognised her.", "The woman had been known for inventing short rhymes about the produce she sold. Her family had photographs of her stall but no recording of her voice. A researcher in the audience was equally interested in the different accents of shoppers heard in the background. Neither the rhymes nor the accents appeared on the label, which simply read “Market repairs, Tuesday morning”.", "The meeting changed the way volunteers approached the collection. Before deciding what to keep, they now listen to samples from the beginning, middle and end of each recording. They record the names of places and speakers where possible and note sounds that might matter to future listeners. They also flag private conversations that may require permission before being made available to the public.", "The station has kept some famous interviews, particularly those in which visitors discuss the town itself. It has also found temporary storage for the remaining boxes in a college basement. There is no guarantee that enough money will become available to save everything. For the manager, the most important change is a new understanding of what makes a recording valuable. Sometimes the only surviving record of a familiar voice is hidden behind the person who was supposed to be the subject of the programme."], "qs": [{"q": "What prompted the discussion?", "o": ["A move to smaller premises", "A visit by an actor", "A broken microphone", "A new football season"], "a": "A", "e": "<b>A move to smaller premises</b>. Paragraph 1 · <i>Others give only a date or a first name. When the station decided to move to a smaller building, the cupboard became the subject of a surprisingly difficult discussion.</i>", "t": "Detail", "p": [1]}, {"q": "What proportion could be digitised initially?", "o": ["Three quarters", "One half", "One quarter", "All of it"], "a": "C", "e": "<b>One quarter</b>. Paragraph 2 · <i>The station could afford to turn only a quarter of the recordings into digital files before the move. An early proposal gave priority to interviews with well-known visitors.</i>", "t": "Detail", "p": [2]}, {"q": "Why did the manager favour famous guests?", "o": ["Their interviews were shorter", "Their voices were always clearer", "They had paid for storage", "They might attract donations"], "a": "D", "e": "<b>They might attract donations</b>. Paragraph 2 · <i>An early proposal gave priority to interviews with well-known visitors. Such recordings, the station manager argued, would attract attention and might encourage people to donate money for the rest of the collection. A retired presenter raised a different question.</i>", "t": "Detail", "p": [2]}, {"q": "What made the market recording special?", "o": ["The actor appeared unexpectedly", "A rare performance by a nationally famous actor", "A familiar voice behind the report", "The sound was professionally mixed"], "a": "C", "e": "<b>A familiar voice behind the report</b>. Paragraph 3 · <i>The second was a noisy report from a market that had closed twenty years ago. Behind the reporter's voice, a woman could be heard calling out the prices of vegetables. Several listeners immediately recognised her.</i>", "t": "Detail", "p": [3]}, {"q": "What does “her stall” refer to in paragraph 4?", "o": ["The researcher's stall", "The vegetable seller's stall", "The manager's stall", "The presenter's stall"], "a": "B", "e": "<b>The vegetable seller's stall</b>. Paragraph 4 · <i>The woman had been known for inventing short rhymes about the produce she sold. Her family had photographs of her stall but no recording of her voice.</i>", "t": "Reference", "p": [4]}, {"q": "What interested the researcher?", "o": ["Local accents", "Photographic equipment", "The actor's career", "The cost of repairs"], "a": "A", "e": "<b>Local accents</b>. Paragraph 4 · <i>Her family had photographs of her stall but no recording of her voice. A researcher in the audience was equally interested in the different accents of shoppers heard in the background. Neither the rhymes nor the accents appeared on the label, which simply read “Market repairs, Tuesday morning”.</i>", "t": "Detail", "p": [4]}, {"q": "The expression “flag” in paragraph 5 is closest in meaning to ____.", "o": ["translate", "play in public", "erase immediately", "mark for attention"], "a": "D", "e": "<b>mark for attention</b>. Paragraph 5 · <i>They record the names of places and speakers where possible and note sounds that might matter to future listeners. They also flag private conversations that may require permission before being made available to the public.</i>", "t": "Vocabulary", "p": [5]}, {"q": "What can be inferred about labels?", "o": ["They guarantee permission", "They always identify speakers", "They are written by researchers", "They may miss valuable material"], "a": "D", "e": "<b>They may miss valuable material</b>. Paragraph 5 · <i>They record the names of places and speakers where possible and note sounds that might matter to future listeners. They also flag private conversations that may require permission before being made available to the public.</i>", "t": "Inference", "p": [5]}, {"q": "Which famous interviews were especially valued?", "o": ["Those discussing the town", "Those repeated on national television", "Those with short answers", "Those recorded in a basement"], "a": "A", "e": "<b>Those discussing the town</b>. Paragraph 6 · <i>The station has kept some famous interviews, particularly those in which visitors discuss the town itself. It has also found temporary storage for the remaining boxes in a college basement.</i>", "t": "Detail", "p": [6]}, {"q": "What broader question does the article address?", "o": ["How to become a local celebrity", "Choosing what to preserve", "How to improve market prices", "Finding the most profitable subject for a programme"], "a": "B", "e": "The best answer is <b>“Choosing what to preserve”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep17-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep17-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep17-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep17-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Choose the word or phrase for this definition. <i>a long fictional story in book form</i>", "o": ["entertainment", "painting", "audience", "novel"], "a": "D", "e": "<b>novel</b> (n) · tiểu thuyết. Example: <i>read a novel</i>."}, {"q": "Choose the word or phrase for this definition. <i>the suppression of material considered unacceptable</i>", "o": ["censorship", "exhibition", "audience", "representation"], "a": "A", "e": "<b>censorship</b> (n) · sự kiểm duyệt. Example: <i>debate censorship</i>."}, {"q": "Choose the word or phrase for this definition. <i>show a person or situation in a particular way</i>", "o": ["commercial", "broadcast", "bias", "portray"], "a": "D", "e": "<b>portray</b> (v) · khắc họa. Example: <i>portray a character</i>."}, {"q": "Choose the word or phrase for this definition. <i>reporting of an event by the media</i>", "o": ["coverage", "bias", "painting", "performance"], "a": "A", "e": "<b>coverage</b> (n) · việc đưa tin. Example: <i>news coverage</i>."}, {"q": "Complete the phrase for “cách thể hiện đại diện”. <i>cultural ____</i>", "o": ["representation", "audience", "entertainment", "novel"], "a": "A", "e": "<b>cultural representation</b> · how a group is shown or included in media."}, {"q": "Which term means “the title of a news story”?", "o": ["representation", "advertisement", "headline", "coverage"], "a": "C", "e": "<b>headline</b> (n) · tiêu đề tin. Example: <i>read a headline</i>."}, {"q": "Which term means “an unfair preference for one side”?", "o": ["novel", "bias", "exhibition", "review"], "a": "B", "e": "<b>bias</b> (n) · thiên kiến. Example: <i>recognise media bias</i>."}, {"q": "Which term means “the ability to produce original ideas”?", "o": ["creativity", "censorship", "coverage", "performance"], "a": "A", "e": "<b>creativity</b> (n) · sự sáng tạo. Example: <i>encourage creativity</i>."}, {"q": "Which expression best matches “a published opinion of a book, film or show”?", "o": ["exhibition", "advertisement", "painting", "review"], "a": "D", "e": "<b>review</b> (n v) · bài đánh giá hoặc đánh giá. Example: <i>write a review</i>."}, {"q": "Which term means “the people watching or listening to a show”?", "o": ["novel", "representation", "creativity", "audience"], "a": "D", "e": "<b>audience</b> (n) · khán giả. Example: <i>a live audience</i>."}, {"q": "Complete the phrase for “tiểu thuyết”. <i>read a ____</i>", "o": ["headline", "novel", "audience", "creativity"], "a": "B", "e": "<b>read a novel</b> · a long fictional story in book form."}, {"q": "Complete the phrase for “sự sáng tạo”. <i>encourage ____</i>", "o": ["novel", "creativity", "coverage", "advertisement"], "a": "B", "e": "<b>encourage creativity</b> · the ability to produce original ideas."}, {"q": "Which term means “a picture made with paint”?", "o": ["entertainment", "creativity", "painting", "representation"], "a": "C", "e": "<b>painting</b> (n) · bức tranh. Example: <i>an oil painting</i>."}, {"q": "Choose the word or phrase for this definition. <i>transmit a programme on radio or television</i>", "o": ["painting", "portray", "broadcast", "commercial"], "a": "C", "e": "<b>broadcast</b> (v n) · phát sóng hoặc chương trình phát. Example: <i>broadcast a concert</i>."}, {"q": "Which expression best matches “related to business and making money”?", "o": ["commercial", "coverage", "representation", "censorship"], "a": "A", "e": "<b>commercial</b> (adj) · thuộc thương mại. Example: <i>commercial success</i>."}, {"q": "Which expression best matches “how a group is shown or included in media”?", "o": ["representation", "critical review", "creativity", "performance"], "a": "A", "e": "<b>representation</b> (n) · cách thể hiện đại diện. Example: <i>cultural representation</i>."}, {"q": "Complete the phrase for “bài đánh giá hoặc đánh giá”. <i>write a ____</i>", "o": ["headline", "critical review", "review", "painting"], "a": "C", "e": "<b>write a review</b> · a published opinion of a book, film or show."}, {"q": "Which expression best matches “activities intended to amuse people”?", "o": ["exhibition", "entertainment", "creativity", "performance"], "a": "B", "e": "<b>entertainment</b> (n) · giải trí. Example: <i>popular entertainment</i>."}, {"q": "Choose the word or phrase for this definition. <i>an act of presenting a play, dance or piece of music</i>", "o": ["headline", "exhibition", "performance", "entertainment"], "a": "C", "e": "<b>performance</b> (n) · buổi biểu diễn. Example: <i>a live performance</i>."}, {"q": "Which expression best matches “a public display of works or objects”?", "o": ["exhibition", "performance", "entertainment", "bias"], "a": "A", "e": "<b>exhibition</b> (n) · triển lãm. Example: <i>visit an exhibition</i>."}, {"q": "Complete the phrase for “sự kiểm duyệt”. <i>debate ____</i>", "o": ["critical review", "performance", "entertainment", "censorship"], "a": "D", "e": "<b>debate censorship</b> · the suppression of material considered unacceptable."}, {"q": "Complete the phrase for “tiêu đề tin”. <i>read a ____</i>", "o": ["representation", "headline", "bias", "review"], "a": "B", "e": "<b>read a headline</b> · the title of a news story."}, {"q": "Which term means “a paid message promoting a product”?", "o": ["critical review", "coverage", "advertisement", "bias"], "a": "C", "e": "<b>advertisement</b> (n) · quảng cáo. Example: <i>a television advertisement</i>."}, {"q": "Which expression best matches “a reasoned assessment of a work's strengths and weaknesses”?", "o": ["headline", "representation", "performance", "critical review"], "a": "D", "e": "<b>critical review</b> (n phr) · bài đánh giá có phân tích. Example: <i>a critical review</i>."}, {"q": "Complete the phrase for “việc đưa tin”. <i>news ____</i>", "o": ["exhibition", "coverage", "novel", "entertainment"], "a": "B", "e": "<b>news coverage</b> · reporting of an event by the media."}, {"q": "The book takes place in winter, ____ the film is set in summer.", "o": ["despite", "because of", "whereas", "however"], "a": "C", "e": "Use whereas to compare two different people, things or viewpoints in one sentence. The book takes place in winter, <b>whereas</b> the film is set in summer."}, {"q": "In spite ____ its simple plot, the film held my attention.", "o": ["to", "for", "with", "of"], "a": "D", "e": "Keep all three words together before a noun or an -ing form. In spite <b>of</b> its simple plot, the film held my attention."}, {"q": "____ the rain, the audience remained outside.", "o": ["Although", "In spite", "Even though", "In spite of"], "a": "D", "e": "Keep all three words together before a noun or an -ing form. <b>In spite of</b> the rain, the audience remained outside."}, {"q": "Despite ____ several awards, the film attracted few viewers.", "o": ["won", "to win", "win", "winning"], "a": "D", "e": "Use an -ing clause when the understood subject matches the main subject. Despite <b>winning</b> several awards, the film attracted few viewers."}, {"q": "It was in the courtyard ____ the interview took place.", "o": ["what", "whose", "that", "who"], "a": "C", "e": "It was + place + that puts the focus on the location. It was in the courtyard <b>that</b> the interview took place."}, {"q": "The actors were excellent. ____, the plot was hard to follow.", "o": ["Despite", "However", "Even though", "Whereas"], "a": "B", "e": "However can link two contrasting sentences. It is followed by a comma in this position. The actors were excellent. <b>However</b>, the plot was hard to follow."}, {"q": "The article ____ that the show had sold out.", "o": ["said", "asked to", "told", "spoke to"], "a": "A", "e": "Name the source of an opinion. Said can introduce a clause directly, while told normally needs a listener. The article <b>said</b> that the show had sold out."}, {"q": "The ending is not ____ as the beginning.", "o": ["powerfully", "most powerful", "as powerful", "more powerful"], "a": "C", "e": "Use not as + adjective + as to compare two things. The ending is not <b>as powerful</b> as the beginning."}, {"q": "In spite of ____ only ten minutes, the documentary tells a complex story.", "o": ["last", "lasting", "to last", "lasted"], "a": "B", "e": "Use an -ing clause when the understood subject matches the main subject. In spite of <b>lasting</b> only ten minutes, the documentary tells a complex story."}, {"q": "Some newspapers focus on politics, ____ others cover entertainment.", "o": ["despite", "however", "while", "in spite of"], "a": "C", "e": "While can contrast two preferences. Some newspapers focus on politics, <b>while</b> others cover entertainment."}, {"q": "____ I found difficult was the final chapter.", "o": ["What", "It", "That", "When"], "a": "A", "e": "What means the thing that. The opening clause acts as the subject. <b>What</b> I found difficult was the final chapter."}, {"q": "____ interested me most was the choice of music.", "o": ["What", "It", "Who", "Which"], "a": "A", "e": "What means the thing that. The opening clause acts as the subject. <b>What</b> interested me most was the choice of music."}, {"q": "It ____ the final scene that made me cry yesterday.", "o": ["be", "has", "was", "were"], "a": "C", "e": "Use it as the introductory subject to emphasise one element. It <b>was</b> the final scene that made me cry yesterday."}, {"q": "We continued watching ____ the poor sound quality.", "o": ["even though", "although", "but", "despite"], "a": "D", "e": "Although introduces a clause with a subject and verb. Despite takes a noun phrase or an -ing form. We continued watching <b>despite</b> the poor sound quality."}, {"q": "The director ____ reporters that filming would continue.", "o": ["suggested to them", "said", "told", "explaining"], "a": "C", "e": "Name the source of an opinion. Said can introduce a clause directly, while told normally needs a listener. The director <b>told</b> reporters that filming would continue."}, {"q": "What the audience wanted ____ a clear ending.", "o": ["was", "be", "to be", "were"], "a": "A", "e": "What means the thing that. The opening clause acts as the subject. What the audience wanted <b>was</b> a clear ending."}, {"q": "Which sentence contrasts two preferences?", "o": ["Linh likes drama if I prefer comedy.", "Linh likes drama, whereas I prefer comedy.", "Linh likes drama because I prefer comedy.", "Linh likes drama, so I prefer comedy."], "a": "B", "e": "Use whereas to compare two different people, things or viewpoints in one sentence. <b>Linh likes drama, whereas I prefer comedy.</b>"}, {"q": "The painter, ____ studio overlooks the river, works at night.", "o": ["that", "whom", "whose", "who"], "a": "C", "e": "Whose marks possession and introduces a noun such as work or photographs. The painter, <b>whose</b> studio overlooks the river, works at night."}, {"q": "I spoke to a musician ____ sister designed the costumes.", "o": ["who", "which", "whom", "whose"], "a": "D", "e": "Whose marks possession and introduces a noun such as work or photographs. I spoke to a musician <b>whose</b> sister designed the costumes."}, {"q": "The live performance was ____ than the recording.", "o": ["as exciting", "exciting", "most exciting", "more exciting"], "a": "D", "e": "A comparative links two things. Use clearer or more convincing, never a double comparative. The live performance was <b>more exciting</b> than the recording."}, {"q": "This headline is ____ than the one in yesterday's paper.", "o": ["clearer", "as clear", "clearest", "more clearer"], "a": "A", "e": "A comparative links two things. Use clearer or more convincing, never a double comparative. This headline is <b>clearer</b> than the one in yesterday's paper."}, {"q": "Which word signals an unexpected contrast in “The review was positive. ____, sales fell.”?", "o": ["Nevertheless", "Consequently", "Similarly", "Therefore"], "a": "A", "e": "Nevertheless introduces a result contrary to expectations. Which word signals an unexpected contrast in “The review was positive. <b>Nevertheless</b>, sales fell.”?"}, {"q": "The artist accepted the invitation ____ she was very busy.", "o": ["despite", "even though", "in spite of", "however"], "a": "B", "e": "Even though introduces a full clause of concession. The artist accepted the invitation <b>even though</b> she was very busy."}, {"q": "____ the tickets were expensive, we decided to go.", "o": ["However", "Although", "Despite", "In spite of"], "a": "B", "e": "Although introduces a clause with a subject and verb. Despite takes a noun phrase or an -ing form. <b>Although</b> the tickets were expensive, we decided to go."}, {"q": "It was the producer ____ paid for the extra scene.", "o": ["whose", "who", "which", "whom"], "a": "B", "e": "Use who to emphasise a person in an it-cleft. It was the producer <b>who</b> paid for the extra scene."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep17-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

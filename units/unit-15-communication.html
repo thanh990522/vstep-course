@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 15 · Communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 15</span><h1><span class="hl">Communication</span></h1><span class="vi-t">Giao tiếp</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Reporting speech and asking indirectly</h2><p class="lead">Check who said what. Change the viewpoint when necessary, keep the speaker's level of certainty and use statement order in embedded questions.</p></div>
+  <div class="box"><h3>1 · Reporting past conversations</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Speech verbs</td><td><span class="fml f-pos">say something / tell someone</span><br>Tell normally takes a person before the message. Say takes the message directly or uses to before the listener.</td><td><span class="eg">She <b>told</b> me that she would reply.</span></td></tr>
+    <tr><td>Backshift</td><td><span class="fml f-q">am → was, work → worked</span><br>When a past report refers to a situation that has ended, shift present forms into the past.</td><td><span class="eg">He told us the phone <b>was</b> broken at the time but later fixed.</span></td></tr>
+    <tr><td>Earlier actions</td><td><span class="fml f-neg">past perfect · had + past participle</span><br>Use the past perfect to make clear that an action happened before another past event.</td><td><span class="eg">They told us the organiser <b>had sent</b> invitations before he resigned.</span></td></tr>
+    <tr><td>Reported future</td><td><span class="fml f-pos">will → would</span><br>Would expresses a future action viewed from the past. Do not turn a possibility into a promise.</td><td><span class="eg">He said he <b>would call</b> if he needed help, but he never did.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Indirect questions and requests</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Wh-questions</td><td><span class="fml f-q">question word + subject + verb</span><br>An indirect question keeps the question word but uses statement order.</td><td><span class="eg">Do you know <b>where the hall is</b> on this map?</span></td></tr>
+    <tr><td>Yes or no</td><td><span class="fml f-neg">ask if / whether + clause</span><br>Use if or whether for a reported question with no question word. Only whether fits directly before or not here.</td><td><span class="eg">They asked <b>whether</b> or not a reply was needed.</span></td></tr>
+    <tr><td>Requests</td><td><span class="fml f-pos">ask + object + to-infinitive</span><br>Report a request with ask and a person followed by to and a verb.</td><td><span class="eg">We asked our guests <b>to wait</b> for confirmation.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Instructions, suggestions and promises</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Negative instructions</td><td><span class="fml f-q">tell + object + not to + verb</span><br>Put not before the infinitive to report a negative instruction.</td><td><span class="eg">She warned him <b>not to share</b> the draft yet.</span></td></tr>
+    <tr><td>Suggestions</td><td><span class="fml f-neg">suggest + verb-ing</span><br>Suggest can take an activity in the -ing form or a clause starting with that.</td><td><span class="eg">The chair suggested <b>checking</b> with absent members first.</span></td></tr>
+    <tr><td>Commitments</td><td><span class="fml f-pos">agree / promise + to-infinitive</span><br>Use an infinitive after agree or promise when the speaker will perform the action.</td><td><span class="eg">I promised <b>to explain</b> the delay to our guests.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · After the planning meeting</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Keeping in touch</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Listening and misunderstandings</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your class meeting will start at nine in Room 6 to plan the fair. An outdoor visit afterwards is possible but unconfirmed. Choose how to pass this change to an absent partner and check what they understood.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>forward a screenshot</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>make a phone call</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>send a short written summary and ask for a reply</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">clear responsibilities</div>
+        <div class="center">What makes team communication effective?</div>
+        <div class="br">careful listening</div>
+        <div class="br">feedback</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · The message after three forwards</button>
+      <button data-r="2" aria-pressed="false">Part 2 · Listening with a pencil</button>
+      <button data-r="3" aria-pressed="false">Part 3 · The silence at the other end</button>
+      <button data-r="4" aria-pressed="false">Part 4 · A complaint worth keeping</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Informal email · reporting a meeting</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Formal email · clarifying instructions</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Discussion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Advantages and disadvantages</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Informal email · reporting a meeting · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your classmate Minh missed a meeting about a college fair. Write to Minh reporting a statement, a question and a request. Distinguish confirmed arrangements from suggestions and say what Minh should do next.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Hi Minh, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Explain why you are writing.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Report a statement and question.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Report a request and identify an unconfirmed idea.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Ask for a reply.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check reporting speech and asking indirectly.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · reporting a meeting · 126 words</div>
+            <div class="letter">
+              <p>Hi Minh,</p>
+              <p>You asked what happened at yesterday's meeting about the college fair. I've just checked my notes, and there are three things you need to know.</p>
+              <p>Our teacher <b>said that</b> the fair would start at nine on Saturday in the main hall. That's definite. She also <b>asked whether</b> our group could bring a small speaker for the interviews. I said I'd check with you first.</p>
+              <p>The organiser <b>asked us to send</b> a copy of our poster by Thursday evening. Lan suggested putting a second display outside the café, but nobody has agreed to that yet. Please don't print another copy for now.</p>
+              <p>Could you let me know tonight if your speaker is available? I'll send you the latest poster after dinner.</p>
+              <p>See you soon,<br>Hoa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Formal email · clarifying instructions · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You have received two different sets of instructions for a public speaking course. Write to the coordinator, Mr Vu. Describe the conflicting information, ask two indirect questions and request a written reply.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Dear Mr Vu, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Identify the course.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Explain the contradiction.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Ask two clear indirect questions.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Request written confirmation.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check reporting speech and asking indirectly.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal email · clarifying instructions · 127 words</div>
+            <div class="letter">
+              <p>Dear Mr Vu,</p>
+              <p>I am registered for the Saturday public speaking course and would like to clarify the arrangements for our first session.</p>
+              <p>The welcome email stated that we should meet in Room 12 at eight. However, a notice on the course website says that the class begins at half past eight in the main hall. Several participants are travelling together, so the difference matters to us.</p>
+              <p>Could you tell me <b>which room we should go to</b> and when we need to arrive? I would also like to know <b>whether we need to prepare</b> a short introduction before the class.</p>
+              <p>I would appreciate a written reply by Thursday so that I can pass the correct details on to the other members of my group.</p>
+              <p>Yours sincerely,<br>Mai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Discussion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Some people believe important decisions at work should always be discussed in person. Others think written communication is more effective. Discuss both views and give your own opinion.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="When a workplace changes a rule, employees …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the discussion format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Introduce the two needs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain the value of conversation.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Explain the value of writing.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Give a reasoned judgement.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check reporting speech and asking indirectly.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion · 268 words</div>
+            <div class="letter">
+              <p>When a workplace changes a rule, employees need a chance to understand the reasons as well as an accurate account of what has been decided. Some people prefer to discuss important matters face to face, while others trust a written message more. In my view, the two methods are useful at different stages of a decision.</p>
+              <p>A conversation makes it possible to notice uncertainty and respond to it immediately. Suppose a hotel plans to change the starting time of its morning shift. A manager speaking to the team might discover that several employees depend on a bus that arrives ten minutes after the proposed time. A short discussion could produce a better arrangement before anybody has printed a new timetable. Expressions and tone of voice can also help a speaker recognise when an explanation has caused concern.</p>
+              <p>Written communication has a different advantage. People who were absent can read exactly what was agreed, and those who attended can check details later. For example, a short email can identify the date of the change, the staff affected and the person responsible for answering questions. However, a written record is only reliable if the writer separates confirmed decisions from suggestions. A plan that somebody merely mentioned during a meeting should not appear as an instruction to the entire team.</p>
+              <p>I would therefore begin with a discussion whenever a decision could affect people's daily routines. Afterwards, one person should send a clear summary and invite corrections before the change takes effect. This approach gives employees a voice in the process and a document they can use when a detail is forgotten.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">More families now use a shared messaging group to organise everyday life. What are the advantages and disadvantages of this practice?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="In many families, a single conversation on …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the advantages and disadvantages format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Introduce group messaging.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Explain coordination benefits.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Examine drawbacks.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Suggest a balanced use.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check reporting speech and asking indirectly.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages · 271 words</div>
+            <div class="letter">
+              <p>In many families, a single conversation on a phone now contains shopping lists, photographs, reminders and plans for the weekend. A shared messaging group can make everyday arrangements easier, particularly when relatives live apart. At the same time, it can create pressure to respond and make some misunderstandings harder to resolve.</p>
+              <p>One clear benefit is that important details can reach several people at once. When my family organised a visit to my grandparents, my aunt posted the train times and asked each person to choose a task. We could see who was buying food and who would meet the train, so nobody made the same journey twice. A cousin studying abroad could also follow the plans and arrange a video call during dinner. Without the group, one relative would have had to repeat the information in several separate calls.</p>
+              <p>However, a busy group can produce so many messages that an important question disappears among photographs and jokes. Someone who checks a phone only after work may find that a decision has already been made. Written comments also lack the tone of a spoken conversation. A brief reply intended to save time can sound impatient, especially when relatives are discussing a sensitive subject. Posting another person's news without permission may cause further difficulty, even in a group made up entirely of family members.</p>
+              <p>Overall, the convenience of a shared conversation is considerable when families use it for practical details. I think it works best when important decisions are summarised clearly, nobody expects an immediate answer and personal disagreements are moved to a private conversation where each person can explain what they meant.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep15-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"send": "<path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4z\"/>", "doc": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M15 2v5h5\"/><path d=\"M9 12h7M9 16h5\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "phone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>", "book": "<path d=\"M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z\"/><path d=\"M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01M15 9h.01\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "lens": "<circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"M21 21l-6-6\"/><path d=\"M8 8.5a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.2v.5M10 14h.01\"/>", "handout": "<path d=\"M2 15h4l5 2 6-1 4-3-2-1-5 2\"/><path d=\"M14 10V4M11 7l3-3 3 3\"/>", "chat": "<path d=\"M3 5h12v8H8l-4 3v-3H3z\"/><path d=\"M15 9h6v8h-1v3l-4-3h-5v-4\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "route": "<circle cx=\"5\" cy=\"18\" r=\"2\"/><circle cx=\"19\" cy=\"6\" r=\"2\"/><path d=\"M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6\"/>", "pattern": "<path d=\"M12 2l3 5-3 5-3-5zM12 12l3 5-3 5-3-5zM2 12l5-3 5 3-5 3zM12 12l5-3 5 3-5 3z\"/>", "feather": "<path d=\"M20 4C12 4 6 10 6 18l-2 2\"/><path d=\"M20 4c0 8-6 14-14 14M10 14h5M13 10h5\"/>", "fake": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/>"});
+const SETS=[{"words": [["message", "n", "tin nhắn hoặc thông điệp", "leave a message", "mail"], ["explain", "v", "giải thích", "explain a problem", "bulb"], ["reply", "v n", "trả lời hoặc lời đáp", "reply to an email", "send"], ["request", "n v", "yêu cầu", "make a request", "doc"], ["interrupt", "v", "ngắt lời", "interrupt a speaker", "bolt"], ["listen", "v", "lắng nghe", "listen carefully", "mic"], ["contact", "v", "liên hệ", "contact the organiser", "phone"], ["meaning", "n", "ý nghĩa", "clarify the meaning", "book"], ["polite", "adj", "lịch sự", "a polite reply", "smile"], ["misunderstanding", "n", "sự hiểu nhầm", "avoid a misunderstanding", "alert"]], "gaps": [{"s": "Please ___ how this machine works.", "a": ["explain"], "wide": false}, {"s": "Did the hotel ___ to your email?", "a": ["reply"], "wide": false}, {"s": "If you lose your ticket, ___ the organiser directly.", "a": ["contact"], "wide": false}, {"s": "Close your eyes and ___ to the sounds outside.", "a": ["listen"], "wide": false}, {"s": "The library accepted my ___ for extra time.", "a": ["request"], "wide": false}, {"s": "There was a voice ___ on my phone when I woke up.", "a": ["message"], "wide": false}, {"s": "Please let me finish and try not to ___.", "a": ["interrupt"], "wide": false}, {"s": "We arrived a day early because of a ___ about the date.", "a": ["misunderstanding"], "wide": true}, {"s": "It is ___ to thank the host before leaving.", "a": ["polite"], "wide": false}, {"s": "Can you guess the ___ of this unfamiliar expression?", "a": ["meaning"], "wide": false}]}, {"words": [["clarify", "v", "làm rõ", "clarify an instruction", "lens"], ["non-verbal", "adj", "phi ngôn ngữ", "non-verbal communication", "handout"], ["tone", "n", "giọng điệu", "a respectful tone", "weather"], ["assertiveness", "n", "khả năng bày tỏ quyết đoán", "develop assertiveness", "shield"], ["active listening", "n phr", "lắng nghe chủ động", "practise active listening", "empathy"], ["feedback", "n", "phản hồi", "constructive feedback", "chat"], ["interpret", "v", "diễn giải", "interpret a message", "eye"], ["convey", "v", "truyền tải", "convey an idea", "route"]], "gaps": [{"s": "Her words sounded friendly but her ___ of voice was cold.", "a": ["tone"], "wide": false}, {"s": "My tutor gave me detailed ___ on my first draft.", "a": ["feedback"], "wide": false}, {"s": "Could you ___ whether the fee includes lunch?", "a": ["clarify"], "wide": false}, {"s": "How would you ___ a long silence after a question?", "a": ["interpret"], "wide": false}, {"s": "A single picture can ___ a powerful idea.", "a": ["convey"], "wide": false}, {"s": "Saying no firmly and respectfully takes ___.", "a": ["assertiveness"], "wide": false}, {"s": "Eye contact is a form of ___ communication.", "a": ["non-verbal"], "wide": false}, {"s": "Repeating the speaker's main point to check it is a sign of ___.", "a": ["active listening"], "wide": true}]}, {"words": [["ambiguity", "n", "sự mơ hồ nhiều nghĩa", "reduce ambiguity", "pattern"], ["nuance", "n", "sắc thái tinh tế", "a subtle nuance", "feather"], ["implicit", "adj", "ngầm không nói trực tiếp", "an implicit assumption", "shy"], ["articulate", "v", "trình bày rõ ràng", "articulate a concern", "megaphone"], ["misconception", "n", "quan niệm sai", "correct a misconception", "fake"], ["rapport", "n", "sự hòa hợp giao tiếp", "establish rapport", "link"]], "gaps": [{"s": "The warning was ___ in his story, although he never stated it directly.", "a": ["implicit"], "wide": false}, {"s": "She struggled to ___ her concerns clearly at the meeting.", "a": ["articulate"], "wide": false}, {"s": "Sharing a joke helped the teacher build ___ with the new class.", "a": ["rapport"], "wide": false}, {"s": "A translator must notice each small ___ in meaning.", "a": ["nuance"], "wide": false}, {"s": "The phrase 'next Friday' can cause ___ because two dates are possible.", "a": ["ambiguity"], "wide": false}, {"s": "It is a common ___ that speaking loudly always makes you clearer.", "a": ["misconception"], "wide": false}]}];
+const IPA={"message": "/ˈmesɪdʒ/", "explain": "/ɪkˈspleɪn/", "reply": "/rɪˈplaɪ/", "request": "/rɪˈkwest/", "interrupt": "/ˌɪntəˈrʌpt/", "listen": "/ˈlɪsn/", "contact": "/ˈkɒntækt/", "meaning": "/ˈmiːnɪŋ/", "polite": "/pəˈlaɪt/", "misunderstanding": "/ˌmɪsʌndəˈstændɪŋ/", "clarify": "/ˈklærɪfaɪ/", "non-verbal": "/ˌnɒn ˈvɜːbl/", "tone": "/təʊn/", "assertiveness": "/əˈsɜːtɪvnəs/", "active listening": "/ˌæktɪv ˈlɪsənɪŋ/", "feedback": "/ˈfiːdbæk/", "interpret": "/ɪnˈtɜːprɪt/", "convey": "/kənˈveɪ/", "ambiguity": "/ˌæmbɪˈɡjuːəti/", "nuance": "/ˈnjuːɑːns/", "implicit": "/ɪmˈplɪsɪt/", "articulate": "/ɑːˈtɪkjuleɪt/", "misconception": "/ˌmɪskənˈsepʃn/", "rapport": "/ræˈpɔː(r)/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Minh ____ that the office was closed.", "o": ["spoke", "told", "said", "asked"], "a": "C", "e": "Tell normally takes a person before the message. Say takes the message directly or uses to before the listener. Minh <b>said</b> that the office was closed."}, {"q": "Reporting last year's job, Mai said she ____ in charge then.", "o": ["were", "be", "is", "was"], "a": "D", "e": "When a past report refers to a situation that has ended, shift present forms into the past. Reporting last year's job, Mai said she <b>was</b> in charge then."}, {"q": "By the time I called, she said she ____ three messages already.", "o": ["has sent", "had sent", "had send", "have sent"], "a": "B", "e": "Use the past perfect to make clear that an action happened before another past event. By the time I called, she said she <b>had sent</b> three messages already."}, {"q": "Last Monday she promised she ____ me the following day. She did.", "o": ["would called", "would call", "will called", "would to call"], "a": "B", "e": "Would expresses a future action viewed from the past. Do not turn a possibility into a promise. Last Monday she promised she <b>would call</b> me the following day. She did."}, {"q": "Could you tell me ____?", "o": ["where the hall is", "where is the hall", "where does the hall", "where the hall be"], "a": "A", "e": "An indirect question keeps the question word but uses statement order. Could you tell me <b>where the hall is</b>?"}, {"q": "Please confirm ____ or not you can attend.", "o": ["that", "whether", "if", "what"], "a": "B", "e": "Use if or whether for a reported question with no question word. Only whether fits directly before or not here. Please confirm <b>whether</b> or not you can attend."}, {"q": "The host asked me ____ outside.", "o": ["to wait", "waited", "wait", "waiting"], "a": "A", "e": "Report a request with ask and a person followed by to and a verb. The host asked me <b>to wait</b> outside."}, {"q": "The tutor told us ____ private messages.", "o": ["not share", "don't share", "not to share", "not sharing"], "a": "C", "e": "Put not before the infinitive to report a negative instruction. The tutor told us <b>not to share</b> private messages."}, {"q": "I suggested ____ the address again.", "o": ["to check", "checked", "check", "checking"], "a": "D", "e": "Suggest can take an activity in the -ing form or a clause starting with that. I suggested <b>checking</b> the address again."}, {"q": "Linh agreed ____ the new rule.", "o": ["explained", "explaining", "to explain", "explain"], "a": "C", "e": "Use an infinitive after agree or promise when the speaker will perform the action. Linh agreed <b>to explain</b> the new rule."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["Yesterday our class representative", "say · past", "said", ["said"], "Tell normally takes a person before the message. Say takes the message directly or uses to before the listener."], [" that the old hall", "be · past", "was", ["was"], "When a past report refers to a situation that has ended, shift present forms into the past."], [" no longer available. She", "tell · past", "told", ["told"], "Tell normally takes a person before the message. Say takes the message directly or uses to before the listener."], [" me that she", "send · past perfect", "had sent", ["had sent"], "Use the past perfect to make clear that an action happened before another past event."], [" a notice before lunch. I asked", "yes or no", "whether", ["whether"], "Use if or whether for a reported question with no question word. Only whether fits directly before or not here."], [" or not the date had changed. Nam wanted to know", "where · we · would · meet", "where we would meet", ["where we would meet"], "Use statement order after where in a reported question."], [". Our teacher asked us", "wait", "to wait", ["to wait"], "Report a request with ask and a person followed by to and a verb."], [" for a new invitation and told us", "negative · share", "not to share", ["not to share"], "Put not before the infinitive to report a negative instruction."], [" the first one. I suggested", "check", "checking", ["checking"], "Suggest can take an activity in the -ing form or a clause starting with that."], [" the calendar. She agreed", "explain", "to explain", ["to explain"], "Use an infinitive after agree or promise when the speaker will perform the action."]];
+$("#gConj").innerHTML="<p><i>After the planning meeting</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" the change to our guests.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Meeting update",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Please note that the debate still starts at four. We've changed the room from fourteen to forty because more students registered. A helper will wait by the lift to give directions."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What has changed?",
+    "o": [
+     "The starting time",
+     "The debate topic",
+     "The organiser",
+     "The room"
+    ],
+    "a": "D",
+    "e": "<b>The room</b>. <i>Please note that the debate still starts at four. We've changed the room from fourteen to forty because more students registered. A helper will wait by the lift to give directions.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Linh, I received your invitation. I can bring the projector, but please ask Quan about a screen. He borrowed mine for his presentation yesterday and still has it."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Who has the screen?",
+    "o": [
+     "Linh",
+     "Quan",
+     "The caller",
+     "The receptionist"
+    ],
+    "a": "B",
+    "e": "<b>Quan</b>. <i>Hi Linh, I received your invitation. I can bring the projector, but please ask Quan about a screen. He borrowed mine for his presentation yesterday and still has it.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Radio announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Yesterday we reported that the bridge would close on Monday. The council has since clarified that only the footpath will close. Cars and bicycles can cross as usual."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will close?",
+    "o": [
+     "The footpath",
+     "The entire bridge",
+     "The main road",
+     "The cycle lane"
+    ],
+    "a": "A",
+    "e": "<b>The footpath</b>. <i>Yesterday we reported that the bridge would close on Monday. The council has since clarified that only the footpath will close. Cars and bicycles can cross as usual.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Reception",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "If you want to leave a message for a tutor, write your full name and class number on the card. Please put the card in the blue box rather than leaving it on the counter."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where should the card go?",
+    "o": [
+     "On the counter",
+     "In the tutor's bag",
+     "In the blue box",
+     "Under the door"
+    ],
+    "a": "C",
+    "e": "<b>In the blue box</b>. <i>If you want to leave a message for a tutor, write your full name and class number on the card. Please put the card in the blue box rather than leaving it on the counter.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Workshop reminder",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "For the listening workshop, bring an example of a conversation that went wrong. Change any real names. You don't need a recording, just a short description of what happened."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should participants prepare?",
+    "o": [
+     "A voice recording",
+     "A formal letter",
+     "An anonymous account",
+     "A list of real names"
+    ],
+    "a": "C",
+    "e": "<b>An anonymous account</b>. <i>For the listening workshop, bring an example of a conversation that went wrong. Change any real names. You don't need a recording, just a short description of what happened.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Family message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "It's Dad. Your aunt said she might visit on Sunday, but she hasn't decided yet. Please don't order the birthday cake until she calls again this evening."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is uncertain?",
+    "o": [
+     "The type of celebration",
+     "The caller's identity",
+     "The aunt's visit",
+     "The evening call request"
+    ],
+    "a": "C",
+    "e": "<b>The aunt's visit</b>. <i>It's Dad. Your aunt said she might visit on Sunday, but she hasn't decided yet. Please don't order the birthday cake until she calls again this evening.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Library notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The author will answer written questions after her talk. Hand your question to a volunteer before the reading begins. We won't have time to take questions from the floor."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How can visitors ask questions?",
+    "o": [
+     "Submit them in writing beforehand",
+     "Raise a hand afterwards",
+     "Call the author at home",
+     "Speak during the reading"
+    ],
+    "a": "A",
+    "e": "<b>Submit them in writing beforehand</b>. <i>The author will answer written questions after her talk. Hand your question to a volunteer before the reading begins. We won't have time to take questions from the floor.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Class announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "For today's partner task, one student describes a picture and the other draws it. Keep the picture hidden until both of you have finished. Then compare the two versions."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When should partners reveal the picture?",
+    "o": [
+     "When the first line is drawn",
+     "Before giving instructions",
+     "During the description",
+     "After finishing the drawing"
+    ],
+    "a": "D",
+    "e": "<b>After finishing the drawing</b>. <i>For today's partner task, one student describes a picture and the other draws it. Keep the picture hidden until both of you have finished. Then compare the two versions.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Passing on a change",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "Did you get the message about the class photo? I heard we're meeting outside the library tomorrow."
+     ],
+     [
+      "B",
+      "That's the old plan. The photographer asked us to meet in the hall because of the weather. The time is still half past eight."
+     ],
+     [
+      "A",
+      "I thought someone said nine. Maybe I should check the class chat again."
+     ],
+     [
+      "B",
+      "Nine is when the teachers arrive for their separate picture. We need to be ready earlier because two students have a science test."
+     ],
+     [
+      "A",
+      "Right. So I'll tell our group to meet in the hall at eight thirty. Do we have to wear the club shirt?"
+     ],
+     [
+      "B",
+      "The organiser suggested it, but nobody has to buy one. Any plain white shirt is fine."
+     ],
+     [
+      "A",
+      "Thanks. I'll put the confirmed details first and the clothing suggestion underneath."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Where will students meet?",
+     "o": [
+      "At a studio",
+      "Outside the library",
+      "In the hall",
+      "In a science lab"
+     ],
+     "a": "C",
+     "e": "<b>In the hall</b>. <i>That's the old plan. The photographer asked us to meet in the hall because of the weather. The time is still half past eight.</i>"
+    },
+    {
+     "q": "Who will arrive at nine?",
+     "o": [
+      "The teachers",
+      "The photographer",
+      "The club officers",
+      "The whole class"
+     ],
+     "a": "A",
+     "e": "<b>The teachers</b>. <i>Nine is when the teachers arrive for their separate picture. We need to be ready earlier because two students have a science test.</i>"
+    },
+    {
+     "q": "Why must students be ready earlier?",
+     "o": [
+      "It will be dark",
+      "Two have a test",
+      "The hall needs cleaning",
+      "The library closes"
+     ],
+     "a": "B",
+     "e": "<b>Two have a test</b>. <i>Nine is when the teachers arrive for their separate picture. We need to be ready earlier because two students have a science test.</i>"
+    },
+    {
+     "q": "What is said about the club shirt?",
+     "o": [
+      "It is optional",
+      "It must be blue",
+      "It is for teachers only",
+      "It must be bought today"
+     ],
+     "a": "A",
+     "e": "<b>It is optional</b>. <i>The organiser suggested it, but nobody has to buy one. Any plain white shirt is fine.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · An email that sounded angry",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "Could you read this email before I send it? I need the sales figures by Friday, and nobody has answered my first request."
+     ],
+     [
+      "B",
+      "The date is clear, but putting the whole first sentence in capital letters makes it look as if you're shouting."
+     ],
+     [
+      "A",
+      "I wanted the deadline to stand out. Would a short subject line with Friday's date work better?"
+     ],
+     [
+      "B",
+      "Yes. I'd also explain that you need the figures for Monday's planning meeting. People might be more willing to help if they understand why."
+     ],
+     [
+      "A",
+      "Should I copy the department manager? That would probably get a quick response."
+     ],
+     [
+      "B",
+      "I'd wait until tomorrow. The accounts team were away at a training session yesterday, so they may only be reading your request now."
+     ],
+     [
+      "A",
+      "Good point. I'll change the subject line and add the reason before sending it."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does the writer need?",
+     "o": [
+      "A meeting room",
+      "Sales figures",
+      "A new manager",
+      "Training notes"
+     ],
+     "a": "B",
+     "e": "<b>Sales figures</b>. <i>Could you read this email before I send it? I need the sales figures by Friday, and nobody has answered my first request.</i>"
+    },
+    {
+     "q": "What creates an angry impression?",
+     "o": [
+      "The greeting",
+      "Capital letters",
+      "The date",
+      "The attachment"
+     ],
+     "a": "B",
+     "e": "<b>Capital letters</b>. <i>The date is clear, but putting the whole first sentence in capital letters makes it look as if you're shouting.</i>"
+    },
+    {
+     "q": "Why are the figures needed?",
+     "o": [
+      "For a training course",
+      "For a job interview",
+      "For a planning meeting",
+      "For a customer complaint"
+     ],
+     "a": "C",
+     "e": "<b>For a planning meeting</b>. <i>Yes. I'd also explain that you need the figures for Monday's planning meeting. People might be more willing to help if they understand why.</i>"
+    },
+    {
+     "q": "Why wait before involving the manager?",
+     "o": [
+      "The manager has resigned",
+      "The team may have been away",
+      "The deadline has passed",
+      "The figures are public"
+     ],
+     "a": "B",
+     "e": "<b>The team may have been away</b>. <i>I'd wait until tomorrow. The accounts team were away at a training session yesterday, so they may only be reading your request now.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · A difficult phone call",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "How did the phone interview with the museum director go? You seemed worried about the connection."
+     ],
+     [
+      "B",
+      "The line was clear, actually. My problem was that I kept starting the next question before she'd finished answering."
+     ],
+     [
+      "A",
+      "Were you working from that long list you showed me yesterday?"
+     ],
+     [
+      "B",
+      "Yes, and I was nervous about using up her time. Eventually I put the list aside and repeated what I thought she'd said about the new exhibition."
+     ],
+     [
+      "A",
+      "Did that make a difference?"
+     ],
+     [
+      "B",
+      "It did. I'd understood that all the objects were gifts, but she explained that some were on loan. That correction changed the opening of my article."
+     ],
+     [
+      "A",
+      "Will you send her the whole article to approve?"
+     ],
+     [
+      "B",
+      "Just the paragraph with the figures. She's agreed to check the numbers before publication."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What was the interviewer's main problem?",
+     "o": [
+      "Forgetting the appointment",
+      "Interrupting the speaker",
+      "An angry director",
+      "A poor connection"
+     ],
+     "a": "B",
+     "e": "<b>Interrupting the speaker</b>. <i>The line was clear, actually. My problem was that I kept starting the next question before she'd finished answering.</i>"
+    },
+    {
+     "q": "Why was the interviewer nervous?",
+     "o": [
+      "The editor was listening",
+      "The list was missing",
+      "The exhibition was closed",
+      "Time was limited"
+     ],
+     "a": "D",
+     "e": "<b>Time was limited</b>. <i>Yes, and I was nervous about using up her time. Eventually I put the list aside and repeated what I thought she'd said about the new exhibition.</i>"
+    },
+    {
+     "q": "What did the director clarify?",
+     "o": [
+      "All objects were gifts",
+      "Some objects were borrowed",
+      "The exhibition was cancelled",
+      "All objects were for sale"
+     ],
+     "a": "B",
+     "e": "<b>Some objects were borrowed</b>. <i>It did. I'd understood that all the objects were gifts, but she explained that some were on loan. That correction changed the opening of my article.</i>"
+    },
+    {
+     "q": "What will the director check?",
+     "o": [
+      "The headline design",
+      "The recording quality",
+      "The full article",
+      "The figures in one paragraph"
+     ],
+     "a": "D",
+     "e": "<b>The figures in one paragraph</b>. <i>Just the paragraph with the figures. She's agreed to check the numbers before publication.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Instructions on the river",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "At our rowing club the coach sometimes gives instructions from the bank while eight people are trying to move a boat together. On windy mornings even a clear voice can be hard to hear."
+     ],
+     [
+      "",
+      "A few years ago we introduced a small set of hand signals. A raised closed hand means stop, while an open hand moving slowly downwards means reduce speed. Confusing the two can interrupt a training session."
+     ],
+     [
+      "",
+      "New members first practise on land in pairs. One shows a signal and the other explains the intended action aloud. They then exchange roles so that everybody experiences both sides of the message."
+     ],
+     [
+      "",
+      "We learnt that a signal which looks obvious from a few steps away can be difficult to recognise across water. We therefore test each new signal at a realistic distance before using it in a boat."
+     ],
+     [
+      "",
+      "We still rely on spoken explanations before practice. Gestures are excellent for short familiar instructions, but a discussion about why a particular movement matters needs more than a wave of the hand."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What makes speech difficult to hear?",
+     "o": [
+      "Wind",
+      "Music",
+      "Heavy machinery",
+      "Traffic"
+     ],
+     "a": "A",
+     "e": "<b>Wind</b>. <i>At our rowing club the coach sometimes gives instructions from the bank while eight people are trying to move a boat together. On windy mornings even a clear voice can be hard to hear.</i>"
+    },
+    {
+     "q": "What does a raised closed hand mean?",
+     "o": [
+      "Turn around",
+      "Change seats",
+      "Stop",
+      "Slow down"
+     ],
+     "a": "C",
+     "e": "<b>Stop</b>. <i>A few years ago we introduced a small set of hand signals. A raised closed hand means stop, while an open hand moving slowly downwards means reduce speed. Confusing the two can interrupt a training session.</i>"
+    },
+    {
+     "q": "How do beginners practise first?",
+     "o": [
+      "By watching a race",
+      "Through written tests",
+      "In pairs on land",
+      "Alone on the river"
+     ],
+     "a": "C",
+     "e": "<b>In pairs on land</b>. <i>New members first practise on land in pairs. One shows a signal and the other explains the intended action aloud. They then exchange roles so that everybody experiences both sides of the message.</i>"
+    },
+    {
+     "q": "Why test signals from far away?",
+     "o": [
+      "Coaches dislike walking",
+      "Boats need more speed",
+      "It saves paper",
+      "Distance affects how clear they are"
+     ],
+     "a": "D",
+     "e": "<b>Distance affects how clear they are</b>. <i>We learnt that a signal which looks obvious from a few steps away can be difficult to recognise across water. We therefore test each new signal at a realistic distance before using it in a boat.</i>"
+    },
+    {
+     "q": "What still needs spoken language?",
+     "o": [
+      "Choosing a hand to raise",
+      "Counting rowers",
+      "Explaining reasons behind actions",
+      "Giving every stop signal"
+     ],
+     "a": "C",
+     "e": "<b>Explaining reasons behind actions</b>. <i>We still rely on spoken explanations before practice. Gestures are excellent for short familiar instructions, but a discussion about why a particular movement matters needs more than a wave of the hand.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Comments on student work",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "When I started teaching, I returned essays covered in coloured marks. Students thanked me, put the papers away and often repeated exactly the same errors in their next assignment."
+     ],
+     [
+      "",
+      "One afternoon I asked a student what she understood by my comment about developing an idea. She thought I wanted longer sentences. I had meant that a reader needed an example to understand her argument."
+     ],
+     [
+      "",
+      "Now I choose two points for each draft. I describe what I understood as a reader and ask a question about a place where I became confused. I still mark language errors that affect meaning."
+     ],
+     [
+      "",
+      "Students have ten minutes in class to try one change while the comments are fresh. A partner reads the original and revised versions and explains which one is easier to follow and why."
+     ],
+     [
+      "",
+      "This takes time away from introducing new material. However, the revised paragraphs tell me much more about whether my comments have helped than a polite thank you ever could."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What problem did the teacher notice?",
+     "o": [
+      "Classes were empty",
+      "Students used the wrong colour",
+      "Papers were lost",
+      "Errors were repeated"
+     ],
+     "a": "D",
+     "e": "<b>Errors were repeated</b>. <i>When I started teaching, I returned essays covered in coloured marks. Students thanked me, put the papers away and often repeated exactly the same errors in their next assignment.</i>"
+    },
+    {
+     "q": "What had the teacher wanted?",
+     "o": [
+      "Fewer paragraphs",
+      "A new title",
+      "Longer sentences",
+      "A supporting example"
+     ],
+     "a": "D",
+     "e": "<b>A supporting example</b>. <i>One afternoon I asked a student what she understood by my comment about developing an idea. She thought I wanted longer sentences. I had meant that a reader needed an example to understand her argument.</i>"
+    },
+    {
+     "q": "How many points are now prioritised per draft?",
+     "o": [
+      "Two",
+      "Ten",
+      "Five",
+      "One"
+     ],
+     "a": "A",
+     "e": "<b>Two</b>. <i>Now I choose two points for each draft. I describe what I understood as a reader and ask a question about a place where I became confused. I still mark language errors that affect meaning.</i>"
+    },
+    {
+     "q": "What does the partner compare?",
+     "o": [
+      "Two teachers' comments",
+      "Two unrelated essays",
+      "Two versions of the writing",
+      "Two test scores"
+     ],
+     "a": "C",
+     "e": "<b>Two versions of the writing</b>. <i>Students have ten minutes in class to try one change while the comments are fresh. A partner reads the original and revised versions and explains which one is easier to follow and why.</i>"
+    },
+    {
+     "q": "How does the teacher judge success?",
+     "o": [
+      "By collecting more assignments",
+      "By counting thank-you notes",
+      "By measuring lesson length",
+      "By looking at revisions"
+     ],
+     "a": "D",
+     "e": "<b>By looking at revisions</b>. <i>This takes time away from introducing new material. However, the revised paragraphs tell me much more about whether my comments have helped than a polite thank you ever could.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · The words around a number",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Good afternoon. As volunteers at the information desk, you will often be asked to pass on information about waiting times. The number you give is important, but the words around it matter just as much."
+     ],
+     [
+      "",
+      "If a colleague says the next bus should arrive in about fifteen minutes, telling a visitor it will arrive in exactly fifteen minutes changes an estimate into a promise. A delay can then look like a broken agreement."
+     ],
+     [
+      "",
+      "Before giving an answer, check when the information was last updated. A message that was accurate twenty minutes ago may be useless now. The time appears above each notice on our screen."
+     ],
+     [
+      "",
+      "When two notices disagree, call the transport desk. While you wait, tell the visitor what you are checking. Avoid guessing which notice is newer simply because one uses larger letters."
+     ],
+     [
+      "",
+      "Finally, invite the visitor to confirm the part that matters most. Someone catching a train may need to know whether another route is available, while a visitor with a heavy case may mainly want somewhere to sit."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who is the audience?",
+     "o": [
+      "Bus mechanics",
+      "Information desk volunteers",
+      "Train drivers",
+      "Hotel managers"
+     ],
+     "a": "B",
+     "e": "<b>Information desk volunteers</b>. <i>Good afternoon. As volunteers at the information desk, you will often be asked to pass on information about waiting times. The number you give is important, but the words around it matter just as much.</i>"
+    },
+    {
+     "q": "What mistake does the example illustrate?",
+     "o": [
+      "Presenting an estimate as a promise",
+      "Using a map incorrectly",
+      "Confusing two bus routes",
+      "Giving a price in the wrong currency"
+     ],
+     "a": "A",
+     "e": "<b>Presenting an estimate as a promise</b>. <i>If a colleague says the next bus should arrive in about fifteen minutes, telling a visitor it will arrive in exactly fifteen minutes changes an estimate into a promise. A delay can then look like a broken agreement.</i>"
+    },
+    {
+     "q": "Where is the update time shown?",
+     "o": [
+      "Inside a suitcase",
+      "Above each notice",
+      "Below the desk",
+      "On a printed ticket"
+     ],
+     "a": "B",
+     "e": "<b>Above each notice</b>. <i>Before giving an answer, check when the information was last updated. A message that was accurate twenty minutes ago may be useless now. The time appears above each notice on our screen.</i>"
+    },
+    {
+     "q": "What should staff do about conflicting notices?",
+     "o": [
+      "Remove both notices",
+      "Trust the larger text",
+      "Guess the shorter wait",
+      "Contact the transport desk"
+     ],
+     "a": "D",
+     "e": "<b>Contact the transport desk</b>. <i>When two notices disagree, call the transport desk. While you wait, tell the visitor what you are checking. Avoid guessing which notice is newer simply because one uses larger letters.</i>"
+    },
+    {
+     "q": "Why mention a heavy case?",
+     "o": [
+      "Visitors have different priorities",
+      "Travellers with luggage need a separate timetable",
+      "All luggage must be registered",
+      "Trains have weight limits"
+     ],
+     "a": "A",
+     "e": "<b>Visitors have different priorities</b>. <i>Finally, invite the visitor to confirm the part that matters most. Someone catching a train may need to know whether another route is available, while a visitor with a heavy case may mainly want somewhere to sit.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","How do you usually contact close friends?",["short voice messages", "reply when they're free"],[["Answer", "I send short voice …"], ["Develop", "My friends work different shifts, so …"], ["Detail", "At weekends we …"]],"<p>I send <b>short voice messages</b> during the week. My friends work different shifts, so they can <b>reply when they're free</b>. At weekends we prefer meeting over coffee.</p>")+
+ sq("Q2","Do you enjoy making phone calls?",["confirm a time", "detailed instructions"],[["Answer", "It depends …"], ["Develop", "A quick call is useful if I …"], ["Detail", "I can read …"]],"<p>It depends on the reason. A quick call is useful if I need to <b>confirm a time</b>, but I prefer email for <b>detailed instructions</b>. I can read them again later.</p>")+
+ sq("Q3","What makes a message polite?",["a clear request", "thank the person"],[["Answer", "For me, a greeting and a …"], ["Develop", "I try to explain why I need …"], ["Detail", "A long formal …"]],"<p>For me, a greeting and <b>a clear request</b> make a real difference. I try to explain why I need help and <b>thank the person</b> for their time. A long formal message isn't always necessary.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","How do you show someone that you are listening?",["put my phone down", "repeat the main point"],[["Answer", "I usually put my phone …"], ["Develop", "If the story is complicated, I repeat …"], ["Detail", "That gives them a …"]],"<p>I usually <b>put my phone down</b> and let them finish. If the story is complicated, I <b>repeat the main point</b> in my own words. That gives them a chance to correct me.</p>")+
+ sq("Q5","Tell me about a time you misunderstood someone.",["next Friday", "check the actual date"],[["Answer", "A friend said we …"], ["Develop", "I thought she meant the following …"], ["Detail", "Now I check the …"]],"<p>A friend said we should meet <b>next Friday</b>. I thought she meant the following week, so I nearly missed her party. Now I <b>check the actual date</b> before making plans.</p>")+
+ sq("Q6","Is it easy for you to ask for clarification?",["give me an example", "clear up a misunderstanding"],[["Answer", "It used to be difficult …"], ["Develop", "Now I often say, “Could you give …"]],"<p>It used to be difficult because I felt shy in class. Now I often say, “Could you <b>give me an example</b>?” It's a friendly way to <b>clear up a misunderstanding</b>.</p>");
+$("#sp2").innerHTML=
+ sq("Q","How would you pass on the change and check it?",["a short written summary", "had confirmed", "might happen", "report back"],[["Choice", "I'd send a short written …"], ["Benefit", "My partner could read it after work …"], ["Example", "I'd write that the organiser had confirmed …"], ["Compare", "A screenshot could include old comments, while …"], ["Limit", "A written message can still be misunderstood …"], ["Decision", "If they thought the visit was …"]],"<p>I'd send <b>a short written summary</b> and ask for a reply. My partner could read it after work and check the details again in the morning. I'd write that the organiser <b>had confirmed</b> nine in Room 6 for planning the fair and that the outdoor visit <b>might happen</b> afterwards. A screenshot could include old comments, while a call might interrupt my partner at work. A written message can still be misunderstood, so I'd ask my partner to <b>report back</b> the time, place, purpose and uncertain part. If they thought the visit was definite, I'd correct that point immediately.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["check understanding", "Active listening", "written record"],[["Position", "I think a team works better when …"], ["First point", "Clear responsibilities are important because a general …"], ["Example", "For instance, our club now names the …"], ["Second point", "Active listening also matters when …"], ["Detail", "Repeating the main concern can reveal that …"], ["Own idea", "I would add a written record of …"], ["Conclusion", "These small habits could save …"]],"<p>I think a team works better when people <b>check understanding</b> before starting a task. Clear responsibilities are important because a general request can leave everyone waiting for somebody else. For instance, our club now names the person who will book the room and gives a deadline. <b>Active listening</b> also matters when a colleague raises a difficulty. Repeating the main concern can reveal that the real problem is timing rather than cost. I would add a <b>written record</b> of decisions so absent members can catch up and offer feedback. These small habits could save the team hours of unnecessary work.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Can a gesture mean different things to different people?",["I hear you", "ask a follow-up question"],[["Answer", "Certainly …"], ["Develop", "A nod may mean I …"], ["Detail", "If a decision matters, I would ask …"]],"<p>Certainly. A nod may mean <b>I hear you</b> rather than agreement. If a decision matters, I would <b>ask a follow-up question</b> instead of relying on a gesture.</p>")+
+ sq("F2","How can teachers give helpful feedback?",["point to one example", "try a revision"],[["Answer", "They could point to one example in …"], ["Develop", "Giving time to try a revision …"]],"<p>They could <b>point to one example</b> in a student's work and explain its effect. Giving time to <b>try a revision</b> would make the advice more useful.</p>")+
+ sq("F3","Will people write fewer messages in the future?",["suggest a reply", "choose their own words"],[["Answer", "Perhaps routine messages will be shorter …"], ["Develop", "Still, people may want to choose their …"]],"<p>Perhaps routine messages will be shorter because tools can <b>suggest a reply</b>. Still, people may want to <b>choose their own words</b> when a conversation is personal.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Explain why you are writing", ["missing the meeting"], ["You asked what happened at …", "I've just checked my notes, and there …"]], ["Paragraph 1", "Report a statement and question", ["confirmed time", "equipment"], ["Our teacher said that the fair would …", "That's …"]], ["Paragraph 2", "Report a request and identify an unconfirmed idea", ["poster deadline", "outdoor display"], ["The organiser asked us to send a …", "Lan suggested putting a second display outside …"]], ["Closing", "Ask for a reply", ["availability"], ["Could you let me know …", "I'll send you the …"]]]);
+outline($("#w3Outline"),[["Opening", "Identify the course", ["Saturday group"], ["I am registered for the Saturday public …"]], ["Paragraph 1", "Explain the contradiction", ["different rooms and times"], ["The welcome email stated that we …", "However, a notice on the course website …"]], ["Paragraph 2", "Ask two clear indirect questions", ["location", "preparation"], ["Could you tell me which room we …", "I would also like to know whether …"]], ["Closing", "Request written confirmation", ["travel arrangements"], ["I would appreciate a written reply by …"]]]);
+outline($("#w2Outline"),[["Introduction", "Introduce the two needs", ["discussion", "accurate records"], ["When a workplace changes a rule, employees …", "Some people prefer to discuss important matters …"]], ["Body 1", "Explain the value of conversation", ["immediate questions", "example"], ["A conversation makes it possible to …", "Suppose a hotel plans to change …"]], ["Body 2", "Explain the value of writing", ["absent staff", "limits of a record"], ["Written communication has …", "People who were absent can read exactly …"]], ["Conclusion", "Give a reasoned judgement", ["combine discussion and confirmation"], ["I would therefore begin with a discussion …", "Afterwards, one person should send a clear …"]]]);
+outline($("#w4Outline"),[["Introduction", "Introduce group messaging", ["busy households"], ["In many families, a single conversation on …", "A shared messaging group can make everyday …"]], ["Body 1", "Explain coordination benefits", ["shared details", "inclusion"], ["One clear benefit is that important …", "When my family organised a visit to …"]], ["Body 2", "Examine drawbacks", ["message overload", "tone and privacy"], ["However, a busy group can produce so …", "Someone who checks a phone only after …"]], ["Conclusion", "Suggest a balanced use", ["routine details versus sensitive issues"], ["Overall, the convenience of a shared conversation …", "I think it works best when important …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "420 words · 10 questions · 15 minutes", "title": "The message after three forwards", "paras": ["At eight on Friday morning, the organiser of a college photography walk sent a message to three class representatives. Heavy rain was possible on Saturday. The meeting point had moved from the river gate to the covered entrance of the museum. Everyone should still arrive at seven. If the weather became worse, the group might spend the morning indoors practising portraits instead of walking along the river.", "By lunchtime, a student in the music department had received a rather different invitation. The walk had been cancelled and a portrait lesson would begin inside the museum at eight. She asked whether she needed to buy an entrance ticket. That question was the first sign the organiser had that something had gone wrong. He asked her to send him the messages she had received, with the names removed.", "The first person in the chain had copied the announcement accurately but added a personal comment underneath. He hoped the group would start an hour later because his bus arrived at seven fifteen. The next reader had taken a picture of the screen. To make the writing larger, she cut away the top of the image, including the organiser's name and the line giving the original time.", "A third student was trying to be helpful to a friend whose phone could not display pictures. She quickly typed what she understood from the remaining lines. In doing so, she turned a possible indoor activity into a definite plan and a student's wish into an official start time. Each change made sense to the person making it. Together they produced an event that nobody had arranged.", "The organiser sent a correction with a date and a short heading. He listed confirmed details first and placed the wet weather plan under a separate heading. He asked each representative to reply with the time and place in their own words. Two replies arrived immediately. The third mentioned a different museum with a similar name, so he added a photograph of the correct entrance and its street address.", "On Saturday the rain held off and the students walked beside the river as planned. Afterwards, the organiser kept the three messages for a lesson about communication. He asked the class to underline every word that showed how certain the writer was. Most students marked the word “might” straight away. Fewer noticed how much the small word “still” mattered. It connected the new message to an earlier agreement and told readers exactly which part of the plan had stayed the same."], "qs": [{"q": "What definitely changed in the original notice?", "o": ["The meeting point", "The starting time", "The activity", "The cost"], "a": "A", "e": "<b>The meeting point</b>. Paragraph 1 · <i>Heavy rain was possible on Saturday. The meeting point had moved from the river gate to the covered entrance of the museum. Everyone should still arrive at seven.</i>", "t": "Detail", "p": [1]}, {"q": "What alerted the organiser?", "o": ["A weather report", "A complaint about the new meeting point", "A question about museum tickets", "A call from the museum"], "a": "C", "e": "<b>A question about museum tickets</b>. Paragraph 2 · <i>She asked whether she needed to buy an entrance ticket. That question was the first sign the organiser had that something had gone wrong. He asked her to send him the messages she had received, with the names removed.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “removed” in paragraph 2 is closest in meaning to ____.", "o": ["translated", "checked", "taken out", "printed"], "a": "C", "e": "<b>taken out</b>. Paragraph 2 · <i>That question was the first sign the organiser had that something had gone wrong. He asked her to send him the messages she had received, with the names removed.</i>", "t": "Vocabulary", "p": [2]}, {"q": "Why did the first student want a later start?", "o": ["He needed a larger screen", "He had a music lesson", "The museum opened late", "His bus arrived after seven"], "a": "D", "e": "<b>His bus arrived after seven</b>. Paragraph 3 · <i>The first person in the chain had copied the announcement accurately but added a personal comment underneath. He hoped the group would start an hour later because his bus arrived at seven fifteen. The next reader had taken a picture of the screen.</i>", "t": "Detail", "p": [3]}, {"q": "What was lost when the image was cut?", "o": ["The original meeting time", "The weather forecast only", "The portrait suggestion", "The request for a delay"], "a": "A", "e": "<b>The original meeting time</b>. Paragraph 3 · <i>The next reader had taken a picture of the screen. To make the writing larger, she cut away the top of the image, including the organiser's name and the line giving the original time.</i>", "t": "Detail", "p": [3]}, {"q": "Why did the third student type a message?", "o": ["She was asked to cancel the walk", "She wanted to book tickets", "Her friend's phone could not show images", "She wanted to propose a new activity for the group"], "a": "C", "e": "<b>Her friend's phone could not show images</b>. Paragraph 4 · <i>A third student was trying to be helpful to a friend whose phone could not display pictures. She quickly typed what she understood from the remaining lines.</i>", "t": "Detail", "p": [4]}, {"q": "What does “they” refer to in paragraph 4?", "o": ["The changes", "The outdoor activities", "The official organisers", "The photographs"], "a": "A", "e": "<b>The changes</b>. Paragraph 4 · <i>In doing so, she turned a possible indoor activity into a definite plan and a student's wish into an official start time. Each change made sense to the person making it. Together they produced an event that nobody had arranged.</i>", "t": "Reference", "p": [4]}, {"q": "How did the organiser discover another misunderstanding?", "o": ["He visited a second museum", "He checked the group's replies", "He checked the rain forecast", "He visited the museum with a representative"], "a": "B", "e": "<b>He checked the group's replies</b>. Paragraph 5 · <i>The organiser sent a correction with a date and a short heading. He listed confirmed details first and placed the wet weather plan under a separate heading. He asked each representative to reply with the time and place in their own words.</i>", "t": "Detail", "p": [5]}, {"q": "What did “still” indicate?", "o": ["The group should stand quietly", "An existing arrangement continued", "A decision had been delayed", "The weather was getting worse"], "a": "B", "e": "<b>An existing arrangement continued</b>. Paragraph 6 · <i>Most students marked the word “might” straight away. Fewer noticed how much the small word “still” mattered. It connected the new message to an earlier agreement and told readers exactly which part of the plan had stayed the same.</i>", "t": "Detail", "p": [6]}, {"q": "What is the central lesson?", "o": ["Why students avoid outdoor events", "Why museums should sell tickets online", "Why a photograph conveys instructions more accurately", "How editing can change a message"], "a": "D", "e": "The best answer is <b>“How editing can change a message”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "423 words · 10 questions · 15 minutes", "title": "Listening with a pencil", "paras": ["I used to believe that a good interviewer arrived with a long list of clever questions. Before my first interview for the community radio station, I spent an evening writing twenty of them on small cards. My guest was a woman called Hien who had run a repair shop for nearly forty years. I wanted to know about the oldest machine she had fixed and the most expensive mistake she had made.", "The interview lasted exactly twelve minutes. Hien answered every question, and I managed to use all my cards. I felt proud until the producer played the recording back. Halfway through, Hien had said that she could recognise certain customers by the sound of their bicycles outside. There was a tiny pause. Then my recorded voice asked how often she ordered spare parts. In the studio, I suddenly wanted to hear about those bicycles.", "The producer suggested a different use for my pencil. During the next interview I should write down one interesting word from each answer. Before moving to another subject, I should look at that word and decide whether the listener would want to hear more. The point was to give myself a reason to stay with the person speaking, even when I was nervous about what to ask next.", "Hien agreed to meet me again. This time I had just four prepared questions. When she mentioned a bell, I wrote the word in large letters. I asked what made one bell different from another. She described a soft double ring that belonged to a teacher who brought a broken fan to the shop every summer. Eventually I learnt that the teacher had given Hien her first lessons in reading technical drawings.", "There was a danger in following every interesting detail. During another interview I spent so long discussing a baker's childhood that we almost forgot the purpose of the programme, which was to explain a change in bread prices. I now draw a line across the bottom of my page and write the central question below it. A quick glance tells me whether we need to return to it.", "I still prepare carefully. I read about the subject, check names and tell guests what the programme will cover. But I leave most of my notebook empty. The blank space reminds me that a conversation can produce something I could never have written on a card the night before. These days, my favourite moment comes when a guest leans forward and says that nobody has ever asked them that question."], "qs": [{"q": "What did the writer initially value?", "o": ["Using expensive recording equipment", "Knowing guests personally", "Keeping interviews under ten minutes", "Preparing many interesting questions"], "a": "D", "e": "<b>Preparing many interesting questions</b>. Paragraph 1 · <i>I used to believe that a good interviewer arrived with a long list of clever questions. Before my first interview for the community radio station, I spent an evening writing twenty of them on small cards.</i>", "t": "Detail", "p": [1]}, {"q": "What did the playback reveal?", "o": ["A mistake about prices", "A missed chance to explore a story", "A problem with the microphone", "A missing question card"], "a": "B", "e": "<b>A missed chance to explore a story</b>. Paragraph 2 · <i>The interview lasted exactly twelve minutes. Hien answered every question, and I managed to use all my cards.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “tiny” in paragraph 2 is closest in meaning to ____.", "o": ["embarrassing", "planned", "very loud", "very short"], "a": "D", "e": "<b>very short</b>. Paragraph 2 · <i>Halfway through, Hien had said that she could recognise certain customers by the sound of their bicycles outside. There was a tiny pause. Then my recorded voice asked how often she ordered spare parts.</i>", "t": "Vocabulary", "p": [2]}, {"q": "Why write one word down?", "o": ["To count the answers", "To guide the next question", "To prepare an advertisement", "To prepare an accurate written transcript"], "a": "B", "e": "<b>To guide the next question</b>. Paragraph 3 · <i>The producer suggested a different use for my pencil. During the next interview I should write down one interesting word from each answer. Before moving to another subject, I should look at that word and decide whether the listener would want to hear more.</i>", "t": "Detail", "p": [3]}, {"q": "What did a particular sound lead to?", "o": ["A complaint about a bicycle", "A story about learning a skill", "A lesson about broadcasting", "A request to buy a fan"], "a": "B", "e": "<b>A story about learning a skill</b>. Paragraph 4 · <i>Hien agreed to meet me again. This time I had just four prepared questions.</i>", "t": "Detail", "p": [4]}, {"q": "Who taught Hien about drawings?", "o": ["A regular customer", "The producer", "A young interviewer", "A parts supplier"], "a": "A", "e": "<b>A regular customer</b>. Paragraph 4 · <i>She described a soft double ring that belonged to a teacher who brought a broken fan to the shop every summer. Eventually I learnt that the teacher had given Hien her first lessons in reading technical drawings.</i>", "t": "Detail", "p": [4]}, {"q": "What risk does the baker's example illustrate?", "o": ["Asking too few questions", "Recording too much background noise", "Losing sight of the main topic", "Forgetting the guest's name"], "a": "C", "e": "<b>Losing sight of the main topic</b>. Paragraph 5 · <i>There was a danger in following every interesting detail. During another interview I spent so long discussing a baker's childhood that we almost forgot the purpose of the programme, which was to explain a change in bread prices. I now draw a line across the bottom of my page and write the central question below it.</i>", "t": "Detail", "p": [5]}, {"q": "What does “A quick glance” refer to in paragraph 5?", "o": ["A brief look at the page", "A visit to the shop", "A signal from a guest", "A review of prices"], "a": "A", "e": "<b>A brief look at the page</b>. Paragraph 5 · <i>During another interview I spent so long discussing a baker's childhood that we almost forgot the purpose of the programme, which was to explain a change in bread prices. I now draw a line across the bottom of my page and write the central question below it. A quick glance tells me whether we need to return to it.</i>", "t": "Reference", "p": [5]}, {"q": "How would the writer describe preparation now?", "o": ["Best done during the interview", "Unnecessary with experienced guests", "Mostly about choosing equipment", "Useful when it leaves space for surprises"], "a": "D", "e": "<b>Useful when it leaves space for surprises</b>. Paragraph 6 · <i>But I leave most of my notebook empty. The blank space reminds me that a conversation can produce something I could never have written on a card the night before. These days, my favourite moment comes when a guest leans forward and says that nobody has ever asked them that question.</i>", "t": "Inference", "p": [6]}, {"q": "Why was the article written?", "o": ["To show how an interviewer learnt to listen", "To explain how to price bread", "To explain why interviewers should avoid all preparation", "To advertise a repair business"], "a": "A", "e": "The best answer is <b>“To show how an interviewer learnt to listen”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "422 words · 10 questions · 15 minutes", "title": "The silence at the other end", "paras": ["During a video meeting between two design teams, a manager in Hanoi presented a new cover for a children's book. She asked her colleagues in another office what they thought of the bright orange background. For several seconds nobody spoke. She laughed nervously and suggested trying a quieter colour. When the call ended, she told her assistant that the other team clearly disliked the design.", "Later that day, an illustrator from the second office sent a message asking why the orange cover had been dropped. He had been about to say how well it suited the story when the manager offered another choice. A colleague had been searching for the button that switched her microphone on. A third person had thought the question was directed at the senior designer and was waiting for him to answer first.", "Silence carries information in a meeting, but its meaning is rarely obvious. In a physical room, a person reaching for a notebook may be preparing to contribute. On a screen, the same movement may take place outside the camera's view. A small delay in the connection can make two people start speaking together. Both may then stop out of politeness, sometimes creating a surprisingly long gap.", "The teams decided to try a simple change. Before showing the next design, the manager explained that she would give everyone a minute to look at it quietly. Then she would invite comments from each office in turn. Anyone who preferred to write could use the chat window. An assistant would read those messages aloud before the group made a decision. For the first time, everybody knew what a period of silence was for.", "The experiment produced more detailed comments, including a concern about whether the title was easy to read against the orange background. The designer kept the colour but placed a pale rectangle behind the words. Several people said they liked having time to think. One colleague, however, felt uncomfortable being called on individually, especially when he had nothing useful to add. The manager agreed that anyone could pass without explanation.", "A month later, the teams were using different routines for different meetings. A quick check on delivery dates rarely needed a full minute of reflection. Choosing between two complex illustrations often needed longer. What remained constant was a habit of asking before interpreting a pause. The manager now sometimes ends a discussion by saying what she thinks the group has agreed and waiting for a correction. That short wait can save a surprising amount of work."], "qs": [{"q": "How did the manager first interpret silence?", "o": ["As a request for more time", "As disapproval", "As a final decision to print", "As a technical failure"], "a": "B", "e": "<b>As disapproval</b>. Paragraph 1 · <i>During a video meeting between two design teams, a manager in Hanoi presented a new cover for a children's book. She asked her colleagues in another office what they thought of the bright orange background.</i>", "t": "Detail", "p": [1]}, {"q": "What was the illustrator going to say?", "o": ["The book was too long", "The camera was off", "The title had a spelling error", "The colour fitted the story"], "a": "D", "e": "<b>The colour fitted the story</b>. Paragraph 2 · <i>Later that day, an illustrator from the second office sent a message asking why the orange cover had been dropped. He had been about to say how well it suited the story when the manager offered another choice. A colleague had been searching for the button that switched her microphone on.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “directed at” in paragraph 2 is closest in meaning to ____.", "o": ["written by", "criticised by", "repeated after", "intended for"], "a": "D", "e": "<b>intended for</b>. Paragraph 2 · <i>A colleague had been searching for the button that switched her microphone on. A third person had thought the question was directed at the senior designer and was waiting for him to answer first.</i>", "t": "Vocabulary", "p": [2]}, {"q": "Why might two polite speakers go quiet?", "o": ["They have the same opinion", "They start together and both stop", "They cannot see the cover", "They are checking notebooks"], "a": "B", "e": "<b>They start together and both stop</b>. Paragraph 3 · <i>On a screen, the same movement may take place outside the camera's view. A small delay in the connection can make two people start speaking together. Both may then stop out of politeness, sometimes creating a surprisingly long gap.</i>", "t": "Inference", "p": [3]}, {"q": "What did the manager announce in advance?", "o": ["A change in the publication date", "Time to look before commenting", "A final colour choice", "A new chat system"], "a": "B", "e": "<b>Time to look before commenting</b>. Paragraph 4 · <i>The teams decided to try a simple change. Before showing the next design, the manager explained that she would give everyone a minute to look at it quietly. Then she would invite comments from each office in turn.</i>", "t": "Detail", "p": [4]}, {"q": "What does “those messages” refer to in paragraph 4?", "o": ["Instructions from the publisher", "Delivery dates", "Written comments", "Invitations to meetings"], "a": "C", "e": "<b>Written comments</b>. Paragraph 4 · <i>Then she would invite comments from each office in turn. Anyone who preferred to write could use the chat window. An assistant would read those messages aloud before the group made a decision.</i>", "t": "Reference", "p": [4]}, {"q": "How did the designer respond to a concern?", "o": ["He changed the background of the title", "By removing the title", "He reduced the number of words on the cover", "By adding a new illustration"], "a": "A", "e": "<b>He changed the background of the title</b>. Paragraph 5 · <i>The experiment produced more detailed comments, including a concern about whether the title was easy to read against the orange background. The designer kept the colour but placed a pale rectangle behind the words.</i>", "t": "Detail", "p": [5]}, {"q": "What choice did participants gain?", "o": ["Leaving the company earlier", "Commenting only after the senior designer spoke", "Passing without an explanation", "Choosing the meeting chair"], "a": "C", "e": "<b>Passing without an explanation</b>. Paragraph 5 · <i>One colleague, however, felt uncomfortable being called on individually, especially when he had nothing useful to add. The manager agreed that anyone could pass without explanation.</i>", "t": "Detail", "p": [5]}, {"q": "What determined the waiting time later?", "o": ["The nature of the task", "The time of day", "The seniority of the designer", "The number of pages"], "a": "A", "e": "<b>The nature of the task</b>. Paragraph 6 · <i>A month later, the teams were using different routines for different meetings. A quick check on delivery dates rarely needed a full minute of reflection.</i>", "t": "Detail", "p": [6]}, {"q": "Which conclusion is best supported?", "o": ["A pause can have several meanings", "Every decision should be written privately", "Longer pauses show stronger disagreement in meetings", "Silence always signals a technical problem"], "a": "A", "e": "The best answer is <b>“A pause can have several meanings”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "417 words · 10 questions · 15 minutes", "title": "A complaint worth keeping", "paras": ["Most letters displayed on the wall of the Harbour Guest House thank the owners for clean rooms or generous breakfasts. Between two postcards, however, hangs a short complaint about a washing machine. A guest wrote that the machine had kept her awake until nearly midnight and that the person at reception had seemed more interested in explaining the rules than in finding a solution.", "The guest house occupies an old building near a busy fishing port. Its laundry room shares a thin wall with two bedrooms. Guests returning from long boat trips often want to wash clothes immediately, so the owners had allowed the machine to run until eleven. A cycle started just before closing time could continue for another hour. Nobody had considered the difference between the last possible start and the last possible finish.", "When the complaint arrived, one owner began writing a reply. His first draft described the printed notices, the cost of moving the laundry and the number of guests who depended on it. Everything he wrote was accurate. His sister read the draft and asked him to underline the sentence that showed he understood what a sleepless night felt like. He could not find one.", "They tried again. The new reply began by acknowledging the disturbance and apologising for the way the conversation at reception had gone. It explained that the owners would bring the last starting time forward and check whether guests in the two rooms could still hear the machine late at night. It also asked whether the visitor would prefer a refund for part of her stay or a discount on a future visit.", "The visitor chose the refund. To the owners' surprise, she also offered to rewrite the notice. She worked on a ferry and often had to explain departure times to passengers in a hurry. Her version showed a small clock beside the words “Please start your final wash by nine.” Below it, she added directions to a laundry near the harbour that stayed open all night.", "The owners asked permission to display the original complaint beside their reply. They removed the guest's name and room number. New reception staff now read both letters during training and practise responding to a similar problem. The most useful question, according to the sister, is what the person at the desk can actually offer before the guest goes back upstairs. A sympathetic message matters, but it is much easier to believe when the person writing it has already changed something."], "qs": [{"q": "What upset the visitor besides the noise?", "o": ["The breakfast price", "The response at reception", "The smell of fish", "A missing postcard"], "a": "B", "e": "<b>The response at reception</b>. Paragraph 1 · <i>Between two postcards, however, hangs a short complaint about a washing machine. A guest wrote that the machine had kept her awake until nearly midnight and that the person at reception had seemed more interested in explaining the rules than in finding a solution.</i>", "t": "Detail", "p": [1]}, {"q": "Why could washing continue after eleven?", "o": ["The clock was broken", "Staff washed clothes at midnight", "Guests ignored every notice", "The rule concerned starting times"], "a": "D", "e": "<b>The rule concerned starting times</b>. Paragraph 2 · <i>Guests returning from long boat trips often want to wash clothes immediately, so the owners had allowed the machine to run until eleven. A cycle started just before closing time could continue for another hour. Nobody had considered the difference between the last possible start and the last possible finish.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “occupies” in paragraph 2 is closest in meaning to ____.", "o": ["is leaving", "owns several copies of", "is located in", "is replacing"], "a": "C", "e": "<b>is located in</b>. Paragraph 2 · <i>The guest house occupies an old building near a busy fishing port. Its laundry room shares a thin wall with two bedrooms.</i>", "t": "Vocabulary", "p": [2]}, {"q": "What was missing from the first draft?", "o": ["Details of the rules", "Reasons for keeping the laundry", "Recognition of the guest's experience", "An account of costs"], "a": "C", "e": "<b>Recognition of the guest's experience</b>. Paragraph 3 · <i>When the complaint arrived, one owner began writing a reply. His first draft described the printed notices, the cost of moving the laundry and the number of guests who depended on it. Everything he wrote was accurate.</i>", "t": "Detail", "p": [3]}, {"q": "What did the owners offer?", "o": ["A larger machine", "A choice of rooms on the same floor", "A choice of compensation", "A free boat trip"], "a": "C", "e": "<b>A choice of compensation</b>. Paragraph 4 · <i>The new reply began by acknowledging the disturbance and apologising for the way the conversation at reception had gone. It explained that the owners would bring the last starting time forward and check whether guests in the two rooms could still hear the machine late at night. It also asked whether the visitor would prefer a refund for part of her stay or a discount on a future visit.</i>", "t": "Detail", "p": [4]}, {"q": "In paragraph 4, what does “It” refer to in “It explained”?", "o": ["The guest house", "The machine", "The conversation", "The new reply"], "a": "D", "e": "<b>The new reply</b>. Paragraph 4 · <i>They tried again. The new reply began by acknowledging the disturbance and apologising for the way the conversation at reception had gone. It explained that the owners would bring the last starting time forward and check whether guests in the two rooms could still hear the machine late at night.</i>", "t": "Reference", "p": [4]}, {"q": "What experience helped the guest improve the notice?", "o": ["Running a printing shop", "Teaching hotel management", "Repairing machinery", "Explaining ferry schedules"], "a": "D", "e": "<b>Explaining ferry schedules</b>. Paragraph 5 · <i>To the owners' surprise, she also offered to rewrite the notice. She worked on a ferry and often had to explain departure times to passengers in a hurry. Her version showed a small clock beside the words “Please start your final wash by nine.” Below it, she added directions to a laundry near the harbour that stayed open all night.</i>", "t": "Detail", "p": [5]}, {"q": "What alternative did the notice suggest?", "o": ["A special washing service for late arrivals", "An all-night laundry nearby", "A faster washing cycle", "A different room"], "a": "B", "e": "<b>An all-night laundry nearby</b>. Paragraph 5 · <i>She worked on a ferry and often had to explain departure times to passengers in a hurry. Her version showed a small clock beside the words “Please start your final wash by nine.” Below it, she added directions to a laundry near the harbour that stayed open all night.</i>", "t": "Detail", "p": [5]}, {"q": "Why keep the letters on display?", "o": ["To warn visitors about penalties for late washing", "To identify difficult guests", "To teach staff through a real case", "To attract ferry workers"], "a": "C", "e": "<b>To teach staff through a real case</b>. Paragraph 6 · <i>They removed the guest's name and room number. New reception staff now read both letters during training and practise responding to a similar problem. The most useful question, according to the sister, is what the person at the desk can actually offer before the guest goes back upstairs.</i>", "t": "Detail", "p": [6]}, {"q": "What does the writer suggest about apologies?", "o": ["They work better alongside action", "They matter most when rules cannot be changed", "They should always mention costs", "They are useful only in writing"], "a": "A", "e": "The best answer is <b>“They work better alongside action”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep15-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep15-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep15-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep15-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Complete the phrase for “làm rõ”. <i>____ an instruction</i>", "o": ["convey", "clarify", "interpret", "listen"], "a": "B", "e": "<b>clarify an instruction</b> · remove doubt by making a point clearer."}, {"q": "Complete the phrase for “ý nghĩa”. <i>clarify the ____</i>", "o": ["tone", "message", "meaning", "active listening"], "a": "C", "e": "<b>clarify the meaning</b> · the idea a word expresses."}, {"q": "Complete the phrase for “liên hệ”. <i>____ the organiser</i>", "o": ["listen", "clarify", "contact", "convey"], "a": "C", "e": "<b>contact the organiser</b> · get in touch with somebody."}, {"q": "Which expression best matches “expressed without words”?", "o": ["polite", "convey", "non-verbal", "request"], "a": "C", "e": "<b>non-verbal</b> (adj) · phi ngôn ngữ. Example: <i>non-verbal communication</i>."}, {"q": "Complete the phrase for “sự hiểu nhầm”. <i>avoid a ____</i>", "o": ["message", "meaning", "feedback", "misunderstanding"], "a": "D", "e": "<b>avoid a misunderstanding</b> · a failure to understand someone correctly."}, {"q": "Complete the phrase for “truyền tải”. <i>____ an idea</i>", "o": ["clarify", "convey", "interpret", "reply"], "a": "B", "e": "<b>convey an idea</b> · communicate a feeling or idea."}, {"q": "Choose the word or phrase for this definition. <i>confidence in expressing your needs directly</i>", "o": ["message", "assertiveness", "tone", "feedback"], "a": "B", "e": "<b>assertiveness</b> (n) · khả năng bày tỏ quyết đoán. Example: <i>develop assertiveness</i>."}, {"q": "Which term means “get in touch with somebody”?", "o": ["contact", "listen", "interrupt", "reply"], "a": "A", "e": "<b>contact</b> (v) · liên hệ. Example: <i>contact the organiser</i>."}, {"q": "Which expression best matches “listening with attention and checking understanding”?", "o": ["tone", "message", "misunderstanding", "active listening"], "a": "D", "e": "<b>active listening</b> (n phr) · lắng nghe chủ động. Example: <i>practise active listening</i>."}, {"q": "Choose the word or phrase for this definition. <i>the idea a word expresses</i>", "o": ["meaning", "request", "active listening", "tone"], "a": "A", "e": "<b>meaning</b> (n) · ý nghĩa. Example: <i>clarify the meaning</i>."}, {"q": "Choose the word or phrase for this definition. <i>start talking while someone else is speaking</i>", "o": ["interpret", "interrupt", "clarify", "convey"], "a": "B", "e": "<b>interrupt</b> (v) · ngắt lời. Example: <i>interrupt a speaker</i>."}, {"q": "Choose the word or phrase for this definition. <i>decide what something means</i>", "o": ["reply", "contact", "convey", "interpret"], "a": "D", "e": "<b>interpret</b> (v) · diễn giải. Example: <i>interpret a message</i>."}, {"q": "Which term means “a short piece of information sent to someone”?", "o": ["assertiveness", "active listening", "feedback", "message"], "a": "D", "e": "<b>message</b> (n) · tin nhắn hoặc thông điệp. Example: <i>leave a message</i>."}, {"q": "Which term means “comments on how well someone has done”?", "o": ["feedback", "misunderstanding", "request", "assertiveness"], "a": "A", "e": "<b>feedback</b> (n) · phản hồi. Example: <i>constructive feedback</i>."}, {"q": "Which expression best matches “answer a message”?", "o": ["listen", "convey", "interrupt", "reply"], "a": "D", "e": "<b>reply</b> (v n) · trả lời hoặc lời đáp. Example: <i>reply to an email</i>."}, {"q": "Which expression best matches “showing good manners”?", "o": ["polite", "clarify", "interpret", "non-verbal"], "a": "A", "e": "<b>polite</b> (adj) · lịch sự. Example: <i>a polite reply</i>."}, {"q": "Complete the phrase for “phi ngôn ngữ”. <i>____ communication</i>", "o": ["convey", "non-verbal", "polite", "active listening"], "a": "B", "e": "<b>non-verbal communication</b> · expressed without words."}, {"q": "Choose the word or phrase for this definition. <i>remove doubt by making a point clearer</i>", "o": ["contact", "reply", "clarify", "interrupt"], "a": "C", "e": "<b>clarify</b> (v) · làm rõ. Example: <i>clarify an instruction</i>."}, {"q": "Which term means “a failure to understand someone correctly”?", "o": ["feedback", "active listening", "misunderstanding", "assertiveness"], "a": "C", "e": "<b>misunderstanding</b> (n) · sự hiểu nhầm. Example: <i>avoid a misunderstanding</i>."}, {"q": "Complete the phrase for “khả năng bày tỏ quyết đoán”. <i>develop ____</i>", "o": ["misunderstanding", "active listening", "message", "assertiveness"], "a": "D", "e": "<b>develop assertiveness</b> · confidence in expressing your needs directly."}, {"q": "Which term means “the quality of a voice that suggests an attitude”?", "o": ["assertiveness", "tone", "misunderstanding", "message"], "a": "B", "e": "<b>tone</b> (n) · giọng điệu. Example: <i>a respectful tone</i>."}, {"q": "Which expression best matches “pay attention to what you hear”?", "o": ["listen", "contact", "reply", "clarify"], "a": "A", "e": "<b>listen</b> (v) · lắng nghe. Example: <i>listen carefully</i>."}, {"q": "Which expression best matches “communicate a feeling or idea”?", "o": ["convey", "contact", "interpret", "explain"], "a": "A", "e": "<b>convey</b> (v) · truyền tải. Example: <i>convey an idea</i>."}, {"q": "Which term means “an act of asking for something”?", "o": ["active listening", "tone", "request", "feedback"], "a": "C", "e": "<b>request</b> (n v) · yêu cầu. Example: <i>make a request</i>."}, {"q": "Choose the word or phrase for this definition. <i>make something easier to understand</i>", "o": ["interpret", "reply", "explain", "clarify"], "a": "C", "e": "<b>explain</b> (v) · giải thích. Example: <i>explain a problem</i>."}, {"q": "He said he ____ the following week, and he did.", "o": ["returns yesterday", "would returning", "will returned", "would return"], "a": "D", "e": "Would expresses a future action viewed from the past. Do not turn a possibility into a promise. He said he <b>would return</b> the following week, and he did."}, {"q": "The guide asked everyone ____ their phones.", "o": ["silence", "to silence", "silenced", "to silencing"], "a": "B", "e": "Report a request with ask and a person followed by to and a verb. The guide asked everyone <b>to silence</b> their phones."}, {"q": "He asked ____ we needed an interpreter or not.", "o": ["what", "that", "which", "if"], "a": "D", "e": "Both if and whether can introduce a reported yes-or-no question when or not comes at the end. He asked <b>if</b> we needed an interpreter or not."}, {"q": "They were unsure ____ to accept the invitation or decline it.", "o": ["whether", "if", "that", "what"], "a": "A", "e": "Use if or whether for a reported question with no question word. Only whether fits directly before or not here. They were unsure <b>whether</b> to accept the invitation or decline it."}, {"q": "We agreed ____ the original wording.", "o": ["to keep", "kept", "keep", "keeping"], "a": "A", "e": "Use an infinitive after agree or promise when the speaker will perform the action. We agreed <b>to keep</b> the original wording."}, {"q": "“We will reply,” they promised. They promised they ____ later.", "o": ["are reply", "will replying", "would reply", "would replied"], "a": "C", "e": "Would expresses a future action viewed from the past. Do not turn a possibility into a promise. “We will reply,” they promised. They promised they <b>would reply</b> later."}, {"q": "The chair told us ____ the speaker.", "o": ["not interrupt", "not to interrupt", "don't interrupt", "not interrupting"], "a": "B", "e": "Put not before the infinitive to report a negative instruction. The chair told us <b>not to interrupt</b> the speaker."}, {"q": "Do you know how much ____?", "o": ["do the tickets cost", "the tickets costing", "cost the tickets", "the tickets cost"], "a": "D", "e": "An indirect question keeps the question word but uses statement order. Do you know how much <b>the tickets cost</b>?"}, {"q": "Lan suggested ____ a voice message instead.", "o": ["leaving", "leave", "to leave", "left"], "a": "A", "e": "Suggest can take an activity in the -ing form or a clause starting with that. Lan suggested <b>leaving</b> a voice message instead."}, {"q": "I suggested that each team ____ a short summary. Use the base form.", "o": ["wrote", "writes", "write", "writing"], "a": "C", "e": "After suggest that, a base form can express a proposed action. I suggested that each team <b>write</b> a short summary. Use the base form."}, {"q": "Please tell me who ____ the keys yesterday.", "o": ["taking", "did took", "took", "has took"], "a": "C", "e": "Who is the subject of took. No additional auxiliary is needed. Please tell me who <b>took</b> the keys yesterday."}, {"q": "She ____ us that the message was only a suggestion.", "o": ["spoke", "explained to us about", "told", "said"], "a": "C", "e": "Tell normally takes a person before the message. Say takes the message directly or uses to before the listener. She <b>told</b> us that the message was only a suggestion."}, {"q": "They warned visitors ____ pictures during the talk.", "o": ["not take", "not to take", "not taking", "to not taking"], "a": "B", "e": "Put not before the infinitive to report a negative instruction. They warned visitors <b>not to take</b> pictures during the talk."}, {"q": "Could you ask Hoa ____ me the details?", "o": ["to send", "sending", "sends", "sent"], "a": "A", "e": "Report a request with ask and a person followed by to and a verb. Could you ask Hoa <b>to send</b> me the details?"}, {"q": "The speaker explained that the delay ____ due to a fault that had since been fixed.", "o": ["being", "was", "be", "were"], "a": "B", "e": "When a past report refers to a situation that has ended, shift present forms into the past. The speaker explained that the delay <b>was</b> due to a fault that had since been fixed."}, {"q": "Can you tell me when ____?", "o": ["the talk starting", "does the talk start", "starts the talk", "the talk starts"], "a": "D", "e": "An indirect question keeps the question word but uses statement order. Can you tell me when <b>the talk starts</b>?"}, {"q": "The organiser discovered that someone ____ the date before the email went out.", "o": ["had change", "changes", "has changed", "had changed"], "a": "D", "e": "Use the past perfect to make clear that an action happened before another past event. The organiser discovered that someone <b>had changed</b> the date before the email went out."}, {"q": "He said his colleagues ____ busy at the time.", "o": ["is", "was", "were", "be"], "a": "C", "e": "When a past report refers to a situation that has ended, shift present forms into the past. He said his colleagues <b>were</b> busy at the time."}, {"q": "The secretary promised ____ the minutes that afternoon.", "o": ["circulates", "to circulate", "circulating", "circulated"], "a": "B", "e": "Use an infinitive after agree or promise when the speaker will perform the action. The secretary promised <b>to circulate</b> the minutes that afternoon."}, {"q": "I wonder why ____ so early yesterday.", "o": ["she left", "she leaves", "did she leave", "she leaving"], "a": "A", "e": "An indirect question keeps the question word but uses statement order. I wonder why <b>she left</b> so early yesterday."}, {"q": "Did he ____ you about the change?", "o": ["telling", "tell", "speak", "say"], "a": "B", "e": "Tell normally takes a person before the message. Say takes the message directly or uses to before the listener. Did he <b>tell</b> you about the change?"}, {"q": "“What did she ____ to you?”", "o": ["tell", "ask to", "say", "speaking"], "a": "C", "e": "Tell normally takes a person before the message. Say takes the message directly or uses to before the listener. “What did she <b>say</b> to you?”"}, {"q": "Which sentence reports a suggestion?", "o": ["He suggested meeting outside.", "He admitted meeting outside.", "He remembered meeting outside.", "He denied meeting outside."], "a": "A", "e": "Suggest can take an activity in the -ing form or a clause starting with that. <b>He suggested meeting outside.</b>"}, {"q": "They asked me ____ again in the afternoon.", "o": ["phoned", "phone", "to phone", "phoning"], "a": "C", "e": "Report a request with ask and a person followed by to and a verb. They asked me <b>to phone</b> again in the afternoon."}, {"q": "Mai told us the guests ____ before we reached the hall.", "o": ["have arrived", "arriving", "had arrive", "had arrived"], "a": "D", "e": "Use the past perfect to make clear that an action happened before another past event. Mai told us the guests <b>had arrived</b> before we reached the hall."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep15-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

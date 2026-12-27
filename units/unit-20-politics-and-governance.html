@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 20 · Politics and Governance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 20</span><h1><span class="hl">Politics and Governance</span></h1><span class="vi-t">Chính trị và quản trị</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Policy language, cautious claims and inversion</h2><p class="lead">Name a change, weigh the evidence and emphasise a limit. Keep the connection between a proposal and the people responsible for it clear.</p></div>
+  <div class="box"><h3>1 · Formal nouns and cautious language</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Nominalisation</td><td><span class="fml f-pos">decide → decision</span><br>After a possessive or an adjective here, use the noun naming the result of deciding.</td><td><span class="eg">We questioned their <b>decision</b> to delay the vote.</span></td></tr>
+    <tr><td>Turning verbs into nouns</td><td><span class="fml f-q">provide → provision</span><br>The provision of means the act of supplying something. Retain the provider if it matters.</td><td><span class="eg">Funding covers the <b>provision</b> of free meals.</span></td></tr>
+    <tr><td>Formal noun groups</td><td><span class="fml f-neg">participate in → participation in</span><br>Use a noun after the adjective. Keep the preposition in before the activity.</td><td><span class="eg">Public <b>participation</b> in the survey was low.</span></td></tr>
+    <tr><td>Hedging</td><td><span class="fml f-pos">may + base verb</span><br>May signals possibility. The main verb has no third-person ending after a modal.</td><td><span class="eg">Later hours <b>may improve</b> attendance.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Likelihood and emphasis</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Likelihood</td><td><span class="fml f-q">be likely + to-infinitive</span><br>Likely expresses a prediction with uncertainty. Check subject agreement.</td><td><span class="eg">New routes <b>are likely to</b> help commuters.</span></td></tr>
+    <tr><td>Tentative findings</td><td><span class="fml f-neg">appear to + base verb</span><br>Appear to expresses an interpretation rather than a proven fact.</td><td><span class="eg">Most respondents seem <b>to support</b> the change.</span></td></tr>
+    <tr><td>Negative opening</td><td><span class="fml f-pos">Rarely + auxiliary + subject + verb</span><br>After initial rarely, use question order. With a present simple plural subject use do and a base verb.</td><td><span class="eg">Seldom <b>do residents</b> attend all meetings.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Inversion and concession</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Restrictive opening</td><td><span class="fml f-q">Only after … + did + subject + verb</span><br>Invert the main clause after a fronted restrictive time expression. Use did for a finished past action.</td><td><span class="eg">Only then <b>did the board</b> approve the plan yesterday.</span></td></tr>
+    <tr><td>Adding emphasis</td><td><span class="fml f-neg">Not only + inversion … but … also</span><br>With initial not only, invert the first clause. The second keeps normal order.</td><td><span class="eg">Not only <b>did it</b> create jobs in 2020, but it also improved access.</span></td></tr>
+    <tr><td>Concession</td><td><span class="fml f-pos">despite + noun / although + clause</span><br>Acknowledge a limitation with despite before a noun phrase or although before a finite clause.</td><td><span class="eg">We need more evidence <b>although</b> the pilot looks promising.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Comments on a council report</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Public services</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Taking part locally</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A town has funds for one public project. Several bus stops near schools have no seats or shelter. Recommend a project, recognise an alternative and suggest how residents should be consulted.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>a library extension</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>bus-stop improvements</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>a sports area</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">clear information</div>
+        <div class="center">What helps residents trust public decisions?</div>
+        <div class="br">fair participation</div>
+        <div class="br">accountability</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · When being asked is not enough</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A seat at the evening meeting</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Following the cost of a bus stop</button>
+      <button data-r="4" aria-pressed="false">Part 4 · A trial with an end date</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Formal email · public invitation</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · sharing a trial service</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Opinion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Discussion</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal email · public invitation · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You work for a community office. Write to residents inviting them to a consultation about a proposed improvement to the town square. Explain what is open to discussion, give meeting details and tell people how to comment if they cannot attend.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear residents, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Invite residents.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Explain the proposal and its limits.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Describe participation options.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Explain the next step.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check policy language, cautious claims and inversion.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal email · public invitation · 131 words</div>
+            <div class="letter">
+              <p>Dear residents,</p>
+              <p>On behalf of the community office, I would like to invite you to a meeting about the future of Hill Square. It will take place at seven on Thursday evening in the ground-floor room of the town hall.</p>
+              <p>The proposed improvements include new benches and a covered waiting area. We welcome your views on their location. The main entrance must remain clear for emergency vehicles.</p>
+              <p>A map will be available at the meeting and on the council website from Monday. If you cannot attend, please send written comments to our office by the following Friday. Paper forms are available at the library.</p>
+              <p>After the <b>public consultation</b>, the committee will publish a summary of comments and explain its final choice. We look forward to hearing your ideas.</p>
+              <p>Yours faithfully,<br>Mai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · sharing a trial service · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your friend Ken has recently moved to town and needs to use the council office after work. Write to Ken describing a trial service, explaining a possible limitation and suggesting how to give feedback.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Ken, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Recognise a friend's problem.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Explain trial arrangements.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Flag uncertainty.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Suggest a way to respond.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check policy language, cautious claims and inversion.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · sharing a trial service · 126 words</div>
+            <div class="letter">
+              <p>Hi Ken,</p>
+              <p>Welcome to the neighbourhood! I remember you saying that you can't get to the council office before four because your shift ends too late.</p>
+              <p>There's a new service that might help. For the next six weeks, the office will stay open until seven on Wednesdays. You can collect forms and hand in an application at the main desk without booking.</p>
+              <p>One thing to check is whether the person who deals with your particular application will still be there. Some staff finish at five, so I'd call before making a special journey.</p>
+              <p>There's a short feedback card near the exit. Why not tell them which hours work best for you? Your experience could help them decide whether to keep the later opening.</p>
+              <p>Best wishes,<br>Son</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Opinion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Public authorities should consult residents before making changes to local services. To what extent do you agree or disagree? Address a counterargument, express claims cautiously and use inversion for emphasis.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="Decisions about public services often affect routines …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the opinion format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>State a position with an exception.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain the value of experience.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Respond to the cost argument.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Identify what makes consultation meaningful.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check policy language, cautious claims and inversion.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · opinion · 270 words</div>
+            <div class="letter">
+              <p>Decisions about public services often affect routines that are difficult to see from an office. I largely agree that residents should be consulted before planned changes are made. However, the scale of the discussion should reflect the importance of the decision, and urgent action may sometimes have to come first.</p>
+              <p>Local knowledge can reveal consequences that officials might otherwise overlook. For example, a proposal to move a bus stop by a short distance may appear to have little effect on passengers. A parent with a pushchair could point out that the new route involves a flight of steps. If transport staff heard about this difficulty before construction began, they might be able to select a more accessible site at a similar cost. <b>Only by asking people about their journeys can officials understand</b> some of these practical differences.</p>
+              <p>Critics argue that consultation slows down decisions and can give too much influence to a small group of regular speakers. This concern deserves attention. A full public meeting would be unnecessary for every minor timetable adjustment. A short notice, a telephone number and a few days for comments may be sufficient. If a damaged bridge presents an immediate danger, authorities should close it promptly and consult residents about alternative routes afterwards.</p>
+              <p>In my view, the most useful form of consultation gives people a realistic opportunity to influence a decision while it is still open. Officials should explain which options are possible, reach beyond the most frequent speakers and publish reasons for their final choice. These steps cannot guarantee agreement, but they may improve both the service and the public's understanding of the result.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Discussion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Some people believe that elected representatives should decide how a town spends its budget. Others favour allowing residents to vote directly on local projects. Discuss both views and give your own opinion.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="A town may have enough money for …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the discussion format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Describe two routes to a decision.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Consider long-term duties.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Explain local involvement.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Recommend a combination.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check policy language, cautious claims and inversion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion · 262 words</div>
+            <div class="letter">
+              <p>A town may have enough money for a new sports area or an extension to the public library, but no room in its budget for both. Some citizens would leave this choice to elected representatives, while others would prefer a direct vote. I believe the best arrangement depends on which part of the budget is being discussed.</p>
+              <p>Representatives have a responsibility to consider costs that may be difficult to capture in a popular vote. A new building, for instance, requires cleaning, repairs and staff long after its opening day. A council can examine these commitments alongside essential services such as waste collection. It should also consider people whose needs might attract few votes. Improving access to a public building for a small number of users can be important even when most residents already enter it easily.</p>
+              <p>A direct vote, on the other hand, can help residents see a connection between participation and an actual improvement in their neighbourhood. Young adults who rarely attend meetings may be willing to compare three clearly priced proposals and choose one. The difficulty is that people with limited time or internet access may be less likely to participate. Offering paper ballots and providing information in accessible formats could reduce this problem.</p>
+              <p>I would ask representatives to protect essential services and identify a limited amount available for additional projects. Residents could then vote among options that have been checked for safety and future costs. Publishing both the result and a later account of spending would allow the community to see whether the chosen project delivered what it promised.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep20-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"landmark": "<path d=\"M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M3 10l9-7 9 7\"/>", "doc": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M15 2v5h5\"/><path d=\"M9 12h7M9 16h5\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2\"/>", "person": "<circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M4 21c0-4 4-7 8-7s8 3 8 7\"/>", "gavel": "<path d=\"M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 6 6 6-6M8 15l-5 5\"/>", "bus": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 11h16M8 18v3M16 18v3\"/><path d=\"M8 14.5h.01M16 14.5h.01\"/>", "flag": "<path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/>", "crowd": "<circle cx=\"6\" cy=\"8\" r=\"2\"/><circle cx=\"12\" cy=\"7\" r=\"2.5\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><path d=\"M2 18c0-2.5 1.8-4 4-4M22 18c0-2.5-1.8-4-4-4M7 19c0-3 2.2-5 5-5s5 2 5 5\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "repair": "<path d=\"M14 6l4 4M3 21l9-9M12 12l2 2M10 4l4-1 7 7-3 3-3-3-1 1-3-3 1-1z\"/>", "chat": "<path d=\"M3 5h12v8H8l-4 3v-3H3z\"/><path d=\"M15 9h6v8h-1v3l-4-3h-5v-4\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1\"/>", "office": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3\"/>", "seal": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M9 9l2 2 4-4\"/><path d=\"M8.5 14l-1.5 7 5-3 5 3-1.5-7\"/>", "pattern": "<path d=\"M12 2l3 5-3 5-3-5zM12 12l3 5-3 5-3-5zM2 12l5-3 5 3-5 3zM12 12l5-3 5 3-5 3z\"/>", "transfer": "<path d=\"M4 8h15l-4-4\"/><path d=\"M20 16H5l4 4\"/>", "handout": "<path d=\"M2 15h4l5 2 6-1 4-3-2-1-5 2\"/><path d=\"M14 10V4M11 7l3-3 3 3\"/>"});
+const SETS=[{"words": [["government", "n", "chính phủ", "a local government", "landmark"], ["policy", "n", "chính sách", "a public policy", "doc"], ["vote", "v n", "bỏ phiếu hoặc lá phiếu", "cast a vote", "check"], ["election", "n", "cuộc bầu cử", "hold an election", "calendar"], ["citizen", "n", "công dân", "citizen participation", "person"], ["law", "n", "luật", "pass a law", "gavel"], ["public service", "n phr", "dịch vụ công", "improve public services", "bus"], ["leader", "n", "người lãnh đạo", "a community leader", "flag"], ["right", "n", "quyền", "a basic right", "shield"], ["responsibility", "n", "trách nhiệm", "a public responsibility", "clipboard"]], "gaps": [{"s": "Every member has the ___ to see the accounts.", "a": ["right"], "wide": false}, {"s": "Under the library's new borrowing ___, children may take six books home.", "a": ["policy"], "wide": false}, {"s": "Each member can cast one ___ for a new chair.", "a": ["vote"], "wide": false}, {"s": "The volunteers elected a new team ___.", "a": ["leader"], "wide": false}, {"s": "The national ___ prepares the country's annual budget.", "a": ["government"], "wide": false}, {"s": "It is my ___ to return the hall keys after the meeting.", "a": ["responsibility"], "wide": false}, {"s": "Three candidates competed in the local ___.", "a": ["election"], "wide": false}, {"s": "She became a ___ of the country after living there for many years.", "a": ["citizen"], "wide": false}, {"s": "Parliament passed a ___ requiring drivers to wear seat belts.", "a": ["law"], "wide": false}, {"s": "The council provides rubbish collection as a ___.", "a": ["public service"], "wide": false}]}, {"words": [["representation", "n", "sự đại diện", "political representation", "users"], ["participation", "n", "sự tham gia", "public participation", "crowd"], ["transparency", "n", "sự minh bạch", "government transparency", "eye"], ["accountability", "n", "trách nhiệm giải trình", "democratic accountability", "scales"], ["reform", "n v", "cải cách", "introduce a reform", "repair"], ["consensus", "n", "sự đồng thuận", "reach a consensus", "link"], ["public consultation", "n phr", "tham vấn công chúng", "hold a public consultation", "chat"], ["implement", "v", "triển khai", "implement a policy", "gear"]], "gaps": [{"s": "The council invited residents to a ___ before changing the bus routes.", "a": ["public consultation"], "wide": true}, {"s": "Publishing every contract can increase financial ___.", "a": ["transparency"], "wide": false}, {"s": "The plan has been approved, but it will take months to ___ it.", "a": ["implement"], "wide": false}, {"s": "After hours of negotiation the committee finally reached a ___.", "a": ["consensus"], "wide": false}, {"s": "A major ___ of the permit system reduced paperwork.", "a": ["reform"], "wide": false}, {"s": "Two seats were added to give rural communities better ___ on the board.", "a": ["representation"], "wide": false}, {"s": "Officials must explain mistakes and face consequences to ensure ___.", "a": ["accountability"], "wide": false}, {"s": "Free childcare encouraged wider ___ in the discussion.", "a": ["participation"], "wide": false}]}, {"words": [["governance", "n", "cách thức quản trị", "effective governance", "office"], ["legitimacy", "n", "tính chính danh được thừa nhận", "institutional legitimacy", "seal"], ["deliberation", "n", "quá trình cân nhắc thảo luận", "informed deliberation", "hourglass"], ["pluralism", "n", "sự đa dạng và cùng tồn tại quan điểm", "political pluralism", "pattern"], ["devolution", "n", "sự chuyển giao quyền cho cấp địa phương", "administrative devolution", "transfer"], ["redistribution", "n", "sự phân phối lại", "income redistribution", "handout"]], "gaps": [{"s": "An unfair selection process may undermine the perceived ___ of a decision.", "a": ["legitimacy"], "wide": false}, {"s": "Policies that shift income between groups aim at income ___.", "a": ["redistribution"], "wide": false}, {"s": "After careful ___, the panel announced its choice.", "a": ["deliberation"], "wide": false}, {"s": "The way an organisation is directed and controlled is called ___.", "a": ["governance"], "wide": false}, {"s": "Transferring powers from central to regional authorities is called ___.", "a": ["devolution"], "wide": false}, {"s": "The acceptance of several political viewpoints is a feature of ___.", "a": ["pluralism"], "wide": false}]}];
+const IPA={"government": "/ˈɡʌvənmənt/", "policy": "/ˈpɒləsi/", "vote": "/vəʊt/", "election": "/ɪˈlekʃn/", "citizen": "/ˈsɪtɪzn/", "law": "/lɔː/", "public service": "/ˌpʌblɪk ˈsɜːvɪs/", "leader": "/ˈliːdə(r)/", "right": "/raɪt/", "responsibility": "/rɪˌspɒnsəˈbɪləti/", "representation": "/ˌreprɪzenˈteɪʃn/", "participation": "/pɑːˌtɪsɪˈpeɪʃn/", "transparency": "/trænsˈpærənsi/", "accountability": "/əˌkaʊntəˈbɪləti/", "reform": "/rɪˈfɔːm/", "consensus": "/kənˈsensəs/", "public consultation": "/ˌpʌblɪk ˌkɒnslˈteɪʃn/", "implement": "/ˈɪmplɪment/", "governance": "/ˈɡʌvənəns/", "legitimacy": "/lɪˈdʒɪtɪməsi/", "deliberation": "/dɪˌlɪbəˈreɪʃn/", "pluralism": "/ˈplʊərəlɪzəm/", "devolution": "/ˌdiːvəˈluːʃn/", "redistribution": "/ˌriːdɪstrɪˈbjuːʃn/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "The final ____ rests with the committee.", "o": ["decisively", "decide", "decision", "decisive"], "a": "C", "e": "After a possessive or an adjective here, use the noun naming the result of deciding. The final <b>decision</b> rests with the committee."}, {"q": "The ____ of transport by the council is costly.", "o": ["providing of", "provided", "provide", "provision"], "a": "D", "e": "The provision of means the act of supplying something. Retain the provider if it matters. The <b>provision</b> of transport by the council is costly."}, {"q": "The aim is wider ____ in meetings.", "o": ["participatory", "participation", "participate", "participated"], "a": "B", "e": "Use a noun after the adjective. Keep the preposition in before the activity. The aim is wider <b>participation</b> in meetings."}, {"q": "Better signs ____ access.", "o": ["may to improve", "may improve", "may improves", "may improving"], "a": "B", "e": "May signals possibility. The main verb has no third-person ending after a modal. Better signs <b>may improve</b> access."}, {"q": "A longer meeting ____ cost more.", "o": ["is likely to", "is likely that", "are likely to", "likely that"], "a": "A", "e": "Likely expresses a prediction with uncertainty. Check subject agreement. A longer meeting <b>is likely to</b> cost more."}, {"q": "The figures appear ____ the proposal.", "o": ["to support", "supporting", "support", "supported"], "a": "A", "e": "Appear to expresses an interpretation rather than a proven fact. The figures appear <b>to support</b> the proposal."}, {"q": "Rarely ____ agree on every issue.", "o": ["residents do", "residents are", "does residents", "do residents"], "a": "D", "e": "After initial rarely, use question order. With a present simple plural subject use do and a base verb. Rarely <b>do residents</b> agree on every issue."}, {"q": "Only after the vote ____ release the figures last night.", "o": ["did the board", "was the board", "did the board to", "the board did"], "a": "A", "e": "Invert the main clause after a fronted restrictive time expression. Use did for a finished past action. Only after the vote <b>did the board</b> release the figures last night."}, {"q": "Not only ____ save money last year, but it also reduced delays.", "o": ["it was", "it did", "does it", "did it"], "a": "D", "e": "With initial not only, invert the first clause. The second keeps normal order. Not only <b>did it</b> save money last year, but it also reduced delays."}, {"q": "The plan passed ____ strong opposition.", "o": ["despite of", "although", "despite", "even"], "a": "C", "e": "Acknowledge a limitation with despite before a noun phrase or although before a finite clause. The plan passed <b>despite</b> strong opposition."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["The", "provide · noun", "provision", ["provision"], "The provision of means the act of supplying something. Retain the provider if it matters."], [" of evening buses is under review. Public", "participate · noun", "participation", ["participation"], "Use a noun after the adjective. Keep the preposition in before the activity."], [" in the pilot was low. The figures appear", "support", "to support", ["to support"], "Appear to expresses an interpretation rather than a proven fact."], [" later services, but the change", "may · improve", "may improve", ["may improve"], "May signals possibility. The main verb has no third-person ending after a modal."], [" access for only a few streets. The trial", "be likely to · present", "is likely to", ["is likely to"], "Likely expresses a prediction with uncertainty. Check subject agreement."], [" continue. Rarely", "auxiliary · present", "do", ["do"], "Invert the subject and auxiliary after rarely."], [" residents agree completely. Only after the meeting", "auxiliary · past", "did", ["did"], "For a past event, put did before the subject after only or not only and use the base verb."], [" the board publish its", "decide · noun", "decision", ["decision"], "After a possessive or an adjective here, use the noun naming the result of deciding."], [". Not only", "auxiliary · past", "did", ["did"], "For a past event, put did before the subject after only or not only and use the base verb."], [" it invite comments last week, but it also replied to them. We need more data", "concession · D", "despite", ["despite"], "Acknowledge a limitation with despite before a noun phrase or although before a finite clause."]];
+$("#gConj").innerHTML="<p><i>Comments on a council report</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" these efforts.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Council announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The public meeting about the new bus route will take place on Thursday evening. The deadline for written comments is the following Monday, so you can still respond after hearing the discussion."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When are written comments due?",
+    "o": [
+     "Thursday",
+     "Monday",
+     "Friday",
+     "Sunday"
+    ],
+    "a": "B",
+    "e": "<b>Monday</b>. <i>The public meeting about the new bus route will take place on Thursday evening. The deadline for written comments is the following Monday, so you can still respond after hearing the discussion.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Community centre",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Anyone may observe tonight's committee meeting. Only elected members can vote, but visitors have ten minutes at the beginning to ask questions about the published plan."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What may visitors do at the beginning?",
+    "o": [
+     "Ask questions",
+     "Vote on the plan",
+     "Change the budget",
+     "Choose the chair"
+    ],
+    "a": "A",
+    "e": "<b>Ask questions</b>. <i>Anyone may observe tonight's committee meeting. Only elected members can vote, but visitors have ten minutes at the beginning to ask questions about the published plan.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Reception message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "If you're here to collect a parking permit, please go to window three. Window five is handling new applications only. General enquiries are still dealt with at the main desk."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where can a permit be collected?",
+    "o": [
+     "The meeting room",
+     "Window three",
+     "The main desk",
+     "Window five"
+    ],
+    "a": "B",
+    "e": "<b>Window three</b>. <i>If you're here to collect a parking permit, please go to window three. Window five is handling new applications only. General enquiries are still dealt with at the main desk.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Local radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The mayor has proposed a new sports area beside the market. Contrary to yesterday's report, funding has not yet been approved. The committee will discuss the cost next week."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is the current status?",
+    "o": [
+     "Construction is due to start next week",
+     "An open sports area",
+     "It still needs funding approval",
+     "A cancelled project"
+    ],
+    "a": "C",
+    "e": "<b>It still needs funding approval</b>. <i>The mayor has proposed a new sports area beside the market. Contrary to yesterday's report, funding has not yet been approved. The committee will discuss the cost next week.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Library notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our opening hours survey is available in print as well as online. Ask at the front desk for a paper copy and return it in the sealed box beside the exit."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where should completed paper surveys go?",
+    "o": [
+     "In the box near the exit",
+     "In the reading room",
+     "At the council gate",
+     "On the book shelves"
+    ],
+    "a": "A",
+    "e": "<b>In the box near the exit</b>. <i>Our opening hours survey is available in print as well as online. Ask at the front desk for a paper copy and return it in the sealed box beside the exit.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Volunteer update",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Saturday's neighbourhood walk will focus on entrances that are difficult to use with a wheelchair. Please bring a notebook. A volunteer photographer will take any pictures needed for the report."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should participants bring?",
+    "o": [
+     "A notebook",
+     "A measuring machine",
+     "A camera",
+     "A signed report"
+    ],
+    "a": "A",
+    "e": "<b>A notebook</b>. <i>Saturday's neighbourhood walk will focus on entrances that are difficult to use with a wheelchair. Please bring a notebook. A volunteer photographer will take any pictures needed for the report.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Office voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The minutes from Tuesday's meeting are now available. Please check the list of agreed actions and let me know about any errors before I send the final version to all residents."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why has the caller left a message?",
+    "o": [
+     "To collect membership fees",
+     "To announce a new election",
+     "To request corrections",
+     "To cancel a meeting"
+    ],
+    "a": "C",
+    "e": "<b>To request corrections</b>. <i>The minutes from Tuesday's meeting are now available. Please check the list of agreed actions and let me know about any errors before I send the final version to all residents.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Town hall reminder",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Because repairs are taking place on the main stairs, tonight's public discussion will be held in the ground-floor room beside the garden. Use the west entrance as usual."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why has the room changed?",
+    "o": [
+     "Work on the stairs",
+     "A private concert",
+     "An unexpectedly large audience",
+     "Closure of the west entrance"
+    ],
+    "a": "A",
+    "e": "<b>Work on the stairs</b>. <i>Because repairs are taking place on the main stairs, tonight's public discussion will be held in the ground-floor room beside the garden. Use the west entrance as usual.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Choosing a project",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "The neighbourhood fund can pay for either a covered bus stop or a small outdoor gym. Which would you put first?"
+     ],
+     [
+      "B",
+      "I'd choose the shelter. I often see passengers waiting in the rain near the clinic, including people with young children."
+     ],
+     [
+      "A",
+      "The sports club says young people need somewhere free to exercise. Their nearest public gym is a long bus ride away."
+     ],
+     [
+      "B",
+      "That's a fair point. Could we ask the school about opening its sports field on Saturday mornings? It already has equipment."
+     ],
+     [
+      "A",
+      "We'd have to check who would supervise it. Before we recommend anything, let's find out how many people use the stop at different times."
+     ],
+     [
+      "B",
+      "I'll count passengers in the mornings. Can you cover the late afternoon when the clinic closes?"
+     ],
+     [
+      "A",
+      "Yes. I'll also ask the sports club for their membership figures."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the second speaker prefer a shelter?",
+     "o": [
+      "The clinic will close permanently",
+      "The gym is already built",
+      "The buses are empty",
+      "People wait outside in the rain"
+     ],
+     "a": "D",
+     "e": "<b>People wait outside in the rain</b>. <i>I'd choose the shelter. I often see passengers waiting in the rain near the clinic, including people with young children.</i>"
+    },
+    {
+     "q": "What is the sports club concerned about?",
+     "o": [
+      "Clinic fees",
+      "Access to free exercise",
+      "Bus ticket design",
+      "School uniforms"
+     ],
+     "a": "B",
+     "e": "<b>Access to free exercise</b>. <i>The sports club says young people need somewhere free to exercise. Their nearest public gym is a long bus ride away.</i>"
+    },
+    {
+     "q": "Which alternative is suggested?",
+     "o": [
+      "Closing the sports club",
+      "Building a swimming pool",
+      "Saturday use of school grounds",
+      "Free gym passes for the whole school"
+     ],
+     "a": "C",
+     "e": "<b>Saturday use of school grounds</b>. <i>That's a fair point. Could we ask the school about opening its sports field on Saturday mornings? It already has equipment.</i>"
+    },
+    {
+     "q": "When will the first speaker count passengers?",
+     "o": [
+      "Midnight",
+      "Early morning",
+      "Lunchtime only",
+      "Late afternoon"
+     ],
+     "a": "D",
+     "e": "<b>Late afternoon</b>. <i>I'll count passengers in the mornings. Can you cover the late afternoon when the clinic closes?</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A difficult report",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I downloaded the council's report on the park, but I can't tell how much money is actually available for new paths."
+     ],
+     [
+      "B",
+      "Look at the table on page eight. The large figure on the cover includes maintenance for the next five years."
+     ],
+     [
+      "A",
+      "That explains it. I thought the whole amount was for construction this summer. Could we make a shorter version for the residents' group?"
+     ],
+     [
+      "B",
+      "Yes, as long as we link to the full report. Let's separate one-time costs from regular expenses and give an example of each."
+     ],
+     [
+      "A",
+      "What about the amount for trees? Two tables give different figures."
+     ],
+     [
+      "B",
+      "One may be an estimate from last year. I'll ask the finance office before we include either number."
+     ],
+     [
+      "A",
+      "Great. I'll draw the diagram and leave that part empty until we hear back."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What does the first speaker want to know?",
+     "o": [
+      "The age of the trees",
+      "Where to buy tickets",
+      "Money available for paths",
+      "The opening date of a library"
+     ],
+     "a": "C",
+     "e": "<b>Money available for paths</b>. <i>I downloaded the council's report on the park, but I can't tell how much money is actually available for new paths.</i>"
+    },
+    {
+     "q": "What does the cover figure include?",
+     "o": [
+      "Private donations only",
+      "A new sports club",
+      "Only this summer's building work",
+      "Five years of maintenance"
+     ],
+     "a": "D",
+     "e": "<b>Five years of maintenance</b>. <i>Look at the table on page eight. The large figure on the cover includes maintenance for the next five years.</i>"
+    },
+    {
+     "q": "What must the summary provide?",
+     "o": [
+      "A photograph of the chair",
+      "A list of all residents",
+      "An application form",
+      "A link to the full document"
+     ],
+     "a": "D",
+     "e": "<b>A link to the full document</b>. <i>Yes, as long as we link to the full report. Let's separate one-time costs from regular expenses and give an example of each.</i>"
+    },
+    {
+     "q": "How will they handle conflicting numbers?",
+     "o": [
+      "Check with the finance office",
+      "Use last year's estimate automatically",
+      "Add both figures together",
+      "Publish the higher one"
+     ],
+     "a": "A",
+     "e": "<b>Check with the finance office</b>. <i>One may be an estimate from last year. I'll ask the finance office before we include either number.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · The student council",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I want to stand for the student council, but I have a class during the weekly meeting. Is attendance essential?"
+     ],
+     [
+      "B",
+      "Meetings are now held every two weeks, and members can join online. You still need to read the papers in advance."
+     ],
+     [
+      "A",
+      "That's helpful. I'm especially interested in making the library available later during exams. Can I promise that in my speech?"
+     ],
+     [
+      "B",
+      "You can promise to raise the issue. The library manager would have to check the staffing costs before any change."
+     ],
+     [
+      "A",
+      "Perhaps I'll collect examples of how students currently use the library and present them at the first meeting."
+     ],
+     [
+      "B",
+      "Good idea. Remember to submit your application by noon on Friday. The speeches are on Monday and voting starts the next day."
+     ],
+     [
+      "A",
+      "Thanks. I'll finish the form tonight."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How often does the council meet now?",
+     "o": [
+      "Every day",
+      "Once a month",
+      "Twice a week",
+      "Every two weeks"
+     ],
+     "a": "D",
+     "e": "<b>Every two weeks</b>. <i>Meetings are now held every two weeks, and members can join online. You still need to read the papers in advance.</i>"
+    },
+    {
+     "q": "What change interests the applicant?",
+     "o": [
+      "Lower exam fees",
+      "Later library access",
+      "Shorter speeches",
+      "New science classes"
+     ],
+     "a": "B",
+     "e": "<b>Later library access</b>. <i>That's helpful. I'm especially interested in making the library available later during exams. Can I promise that in my speech?</i>"
+    },
+    {
+     "q": "Why should the applicant avoid guaranteeing a change?",
+     "o": [
+      "The proposal is forbidden",
+      "The library has closed",
+      "Staffing costs need review",
+      "The election has ended"
+     ],
+     "a": "C",
+     "e": "<b>Staffing costs need review</b>. <i>You can promise to raise the issue. The library manager would have to check the staffing costs before any change.</i>"
+    },
+    {
+     "q": "When does voting begin?",
+     "o": [
+      "Monday",
+      "Tuesday",
+      "Friday",
+      "Sunday"
+     ],
+     "a": "B",
+     "e": "<b>Tuesday</b>. <i>Good idea. Remember to submit your application by noon on Friday. The speeches are on Monday and voting starts the next day.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · A survey at the station",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "When the council considered changing the timetable, volunteers interviewed passengers at the railway station between nine and eleven on weekday mornings. More than four hundred people answered their questions."
+     ],
+     [
+      "",
+      "The first report suggested that very few passengers needed a train before seven. A local nurse pointed out that people who regularly took the early train would probably have reached work before the volunteers arrived."
+     ],
+     [
+      "",
+      "We organised a second round of interviews, starting before the first departure and continuing with a separate group late in the evening. We also left paper forms at two workplaces."
+     ],
+     [
+      "",
+      "The second group placed a much higher value on the earliest service. That did not mean the first passengers had given false answers. The two groups had different daily routines."
+     ],
+     [
+      "",
+      "The council kept the early train during the trial period. Future reports will state where and when interviews took place so that readers can judge whose views might be missing."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "When did the first interviews take place?",
+     "o": [
+      "On Sunday evenings",
+      "Before seven every day",
+      "Weekdays from nine to eleven",
+      "Weekends from seven to nine in the morning"
+     ],
+     "a": "C",
+     "e": "<b>Weekdays from nine to eleven</b>. <i>When the council considered changing the timetable, volunteers interviewed passengers at the railway station between nine and eleven on weekday mornings. More than four hundred people answered their questions.</i>"
+    },
+    {
+     "q": "Who identified a missing group?",
+     "o": [
+      "A driver",
+      "A visitor",
+      "A student",
+      "A nurse"
+     ],
+     "a": "D",
+     "e": "<b>A nurse</b>. <i>The first report suggested that very few passengers needed a train before seven. A local nurse pointed out that people who regularly took the early train would probably have reached work before the volunteers arrived.</i>"
+    },
+    {
+     "q": "Where else were forms made available?",
+     "o": [
+      "At a sports field",
+      "At two workplaces",
+      "In a hospital car park only",
+      "On a boat"
+     ],
+     "a": "B",
+     "e": "<b>At two workplaces</b>. <i>We organised a second round of interviews, starting before the first departure and continuing with a separate group late in the evening. We also left paper forms at two workplaces.</i>"
+    },
+    {
+     "q": "Why did the answers differ?",
+     "o": [
+      "All early trains were cancelled",
+      "Some were interviewed by their employers",
+      "Volunteers invented answers",
+      "Their daily routines varied"
+     ],
+     "a": "D",
+     "e": "<b>Their daily routines varied</b>. <i>The second group placed a much higher value on the earliest service. That did not mean the first passengers had given false answers. The two groups had different daily routines.</i>"
+    },
+    {
+     "q": "What will future reports include?",
+     "o": [
+      "Interview locations and times",
+      "Staff holiday plans",
+      "Private passenger names",
+      "Individual salaries"
+     ],
+     "a": "A",
+     "e": "<b>Interview locations and times</b>. <i>The council kept the early train during the trial period. Future reports will state where and when interviews took place so that readers can judge whose views might be missing.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · A small budget for young people",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our town gives secondary students a small sum each year to improve a shared space. The students choose the project, but the council remains responsible for safety and long-term costs."
+     ],
+     [
+      "",
+      "Before preparing an idea, each group visits the proposed site and speaks with people who already use it. Last year a team planning a reading corner discovered that the room was used for language classes twice a week."
+     ],
+     [
+      "",
+      "The team replaced a plan for fixed shelves with cupboards on wheels. This allowed books to be stored safely and the room to be cleared quickly before each class."
+     ],
+     [
+      "",
+      "All students then voted among the proposals that met the safety and cost conditions. The reading corner won by a small margin over a plan for an outdoor chess table."
+     ],
+     [
+      "",
+      "Six months later, the winning group reported on spending and use. Its members said that explaining a decision afterwards had taught them as much about responsibility as making the choice in the first place."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who is responsible for safety?",
+     "o": [
+      "The council",
+      "The youngest students",
+      "Visitors only",
+      "Book publishers"
+     ],
+     "a": "A",
+     "e": "<b>The council</b>. <i>Our town gives secondary students a small sum each year to improve a shared space. The students choose the project, but the council remains responsible for safety and long-term costs.</i>"
+    },
+    {
+     "q": "What did the site visit reveal?",
+     "o": [
+      "The room needed extensive repairs",
+      "The shelves were broken",
+      "The building was empty",
+      "The room was used for classes"
+     ],
+     "a": "D",
+     "e": "<b>The room was used for classes</b>. <i>Before preparing an idea, each group visits the proposed site and speaks with people who already use it. Last year a team planning a reading corner discovered that the room was used for language classes twice a week.</i>"
+    },
+    {
+     "q": "What solution did the group choose?",
+     "o": [
+      "Movable cupboards",
+      "Permanent walls",
+      "A bigger building",
+      "Outdoor lessons"
+     ],
+     "a": "A",
+     "e": "<b>Movable cupboards</b>. <i>The team replaced a plan for fixed shelves with cupboards on wheels. This allowed books to be stored safely and the room to be cleared quickly before each class.</i>"
+    },
+    {
+     "q": "What came second in the vote?",
+     "o": [
+      "A language laboratory",
+      "A music room",
+      "An outdoor chess table",
+      "A school bus"
+     ],
+     "a": "C",
+     "e": "<b>An outdoor chess table</b>. <i>All students then voted among the proposals that met the safety and cost conditions. The reading corner won by a small margin over a plan for an outdoor chess table.</i>"
+    },
+    {
+     "q": "What did the students find particularly educational?",
+     "o": [
+      "Explaining their choice later",
+      "Buying the cheapest books",
+      "Defending their budget before the vote",
+      "Avoiding public questions"
+     ],
+     "a": "A",
+     "e": "<b>Explaining their choice later</b>. <i>Six months later, the winning group reported on spending and use. Its members said that explaining a decision afterwards had taught them as much about responsibility as making the choice in the first place.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Keeping a public promise",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "As chair of our building committee, I used to finish meetings by reading out everything we had agreed. A month later people often remembered the discussion but nobody could say who was meant to act."
+     ],
+     [
+      "",
+      "We introduced a public record with four columns. They show the action, the person responsible, the expected date and the current position. A copy goes beside the lift every Friday."
+     ],
+     [
+      "",
+      "Initially we marked every delayed job in red. Residents assumed a delay meant that someone had failed to work. In one case the repair team had simply been waiting for a replacement part."
+     ],
+     [
+      "",
+      "We now add a brief explanation when a date changes and give the next date on which we expect news. Personal complaints are handled separately so that nobody's private details appear on the board."
+     ],
+     [
+      "",
+      "The record cannot make a delivery arrive faster. What it can do is help residents decide when to ask another question and show committee members which commitments still need attention."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What problem followed earlier meetings?",
+     "o": [
+      "Residents disagreed about meeting times",
+      "Nobody knew who should act",
+      "No decisions were made",
+      "Too many people attended"
+     ],
+     "a": "B",
+     "e": "<b>Nobody knew who should act</b>. <i>As chair of our building committee, I used to finish meetings by reading out everything we had agreed. A month later people often remembered the discussion but nobody could say who was meant to act.</i>"
+    },
+    {
+     "q": "When is the notice updated?",
+     "o": [
+      "Monday",
+      "Sunday",
+      "Wednesday",
+      "Friday"
+     ],
+     "a": "D",
+     "e": "<b>Friday</b>. <i>We introduced a public record with four columns. They show the action, the person responsible, the expected date and the current position. A copy goes beside the lift every Friday.</i>"
+    },
+    {
+     "q": "What caused one repair delay?",
+     "o": [
+      "A wrong address",
+      "A lost payment",
+      "A part had not arrived",
+      "A change in the repair schedule"
+     ],
+     "a": "C",
+     "e": "<b>A part had not arrived</b>. <i>Initially we marked every delayed job in red. Residents assumed a delay meant that someone had failed to work. In one case the repair team had simply been waiting for a replacement part.</i>"
+    },
+    {
+     "q": "What stays off the public board?",
+     "o": [
+      "Explanations of delays",
+      "Private complaint details",
+      "Agreed actions",
+      "Expected dates"
+     ],
+     "a": "B",
+     "e": "<b>Private complaint details</b>. <i>We now add a brief explanation when a date changes and give the next date on which we expect news. Personal complaints are handled separately so that nobody's private details appear on the board.</i>"
+    },
+    {
+     "q": "What is a benefit of the record?",
+     "o": [
+      "Ending every discussion",
+      "Guaranteeing faster deliveries",
+      "Knowing when to follow up",
+      "Removing all delays"
+     ],
+     "a": "C",
+     "e": "<b>Knowing when to follow up</b>. <i>The record cannot make a delivery arrive faster. What it can do is help residents decide when to ask another question and show committee members which commitments still need attention.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Which public service do you use most?",["take the local bus", "make it easier"],[["Answer", "I take the local …"], ["Develop", "It is cheaper than driving, and …"], ["Detail", "A more frequent evening service would make …"]],"<p>I <b>take the local bus</b> almost every day. It is cheaper than driving, and I can read on the way. A more frequent evening service would <b>make it easier</b> to stay late at college.</p>")+
+ sq("Q2","How do you find information about local services?",["check the council website", "call the service directly"],[["Answer", "I usually check the …"], ["Develop", "If something looks out of …"], ["Detail", "That has saved …"]],"<p>I usually <b>check the council website</b> for opening hours. If something looks out of date, I <b>call the service directly</b>. That has saved me several unnecessary trips.</p>")+
+ sq("Q3","What change would improve your local library?",["longer weekend hours", "attract more families"],[["Answer", "I'd like …"], ["Develop", "Many people in my area work …"], ["Detail", "A Sunday afternoon opening …"]],"<p>I'd like <b>longer weekend hours</b>. Many people in my area work on Saturdays and cannot visit before midday. A Sunday afternoon opening could <b>attract more families</b>.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Have you given feedback about a public place?",["reported a broken light", "getting a reply"],[["Answer", "Yes, I once reported a …"], ["Develop", "The office sent a reference number and …"], ["Detail", "I appreciated …"]],"<p>Yes, I once <b>reported a broken light</b> near a bus stop. The office sent a reference number and later told me the light had been fixed. I appreciated <b>getting a reply</b>.</p>")+
+ sq("Q5","Would you attend a neighbourhood meeting?",["affected my daily life", "see the agenda"],[["Answer", "I'd attend if the …"], ["Develop", "For example, a change to a …"], ["Detail", "I'd also like to …"]],"<p>I'd attend if the issue <b>affected my daily life</b>. For example, a change to a bus route would matter to me. I'd also like to <b>see the agenda</b> in advance.</p>")+
+ sq("Q6","How can young people contribute to local decisions?",["describe their experiences", "explain the outcome"],[["Answer", "They can describe their experiences …"], ["Develop", "A short survey may be a good …"]],"<p>They can <b>describe their experiences</b> at school or while travelling. A short survey may be a good start, but officials should <b>explain the outcome</b> so students know their views were considered.</p>");
+$("#sp2").innerHTML=
+ sq("Q","Which proposal would you recommend?",["bus-stop improvements", "quiet study space", "step-free access"],[["Choice", "I'd recommend bus-stop improvements because students and …"], ["Benefit", "Seats and shelter could make daily …"], ["Example", "A library extension would provide quiet study …"], ["Compare", "Before deciding, I would ask passengers at …"], ["Limit", "I'd also check whether step-free access …"], ["Decision", "Only after reviewing these comments …"]],"<p>I'd recommend <b>bus-stop improvements</b> because students and older passengers often wait outside in bad weather. Seats and shelter could make daily travel more comfortable, particularly near the school. A library extension would provide <b>quiet study space</b>, and a sports area might encourage exercise, but both could cost more to maintain. Before deciding, I would ask passengers at different times and offer paper forms to nearby residents. I'd also check whether <b>step-free access</b> would be possible at each stop. Only after reviewing these comments would I choose the first sites.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["follow how it was made", "public participation", "set a review date"],[["Position", "People are more likely to trust a …"], ["First point", "First, a short explanation of …"], ["Example", "A total price means little if one …"], ["Second point", "Second, public participation should be possible for …"], ["Detail", "The council could invite written comments …"], ["Own idea", "I would also name the person responsible …"], ["Conclusion", "Even residents who disagree could then see …"]],"<p>People are more likely to trust a decision when they can <b>follow how it was made</b>. First, a short explanation of costs can help readers compare proposals. A total price means little if one plan includes five years of repairs and another does not. Second, <b>public participation</b> should be possible for people who cannot attend an evening meeting. The council could invite written comments and publish a summary before voting. I would also name the person responsible for checking results and <b>set a review date</b>. Even residents who disagree could then see how to raise a concern and when to expect an answer.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Does a large survey always give a fair picture?",["miss some groups", "who took part"],[["Answer", "No …"], ["Develop", "A survey at one time …"], ["Detail", "We should look at who took part …"]],"<p>No. A survey at one time of day may <b>miss some groups</b>. We should look at <b>who took part</b> as well as the number of replies.</p>")+
+ sq("F2","Why might a small trial be useful?",["identify practical problems", "provide limited evidence"],[["Answer", "A trial lets officials identify …"], ["Develop", "However, a few successful weeks may …"]],"<p>A trial lets officials <b>identify practical problems</b> before a permanent change. However, a few successful weeks may <b>provide limited evidence</b> about the whole year.</p>")+
+ sq("F3","How can public reports be clearer?",["use everyday language", "check the details"],[["Answer", "Writers could use everyday language and …"], ["Develop", "A link to the full report …"]],"<p>Writers could <b>use everyday language</b> and include a short example of each cost. A link to the full report would allow readers to <b>check the details</b>.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Invite residents", ["meeting time and venue"], ["On behalf of the community office, I …", "It will take place at seven on …"]], ["Paragraph 1", "Explain the proposal and its limits", ["seating", "emergency access"], ["The proposed improvements include new …", "We welcome your …"]], ["Paragraph 2", "Describe participation options", ["map", "written comments"], ["A map will be available at the …", "If you cannot attend, please send written …"]], ["Closing", "Explain the next step", ["published reasons"], ["After the public consultation, the committee will …", "We look forward …"]]]);
+outline($("#w3Outline"),[["Opening", "Recognise a friend's problem", ["daytime work"], ["Welcome to …", "I remember you saying that you can't …"]], ["Paragraph 1", "Explain trial arrangements", ["Wednesday opening", "application forms"], ["There's a new …", "For the next six weeks, the office …"]], ["Paragraph 2", "Flag uncertainty", ["availability of specialist staff"], ["One thing to check is whether the …", "Some staff finish at five, so …"]], ["Closing", "Suggest a way to respond", ["short feedback card"], ["There's a short feedback …", "Why not tell them which …"]]]);
+outline($("#w2Outline"),[["Introduction", "State a position with an exception", ["planned changes", "urgent action"], ["Decisions about public services often affect routines …", "I largely agree that residents should …"]], ["Body 1", "Explain the value of experience", ["service users", "conditional benefits"], ["Local knowledge can reveal consequences …", "For example, a proposal to move a …"]], ["Body 2", "Respond to the cost argument", ["proportionate methods", "urgent repairs"], ["Critics argue that consultation slows down decisions …", "This concern …"]], ["Conclusion", "Identify what makes consultation meaningful", ["reasons", "inversion"], ["In my view, the most useful form …", "Officials should explain which options are possible …"]]]);
+outline($("#w4Outline"),[["Introduction", "Describe two routes to a decision", ["representatives", "direct vote"], ["A town may have enough money for …", "Some citizens would leave this choice to …"]], ["Body 1", "Consider long-term duties", ["essential maintenance", "minority needs"], ["Representatives have a responsibility to consider costs …", "A new building, for instance, requires cleaning …"]], ["Body 2", "Explain local involvement", ["visible benefits", "limits of voting"], ["A direct vote, on the other hand …", "Young adults who rarely attend meetings may …"]], ["Conclusion", "Recommend a combination", ["protected services", "discretionary projects"], ["I would ask representatives to protect essential …", "Residents could then vote among options that …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "417 words · 10 questions · 15 minutes", "title": "When being asked is not enough", "paras": ["For three weeks a large poster outside the town hall invited residents to help shape the future of a public library. Inside, visitors could place a coloured sticker beside one of three drawings. One showed a yellow reading room, another had blue walls and the third included green furniture. Children particularly enjoyed the exercise, and by the final afternoon the board was covered with hundreds of small circles.", "At the opening ceremony a resident asked why the new library closed at five, just when many people finished work. The director explained that the opening hours had been agreed before the building was designed. Several people in the audience looked surprised. They had assumed that an invitation to shape the future of the library included an opportunity to discuss how they would use it.", "The disagreement encouraged the council to examine its approach to public consultation. A staff member interviewed residents who had taken part in recent projects. Most could remember being asked a question. Far fewer could say who had read their answers, which choices had been open to discussion or what had happened when people disagreed. Some had stopped responding to invitations because they expected their comments to disappear into a drawer.", "The next project involved a small riverside park. Before collecting views, the council published a simple map. One area was shaded grey because it had to remain clear for emergency vehicles. Two areas were marked in orange to show where the position of benches and play equipment could change. A note below the map explained the available budget and identified the committee responsible for the final decision.", "Residents suggested several changes. Parents wanted a bench near the swings. Older visitors preferred a quiet corner where they could talk. The committee could afford only two new benches and had planned to put both beside the river. It eventually placed one near the swings and moved an existing bench into the quiet corner. A short report explained the choices and gave reasons for rejecting a request for an expensive fountain.", "The report did not satisfy everyone. One resident argued that the budget itself should have been discussed. However, people could now identify precisely where they disagreed with the council. At the library, the coloured stickers had measured a genuine preference about decoration. The mistake was allowing that narrow choice to stand for a much wider conversation. A useful invitation, the director now believes, begins by explaining what can change and ends by showing what actually did."], "qs": [{"q": "What were library visitors actually choosing?", "o": ["Opening hours", "The location of the building", "A decorative scheme", "The price of membership"], "a": "C", "e": "<b>A decorative scheme</b>. Paragraph 1 · <i>For three weeks a large poster outside the town hall invited residents to help shape the future of a public library. Inside, visitors could place a coloured sticker beside one of three drawings.</i>", "t": "Detail", "p": [1]}, {"q": "Why were some people surprised?", "o": ["The director had resigned", "The library opened early", "They expected a wider discussion", "Their stickers were returned"], "a": "C", "e": "<b>They expected a wider discussion</b>. Paragraph 2 · <i>At the opening ceremony a resident asked why the new library closed at five, just when many people finished work. The director explained that the opening hours had been agreed before the building was designed.</i>", "t": "Detail", "p": [2]}, {"q": "What discouraged some residents from responding?", "o": ["The cost of attending meetings", "Difficulty finding the park", "A lack of interest in books", "Doubt that their views would be used"], "a": "D", "e": "<b>Doubt that their views would be used</b>. Paragraph 3 · <i>Far fewer could say who had read their answers, which choices had been open to discussion or what had happened when people disagreed. Some had stopped responding to invitations because they expected their comments to disappear into a drawer.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “recent” in paragraph 3 is closest in meaning to ____.", "o": ["not long past", "continuing forever", "unpopular", "expected next year"], "a": "A", "e": "<b>not long past</b>. Paragraph 3 · <i>The disagreement encouraged the council to examine its approach to public consultation. A staff member interviewed residents who had taken part in recent projects. Most could remember being asked a question.</i>", "t": "Vocabulary", "p": [3]}, {"q": "What did the grey area represent?", "o": ["A children's reading area", "A place for benches", "Emergency vehicle access", "Space for a new riverside café"], "a": "C", "e": "<b>Emergency vehicle access</b>. Paragraph 4 · <i>Before collecting views, the council published a simple map. One area was shaded grey because it had to remain clear for emergency vehicles. Two areas were marked in orange to show where the position of benches and play equipment could change.</i>", "t": "Detail", "p": [4]}, {"q": "Why mention the committee on the map?", "o": ["To identify who would decide", "To announce an election", "To recruit new staff", "To name the designer"], "a": "A", "e": "<b>To identify who would decide</b>. Paragraph 4 · <i>Two areas were marked in orange to show where the position of benches and play equipment could change. A note below the map explained the available budget and identified the committee responsible for the final decision.</i>", "t": "Purpose", "p": [4]}, {"q": "How was a quiet corner provided with seating?", "o": ["A third bench was purchased", "A fountain was sold", "The swings were removed", "A bench was relocated"], "a": "D", "e": "<b>A bench was relocated</b>. Paragraph 5 · <i>The committee could afford only two new benches and had planned to put both beside the river. It eventually placed one near the swings and moved an existing bench into the quiet corner. A short report explained the choices and gave reasons for rejecting a request for an expensive fountain.</i>", "t": "Detail", "p": [5]}, {"q": "What does “It” refer to in paragraph 5?", "o": ["The quiet corner", "The committee", "The park entrance", "The equipment"], "a": "B", "e": "<b>The committee</b>. Paragraph 5 · <i>Older visitors preferred a quiet corner where they could talk. The committee could afford only two new benches and had planned to put both beside the river. It eventually placed one near the swings and moved an existing bench into the quiet corner.</i>", "t": "Reference", "p": [5]}, {"q": "Which issue remained controversial?", "o": ["Discussing the budget itself", "Deciding who could attend the opening", "The existence of the river", "The number of stickers counted"], "a": "A", "e": "<b>Discussing the budget itself</b>. Paragraph 6 · <i>The report did not satisfy everyone. One resident argued that the budget itself should have been discussed. However, people could now identify precisely where they disagreed with the council.</i>", "t": "Detail", "p": [6]}, {"q": "Which principle does the article support?", "o": ["Inviting people to choose each new council member", "Accepting every suggestion regardless of cost", "Choosing colours by expert opinion alone", "Making consultation clear from start to finish"], "a": "D", "e": "The best answer is <b>“Making consultation clear from start to finish”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "412 words · 10 questions · 15 minutes", "title": "A seat at the evening meeting", "paras": ["On the first Tuesday of every month, the residents' committee in a busy housing district met at seven in the evening. The time had been chosen years earlier to allow people to return from work and eat before attending. The chair was proud that the meetings were open to everyone. Yet when she looked through a year of attendance records, she found that the same fourteen names appeared again and again.", "A volunteer offered to speak to neighbours at the entrance to the local supermarket. She carried a notebook and asked a single question about the last meeting. What had made it easy or difficult to come? A restaurant worker explained that seven was the busiest part of his shift. A parent said her children were getting ready for bed. Several people had never seen the notice inside the committee office.", "The volunteer also heard from a retired teacher who had attended once and decided against returning. She had spent most of the evening trying to understand references to earlier decisions. When the chair invited questions, everybody else appeared ready to vote. The teacher felt that asking for an explanation would delay a group of people who already knew exactly what they were discussing.", "For the next three months the committee tried two changes. It held one meeting on a Saturday morning and posted a short account of each issue near the lifts a week before the discussion. The account included the decision needed, the options available and a telephone number for comments. Members agreed to read a summary of those comments aloud before voting.", "Saturday attendance was higher than usual, but several regular members could not come because they cared for grandchildren at weekends. The written notices appeared to reach a different group. A night worker phoned about lighting near a bicycle store, describing a broken lamp that none of the regular members had noticed. The retired teacher returned with two questions written on her copy of the notice.", "The committee has decided to vary the meeting time and keep the written summaries. It will also record how people contribute, rather than simply how many chairs are occupied. A telephone comment is not exactly the same as taking part in a discussion, since the caller cannot immediately challenge another person's argument. Still, the chair now recognises that an empty seat can have many explanations. Assuming that the absent person has nothing to say is perhaps the least useful of them all."], "qs": [{"q": "Why had seven originally seemed convenient?", "o": ["It allowed time for work and dinner", "It was the supermarket closing time", "It suited restaurant workers", "It reduced lighting costs"], "a": "A", "e": "<b>It allowed time for work and dinner</b>. Paragraph 1 · <i>On the first Tuesday of every month, the residents' committee in a busy housing district met at seven in the evening. The time had been chosen years earlier to allow people to return from work and eat before attending. The chair was proud that the meetings were open to everyone.</i>", "t": "Detail", "p": [1]}, {"q": "What pattern concerned the chair?", "o": ["Numbers doubled each month", "The same faces kept appearing", "Members often changed names", "Fewer people came after each meeting"], "a": "B", "e": "<b>The same faces kept appearing</b>. Paragraph 1 · <i>The chair was proud that the meetings were open to everyone. Yet when she looked through a year of attendance records, she found that the same fourteen names appeared again and again.</i>", "t": "Detail", "p": [1]}, {"q": "Where did the volunteer speak to people?", "o": ["Outside a supermarket", "In a classroom", "Inside a restaurant", "Beside a bicycle store"], "a": "A", "e": "<b>Outside a supermarket</b>. Paragraph 2 · <i>A volunteer offered to speak to neighbours at the entrance to the local supermarket. She carried a notebook and asked a single question about the last meeting.</i>", "t": "Detail", "p": [2]}, {"q": "Why did the teacher hesitate to ask questions?", "o": ["She had forgotten her glasses", "She disagreed with every option", "She feared slowing the meeting", "She wanted to chair the vote"], "a": "C", "e": "<b>She feared slowing the meeting</b>. Paragraph 3 · <i>The volunteer also heard from a retired teacher who had attended once and decided against returning. She had spent most of the evening trying to understand references to earlier decisions. When the chair invited questions, everybody else appeared ready to vote.</i>", "t": "Detail", "p": [3]}, {"q": "What did the new notices include?", "o": ["Private attendance records", "A shopping voucher", "A way to comment by phone", "An election result"], "a": "C", "e": "<b>A way to comment by phone</b>. Paragraph 4 · <i>For the next three months the committee tried two changes. It held one meeting on a Saturday morning and posted a short account of each issue near the lifts a week before the discussion.</i>", "t": "Detail", "p": [4]}, {"q": "What does “It” refer to in paragraph 4?", "o": ["The telephone", "The committee", "The lift", "The supermarket"], "a": "B", "e": "<b>The committee</b>. Paragraph 4 · <i>For the next three months the committee tried two changes. It held one meeting on a Saturday morning and posted a short account of each issue near the lifts a week before the discussion.</i>", "t": "Reference", "p": [4]}, {"q": "What was a disadvantage of Saturday meetings?", "o": ["No new people came", "Some members had family duties", "The lifts were broken", "The committee office was closed"], "a": "B", "e": "<b>Some members had family duties</b>. Paragraph 5 · <i>The written notices appeared to reach a different group. A night worker phoned about lighting near a bicycle store, describing a broken lamp that none of the regular members had noticed. The retired teacher returned with two questions written on her copy of the notice.</i>", "t": "Detail", "p": [5]}, {"q": "What did the night worker contribute?", "o": ["A plan for childcare", "Information about a lighting fault", "A suggestion to remove bicycles", "A translation of the notice"], "a": "B", "e": "<b>Information about a lighting fault</b>. Paragraph 5 · <i>The written notices appeared to reach a different group. A night worker phoned about lighting near a bicycle store, describing a broken lamp that none of the regular members had noticed. The retired teacher returned with two questions written on her copy of the notice.</i>", "t": "Detail", "p": [5]}, {"q": "The expression “challenge” in paragraph 6 is closest in meaning to ____.", "o": ["question or dispute", "summarise briefly", "write down", "accept silently"], "a": "A", "e": "<b>question or dispute</b>. Paragraph 6 · <i>It will also record how people contribute, rather than simply how many chairs are occupied. A telephone comment is not exactly the same as taking part in a discussion, since the caller cannot immediately challenge another person's argument. Still, the chair now recognises that an empty seat can have many explanations.</i>", "t": "Vocabulary", "p": [6]}, {"q": "What is the central argument?", "o": ["Weekend meetings always work best", "Telephone votes should replace discussion", "Attendance records should be secret", "An open invitation alone may leave people out"], "a": "D", "e": "The best answer is <b>“An open invitation alone may leave people out”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "416 words · 10 questions · 15 minutes", "title": "Following the cost of a bus stop", "paras": ["When a district published the price of a new bus shelter, a photograph of the figure spread quickly through local discussion groups. A nearby town had paid less than half as much for a shelter that looked almost identical. Both had a roof, a narrow bench and three clear panels to keep out the wind. Several residents wanted to know why their district appeared to have paid twice for the same thing.", "The transport office responded by putting the full contract on its website. The document ran to eighty pages and included drawings, technical descriptions and tables of figures. A resident who worked as an accountant spent an evening reading it. She discovered that the total included the cost of moving a drain, raising the pavement and maintaining the shelter for five years.", "Those details explained part of the difference, but a fair comparison still required information from the neighbouring town. There, a separate department had paid for the pavement. A local business cleaned the panels in exchange for advertising space, and the published figure covered only the structure and its installation. The accountant drew up a table placing similar items beside each other and left a blank wherever she could not find a matching cost.", "At a public meeting, a student asked whether the more expensive project had produced a better place to wait. The question changed the direction of the discussion. A wheelchair user explained that the raised pavement made it easier to board a bus. A regular passenger pointed out that the narrow bench collected rain because the roof faced the wrong direction for the prevailing wind.", "The transport office agreed to test a small extension to the roof. It also began publishing a one-page summary beside each new contract. The summary separated construction, work on surrounding streets and future maintenance. It gave the name of an officer who could answer questions and included a space for reporting problems after the work was finished.", "The original photograph is still shared occasionally. Some readers use it to argue that the district wasted money. Others say that the extra work explains every difference in price. The accountant supports neither conclusion. She still has empty spaces in her table, and the value of five years of maintenance will depend on what actually happens during those years. Publishing a total made a useful question possible. Answering it requires comparable information, observations from passengers and a willingness to return to the shelter after the photographs have been taken."], "qs": [{"q": "Why did the price attract attention?", "o": ["Another town seemed to pay less", "A company offered free tickets", "The project took twice as long as planned", "The bus service had closed"], "a": "A", "e": "<b>Another town seemed to pay less</b>. Paragraph 1 · <i>When a district published the price of a new bus shelter, a photograph of the figure spread quickly through local discussion groups. A nearby town had paid less than half as much for a shelter that looked almost identical. Both had a roof, a narrow bench and three clear panels to keep out the wind.</i>", "t": "Detail", "p": [1]}, {"q": "What did the accountant find in the contract?", "o": ["A list of passenger names", "A second shelter order", "Extra work and ongoing upkeep", "An order for new buses for the route"], "a": "C", "e": "<b>Extra work and ongoing upkeep</b>. Paragraph 2 · <i>The transport office responded by putting the full contract on its website. The document ran to eighty pages and included drawings, technical descriptions and tables of figures.</i>", "t": "Detail", "p": [2]}, {"q": "How was cleaning arranged in the other town?", "o": ["A firm got space for adverts", "A separate tax paid for it", "The driver cleaned daily", "Shop owners shared the cleaning bill"], "a": "A", "e": "<b>A firm got space for adverts</b>. Paragraph 3 · <i>There, a separate department had paid for the pavement. A local business cleaned the panels in exchange for advertising space, and the published figure covered only the structure and its installation. The accountant drew up a table placing similar items beside each other and left a blank wherever she could not find a matching cost.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “matching” in paragraph 3 is closest in meaning to ____.", "o": ["final", "rising", "hidden", "comparable"], "a": "D", "e": "<b>comparable</b>. Paragraph 3 · <i>A local business cleaned the panels in exchange for advertising space, and the published figure covered only the structure and its installation. The accountant drew up a table placing similar items beside each other and left a blank wherever she could not find a matching cost.</i>", "t": "Vocabulary", "p": [3]}, {"q": "Why leave blanks in the table?", "o": ["All figures were confidential", "Residents wanted a smaller table", "The figures were still being translated", "She lacked matching figures"], "a": "D", "e": "<b>She lacked matching figures</b>. Paragraph 3 · <i>A local business cleaned the panels in exchange for advertising space, and the published figure covered only the structure and its installation. The accountant drew up a table placing similar items beside each other and left a blank wherever she could not find a matching cost.</i>", "t": "Detail", "p": [3]}, {"q": "What new issue did the student raise?", "o": ["The age of the accountant", "How often contractors received payment", "What passengers experienced", "The number of contracts"], "a": "C", "e": "<b>What passengers experienced</b>. Paragraph 4 · <i>At a public meeting, a student asked whether the more expensive project had produced a better place to wait. The question changed the direction of the discussion.</i>", "t": "Detail", "p": [4]}, {"q": "What benefit did a passenger identify?", "o": ["Drier seats", "Easier boarding", "Lower fares", "More frequent buses"], "a": "B", "e": "<b>Easier boarding</b>. Paragraph 4 · <i>The question changed the direction of the discussion. A wheelchair user explained that the raised pavement made it easier to board a bus. A regular passenger pointed out that the narrow bench collected rain because the roof faced the wrong direction for the prevailing wind.</i>", "t": "Detail", "p": [4]}, {"q": "What does “The summary” refer to in paragraph 5?", "o": ["A short contract overview", "The new shelter roof", "A report on the latest traffic changes", "The original photograph"], "a": "A", "e": "<b>A short contract overview</b>. Paragraph 5 · <i>The transport office agreed to test a small extension to the roof. It also began publishing a one-page summary beside each new contract. The summary separated construction, work on surrounding streets and future maintenance.</i>", "t": "Reference", "p": [5]}, {"q": "How would the accountant describe the evidence?", "o": ["Irrelevant to future decisions", "Proof of deliberate waste", "Incomplete for a final judgement", "Proof of perfect value"], "a": "C", "e": "<b>Incomplete for a final judgement</b>. Paragraph 6 · <i>Others say that the extra work explains every difference in price. The accountant supports neither conclusion. She still has empty spaces in her table, and the value of five years of maintenance will depend on what actually happens during those years.</i>", "t": "Inference", "p": [6]}, {"q": "What is the writer's main concern?", "o": ["Training professional accountants", "Making sense of public expenditure", "Choosing advertising locations", "Using surveys to set local transport fares"], "a": "B", "e": "The best answer is <b>“Making sense of public expenditure”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "419 words · 10 questions · 15 minutes", "title": "A trial with an end date", "paras": ["The town office used to close at four every afternoon. Residents who needed a copy of a document or help completing an application often had to ask for time away from work. When a survey suggested strong support for longer hours, the council decided to keep the office open until seven on Wednesdays for a period of twelve weeks. A sign near the door announced both the first and the last evening of the trial.", "Some residents disliked the second date. They felt that announcing an end before the experiment had begun showed a lack of confidence. The office manager explained that extra hours required money that had been set aside for a limited period. A permanent change would involve a different staffing arrangement and a public decision about how to pay for it.", "Before the first evening, staff agreed on three questions. How many people would visit after four? How many of those visitors would otherwise have missed a day of work? Would moving staff to the evening make daytime queues longer? A clerk suggested recording the type of service requested as well. Some applications required a specialist who worked in another building and normally went home at five.", "The first two evenings were busy. A local newspaper had printed a photograph of the mayor collecting a form after dinner. By the fifth week, visits had fallen to a lower but fairly steady level. Most people came between four and six. Several who arrived later wanted help with applications that the evening staff could accept but could not complete without the specialist.", "At the end of twelve weeks, the council considered three options. It could return to the old timetable, continue until seven or close at six and pay for an extra hour of specialist support. The third option attracted the most support at a public meeting. A few shift workers objected that they could not reach the office before six. They suggested allowing people to request a telephone appointment later in the day.", "The council approved the shorter extension for six months and asked the office to test the telephone idea separately. The original end date had given staff a reason to collect information while changes were still possible. It had also given residents a date on which to expect an explanation. The manager has kept the first sign in her office. Beside it is a new notice giving the date of the next review and inviting comments from anyone who has tried to use the service."], "qs": [{"q": "What problem prompted the trial?", "o": ["Staff wanted fewer documents", "Residents needed time away from work", "The building was too small", "The newspaper needed a story"], "a": "B", "e": "<b>Residents needed time away from work</b>. Paragraph 1 · <i>The town office used to close at four every afternoon. Residents who needed a copy of a document or help completing an application often had to ask for time away from work. When a survey suggested strong support for longer hours, the council decided to keep the office open until seven on Wednesdays for a period of twelve weeks.</i>", "t": "Detail", "p": [1]}, {"q": "Why was an end date announced?", "o": ["All staff were retiring", "Residents opposed evening visits", "The office was moving", "The extra funding was temporary"], "a": "D", "e": "<b>The extra funding was temporary</b>. Paragraph 2 · <i>They felt that announcing an end before the experiment had begun showed a lack of confidence. The office manager explained that extra hours required money that had been set aside for a limited period. A permanent change would involve a different staffing arrangement and a public decision about how to pay for it.</i>", "t": "Detail", "p": [2]}, {"q": "Which possible side effect was monitored?", "o": ["Reduced bus services", "Higher application fees", "Longer waits during the day", "Fewer newspaper sales"], "a": "C", "e": "<b>Longer waits during the day</b>. Paragraph 3 · <i>How many people would visit after four? How many of those visitors would otherwise have missed a day of work? Would moving staff to the evening make daytime queues longer?</i>", "t": "Detail", "p": [3]}, {"q": "Why record service types?", "o": ["The office needed new furniture", "Visitors had to pay different prices", "Some tasks required specialist help", "The mayor requested personal details"], "a": "C", "e": "<b>Some tasks required specialist help</b>. Paragraph 3 · <i>A clerk suggested recording the type of service requested as well. Some applications required a specialist who worked in another building and normally went home at five.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “steady” in paragraph 4 is closest in meaning to ____.", "o": ["unknown", "exceptionally high", "rapidly increasing", "stable"], "a": "D", "e": "<b>stable</b>. Paragraph 4 · <i>A local newspaper had printed a photograph of the mayor collecting a form after dinner. By the fifth week, visits had fallen to a lower but fairly steady level. Most people came between four and six.</i>", "t": "Vocabulary", "p": [4]}, {"q": "What can be inferred about late visits?", "o": ["Some requests could not be completed", "Staff refused to accept forms", "Most applications arrived in the last few minutes", "Most people arrived after six"], "a": "A", "e": "<b>Some requests could not be completed</b>. Paragraph 4 · <i>Most people came between four and six. Several who arrived later wanted help with applications that the evening staff could accept but could not complete without the specialist.</i>", "t": "Inference", "p": [4]}, {"q": "Which option was most popular at the meeting?", "o": ["Returning to four", "Closing at six with added specialist help", "Moving all services online", "Staying open until seven without changes"], "a": "B", "e": "<b>Closing at six with added specialist help</b>. Paragraph 5 · <i>At the end of twelve weeks, the council considered three options. It could return to the old timetable, continue until seven or close at six and pay for an extra hour of specialist support. The third option attracted the most support at a public meeting.</i>", "t": "Detail", "p": [5]}, {"q": "What does “They” refer to in paragraph 5?", "o": ["The specialists", "The shift workers", "The evening clerks", "The newspaper staff"], "a": "B", "e": "<b>The shift workers</b>. Paragraph 5 · <i>The third option attracted the most support at a public meeting. A few shift workers objected that they could not reach the office before six. They suggested allowing people to request a telephone appointment later in the day.</i>", "t": "Reference", "p": [5]}, {"q": "What was the separate proposal to be tested?", "o": ["An entrance fee", "A second building", "Earlier opening hours on Mondays", "Later phone appointments"], "a": "D", "e": "<b>Later phone appointments</b>. Paragraph 6 · <i>The council approved the shorter extension for six months and asked the office to test the telephone idea separately. The original end date had given staff a reason to collect information while changes were still possible.</i>", "t": "Detail", "p": [6]}, {"q": "Why describe this trial?", "o": ["To demand longer hours in every office", "To show why staff need more time to handle forms", "To criticise residents for changing jobs", "To show the value of a review date"], "a": "D", "e": "The best answer is <b>“To show the value of a review date”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep20-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep20-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep20-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep20-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Choose the word or phrase for this definition. <i>the duty to answer for decisions and their results</i>", "o": ["responsibility", "representation", "election", "accountability"], "a": "D", "e": "<b>accountability</b> (n) · trách nhiệm giải trình. Example: <i>democratic accountability</i>."}, {"q": "Choose the word or phrase for this definition. <i>a legally recognised member of a country</i>", "o": ["election", "participation", "citizen", "responsibility"], "a": "C", "e": "<b>citizen</b> (n) · công dân. Example: <i>citizen participation</i>."}, {"q": "Choose the word or phrase for this definition. <i>someone who guides a group</i>", "o": ["accountability", "law", "policy", "leader"], "a": "D", "e": "<b>leader</b> (n) · người lãnh đạo. Example: <i>a community leader</i>."}, {"q": "Which term means “openness about decisions and information”?", "o": ["transparency", "public consultation", "citizen", "consensus"], "a": "A", "e": "<b>transparency</b> (n) · sự minh bạch. Example: <i>government transparency</i>."}, {"q": "Which expression best matches “something a person is entitled to do or have”?", "o": ["representation", "accountability", "transparency", "right"], "a": "D", "e": "<b>right</b> (n) · quyền. Example: <i>a basic right</i>."}, {"q": "Which term means “broad agreement within a group”?", "o": ["consensus", "accountability", "government", "responsibility"], "a": "A", "e": "<b>consensus</b> (n) · sự đồng thuận. Example: <i>reach a consensus</i>."}, {"q": "Which expression best matches “the act of taking part”?", "o": ["leader", "participation", "reform", "right"], "a": "B", "e": "<b>participation</b> (n) · sự tham gia. Example: <i>public participation</i>."}, {"q": "Which expression best matches “put a decision into practice”?", "o": ["vote", "public service", "representation", "implement"], "a": "D", "e": "<b>implement</b> (v) · triển khai. Example: <i>implement a policy</i>."}, {"q": "Complete the phrase for “sự đồng thuận”. <i>reach a ____</i>", "o": ["participation", "leader", "consensus", "election"], "a": "C", "e": "<b>reach a consensus</b> · broad agreement within a group."}, {"q": "Which expression best matches “a rule formally enforced by the state”?", "o": ["law", "right", "responsibility", "consensus"], "a": "A", "e": "<b>law</b> (n) · luật. Example: <i>pass a law</i>."}, {"q": "Which term means “the body that governs a country”?", "o": ["reform", "government", "right", "accountability"], "a": "B", "e": "<b>government</b> (n) · chính phủ. Example: <i>a local government</i>."}, {"q": "Choose the word or phrase for this definition. <i>an agreed plan guiding decisions</i>", "o": ["public consultation", "right", "policy", "election"], "a": "C", "e": "<b>policy</b> (n) · chính sách. Example: <i>a public policy</i>."}, {"q": "Complete the phrase for “sự đại diện”. <i>political ____</i>", "o": ["right", "accountability", "representation", "responsibility"], "a": "C", "e": "<b>political representation</b> · having someone speak on a group's behalf."}, {"q": "Complete the phrase for “cải cách”. <i>introduce a ____</i>", "o": ["transparency", "government", "responsibility", "reform"], "a": "D", "e": "<b>introduce a reform</b> · a change intended to improve a system."}, {"q": "Which expression best matches “a formal expression of a choice”?", "o": ["public consultation", "participation", "vote", "implement"], "a": "C", "e": "<b>vote</b> (v n) · bỏ phiếu hoặc lá phiếu. Example: <i>cast a vote</i>."}, {"q": "Which term means “a service provided for the community by a public authority”?", "o": ["public service", "leader", "right", "election"], "a": "A", "e": "<b>public service</b> (n phr) · dịch vụ công. Example: <i>improve public services</i>."}, {"q": "Complete the phrase for “trách nhiệm giải trình”. <i>democratic ____</i>", "o": ["accountability", "public service", "responsibility", "policy"], "a": "A", "e": "<b>democratic accountability</b> · the duty to answer for decisions and their results."}, {"q": "Which term means “an organised process for choosing representatives by voting”?", "o": ["public consultation", "election", "transparency", "leader"], "a": "B", "e": "<b>election</b> (n) · cuộc bầu cử. Example: <i>hold an election</i>."}, {"q": "Choose the word or phrase for this definition. <i>having someone speak on a group's behalf</i>", "o": ["citizen", "leader", "representation", "election"], "a": "C", "e": "<b>representation</b> (n) · sự đại diện. Example: <i>political representation</i>."}, {"q": "Which term means “a duty someone is expected to carry out”?", "o": ["responsibility", "participation", "accountability", "leader"], "a": "A", "e": "<b>responsibility</b> (n) · trách nhiệm. Example: <i>a public responsibility</i>."}, {"q": "Choose the word or phrase for this definition. <i>a process of seeking residents' views on a proposal</i>", "o": ["transparency", "public consultation", "leader", "government"], "a": "B", "e": "<b>public consultation</b> (n phr) · tham vấn công chúng. Example: <i>hold a public consultation</i>."}, {"q": "Complete the phrase for “bỏ phiếu hoặc lá phiếu”. <i>cast a ____</i>", "o": ["public consultation", "vote", "accountability", "implement"], "a": "B", "e": "<b>cast a vote</b> · a formal expression of a choice."}, {"q": "Complete the phrase for “quyền”. <i>a basic ____</i>", "o": ["government", "public consultation", "public service", "right"], "a": "D", "e": "<b>a basic right</b> · something a person is entitled to do or have."}, {"q": "Which expression best matches “a change intended to improve a system”?", "o": ["public consultation", "reform", "transparency", "responsibility"], "a": "B", "e": "<b>reform</b> (n v) · cải cách. Example: <i>introduce a reform</i>."}, {"q": "Complete the phrase for “sự tham gia”. <i>public ____</i>", "o": ["responsibility", "public consultation", "reform", "participation"], "a": "D", "e": "<b>public participation</b> · the act of taking part."}, {"q": "The survey suggests the project ____ popular in one district.", "o": ["might to be", "might is", "might being", "might be"], "a": "D", "e": "May signals possibility. The main verb has no third-person ending after a modal. The survey suggests the project <b>might be</b> popular in one district."}, {"q": "The council's ____ to open on Sundays surprised staff.", "o": ["decision", "decide", "deciding to", "decisive"], "a": "A", "e": "After a possessive or an adjective here, use the noun naming the result of deciding. The council's <b>decision</b> to open on Sundays surprised staff."}, {"q": "The new office is likely ____ next month.", "o": ["opened", "to open", "opens", "opening"], "a": "B", "e": "Likely expresses a prediction with uncertainty. Check subject agreement. The new office is likely <b>to open</b> next month."}, {"q": "Rarely ____ such a detailed reply before last year's reform.", "o": ["did we receive", "we received", "did we received", "we receive"], "a": "A", "e": "After initial rarely, use question order. With a present simple plural subject use do and a base verb. Rarely <b>did we receive</b> such a detailed reply before last year's reform."}, {"q": "Not only did the board meet residents, ____ it also published their comments.", "o": ["so", "because", "but", "unless"], "a": "C", "e": "With initial not only, invert the first clause. The second keeps normal order. Not only did the board meet residents, <b>but</b> it also published their comments."}, {"q": "Public participation ____ the election rose last year.", "o": ["on", "in", "for", "at"], "a": "B", "e": "The noun participation is normally followed by in before an activity. Public participation <b>in</b> the election rose last year."}, {"q": "Only when the report was published ____ the problem.", "o": ["residents noticed", "did residents notice", "did residents noticed", "had residents notice"], "a": "B", "e": "Invert the main clause after a fronted restrictive time expression. Use did for a finished past action. Only when the report was published <b>did residents notice</b> the problem."}, {"q": "Only then ____ the true cost of the building.", "o": ["they did discover", "did they discovered", "did they discover", "they discovered"], "a": "C", "e": "Invert the main clause after a fronted restrictive time expression. Use did for a finished past action. Only then <b>did they discover</b> the true cost of the building."}, {"q": "The meeting continued ____ several members had left.", "o": ["in spite of", "however", "despite", "although"], "a": "D", "e": "Acknowledge a limitation with despite before a noun phrase or although before a finite clause. The meeting continued <b>although</b> several members had left."}, {"q": "____ the delays, most applications were processed on time.", "o": ["Although", "However", "Despite", "Even though"], "a": "C", "e": "Acknowledge a limitation with despite before a noun phrase or although before a finite clause. <b>Despite</b> the delays, most applications were processed on time."}, {"q": "The changes appear ____ helpful for older residents.", "o": ["being", "been", "be", "to be"], "a": "D", "e": "Appear to expresses an interpretation rather than a proven fact. The changes appear <b>to be</b> helpful for older residents."}, {"q": "Never before ____ seen such a long queue.", "o": ["have I", "I have", "did I have", "I did"], "a": "A", "e": "With initial never before, put the present perfect auxiliary before the subject. Never before <b>have I</b> seen such a long queue."}, {"q": "The figures seem ____ a small rise in demand.", "o": ["showing", "to show", "showed", "shows"], "a": "B", "e": "Appear to expresses an interpretation rather than a proven fact. The figures seem <b>to show</b> a small rise in demand."}, {"q": "The report examines the ____ of housing by local authorities.", "o": ["provide", "provides", "provided", "provision"], "a": "D", "e": "The provision of means the act of supplying something. Retain the provider if it matters. The report examines the <b>provision</b> of housing by local authorities."}, {"q": "The ____ of new services requires planning.", "o": ["provide", "provision", "provides", "provided"], "a": "B", "e": "The provision of means the act of supplying something. Retain the provider if it matters. The <b>provision</b> of new services requires planning."}, {"q": "Not only ____ access, but it also reduced waiting times last year.", "o": ["did the change improved", "the change improved", "the change did improve", "did the change improve"], "a": "D", "e": "With initial not only, invert the first clause. The second keeps normal order. Not only <b>did the change improve</b> access, but it also reduced waiting times last year."}, {"q": "Which statement is most cautious?", "o": ["The change may help some residents.", "The change guarantees success.", "The change will help everyone.", "The change is certain to work."], "a": "A", "e": "May signals possibility. The main verb has no third-person ending after a modal. <b>The change may help some residents.</b>"}, {"q": "More frequent buses ____ travel time, but the effect is uncertain.", "o": ["may to reduce", "may reduces", "may reduce", "may reducing"], "a": "C", "e": "May signals possibility. The main verb has no third-person ending after a modal. More frequent buses <b>may reduce</b> travel time, but the effect is uncertain."}, {"q": "Which phrase turns “the council decided” into a noun group?", "o": ["the council will decide", "the council's decision", "the council has decided", "the council decides"], "a": "B", "e": "After a possessive or an adjective here, use the noun naming the result of deciding. <b>the council's decision</b>"}, {"q": "Only after the consultation ____ announced.", "o": ["was the result", "the result did", "the result was", "did the result"], "a": "A", "e": "Invert the passive auxiliary and subject after the opening time phrase. Only after the consultation <b>was the result</b> announced."}, {"q": "In spite of ____ late, the speaker answered every question.", "o": ["arriving", "arrive", "to arrive", "arrived"], "a": "A", "e": "In spite of can be followed by an -ing clause. In spite of <b>arriving</b> late, the speaker answered every question."}, {"q": "The committee encourages active ____ in local debates.", "o": ["participating in", "participate", "participation", "participated"], "a": "C", "e": "Use a noun after the adjective. Keep the preposition in before the activity. The committee encourages active <b>participation</b> in local debates."}, {"q": "Residents asked for an ____ of the new rule.", "o": ["explanatory", "explain", "explained", "explanation"], "a": "D", "e": "An article is followed here by a noun. The noun corresponding to explain is explanation. Residents asked for an <b>explanation</b> of the new rule."}, {"q": "Seldom ____ to change a public timetable so quickly.", "o": ["does a council agrees", "a council agrees", "a council agreeing", "does a council agree"], "a": "D", "e": "After initial seldom, use does before a singular subject and the base verb after it. Seldom <b>does a council agree</b> to change a public timetable so quickly."}, {"q": "Two of the new routes ____ attract more passengers.", "o": ["is likely to", "are likely that", "are likely to", "likely are"], "a": "C", "e": "Likely expresses a prediction with uncertainty. Check subject agreement. Two of the new routes <b>are likely to</b> attract more passengers."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep20-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

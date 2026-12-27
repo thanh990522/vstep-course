@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 21 · Crime and Community Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 21</span><h1><span class="hl">Crime and Community Safety</span></h1><span class="vi-t">Tội phạm và an toàn cộng đồng</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Past deductions and careful reporting</h2><p class="lead">Distinguish what somebody observed from what a report suggests. Use modal perfect forms for guesses about the past.</p></div>
+  <div class="box"><h3>1 · Deductions and impersonal reports</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Uncertain explanation</td><td><span class="fml f-pos">might have + past participle</span><br>Might have expresses a possible explanation, not proof. Use the past participle after have.</td><td><span class="eg">The visitor <b>might have left</b> before noon. Nobody saw him go.</span></td></tr>
+    <tr><td>Strong deduction</td><td><span class="fml f-q">must have + past participle</span><br>Use must have for a confident deduction about the past. A deduction is still an interpretation.</td><td><span class="eg">All the chairs were taken, so the room <b>must have been</b> full.</span></td></tr>
+    <tr><td>Negative deduction</td><td><span class="fml f-neg">can't have + past participle</span><br>Use can't have when a past explanation conflicts with established facts.</td><td><span class="eg">I was abroad then. I <b>can't have taken</b> that local bus that morning.</span></td></tr>
+    <tr><td>Impersonal reporting</td><td><span class="fml f-pos">It is reported that + clause</span><br>Name the report without presenting the claim as your own confirmed finding.</td><td><span class="eg">It <b>is reported</b> that the station will open late.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Reporting a belief, an event or a question</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Personal reporting</td><td><span class="fml f-q">subject + is / are believed to + verb</span><br>Match be with the reported subject. Use a present infinitive for a current belief about a current state.</td><td><span class="eg">Two witnesses <b>are believed to</b> know the route.</span></td></tr>
+    <tr><td>Reporting earlier events</td><td><span class="fml f-neg">is said to have + past participle</span><br>The perfect infinitive places the event earlier than the current report.</td><td><span class="eg">The letter is believed <b>to have arrived</b> before the holiday.</span></td></tr>
+    <tr><td>Reported questions</td><td><span class="fml f-pos">asked + wh-word + subject + verb</span><br>Use statement order after a question word in an indirect question.</td><td><span class="eg">She wanted to know <b>what I saw</b> from the bus.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Past conditions and the limits of evidence</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Earlier condition</td><td><span class="fml f-q">if + past perfect</span><br>Use the past perfect for an unreal past condition, followed by a possible past result.</td><td><span class="eg">If he <b>had checked</b> the time, he would have corrected the report.</span></td></tr>
+    <tr><td>Evidence</td><td><span class="fml f-neg">uncountable noun + singular verb</span><br>Evidence is uncountable. Count individual pieces separately.</td><td><span class="eg">Two pieces of evidence <b>were</b> found last week.</span></td></tr>
+    <tr><td>Cautious conclusion</td><td><span class="fml f-pos">suggest + that-clause</span><br>A finding may suggest a possibility without proving it. Use the base verb after may.</td><td><span class="eg">The photo may <b>suggest</b> a link between the events.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · A missing case at the sports hall</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Feeling safe locally</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Reporting and supporting others</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your community can afford one safety measure near a busy station. New passengers often struggle to find assistance after the ticket office closes. Discuss benefits, limitations and evidence of success.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>clearer street lighting</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>public information about scams</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>a staffed support point</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">fair treatment</div>
+        <div class="center">Why should people report incidents carefully?</div>
+        <div class="br">reliable evidence</div>
+        <div class="br">community trust</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · The difference between seeing and concluding</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A warning that people could use</button>
+      <button data-r="3" aria-pressed="false">Part 3 · After the lights came on</button>
+      <button data-r="4" aria-pressed="false">Part 4 · The bicycle that came back</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Semi-formal email · a neighbourhood warning</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · helping a friend</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Two-part question</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Advantages and disadvantages</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Semi-formal email · a neighbourhood warning · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Several neighbours have received unexpected messages asking them to pay a delivery fee. Write to your neighbours. Explain what has been reported, distinguish known facts from uncertainty and suggest safe ways to check requests and seek support.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear neighbours, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Describe the reports.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Distinguish facts from assumptions.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Give protective advice.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Offer respectful support.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check past deductions and careful reporting.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · semi-formal email · a neighbourhood warning · 128 words</div>
+            <div class="letter">
+              <p>Dear neighbours,</p>
+              <p>Several residents have reported receiving unexpected messages asking for a small payment before a parcel can be delivered. I am writing to share what we know and suggest a few precautions.</p>
+              <p>The messages appear similar, but their source <b>has not been confirmed</b>. We do not know whether any resident has lost money, so please avoid sharing names or personal details in the group.</p>
+              <p>If you receive a request, pause before paying. Contact the delivery company through its official website or a number on an existing receipt. Avoid using contact details supplied in the unexpected message.</p>
+              <p>Anyone who has already made a payment can contact their bank promptly for advice. Our community office can also help you find the appropriate reporting service in private.</p>
+              <p>Kind regards,<br>Thu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · helping a friend · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your friend Ben misplaced a bag at a sports centre and is thinking of accusing another visitor online. Write to Ben. Show sympathy, explain why a public accusation would be unfair and suggest practical steps to help find the bag.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Ben, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Acknowledge the loss.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Explain the uncertainty.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Suggest a factual report.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Offer specific help.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check past deductions and careful reporting.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · helping a friend · 127 words</div>
+            <div class="letter">
+              <p>Hi Ben,</p>
+              <p>I'm sorry your bag is missing. I know how much work went into the notes you kept inside it, especially with our final presentation coming up.</p>
+              <p>I'd wait before posting anything about the visitor you saw. Several people at the centre have similar bags, and someone <b>might have picked up</b> yours by mistake. Naming a person online could cause real harm if the situation turns out to be different.</p>
+              <p>Why don't you tell reception exactly when and where you last saw the bag? Mention the little green star that you drew on the front pocket. That could help staff recognise it.</p>
+              <p>I'm free after class today. We can call the centre together, and I'll lend you my notes until yours turn up.</p>
+              <p>Take care,<br>Mai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Two-part question · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Reports of suspected wrongdoing often reach the public before the facts have been established. Why should reports distinguish evidence from assumptions? How can writers communicate uncertainty responsibly? Use a cautious reporting structure and a modal perfect.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="A short report about a missing object …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the two-part question format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Introduce the risk.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain possible harm.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Describe careful reporting.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Connect accuracy and public trust.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check past deductions and careful reporting.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question · 258 words</div>
+            <div class="letter">
+              <p>A short report about a missing object can reach hundreds of people before anyone has checked what happened. Separating evidence from assumptions is essential because early messages can damage reputations and influence later accounts. Writers can reduce these risks by identifying their sources and being precise about what remains unknown.</p>
+              <p>Consider a visitor who sees a young man leaving a sports hall with a red bag. Later, the visitor hears that somebody has reported a missing bag. Describing the man as a thief would connect two observations without establishing who owned the object. The man <b>might have been carrying</b> his own equipment. A public accusation could affect his relationships at school or work. It might also encourage other witnesses to interpret ordinary details in a way that fits the first report.</p>
+              <p>Responsible writers should begin with information that can be checked. For example, they could say that a bag <b>has been reported missing</b> and that staff are reviewing the information available. If a witness offers an account, the report should identify it as one person's observation and leave out unnecessary personal details. Writers should also explain how people with relevant information can contact the appropriate office privately. When new evidence changes the picture, a correction should be easy to find wherever the original story appeared.</p>
+              <p>In short, careful reporting helps protect individuals and improves the quality of information available to the community. Acknowledging that an explanation is still uncertain can make a report more useful, particularly when readers need to decide whether they have something relevant to contribute.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Many neighbourhoods use online groups to share local safety information. What are the advantages and disadvantages of using these groups?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="An online neighbourhood group can turn a …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the advantages and disadvantages format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Introduce the purpose.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Develop benefits.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Assess risks.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Give a balanced conclusion.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check past deductions and careful reporting.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages · 264 words</div>
+            <div class="letter">
+              <p>An online neighbourhood group can turn a brief message from one resident into a warning for an entire street. This speed can be extremely helpful when people need to change their plans. However, the same feature can spread errors and expose private information before anyone has time to respond.</p>
+              <p>The first advantage is that local information can reach people while it is still useful. If a street light has failed beside a busy crossing, a resident can alert neighbours and explain that a repair has been requested. Parents collecting children after evening classes may then choose another route. A group also brings together different kinds of local knowledge. Someone who has found a set of keys can tell residents where the keys were handed in without having to publish a photograph of every item.</p>
+              <p>There are also significant risks. An old warning may be copied into another conversation after the original problem has been resolved. Without a date, it can cause unnecessary alarm. A more serious difficulty arises when people share a person's picture together with an unconfirmed claim. Even a later correction may fail to reach everyone who saw the first message. Finally, residents who do not use smartphones may miss information if the group becomes the only place where notices appear.</p>
+              <p>Overall, neighbourhood groups can make everyday travel and communication safer when members share specific, dated information and respect privacy. I would ask moderators to update resolved issues and direct personal reports to appropriate services. Important notices should also appear in public places so that residents without an online account are included.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep21-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"gavel": "<path d=\"M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 6 6 6-6M8 15l-5 5\"/>", "bag": "<path d=\"M5 8h14l-1 13H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l3 3M15 8l2 2\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "person": "<circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M4 21c0-4 4-7 8-7s8 3 8 7\"/>", "lens": "<circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"M21 21l-6-6\"/><path d=\"M8 8.5a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.2v.5M10 14h.01\"/>", "doc": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M15 2v5h5\"/><path d=\"M9 12h7M9 16h5\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-5-5\"/><circle cx=\"11\" cy=\"9.5\" r=\"2\"/><path d=\"M7.5 14.5c.8-1.5 2-2 3.5-2s2.7.5 3.5 2\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "fake": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "balance": "<path d=\"M12 3v18M5 21h14\"/><path d=\"M5 7h14\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "ruler": "<path d=\"M3 17L17 3l4 4L7 21z\"/><path d=\"M7 13l2 2M10 10l2 2M13 7l2 2\"/>", "seal": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M9 9l2 2 4-4\"/><path d=\"M8.5 14l-1.5 7 5-3 5 3-1.5-7\"/>"});
+const SETS=[{"words": [["crime", "n", "tội phạm hoặc hành vi phạm tội", "report a crime", "gavel"], ["theft", "n", "hành vi trộm cắp", "a case of theft", "bag"], ["burglary", "n", "đột nhập công trình để phạm tội", "a burglary investigation", "key"], ["robbery", "n", "cướp bằng bạo lực hoặc đe dọa", "an armed robbery", "alert"], ["victim", "n", "người bị hại", "support a victim", "heart"], ["witness", "n v", "nhân chứng hoặc chứng kiến", "a witness statement", "eye"], ["suspect", "n v", "người bị nghi hoặc nghi ngờ", "identify a suspect", "person"], ["police", "n", "cảnh sát", "contact the police", "shield"], ["evidence", "n", "bằng chứng", "collect evidence", "lens"], ["report", "v n", "báo hoặc bản báo cáo", "report an incident", "doc"]], "gaps": [{"s": "The support team helped the ___ replace her stolen documents.", "a": ["victim"], "wide": false}, {"s": "The ___ are asking anyone with information to come forward.", "a": ["police"], "wide": false}, {"s": "The cashier was threatened during an armed ___.", "a": ["robbery"], "wide": false}, {"s": "Please ___ the missing equipment to the office immediately.", "a": ["report"], "wide": false}, {"s": "The court examined the video as possible ___.", "a": ["evidence"], "wide": false}, {"s": "Taking a bicycle without permission to keep it is a form of ___.", "a": ["theft"], "wide": false}, {"s": "An independent ___ described what he saw from his balcony.", "a": ["witness"], "wide": false}, {"s": "Being named as a ___ does not prove guilt.", "a": ["suspect"], "wide": false}, {"s": "The council publishes figures on the overall rate of ___ in each district.", "a": ["crime"], "wide": false}, {"s": "Entering a closed shop illegally to steal goods is an example of ___.", "a": ["burglary"], "wide": false}]}, {"words": [["investigation", "n", "cuộc điều tra", "conduct an investigation", "search"], ["offence", "n", "hành vi vi phạm pháp luật", "a criminal offence", "scales"], ["deterrent", "n", "yếu tố ngăn ngừa răn đe", "act as a deterrent", "wall"], ["rehabilitation", "n", "hỗ trợ tái hòa nhập cải thiện hành vi", "offender rehabilitation", "sprout"], ["sentence", "n", "hình phạt do tòa quyết định", "a prison sentence", "clock"], ["fraud", "n", "gian lận lừa đảo", "online fraud", "fake"], ["prevention", "n", "sự phòng ngừa", "crime prevention", "check"], ["community safety", "n phr", "an toàn cộng đồng", "improve community safety", "users"]], "gaps": [{"s": "The workshop focuses on crime ___ by reducing opportunities for theft.", "a": ["prevention"], "wide": false}, {"s": "Using false claims to obtain money dishonestly is a form of ___.", "a": ["fraud"], "wide": false}, {"s": "Training to help former offenders return to work is part of ___.", "a": ["rehabilitation"], "wide": false}, {"s": "A visible lock may act as a ___ to bicycle thieves.", "a": ["deterrent"], "wide": false}, {"s": "The authorities opened an ___ to establish the facts.", "a": ["investigation"], "wide": false}, {"s": "Safe paths, emergency support and neighbourhood trust all contribute to ___.", "a": ["community safety"], "wide": true}, {"s": "The judge announced the prison ___ after hearing both sides.", "a": ["sentence"], "wide": false}, {"s": "The notice explains that dumping waste here is a criminal ___.", "a": ["offence"], "wide": false}]}, {"words": [["presumption of innocence", "n phr", "nguyên tắc suy đoán vô tội", "respect the presumption of innocence", "balance"], ["corroborate", "v", "củng cố bằng chứng bằng nguồn khác", "corroborate an account", "link"], ["recidivism", "n", "tình trạng tái phạm", "reduce recidivism", "cycle"], ["proportionality", "n", "tính tương xứng", "the principle of proportionality", "ruler"], ["restorative justice", "n phr", "công lý phục hồi", "a restorative justice approach", "care"], ["exonerate", "v", "minh oan", "evidence that may exonerate someone", "seal"]], "gaps": [{"s": "The study measured ___ by tracking how many people offended again.", "a": ["recidivism"], "wide": false}, {"s": "An independent recording could ___ the witness's account.", "a": ["corroborate"], "wide": false}, {"s": "A voluntary meeting to discuss and repair harm can be part of ___.", "a": ["restorative justice"], "wide": true}, {"s": "Treating an accused person as innocent until proved guilty reflects the ___.", "a": ["presumption of innocence"], "wide": true}, {"s": "A penalty that reflects the seriousness of the harm follows the principle of ___.", "a": ["proportionality"], "wide": false}, {"s": "New evidence may ___ a person who was wrongly blamed.", "a": ["exonerate"], "wide": false}]}];
+const IPA={"crime": "/kraɪm/", "theft": "/θeft/", "burglary": "/ˈbɜːɡləri/", "robbery": "/ˈrɒbəri/", "victim": "/ˈvɪktɪm/", "witness": "/ˈwɪtnəs/", "suspect": "/ˈsʌspekt/", "police": "/pəˈliːs/", "evidence": "/ˈevɪdəns/", "report": "/rɪˈpɔːt/", "investigation": "/ɪnˌvestɪˈɡeɪʃn/", "offence": "/əˈfens/", "deterrent": "/dɪˈterənt/", "rehabilitation": "/ˌriːəˌbɪlɪˈteɪʃn/", "sentence": "/ˈsentəns/", "fraud": "/frɔːd/", "prevention": "/prɪˈvenʃn/", "community safety": "/kəˌmjuːnəti ˈseɪfti/", "presumption of innocence": "/prɪˌzʌmpʃn əv ˈɪnəsns/", "corroborate": "/kəˈrɒbəreɪt/", "recidivism": "/rɪˈsɪdɪvɪzəm/", "proportionality": "/prəˌpɔːʃəˈnæləti/", "restorative justice": "/rɪˌstɔːrətɪv ˈdʒʌstɪs/", "exonerate": "/ɪɡˈzɒnəreɪt/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "I am not sure, but she ____ her bag at home.", "o": ["might have leave", "might has left", "might left", "might have left"], "a": "D", "e": "Might have expresses a possible explanation, not proof. Use the past participle after have. I am not sure, but she <b>might have left</b> her bag at home."}, {"q": "The ground was wet. It ____ raining earlier.", "o": ["must has been", "must have been", "must been", "must have be"], "a": "B", "e": "Use must have for a confident deduction about the past. A deduction is still an interpretation. The ground was wet. It <b>must have been</b> raining earlier."}, {"q": "The camera was broken. It ____ this photo yesterday.", "o": ["can't taken", "can't has taken", "can't have taken", "can't have took"], "a": "C", "e": "Use can't have when a past explanation conflicts with established facts. The camera was broken. It <b>can't have taken</b> this photo yesterday."}, {"q": "It ____ that two bags are missing.", "o": ["is report", "is reporting", "reports to", "is reported"], "a": "D", "e": "Name the report without presenting the claim as your own confirmed finding. It <b>is reported</b> that two bags are missing."}, {"q": "The owner ____ live nearby.", "o": ["is believed that", "are believed to", "is believed to", "believes to"], "a": "C", "e": "Match be with the reported subject. Use a present infinitive for a current belief about a current state. The owner <b>is believed to</b> live nearby."}, {"q": "The train is said ____ early yesterday.", "o": ["to have arrive", "to arrived", "to have arrived", "having arrived"], "a": "C", "e": "The perfect infinitive places the event earlier than the current report. The train is said <b>to have arrived</b> early yesterday."}, {"q": "The officer asked me ____ at noon.", "o": ["what saw I", "what I saw", "what did I see", "what I did saw"], "a": "B", "e": "Use statement order after a question word in an indirect question. The officer asked me <b>what I saw</b> at noon."}, {"q": "If we ____ the list, we might have noticed the error.", "o": ["had checked", "check", "have checked", "would check"], "a": "A", "e": "Use the past perfect for an unreal past condition, followed by a possible past result. If we <b>had checked</b> the list, we might have noticed the error."}, {"q": "The evidence ____ examined yesterday.", "o": ["was", "were", "are", "have"], "a": "A", "e": "Evidence is uncountable. Count individual pieces separately. The evidence <b>was</b> examined yesterday."}, {"q": "The marks may ____ a different explanation.", "o": ["suggesting", "suggests", "to suggest", "suggest"], "a": "D", "e": "A finding may suggest a possibility without proving it. Use the base verb after may. The marks may <b>suggest</b> a different explanation."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["It", "report · present passive", "is reported", ["is reported"], "Name the report without presenting the claim as your own confirmed finding."], [" that a case went missing yesterday. The owner", "believe · present passive + to", "is believed to", ["is believed to"], "Match be with the reported subject. Use a present infinitive for a current belief about a current state."], [" live nearby. A visitor is said", "arrive · perfect infinitive", "to have arrived", ["to have arrived"], "The perfect infinitive places the event earlier than the current report."], [" at six. The receptionist asked", "what · I · see · past", "what I saw", ["what I saw"], "Use statement order after a question word in an indirect question."], [". I", "might · leave · past", "might have left", ["might have left"], "Might have expresses a possible explanation, not proof. Use the past participle after have."], [" before the owner arrived. The clock", "must · be · past", "must have been", ["must have been"], "Use must have for a confident deduction about the past. A deduction is still an interpretation."], [" slow because it showed five when the six o'clock news began. The broken camera", "can't · take · past", "can't have taken", ["can't have taken", "cannot have taken", "couldn't have taken", "could not have taken"], "Use can't have when a past explanation conflicts with established facts."], [" any pictures. Little evidence", "be · past", "was", ["was"], "Evidence is uncountable. Count individual pieces separately."], [" available. If we", "check · third conditional", "had checked", ["had checked"], "Use the past perfect for an unreal past condition, followed by a possible past result."], [" the register, we could have said more. A missing entry may", "suggest", "suggest", ["suggest"], "A finding may suggest a possibility without proving it. Use the base verb after may."]];
+$("#gConj").innerHTML="<p><i>A missing case at the sports hall</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" an error.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Station notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "A small black backpack has been handed in at the station café. It is now at the information desk opposite platform three. Please describe the contents to a member of staff if you think it belongs to you."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where is the bag now?",
+    "o": [
+     "On a train",
+     "At the information desk",
+     "At the station exit",
+     "Inside the café"
+    ],
+    "a": "B",
+    "e": "<b>At the information desk</b>. <i>A small black backpack has been handed in at the station café. It is now at the information desk opposite platform three. Please describe the contents to a member of staff if you think it belongs to you.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Neighbourhood message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "An unexpected message asking for a delivery fee is circulating in our building. Please check any request directly with the delivery company through its usual official contact details before paying."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should residents do first?",
+    "o": [
+     "Publish their address",
+     "Check with the company",
+     "Contact the building manager",
+     "Forward it to everyone"
+    ],
+    "a": "B",
+    "e": "<b>Check with the company</b>. <i>An unexpected message asking for a delivery fee is circulating in our building. Please check any request directly with the delivery company through its usual official contact details before paying.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Sports club",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Two bicycles near the gate were damaged yesterday. If you saw what happened between four and five, please speak privately to reception. We do not yet know how the damage occurred."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What information is requested?",
+    "o": [
+     "Prices of new bicycles",
+     "Direct observations",
+     "Opinions on opening hours",
+     "Names of all club members"
+    ],
+    "a": "B",
+    "e": "<b>Direct observations</b>. <i>Two bicycles near the gate were damaged yesterday. If you saw what happened between four and five, please speak privately to reception. We do not yet know how the damage occurred.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Library reminder",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "If you leave your table for lunch, take your personal belongings with you or use a locker. A jacket on the chair does not reserve a seat or keep your bag safe."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What does the library recommend?",
+    "o": [
+     "Secure personal items",
+     "Keep a seat all day",
+     "Leave a jacket on the chair",
+     "Ask a stranger to hold money"
+    ],
+    "a": "A",
+    "e": "<b>Secure personal items</b>. <i>If you leave your table for lunch, take your personal belongings with you or use a locker. A jacket on the chair does not reserve a seat or keep your bag safe.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Local news",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "A newspaper report yesterday described the missing painting as stolen. The gallery says it is checking its loan records and that the cause of the disappearance has not been established."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is confirmed?",
+    "o": [
+     "The painting is missing",
+     "The gallery has closed",
+     "A loan was cancelled",
+     "A visitor took the painting"
+    ],
+    "a": "A",
+    "e": "<b>The painting is missing</b>. <i>A newspaper report yesterday described the missing painting as stolen. The gallery says it is checking its loan records and that the cause of the disappearance has not been established.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Volunteer call",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The evening support point needs people who can explain directions calmly. You won't be asked to investigate incidents. Training will take place on Saturday morning, before the service opens on Monday."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When is training?",
+    "o": [
+     "Saturday morning",
+     "Saturday evening",
+     "Monday morning",
+     "Monday evening"
+    ],
+    "a": "A",
+    "e": "<b>Saturday morning</b>. <i>The evening support point needs people who can explain directions calmly. You won't be asked to investigate incidents. Training will take place on Saturday morning, before the service opens on Monday.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Campus update",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The path by the lake is open again after work on the lights. The bridge remains closed for repairs. Please use the marked crossing near the main hall to reach the bus stop."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is still closed?",
+    "o": [
+     "The main hall",
+     "The bus stop",
+     "The bridge",
+     "The lakeside path"
+    ],
+    "a": "C",
+    "e": "<b>The bridge</b>. <i>The path by the lake is open again after work on the lights. The bridge remains closed for repairs. Please use the marked crossing near the main hall to reach the bus stop.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Telephone message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Trang. I've found my wallet in the side pocket of my suitcase. Thanks for helping me look yesterday. Could you let the hotel know that they can stop searching?"
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should Trang do?",
+    "o": [
+     "Return a wallet",
+     "Update the hotel",
+     "Search a suitcase",
+     "Report a theft"
+    ],
+    "a": "B",
+    "e": "<b>Update the hotel</b>. <i>Hi Trang. I've found my wallet in the side pocket of my suitcase. Thanks for helping me look yesterday. Could you let the hotel know that they can stop searching?</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · After a busy afternoon",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I heard a phone disappeared from the ticket desk yesterday. Someone said a visitor in a green coat had taken it."
+     ],
+     [
+      "B",
+      "I was at the desk. I saw a person in green pick up a folded map, but I couldn't see what was underneath it."
+     ],
+     [
+      "A",
+      "Did the receptionist notice anything else? She was standing quite close."
+     ],
+     [
+      "B",
+      "She was speaking to a family at the time. The last person who remembers seeing the phone was the manager, just before lunch."
+     ],
+     [
+      "A",
+      "Perhaps the owner put it somewhere else. Should I post a description of the visitor in the group?"
+     ],
+     [
+      "B",
+      "No. We don't know that the visitor had anything to do with it. I'll tell the manager exactly what I saw and when."
+     ],
+     [
+      "A",
+      "You're right. I'll ask the owner if the phone has turned up before saying anything more."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What did the second speaker actually see being picked up?",
+     "o": [
+      "A telephone",
+      "A coat",
+      "A folded map",
+      "A ticket"
+     ],
+     "a": "C",
+     "e": "<b>A folded map</b>. <i>I was at the desk. I saw a person in green pick up a folded map, but I couldn't see what was underneath it.</i>"
+    },
+    {
+     "q": "Why was the receptionist occupied?",
+     "o": [
+      "She was at lunch",
+      "She was outside",
+      "She was talking to a family",
+      "She was reading a report"
+     ],
+     "a": "C",
+     "e": "<b>She was talking to a family</b>. <i>She was speaking to a family at the time. The last person who remembers seeing the phone was the manager, just before lunch.</i>"
+    },
+    {
+     "q": "Who remembers seeing the phone before lunch?",
+     "o": [
+      "The visitor",
+      "A child",
+      "The first speaker",
+      "The manager"
+     ],
+     "a": "D",
+     "e": "<b>The manager</b>. <i>She was speaking to a family at the time. The last person who remembers seeing the phone was the manager, just before lunch.</i>"
+    },
+    {
+     "q": "Why avoid posting a description?",
+     "o": [
+      "The visitor's role is unclear",
+      "The map has been returned",
+      "The owner wants to contact the visitor",
+      "The ticket desk is closed"
+     ],
+     "a": "A",
+     "e": "<b>The visitor's role is unclear</b>. <i>No. We don't know that the visitor had anything to do with it. I'll tell the manager exactly what I saw and when.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Helping a neighbour",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "My neighbour received a message claiming she owed money for a service she had never used. She feels embarrassed because she replied before asking for advice."
+     ],
+     [
+      "B",
+      "I'm glad she spoke to you. Would she like someone to sit with her while she contacts the organisation through its official number?"
+     ],
+     [
+      "A",
+      "Yes, but she doesn't want the details discussed at the residents' meeting. Can she come to the community office instead?"
+     ],
+     [
+      "B",
+      "Of course. There's a private room free at three today. She can bring the message, but please remind her to keep personal account details to herself."
+     ],
+     [
+      "A",
+      "I'll walk over with her. Is there any charge for the appointment?"
+     ],
+     [
+      "B",
+      "No. We explain the available reporting and support options. We can't promise a particular outcome, but we can help her decide what to do next."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why does the neighbour feel uncomfortable?",
+     "o": [
+      "She forgot a name",
+      "She replied before seeking advice",
+      "She missed a public meeting",
+      "She lost a telephone"
+     ],
+     "a": "B",
+     "e": "<b>She replied before seeking advice</b>. <i>My neighbour received a message claiming she owed money for a service she had never used. She feels embarrassed because she replied before asking for advice.</i>"
+    },
+    {
+     "q": "What is her preference?",
+     "o": [
+      "A newspaper interview",
+      "A home inspection",
+      "A public announcement",
+      "A private conversation"
+     ],
+     "a": "D",
+     "e": "<b>A private conversation</b>. <i>Yes, but she doesn't want the details discussed at the residents' meeting. Can she come to the community office instead?</i>"
+    },
+    {
+     "q": "When is the room available?",
+     "o": [
+      "Four tomorrow",
+      "Nine today",
+      "Three today",
+      "Two tomorrow"
+     ],
+     "a": "C",
+     "e": "<b>Three today</b>. <i>Of course. There's a private room free at three today. She can bring the message, but please remind her to keep personal account details to herself.</i>"
+    },
+    {
+     "q": "What can the office offer?",
+     "o": [
+      "A written apology from the company",
+      "A guaranteed refund",
+      "Advice on next steps",
+      "A new bank account"
+     ],
+     "a": "C",
+     "e": "<b>Advice on next steps</b>. <i>No. We explain the available reporting and support options. We can't promise a particular outcome, but we can help her decide what to do next.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · An evening route",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "Have you read the survey about walking home from the evening classes? Most people mention the crossing beside the shops."
+     ],
+     [
+      "B",
+      "I expected complaints about the dark car park. What happens at the crossing?"
+     ],
+     [
+      "A",
+      "Buses stop close to it, so people waiting to cross find it hard to see approaching bicycles. One student suggested moving the stop."
+     ],
+     [
+      "B",
+      "That might help, but we'd need to check whether passengers could still get to the shops easily. Could we walk the route together after class?"
+     ],
+     [
+      "A",
+      "Yes. The transport officer is joining us at eight tomorrow. She's asked us to note the time and place of any difficulties."
+     ],
+     [
+      "B",
+      "I'll invite a classmate who uses a wheelchair. She may notice problems the rest of us have missed."
+     ],
+     [
+      "A",
+      "Good. Let's send the officer a short summary before next week's meeting."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Which location did most people mention?",
+     "o": [
+      "The library steps",
+      "The classroom door",
+      "The bus stop by the school",
+      "The crossing near shops"
+     ],
+     "a": "D",
+     "e": "<b>The crossing near shops</b>. <i>Have you read the survey about walking home from the evening classes? Most people mention the crossing beside the shops.</i>"
+    },
+    {
+     "q": "What makes bicycles difficult to see?",
+     "o": [
+      "Stationary buses",
+      "Closed shops",
+      "A tall fence",
+      "Trees near the entrance"
+     ],
+     "a": "A",
+     "e": "<b>Stationary buses</b>. <i>Buses stop close to it, so people waiting to cross find it hard to see approaching bicycles. One student suggested moving the stop.</i>"
+    },
+    {
+     "q": "What possible disadvantage is raised?",
+     "o": [
+      "Harder access to shops",
+      "Fewer teachers",
+      "Higher school fees",
+      "Longer waits for evening buses"
+     ],
+     "a": "A",
+     "e": "<b>Harder access to shops</b>. <i>That might help, but we'd need to check whether passengers could still get to the shops easily. Could we walk the route together after class?</i>"
+    },
+    {
+     "q": "Why invite another classmate?",
+     "o": [
+      "To get another view of the journey",
+      "To replace the officer",
+      "To take official photographs",
+      "To count passengers at the current stop"
+     ],
+     "a": "A",
+     "e": "<b>To get another view of the journey</b>. <i>I'll invite a classmate who uses a wheelchair. She may notice problems the rest of us have missed.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Taking a clear account",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "When someone tells you about an upsetting event at the community centre, your first responsibility as a volunteer is to check whether anyone needs immediate assistance. If there is danger, follow the centre's emergency procedures."
+     ],
+     [
+      "",
+      "Once the person is safe and willing to speak, invite them to describe the event in their own words. A question such as what happened next leaves room for details you may not have expected."
+     ],
+     [
+      "",
+      "If a visitor mentions a time, ask how they know it. Looking at a clock is different from estimating the time from the end of a film. Both can be useful if recorded accurately."
+     ],
+     [
+      "",
+      "Read the account back to the visitor and give them a chance to correct it. If two people remember different details, keep their accounts separate rather than choosing your favourite version."
+     ],
+     [
+      "",
+      "Pass the report to the designated staff member. Avoid discussing names or descriptions in public areas. Your role is to support the visitor and preserve an accurate account, not to decide who is responsible."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What comes first?",
+     "o": [
+      "Choosing a witness",
+      "Collecting names",
+      "Writing a conclusion",
+      "Checking immediate safety"
+     ],
+     "a": "D",
+     "e": "<b>Checking immediate safety</b>. <i>When someone tells you about an upsetting event at the community centre, your first responsibility as a volunteer is to check whether anyone needs immediate assistance. If there is danger, follow the centre's emergency procedures.</i>"
+    },
+    {
+     "q": "Why ask an open question?",
+     "o": [
+      "To allow an independent description",
+      "To avoid hearing details",
+      "To suggest a particular person",
+      "To speed up a vote"
+     ],
+     "a": "A",
+     "e": "<b>To allow an independent description</b>. <i>Once the person is safe and willing to speak, invite them to describe the event in their own words. A question such as what happened next leaves room for details you may not have expected.</i>"
+    },
+    {
+     "q": "What should be recorded about a time?",
+     "o": [
+      "Only the nearest hour",
+      "The brand of every watch",
+      "Only the end of a film",
+      "How it was established"
+     ],
+     "a": "D",
+     "e": "<b>How it was established</b>. <i>If a visitor mentions a time, ask how they know it. Looking at a clock is different from estimating the time from the end of a film. Both can be useful if recorded accurately.</i>"
+    },
+    {
+     "q": "What if accounts differ?",
+     "o": [
+      "Accept the longest one",
+      "Discard both",
+      "Merge them into one",
+      "Keep them separate"
+     ],
+     "a": "D",
+     "e": "<b>Keep them separate</b>. <i>Read the account back to the visitor and give them a chance to correct it. If two people remember different details, keep their accounts separate rather than choosing your favourite version.</i>"
+    },
+    {
+     "q": "Who should receive the report?",
+     "o": [
+      "Every visitor",
+      "A local discussion group",
+      "The general public",
+      "The designated staff member"
+     ],
+     "a": "D",
+     "e": "<b>The designated staff member</b>. <i>Pass the report to the designated staff member. Avoid discussing names or descriptions in public areas. Your role is to support the visitor and preserve an accurate account, not to decide who is responsible.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Measuring a safety workshop",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our first workshop on recognising misleading messages was attended by sixty residents. At the end, nearly everyone said they felt more confident. We were pleased, but confidence was only one part of what we wanted to measure."
+     ],
+     [
+      "",
+      "Before the second session we gave participants three fictional examples. They explained how they would check a request and whom they would contact for help. Nobody needed to share a personal experience."
+     ],
+     [
+      "",
+      "We repeated the exercise a month later with different examples. More people now mentioned checking information through an independent source, although a few still felt pressure to respond immediately."
+     ],
+     [
+      "",
+      "Only half the original group returned for the second exercise. They may have been particularly interested in the subject, so we cannot assume that everyone who attended made the same progress."
+     ],
+     [
+      "",
+      "For our next session we will offer a paper follow-up as well as a meeting. People who work evenings have told us that they would like to take part from home."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What did the first survey mainly measure?",
+     "o": [
+      "Confidence",
+      "Financial losses",
+      "Telephone costs",
+      "Attendance at work"
+     ],
+     "a": "A",
+     "e": "<b>Confidence</b>. <i>Our first workshop on recognising misleading messages was attended by sixty residents. At the end, nearly everyone said they felt more confident. We were pleased, but confidence was only one part of what we wanted to measure.</i>"
+    },
+    {
+     "q": "What did participants discuss?",
+     "o": [
+      "Private passwords",
+      "Invented situations",
+      "Real neighbours' names",
+      "Their bank balances"
+     ],
+     "a": "B",
+     "e": "<b>Invented situations</b>. <i>Before the second session we gave participants three fictional examples. They explained how they would check a request and whom they would contact for help. Nobody needed to share a personal experience.</i>"
+    },
+    {
+     "q": "What improvement was observed?",
+     "o": [
+      "More public sharing",
+      "Fewer questions about help",
+      "More independent checking",
+      "Faster payments"
+     ],
+     "a": "C",
+     "e": "<b>More independent checking</b>. <i>We repeated the exercise a month later with different examples. More people now mentioned checking information through an independent source, although a few still felt pressure to respond immediately.</i>"
+    },
+    {
+     "q": "What limits the conclusion?",
+     "o": [
+      "The examples were all identical",
+      "Participants received no instruction",
+      "Only half the group returned",
+      "The centre kept no attendance figures"
+     ],
+     "a": "C",
+     "e": "<b>Only half the group returned</b>. <i>Only half the original group returned for the second exercise. They may have been particularly interested in the subject, so we cannot assume that everyone who attended made the same progress.</i>"
+    },
+    {
+     "q": "Why introduce a paper option?",
+     "o": [
+      "To replace all meetings",
+      "To include people working evenings",
+      "To reduce the number of participants",
+      "To collect personal accounts"
+     ],
+     "a": "B",
+     "e": "<b>To include people working evenings</b>. <i>For our next session we will offer a paper follow-up as well as a meeting. People who work evenings have told us that they would like to take part from home.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · The first week of the help point",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our new help point at the bus station began as a three-month trial. Local passengers had told us that they sometimes needed a person to speak to after the main ticket office closed."
+     ],
+     [
+      "",
+      "We placed the desk near the main exit, where passengers could see it from several platforms. A sign explained that volunteers could help with directions, contact station staff or find a quiet place for someone in distress."
+     ],
+     [
+      "",
+      "Most requests in the first week concerned missed connections. A smaller number involved lost belongings. One visitor asked us to remain nearby while she contacted a relative to arrange a lift home."
+     ],
+     [
+      "",
+      "We record categories of requests without publishing personal details. This information helps us plan shifts. We already know that the busiest period is just after the last train arrives from the coast."
+     ],
+     [
+      "",
+      "At the end of the trial we will ask both users and other passengers whether they knew where to find support. A service may be valuable to the people who find it and still be invisible to others."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why was the point created?",
+     "o": [
+      "Drivers needed training",
+      "More tickets needed printing",
+      "People had asked for a new waiting room",
+      "Passengers needed help after hours"
+     ],
+     "a": "D",
+     "e": "<b>Passengers needed help after hours</b>. <i>Our new help point at the bus station began as a three-month trial. Local passengers had told us that they sometimes needed a person to speak to after the main ticket office closed.</i>"
+    },
+    {
+     "q": "Why choose the main exit?",
+     "o": [
+      "It was close to the lost property office",
+      "It was the quietest corner",
+      "It was next to a café",
+      "People could see it easily"
+     ],
+     "a": "D",
+     "e": "<b>People could see it easily</b>. <i>We placed the desk near the main exit, where passengers could see it from several platforms. A sign explained that volunteers could help with directions, contact station staff or find a quiet place for someone in distress.</i>"
+    },
+    {
+     "q": "What was the commonest request about?",
+     "o": [
+      "Lost bags",
+      "Medical advice",
+      "Missed connections",
+      "Family transport"
+     ],
+     "a": "C",
+     "e": "<b>Missed connections</b>. <i>Most requests in the first week concerned missed connections. A smaller number involved lost belongings. One visitor asked us to remain nearby while she contacted a relative to arrange a lift home.</i>"
+    },
+    {
+     "q": "What guides shift planning?",
+     "o": [
+      "Names of passengers",
+      "Trends in types of requests",
+      "Volunteer uniforms",
+      "The number of tickets sold daily"
+     ],
+     "a": "B",
+     "e": "<b>Trends in types of requests</b>. <i>We record categories of requests without publishing personal details. This information helps us plan shifts. We already know that the busiest period is just after the last train arrives from the coast.</i>"
+    },
+    {
+     "q": "Why ask passengers who have not used the desk?",
+     "o": [
+      "To collect unpaid fares",
+      "To check awareness of the service",
+      "To choose a train destination",
+      "To hire new drivers"
+     ],
+     "a": "B",
+     "e": "<b>To check awareness of the service</b>. <i>At the end of the trial we will ask both users and other passengers whether they knew where to find support. A service may be valuable to the people who find it and still be invisible to others.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Where do you feel comfortable walking in the evening?",["well-lit streets", "more at ease"],[["Answer", "I prefer well-lit streets with …"], ["Develop", "There is a busy road near …"], ["Detail", "I feel more …"]],"<p>I prefer <b>well-lit streets</b> with open shops and clear crossings. There is a busy road near my home where people often walk together. I feel <b>more at ease</b> there.</p>")+
+ sq("Q2","How do you keep track of your belongings when travelling?",["a zipped pocket", "check the seat"],[["Answer", "I keep my phone and …"], ["Develop", "Before leaving a bus, I …"], ["Detail", "That small habit has saved …"]],"<p>I keep my phone and wallet in <b>a zipped pocket</b>. Before leaving a bus, I <b>check the seat</b> and the floor. That small habit has saved me from losing my keys.</p>")+
+ sq("Q3","What would improve safety near your school?",["staffed information point", "repair broken lights"],[["Answer", "A staffed information point could help …"], ["Develop", "I'd also like the school to …"]],"<p>A <b>staffed information point</b> could help new students find their way after dark. I'd also like the school to <b>repair broken lights</b> near the gate.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Have you ever returned a lost item?",["handed it in", "collected it later"],[["Answer", "Yes, I found a …"], ["Develop", "I handed it in at reception …"], ["Detail", "The owner collected …"]],"<p>Yes, I found a scarf on a library chair. I <b>handed it in</b> at reception and described where I found it. The owner <b>collected it later</b> that afternoon.</p>")+
+ sq("Q5","What would you do if you received an unexpected payment request?",["pause before responding", "ask for help"],[["Answer", "I'd pause before responding and check with …"], ["Develop", "If I was still unsure, I'd ask …"]],"<p>I'd <b>pause before responding</b> and check with the organisation through an official contact I already know. If I was still unsure, I'd <b>ask for help</b> rather than pay in a hurry.</p>")+
+ sq("Q6","How would you help a worried neighbour?",["jumping to conclusions", "go with them"],[["Answer", "I'd listen without jumping to conclusions …"], ["Develop", "If they wanted to report something, I …"]],"<p>I'd listen without <b>jumping to conclusions</b> and ask whether they needed immediate help. If they wanted to report something, I could <b>go with them</b> to the right office.</p>");
+$("#sp2").innerHTML=
+ sq("Q","Which option would you choose and how would you assess it?",["a staffed support point", "personal assistance", "passenger feedback"],[["Choice", "I would choose a staffed …"], ["Benefit", "It could help passengers who need directions …"], ["Example", "Better lighting might make the path easier …"], ["Compare", "The main limitation is the cost of …"], ["Limit", "I'd compare waiting times, types of requests …"], ["Decision", "More reports might simply mean that …"]],"<p>I would choose <b>a staffed support point</b> near the exit. It could help passengers who need directions or a safe place to contact a relative after the office closes. Better lighting might make the path easier to see, and information about scams could prevent some problems, but neither offers <b>personal assistance</b>. The main limitation is the cost of trained staff, so I would begin with evening shifts. I'd compare waiting times, types of requests and <b>passenger feedback</b> before and after the trial. More reports might simply mean that people know where to ask for help.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["might have been misunderstood", "check the evidence", "keep personal details private"],[["Position", "A careful account protects both the person …"], ["First point", "For example, a witness may have seen …"], ["Example", "Separating observation from opinion helps staff …"], ["Second point", "It also reduces the risk of an …"], ["Detail", "My own suggestion is to keep personal …"], ["Own idea", "When people know that a concern will …"]],"<p>A careful account protects both the person affected and anyone who <b>might have been misunderstood</b>. For example, a witness may have seen someone running, but that alone cannot explain why the person ran. Separating observation from opinion helps staff <b>check the evidence</b> against other accounts. It also reduces the risk of an innocent person being blamed in a public group. My own suggestion is to <b>keep personal details private</b> and use the appropriate reporting service. When people know that a concern will be taken seriously without becoming a public rumour, they may feel more willing to speak.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Why might two witnesses remember different things?",["different positions", "gave a false account"],[["Answer", "They may have been standing in different …"], ["Develop", "A difference in memory does not necessarily …"]],"<p>They may have been standing in <b>different positions</b> or paying attention to different sounds. A difference in memory does not necessarily mean somebody <b>gave a false account</b> deliberately.</p>")+
+ sq("F2","Can a falling number of reports prove an area is safer?",["stopped reporting problems", "other evidence"],[["Answer", "Not …"], ["Develop", "People might have stopped reporting …"], ["Detail", "We would need other evidence, such …"]],"<p>Not by itself. People might have <b>stopped reporting problems</b> because a desk closed. We would need <b>other evidence</b>, such as surveys and observations over time.</p>")+
+ sq("F3","What support can a community offer after an incident?",["clear information about services", "respect the person's choices"],[["Answer", "A private conversation and clear …"], ["Develop", "It is important to respect the …"]],"<p>A private conversation and <b>clear information about services</b> can help. It is important to <b>respect the person's choices</b> about what happens next.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Describe the reports", ["unexpected fees"], ["Several residents have reported receiving unexpected messages …", "I am writing to share what …"]], ["Paragraph 1", "Distinguish facts from assumptions", ["source unconfirmed"], ["The messages appear similar, but …", "We do not know whether any resident …"]], ["Paragraph 2", "Give protective advice", ["independent contact", "private details"], ["If you receive a …", "Contact the delivery company through its official …"]], ["Closing", "Offer respectful support", ["private reporting"], ["Anyone who has already made a payment …", "Our community office can also help you …"]]]);
+outline($("#w3Outline"),[["Opening", "Acknowledge the loss", ["important notes"], ["I'm sorry your …", "I know how much work went into …"]], ["Paragraph 1", "Explain the uncertainty", ["similar bags", "possible misunderstanding"], ["I'd wait before posting anything …", "Several people at the centre have similar …"]], ["Paragraph 2", "Suggest a factual report", ["time", "location", "identifying feature"], ["Why don't you tell reception exactly when …", "Mention the little green star that …"]], ["Closing", "Offer specific help", ["call reception together"], ["I'm free …", "We can call the centre together, and …"]]]);
+outline($("#w2Outline"),[["Introduction", "Introduce the risk", ["public reports before verification"], ["A short report about a missing object …", "Separating evidence from assumptions is essential because …"]], ["Body 1", "Explain possible harm", ["mistaken identity", "influence on witnesses"], ["Consider a visitor who sees a young …", "Later, the visitor hears that …"]], ["Body 2", "Describe careful reporting", ["source attribution", "alternative explanations", "corrections"], ["Responsible writers should begin with …", "For example, they could say that a …"]], ["Conclusion", "Connect accuracy and public trust", ["avoid premature conclusions"], ["In short, careful reporting helps protect individuals …", "Acknowledging that an explanation is still uncertain …"]]]);
+outline($("#w4Outline"),[["Introduction", "Introduce the purpose", ["quick neighbourhood updates"], ["An online neighbourhood group can turn a …", "This speed can be extremely helpful …"]], ["Body 1", "Develop benefits", ["timely alerts", "local knowledge"], ["The first advantage is that local information …", "If a street light has failed beside …"]], ["Body 2", "Assess risks", ["outdated reports", "privacy", "exclusion"], ["There are …", "An old warning may be copied into …"]], ["Conclusion", "Give a balanced conclusion", ["moderation", "other channels"], ["Overall, neighbourhood groups can make everyday travel …", "I would ask moderators to update resolved …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "422 words · 10 questions · 15 minutes", "title": "The difference between seeing and concluding", "paras": ["At a little after six on a winter evening, a woman waiting for a bus saw a man run out of a sports centre carrying a red bag. Almost immediately, another man appeared in the doorway and called out. The runner turned his head briefly but kept going. When the woman heard later that a bag had gone missing from the changing rooms, she felt certain that she understood what she had witnessed.", "She contacted the centre and offered to help. A member of staff asked her to describe the event without using the word “stole”. At first she found the request rather strange. Then she began to notice how much of her original account depended on information she had received afterwards. She had seen a bag in somebody's hand, but she had never seen who owned it or where the runner had picked it up.", "The second man was easier to identify. He was a coach who regularly stood by the entrance at the end of evening practice. Asked what he had shouted, he explained that he had called the runner's name to remind him about a match on Saturday. He could not remember whether the young man had replied. Traffic outside the centre often made it difficult to hear a voice from the pavement.", "The centre kept a record of equipment borrowed by team members. It showed that several players had collected identical red bags at the beginning of the season. The bag reported missing was dark blue and contained a pair of dancing shoes. Its owner had left it beside a bench in a room also used by a children's movement class that afternoon.", "The following morning a parent returned the blue bag. She had picked it up with her daughter's things and discovered the unfamiliar shoes when she unpacked at home. The centre contacted the woman at the bus stop to thank her and explain what had happened. The woman was relieved that she had given her account privately rather than posting a description of the runner online.", "At the next staff meeting, the coach suggested a small change to the incident form. One box would ask what the person had directly seen or heard. A second would ask what they had learnt from other people. There would still be room to suggest a possible explanation, provided it was clearly marked as such. The woman's observations had been useful. The difficulty lay in a connection between two events that had seemed obvious until somebody asked a second question."], "qs": [{"q": "What did the woman directly observe?", "o": ["A coach reporting a theft", "A parent opening a bag", "A man running with a red bag", "A bag being taken from a bench"], "a": "C", "e": "<b>A man running with a red bag</b>. Paragraph 1 · <i>At a little after six on a winter evening, a woman waiting for a bus saw a man run out of a sports centre carrying a red bag. Almost immediately, another man appeared in the doorway and called out.</i>", "t": "Detail", "p": [1]}, {"q": "Why remove the word “stole” from the account?", "o": ["To shorten the meeting", "To distinguish observation from a conclusion", "To protect the sports centre's income", "To avoid describing the bag"], "a": "B", "e": "<b>To distinguish observation from a conclusion</b>. Paragraph 2 · <i>She contacted the centre and offered to help. A member of staff asked her to describe the event without using the word “stole”. At first she found the request rather strange.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “afterwards” in paragraph 2 is closest in meaning to ____.", "o": ["immediately before", "in private", "by accident", "later"], "a": "D", "e": "<b>later</b>. Paragraph 2 · <i>At first she found the request rather strange. Then she began to notice how much of her original account depended on information she had received afterwards. She had seen a bag in somebody's hand, but she had never seen who owned it or where the runner had picked it up.</i>", "t": "Vocabulary", "p": [2]}, {"q": "Why did the coach call out?", "o": ["To stop a suspected theft", "To remind a player about a match", "To cancel practice", "To ask for shoes"], "a": "B", "e": "<b>To remind a player about a match</b>. Paragraph 3 · <i>He was a coach who regularly stood by the entrance at the end of evening practice. Asked what he had shouted, he explained that he had called the runner's name to remind him about a match on Saturday. He could not remember whether the young man had replied.</i>", "t": "Detail", "p": [3]}, {"q": "What made a reply difficult to hear?", "o": ["A damaged telephone", "Music from a class", "Traffic noise", "Heavy rain"], "a": "C", "e": "<b>Traffic noise</b>. Paragraph 3 · <i>He could not remember whether the young man had replied. Traffic outside the centre often made it difficult to hear a voice from the pavement.</i>", "t": "Detail", "p": [3]}, {"q": "What does “It” refer to in paragraph 4?", "o": ["The equipment record", "The class", "The missing bag", "The bench"], "a": "A", "e": "<b>The equipment record</b>. Paragraph 4 · <i>The centre kept a record of equipment borrowed by team members. It showed that several players had collected identical red bags at the beginning of the season.</i>", "t": "Reference", "p": [4]}, {"q": "Which detail weakened the supposed connection?", "o": ["The bag colours did not match", "The runner wore sports clothes", "The runner left before the centre opened", "The centre had a doorway"], "a": "A", "e": "<b>The bag colours did not match</b>. Paragraph 4 · <i>It showed that several players had collected identical red bags at the beginning of the season. The bag reported missing was dark blue and contained a pair of dancing shoes. Its owner had left it beside a bench in a room also used by a children's movement class that afternoon.</i>", "t": "Detail", "p": [4]}, {"q": "How was the missing item recovered?", "o": ["The witness contacted a newspaper", "The coach found it outside", "A parent returned it after a mix-up", "The runner brought it to practice"], "a": "C", "e": "<b>A parent returned it after a mix-up</b>. Paragraph 5 · <i>The following morning a parent returned the blue bag. She had picked it up with her daughter's things and discovered the unfamiliar shoes when she unpacked at home.</i>", "t": "Detail", "p": [5]}, {"q": "What change was suggested?", "o": ["Distinguish seeing from hearing about it", "Accept accounts only from coaches", "Remove all descriptions from reports", "Require witnesses to agree on a single version"], "a": "A", "e": "<b>Distinguish seeing from hearing about it</b>. Paragraph 6 · <i>At the next staff meeting, the coach suggested a small change to the incident form. One box would ask what the person had directly seen or heard.</i>", "t": "Detail", "p": [6]}, {"q": "Which principle is illustrated?", "o": ["Confident witnesses cannot be helpful", "Check assumptions against separate evidence", "Give priority to the earliest witness statement", "Every lost item should be discussed online"], "a": "B", "e": "The best answer is <b>“Check assumptions against separate evidence”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "417 words · 10 questions · 15 minutes", "title": "A warning that people could use", "paras": ["A neighbourhood association regularly received reports from residents who had been asked to pay unexpected fees through messages on their phones. The association's first response was a bright poster carrying a large warning about online fraud. It appeared beside the lifts in every building and attracted plenty of attention. When a volunteer asked residents what they would actually do after receiving a suspicious message, however, many were unsure.", "One resident explained that she received genuine reminders from several services. Ignoring every message about money could mean missing an important payment. Another worried that asking for help would make him look foolish in front of his children. A third said that she knew she should check a message but did not know where to find a telephone number she could trust.", "The volunteers decided to replace the general warning with a short set of actions. Residents were encouraged to pause before making any payment and to contact the organisation through a channel they had used independently before. A number printed on an existing account statement, for example, could be more useful than a number supplied in an unexpected message. The notice also identified a private place to ask for assistance.", "At the community centre, a volunteer led a discussion using imaginary situations. Participants practised explaining a concern without showing anybody their personal information. One person played a neighbour who was in a hurry, while another suggested taking a moment to check. The group tried several phrases until they found ways of offering help that sounded respectful rather than critical.", "In the month after the sessions began, the number of reports to the association increased. A local newsletter initially described this as a rise in fraud. The volunteers asked the editor to reconsider. Some reports concerned messages received months earlier. Others came from residents who had previously felt too embarrassed to speak. The figures showed an increase in reporting, but they could not establish how the number of new incidents had changed.", "The association now groups reports according to when the message arrived and whether any payment was made. It does not publish details that might identify individuals. The original poster is still on display inside the meeting room, beside the new notice. Visitors are invited to compare them and explain which one would help a worried neighbour decide what to do next. The most frequent answer mentions the small line at the bottom that says people can ask for help even if they have already made a mistake."], "qs": [{"q": "What was missing from the first poster?", "o": ["A place for display", "A bright colour", "Practical guidance", "A reference to fraud"], "a": "C", "e": "<b>Practical guidance</b>. Paragraph 1 · <i>A neighbourhood association regularly received reports from residents who had been asked to pay unexpected fees through messages on their phones. The association's first response was a bright poster carrying a large warning about online fraud. It appeared beside the lifts in every building and attracted plenty of attention.</i>", "t": "Detail", "p": [1]}, {"q": "Why might ignoring every reminder be unwise?", "o": ["Phones cannot store messages", "Neighbours always pay on time", "All fees are optional", "Some requests are genuine"], "a": "D", "e": "<b>Some requests are genuine</b>. Paragraph 2 · <i>One resident explained that she received genuine reminders from several services. Ignoring every message about money could mean missing an important payment.</i>", "t": "Inference", "p": [2]}, {"q": "What social barrier did a resident describe?", "o": ["Fear of looking foolish", "A disagreement about posters", "Lack of meeting space", "Long travel times"], "a": "A", "e": "<b>Fear of looking foolish</b>. Paragraph 2 · <i>Ignoring every message about money could mean missing an important payment. Another worried that asking for help would make him look foolish in front of his children. A third said that she knew she should check a message but did not know where to find a telephone number she could trust.</i>", "t": "Detail", "p": [2]}, {"q": "Which contact method was recommended?", "o": ["A number from the unexpected request", "A public comment thread", "A stranger's account", "An independently known official contact"], "a": "D", "e": "<b>An independently known official contact</b>. Paragraph 3 · <i>The volunteers decided to replace the general warning with a short set of actions. Residents were encouraged to pause before making any payment and to contact the organisation through a channel they had used independently before. A number printed on an existing account statement, for example, could be more useful than a number supplied in an unexpected message.</i>", "t": "Detail", "p": [3]}, {"q": "Why use imaginary situations?", "o": ["To increase payment speed", "To compare the costs of different services", "To practise while protecting privacy", "To collect account statements"], "a": "C", "e": "<b>To practise while protecting privacy</b>. Paragraph 4 · <i>At the community centre, a volunteer led a discussion using imaginary situations. Participants practised explaining a concern without showing anybody their personal information.</i>", "t": "Detail", "p": [4]}, {"q": "The expression “critical” in paragraph 4 is closest in meaning to ____.", "o": ["judgemental", "financial", "urgent", "essential"], "a": "A", "e": "<b>judgemental</b>. Paragraph 4 · <i>One person played a neighbour who was in a hurry, while another suggested taking a moment to check. The group tried several phrases until they found ways of offering help that sounded respectful rather than critical.</i>", "t": "Vocabulary", "p": [4]}, {"q": "Why was the newsletter's claim questioned?", "o": ["Reports can rise for other reasons", "Every reported message was genuine", "The association had closed", "The workshop had attracted too few residents"], "a": "A", "e": "<b>Reports can rise for other reasons</b>. Paragraph 5 · <i>In the month after the sessions began, the number of reports to the association increased. A local newsletter initially described this as a rise in fraud. The volunteers asked the editor to reconsider.</i>", "t": "Detail", "p": [5]}, {"q": "What does “Others” refer to in paragraph 5?", "o": ["Other buildings", "Other newsletters", "Other payments", "Other reports"], "a": "D", "e": "<b>Other reports</b>. Paragraph 5 · <i>The volunteers asked the editor to reconsider. Some reports concerned messages received months earlier. Others came from residents who had previously felt too embarrassed to speak.</i>", "t": "Reference", "p": [5]}, {"q": "What do readers especially appreciate?", "o": ["A promise of automatic repayment", "Larger photographs", "Reassurance that help remains available", "A list of neighbours' names"], "a": "C", "e": "<b>Reassurance that help remains available</b>. Paragraph 6 · <i>The original poster is still on display inside the meeting room, beside the new notice. Visitors are invited to compare them and explain which one would help a worried neighbour decide what to do next. The most frequent answer mentions the small line at the bottom that says people can ask for help even if they have already made a mistake.</i>", "t": "Detail", "p": [6]}, {"q": "What is the focus of the article?", "o": ["Making a public warning useful and supportive", "Choosing a mobile payment provider", "Replacing all written reminders", "Reducing the number of community meetings"], "a": "A", "e": "The best answer is <b>“Making a public warning useful and supportive”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "411 words · 10 questions · 15 minutes", "title": "After the lights came on", "paras": ["When new lights were installed along a path between a railway station and a housing estate, a local newspaper called the project an immediate success. The photograph beside the story showed a group of passengers walking home beneath a line of bright lamps. A year earlier the same path had looked almost completely dark in an evening photograph taken from the station entrance.", "Residents had asked for better lighting for several reasons. Some found it difficult to see uneven parts of the pavement. Others felt uncomfortable walking alone beside a long wall. A group of cyclists wanted people at a crossing to notice them earlier. The request had mentioned several kinds of safety, but the newspaper headline referred only to a reduction in crime.", "At the time the article appeared, the council had figures for just three weeks of use. Two incidents had been reported during that period, compared with four in the three weeks before installation. A researcher invited to review the project pointed out that such small numbers could change considerably by chance. The school holidays had also begun, and fewer students were returning from evening classes.", "To build a clearer picture, the council asked volunteers to count users at selected times on the improved path and on a similar route nearby. They recorded weather conditions and noted any major events at the station. Residents could also complete a short survey about how comfortable they felt and whether they had changed the route they took home.", "Six months later, more people were using the improved path after dark. Many respondents reported feeling more comfortable, particularly near the crossing. However, several people living beside the path complained that light entered their bedrooms. A local nature group raised questions about insects gathering around the brightest lamps. Engineers adjusted the direction of the lights and arranged another evening walk with residents.", "The researcher described the increase in use as an important finding in its own right. Someone who feels able to walk home instead of paying for a taxi has gained a real benefit, even if the effect on recorded crime remains uncertain. She recommended keeping several measures of success separate in future reports. Counting incidents, observing how people travel and asking about their experiences answer different questions. A photograph can show how bright a path has become, but it cannot on its own tell a reader what that brightness has changed for everybody who uses the path or lives beside it."], "qs": [{"q": "How did the newspaper first present the lights?", "o": ["As a financial failure", "As a future proposal", "As a temporary closure", "As a success already"], "a": "D", "e": "<b>As a success already</b>. Paragraph 1 · <i>When new lights were installed along a path between a railway station and a housing estate, a local newspaper called the project an immediate success. The photograph beside the story showed a group of passengers walking home beneath a line of bright lamps.</i>", "t": "Detail", "p": [1]}, {"q": "Which concern did cyclists raise?", "o": ["The cost of train tickets", "The speed of taxis", "Uneven bedroom floors", "Being visible at a crossing"], "a": "D", "e": "<b>Being visible at a crossing</b>. Paragraph 2 · <i>Others felt uncomfortable walking alone beside a long wall. A group of cyclists wanted people at a crossing to notice them earlier. The request had mentioned several kinds of safety, but the newspaper headline referred only to a reduction in crime.</i>", "t": "Detail", "p": [2]}, {"q": "What did the headline overlook?", "o": ["The name of the estate", "The date of installation", "The location of the station", "Other reasons for improving safety"], "a": "D", "e": "<b>Other reasons for improving safety</b>. Paragraph 2 · <i>A group of cyclists wanted people at a crossing to notice them earlier. The request had mentioned several kinds of safety, but the newspaper headline referred only to a reduction in crime.</i>", "t": "Detail", "p": [2]}, {"q": "Why were the initial statistics weak?", "o": ["No data existed before installation", "The council counted only cyclists", "Few cases over a short period", "Figures from two streets were combined"], "a": "C", "e": "<b>Few cases over a short period</b>. Paragraph 3 · <i>At the time the article appeared, the council had figures for just three weeks of use. Two incidents had been reported during that period, compared with four in the three weeks before installation. A researcher invited to review the project pointed out that such small numbers could change considerably by chance.</i>", "t": "Detail", "p": [3]}, {"q": "What else may have changed path use?", "o": ["A railway closure", "A new shopping centre", "Free taxi rides", "School holidays"], "a": "D", "e": "<b>School holidays</b>. Paragraph 3 · <i>A researcher invited to review the project pointed out that such small numbers could change considerably by chance. The school holidays had also begun, and fewer students were returning from evening classes.</i>", "t": "Detail", "p": [3]}, {"q": "What does “They” refer to in paragraph 4?", "o": ["The volunteers", "The passengers", "The engineers", "The students"], "a": "A", "e": "<b>The volunteers</b>. Paragraph 4 · <i>To build a clearer picture, the council asked volunteers to count users at selected times on the improved path and on a similar route nearby. They recorded weather conditions and noted any major events at the station.</i>", "t": "Reference", "p": [4]}, {"q": "Why include a nearby route?", "o": ["To provide a comparison", "To move the railway", "To install more lamps immediately", "To close the first path"], "a": "A", "e": "<b>To provide a comparison</b>. Paragraph 4 · <i>To build a clearer picture, the council asked volunteers to count users at selected times on the improved path and on a similar route nearby. They recorded weather conditions and noted any major events at the station.</i>", "t": "Detail", "p": [4]}, {"q": "How did engineers address complaints?", "o": ["They stopped the survey", "They redirected the lights", "They added new lamps near homes", "They closed bedroom windows"], "a": "B", "e": "<b>They redirected the lights</b>. Paragraph 5 · <i>A local nature group raised questions about insects gathering around the brightest lamps. Engineers adjusted the direction of the lights and arranged another evening walk with residents.</i>", "t": "Detail", "p": [5]}, {"q": "The expression “uncertain” in paragraph 6 is closest in meaning to ____.", "o": ["not established", "impossible to study", "obviously harmful", "fully explained"], "a": "A", "e": "<b>not established</b>. Paragraph 6 · <i>The researcher described the increase in use as an important finding in its own right. Someone who feels able to walk home instead of paying for a taxi has gained a real benefit, even if the effect on recorded crime remains uncertain. She recommended keeping several measures of success separate in future reports.</i>", "t": "Vocabulary", "p": [6]}, {"q": "Which conclusion best reflects the researcher's view?", "o": ["Residents' feelings should be ignored", "Different measures tell different stories", "A brighter photograph proves safety", "The first set of figures should guide future spending"], "a": "B", "e": "The best answer is <b>“Different measures tell different stories”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "421 words · 10 questions · 15 minutes", "title": "The bicycle that came back", "paras": ["The first bicycle repaired in the workshop behind the community hall was a red one with a bent wheel. Its owner, a young delivery worker named Long, needed it to earn a living. The damage had occurred when a group of teenagers knocked several parked bicycles over outside a sports ground. One teenager, who accepted responsibility for pushing the first bicycle, asked whether he could help put things right.", "The youth worker who received the request did not arrange an immediate meeting. She first spoke separately to Long about what he needed and whether he wanted any contact with the teenager. Long was concerned about missing two days of work. He also wanted to know that the repair would be checked by somebody with the right skills. He was less interested in hearing an apology in front of an audience.", "A local mechanic offered to supervise the repair and lend Long a spare bicycle. The teenager agreed to help after school and to contribute towards a replacement part from his weekend earnings. Both participants received a written explanation of the arrangement and were told they could ask for changes. The youth worker made clear that the process did not replace any formal decision that the responsible authorities might need to make.", "During the repair the mechanic asked the teenager to estimate how long a delivery would take on foot. They walked a short route together carrying a bag of books. The teenager later said that he had thought mainly about the price of a wheel. Walking the route helped him understand why losing the use of a bicycle could matter more to someone than the visible damage itself.", "The workshop now receives requests from other neighbourhoods. Some people whose property has been damaged prefer to receive updates through a member of staff. Others want a conversation once practical arrangements are in place. A few want no involvement at all. The organisers say that respecting those choices is essential, even when a joint meeting would make a more attractive story for a report.", "A year after the first repair, the mechanic keeps a record of completed work, the time taken and any problems reported afterwards. He is pleased that most of the repaired bicycles are still being used. Asked whether the project prevents future offences, he gives a more cautious answer. That would require different evidence collected over a longer period. What he can show today is a working bicycle and a delivery worker who was able to return to his route."], "qs": [{"q": "Why was the damage especially serious for Long?", "o": ["It was a racing prize", "His income depended on the bicycle", "He had borrowed it from school", "It was the only red bicycle"], "a": "B", "e": "<b>His income depended on the bicycle</b>. Paragraph 1 · <i>The first bicycle repaired in the workshop behind the community hall was a red one with a bent wheel. Its owner, a young delivery worker named Long, needed it to earn a living.</i>", "t": "Detail", "p": [1]}, {"q": "What did the youth worker do first?", "o": ["Contacted the teenager's family", "Asked what Long wanted", "Invited an audience", "Ordered a new wheel"], "a": "B", "e": "<b>Asked what Long wanted</b>. Paragraph 2 · <i>The youth worker who received the request did not arrange an immediate meeting. She first spoke separately to Long about what he needed and whether he wanted any contact with the teenager. Long was concerned about missing two days of work.</i>", "t": "Detail", "p": [2]}, {"q": "What mattered more than a public apology?", "o": ["A larger sports ground", "A formal statement from the youth worker", "A photograph of the teenager", "A sound repair and a return to work"], "a": "D", "e": "<b>A sound repair and a return to work</b>. Paragraph 2 · <i>She first spoke separately to Long about what he needed and whether he wanted any contact with the teenager. Long was concerned about missing two days of work. He also wanted to know that the repair would be checked by somebody with the right skills.</i>", "t": "Detail", "p": [2]}, {"q": "What did the mechanic offer?", "o": ["A new delivery bag", "Guidance and a loan bike", "A place on a training course", "A public hearing"], "a": "B", "e": "<b>Guidance and a loan bike</b>. Paragraph 3 · <i>A local mechanic offered to supervise the repair and lend Long a spare bicycle. The teenager agreed to help after school and to contribute towards a replacement part from his weekend earnings.</i>", "t": "Detail", "p": [3]}, {"q": "Who does “Both participants” refer to in paragraph 3?", "o": ["The mechanic and the youth worker", "Two neighbours", "Long and the teenager", "Two delivery workers"], "a": "C", "e": "<b>Long and the teenager</b>. Paragraph 3 · <i>A local mechanic offered to supervise the repair and lend Long a spare bicycle. The teenager agreed to help after school and to contribute towards a replacement part from his weekend earnings. Both participants received a written explanation of the arrangement and were told they could ask for changes.</i>", "t": "Reference", "p": [3]}, {"q": "Why did they walk a delivery route?", "o": ["To find the sports ground", "To see how the damage affected work", "To collect money for tools", "To calculate the cost of a replacement bike"], "a": "B", "e": "<b>To see how the damage affected work</b>. Paragraph 4 · <i>The teenager later said that he had thought mainly about the price of a wheel. Walking the route helped him understand why losing the use of a bicycle could matter more to someone than the visible damage itself.</i>", "t": "Detail", "p": [4]}, {"q": "What choice do people have?", "o": ["Whether to publish other people's names", "How to select new employees", "Whether and how to participate", "Which legal decision to impose"], "a": "C", "e": "<b>Whether and how to participate</b>. Paragraph 5 · <i>The workshop now receives requests from other neighbourhoods. Some people whose property has been damaged prefer to receive updates through a member of staff. Others want a conversation once practical arrangements are in place.</i>", "t": "Detail", "p": [5]}, {"q": "The expression “joint” in paragraph 5 is closest in meaning to ____.", "o": ["extremely brief", "involving both sides", "compulsory", "private and separate"], "a": "B", "e": "<b>involving both sides</b>. Paragraph 5 · <i>A few want no involvement at all. The organisers say that respecting those choices is essential, even when a joint meeting would make a more attractive story for a report.</i>", "t": "Vocabulary", "p": [5]}, {"q": "What can the mechanic demonstrate?", "o": ["All bikes were repaired within a day", "Every participant wanted a meeting", "Repairs have restored practical use", "Future offending has ended"], "a": "C", "e": "<b>Repairs have restored practical use</b>. Paragraph 6 · <i>A year after the first repair, the mechanic keeps a record of completed work, the time taken and any problems reported afterwards. He is pleased that most of the repaired bicycles are still being used.</i>", "t": "Inference", "p": [6]}, {"q": "Which theme best fits the account?", "o": ["Organising a public sports competition", "Choosing the best transport for local deliveries", "Running a profitable bicycle shop", "Putting things right with the people involved"], "a": "D", "e": "The best answer is <b>“Putting things right with the people involved”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep21-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep21-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep21-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep21-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Which term means “something that discourages an unwanted action”?", "o": ["investigation", "deterrent", "sentence", "offence"], "a": "B", "e": "<b>deterrent</b> (n) · yếu tố ngăn ngừa răn đe. Example: <i>act as a deterrent</i>."}, {"q": "Complete the phrase for “cuộc điều tra”. <i>conduct an ____</i>", "o": ["prevention", "sentence", "robbery", "investigation"], "a": "D", "e": "<b>conduct an investigation</b> · a systematic inquiry to find out what happened."}, {"q": "Complete the phrase for “sự phòng ngừa”. <i>crime ____</i>", "o": ["deterrent", "evidence", "police", "prevention"], "a": "D", "e": "<b>crime prevention</b> · action taken to stop something before it happens."}, {"q": "Which expression best matches “a punishment formally given by a court”?", "o": ["victim", "rehabilitation", "sentence", "burglary"], "a": "C", "e": "<b>sentence</b> (n) · hình phạt do tòa quyết định. Example: <i>a prison sentence</i>."}, {"q": "Choose the word or phrase for this definition. <i>a person harmed by a crime</i>", "o": ["robbery", "victim", "fraud", "deterrent"], "a": "B", "e": "<b>victim</b> (n) · người bị hại. Example: <i>support a victim</i>."}, {"q": "Which expression best matches “illegal entry into a building to steal”?", "o": ["police", "burglary", "offence", "investigation"], "a": "B", "e": "<b>burglary</b> (n) · đột nhập công trình để phạm tội. Example: <i>a burglary investigation</i>."}, {"q": "Choose the word or phrase for this definition. <i>a systematic inquiry to find out what happened</i>", "o": ["witness", "fraud", "robbery", "investigation"], "a": "D", "e": "<b>investigation</b> (n) · cuộc điều tra. Example: <i>conduct an investigation</i>."}, {"q": "Which term means “illegal activity considered as a whole”?", "o": ["theft", "crime", "investigation", "community safety"], "a": "B", "e": "<b>crime</b> (n) · tội phạm hoặc hành vi phạm tội. Example: <i>report a crime</i>."}, {"q": "Which term means “tell an authority about an incident”?", "o": ["report", "offence", "fraud", "evidence"], "a": "A", "e": "<b>report</b> (v n) · báo hoặc bản báo cáo. Example: <i>report an incident</i>."}, {"q": "Complete the phrase for “báo hoặc bản báo cáo”. <i>____ an incident</i>", "o": ["sentence", "burglary", "report", "robbery"], "a": "C", "e": "<b>report an incident</b> · tell an authority about an incident."}, {"q": "Complete the phrase for “cướp bằng bạo lực hoặc đe dọa”. <i>an armed ____</i>", "o": ["robbery", "theft", "investigation", "police"], "a": "A", "e": "<b>an armed robbery</b> · taking property using force or threats."}, {"q": "Complete the phrase for “hình phạt do tòa quyết định”. <i>a prison ____</i>", "o": ["evidence", "robbery", "sentence", "theft"], "a": "C", "e": "<b>a prison sentence</b> · a punishment formally given by a court."}, {"q": "Which term means “deliberate deception for financial gain”?", "o": ["burglary", "offence", "victim", "fraud"], "a": "D", "e": "<b>fraud</b> (n) · gian lận lừa đảo. Example: <i>online fraud</i>."}, {"q": "Complete the phrase for “người bị nghi hoặc nghi ngờ”. <i>identify a ____</i>", "o": ["fraud", "suspect", "theft", "police"], "a": "B", "e": "<b>identify a suspect</b> · a person thought possibly responsible for an offence."}, {"q": "Complete the phrase for “hành vi vi phạm pháp luật”. <i>a criminal ____</i>", "o": ["fraud", "offence", "prevention", "witness"], "a": "B", "e": "<b>a criminal offence</b> · a specific act that breaks the law."}, {"q": "Choose the word or phrase for this definition. <i>action taken to stop something before it happens</i>", "o": ["offence", "victim", "burglary", "prevention"], "a": "D", "e": "<b>prevention</b> (n) · sự phòng ngừa. Example: <i>crime prevention</i>."}, {"q": "Which term means “a person thought possibly responsible for an offence”?", "o": ["offence", "robbery", "suspect", "prevention"], "a": "C", "e": "<b>suspect</b> (n v) · người bị nghi hoặc nghi ngờ. Example: <i>identify a suspect</i>."}, {"q": "Choose the word or phrase for this definition. <i>support for returning to a constructive life after offending</i>", "o": ["rehabilitation", "witness", "robbery", "fraud"], "a": "A", "e": "<b>rehabilitation</b> (n) · hỗ trợ tái hòa nhập cải thiện hành vi. Example: <i>offender rehabilitation</i>."}, {"q": "Which expression best matches “information that helps establish what happened”?", "o": ["offence", "victim", "evidence", "police"], "a": "C", "e": "<b>evidence</b> (n) · bằng chứng. Example: <i>collect evidence</i>."}, {"q": "Which expression best matches “the protection and well-being of people in a neighbourhood”?", "o": ["investigation", "deterrent", "prevention", "community safety"], "a": "D", "e": "<b>community safety</b> (n phr) · an toàn cộng đồng. Example: <i>improve community safety</i>."}, {"q": "Which expression best matches “a specific act that breaks the law”?", "o": ["crime", "prevention", "sentence", "offence"], "a": "D", "e": "<b>offence</b> (n) · hành vi vi phạm pháp luật. Example: <i>a criminal offence</i>."}, {"q": "Choose the word or phrase for this definition. <i>the official force responsible for enforcing the law</i>", "o": ["police", "investigation", "evidence", "victim"], "a": "A", "e": "<b>police</b> (n) · cảnh sát. Example: <i>contact the police</i>."}, {"q": "Which term means “taking property using force or threats”?", "o": ["robbery", "fraud", "burglary", "crime"], "a": "A", "e": "<b>robbery</b> (n) · cướp bằng bạo lực hoặc đe dọa. Example: <i>an armed robbery</i>."}, {"q": "Choose the word or phrase for this definition. <i>taking another person's property dishonestly</i>", "o": ["theft", "evidence", "suspect", "burglary"], "a": "A", "e": "<b>theft</b> (n) · hành vi trộm cắp. Example: <i>a case of theft</i>."}, {"q": "Which expression best matches “someone who saw an event and can describe it”?", "o": ["rehabilitation", "victim", "witness", "community safety"], "a": "C", "e": "<b>witness</b> (n v) · nhân chứng hoặc chứng kiến. Example: <i>a witness statement</i>."}, {"q": "The gate was open. Someone ____ it earlier. Choose a strong positive deduction.", "o": ["might unlock tomorrow", "must have unlock", "must unlocking", "must have unlocked"], "a": "D", "e": "Use must have for a confident deduction about the past. A deduction is still an interpretation. The gate was open. Someone <b>must have unlocked</b> it earlier. Choose a strong positive deduction."}, {"q": "He was abroad, so he ____ at the local meeting in person yesterday.", "o": ["can't been", "can't have been", "can't being", "can't have be"], "a": "B", "e": "Use can't have when a past explanation conflicts with established facts. He was abroad, so he <b>can't have been</b> at the local meeting in person yesterday."}, {"q": "The bag is believed ____ on the bus yesterday.", "o": ["to have leave", "having left", "to been left", "to have been left"], "a": "D", "e": "The perfect infinitive places the event earlier than the current report. The bag is believed <b>to have been left</b> on the bus yesterday."}, {"q": "The receptionist asked whether ____ a receipt.", "o": ["I having", "have I", "I had", "did I have"], "a": "C", "e": "Use statement order after a question word in an indirect question. The receptionist asked whether <b>I had</b> a receipt."}, {"q": "It was reported that the keys ____ by staff the previous day.", "o": ["had been found", "were finding", "had found", "have been find"], "a": "A", "e": "The finding happened earlier and the keys received the action, so use the past perfect passive. It was reported that the keys <b>had been found</b> by staff the previous day."}, {"q": "Which phrase is correct?", "o": ["two evidence", "an evidence", "many evidences", "a piece of evidence"], "a": "D", "e": "Evidence is uncountable. Count individual pieces separately. <b>a piece of evidence</b>"}, {"q": "The report may ____ a link, but it proves nothing.", "o": ["indicating", "indicate", "indicates", "to indicate"], "a": "B", "e": "A finding may suggest a possibility without proving it. Use the base verb after may. The report may <b>indicate</b> a link, but it proves nothing."}, {"q": "The witnesses are believed ____ nearby now.", "o": ["live", "they live", "to live", "living"], "a": "C", "e": "Match be with the reported subject. Use a present infinitive for a current belief about a current state. The witnesses are believed <b>to live</b> nearby now."}, {"q": "The keys are missing. I ____ them at work yesterday.", "o": ["may have forgotten", "may forgetting", "may have forget", "may forgot"], "a": "A", "e": "Might have expresses a possible explanation, not proof. Use the past participle after have. The keys are missing. I <b>may have forgotten</b> them at work yesterday."}, {"q": "It ____ that several people heard the alarm last night.", "o": ["says to", "is said", "is saying", "said to"], "a": "B", "e": "Name the report without presenting the claim as your own confirmed finding. It <b>is said</b> that several people heard the alarm last night."}, {"q": "Which sentence presents a past possibility rather than a fact?", "o": ["She may have missed the announcement.", "She missed the announcement.", "She always misses announcements.", "She will miss the announcement."], "a": "A", "e": "Might have expresses a possible explanation, not proof. Use the past participle after have. <b>She may have missed the announcement.</b>"}, {"q": "He asked me where ____ the wallet.", "o": ["had I found", "did I found", "I had found", "I have find"], "a": "C", "e": "Use statement order after a question word in an indirect question. He asked me where <b>I had found</b> the wallet."}, {"q": "Two pieces of evidence ____ missing at the start of yesterday's meeting.", "o": ["is", "has", "were", "was"], "a": "C", "e": "Evidence is uncountable. Count individual pieces separately. Two pieces of evidence <b>were</b> missing at the start of yesterday's meeting."}, {"q": "The documents are said ____ last Monday.", "o": ["to have disappear", "to have disappeared", "have disappeared", "to disappear yesterday"], "a": "B", "e": "The perfect infinitive places the event earlier than the current report. The documents are said <b>to have disappeared</b> last Monday."}, {"q": "The suspect is reported ____ the town before noon yesterday.", "o": ["left", "to have left", "to left", "to have leave"], "a": "B", "e": "The perfect infinitive places the event earlier than the current report. The suspect is reported <b>to have left</b> the town before noon yesterday."}, {"q": "It is believed ____ the owner has been contacted.", "o": ["that", "which", "for", "to"], "a": "A", "e": "Name the report without presenting the claim as your own confirmed finding. It is believed <b>that</b> the owner has been contacted."}, {"q": "One account may ____ from another without either person lying.", "o": ["differ", "differs", "differing", "differed"], "a": "A", "e": "A finding may suggest a possibility without proving it. Use the base verb after may. One account may <b>differ</b> from another without either person lying."}, {"q": "If she ____ earlier, she might have seen the notice.", "o": ["has arrived", "arrives", "would arrived", "had arrived"], "a": "D", "e": "Use the past perfect for an unreal past condition, followed by a possible past result. If she <b>had arrived</b> earlier, she might have seen the notice."}, {"q": "The witness was unsure. She ____ the time incorrectly.", "o": ["might remembered", "might have remember", "might have remembered", "might has remembered"], "a": "C", "e": "Might have expresses a possible explanation, not proof. Use the past participle after have. The witness was unsure. She <b>might have remembered</b> the time incorrectly."}, {"q": "The missing phone ____ be in the office.", "o": ["thought to", "is thought that", "thinks to", "is thought to"], "a": "D", "e": "Match be with the reported subject. Use a present infinitive for a current belief about a current state. The missing phone <b>is thought to</b> be in the office."}, {"q": "If we had seen the warning, we ____ the mistake yesterday.", "o": ["could have avoid", "could avoided", "could have avoided", "could avoiding"], "a": "C", "e": "A possible result of an unreal past condition takes could have + past participle. If we had seen the warning, we <b>could have avoided</b> the mistake yesterday."}, {"q": "Which sentence expresses the strongest positive deduction about the past?", "o": ["They must have heard the alarm.", "Perhaps they heard an alarm.", "They might have heard the alarm.", "They could hear an alarm tomorrow."], "a": "A", "e": "Use must have for a confident deduction about the past. A deduction is still an interpretation. <b>They must have heard the alarm.</b>"}, {"q": "Two people ____ waiting outside now.", "o": ["are reporting to", "are reported to be", "is reported to be", "are reported that"], "a": "B", "e": "Match be with the reported subject. Use a present infinitive for a current belief about a current state. Two people <b>are reported to be</b> waiting outside now."}, {"q": "The room was empty all day. The meeting ____ there that morning.", "o": ["cannot have took place", "cannot took place", "cannot taking place", "cannot have taken place"], "a": "D", "e": "Use can't have when a past explanation conflicts with established facts. The room was empty all day. The meeting <b>cannot have taken place</b> there that morning."}, {"q": "Very little evidence ____ collected yesterday.", "o": ["were", "are", "have", "was"], "a": "D", "e": "Evidence is uncountable. Count individual pieces separately. Very little evidence <b>was</b> collected yesterday."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep21-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

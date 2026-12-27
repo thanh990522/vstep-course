@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 18 · Animals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 18</span><h1><span class="hl">Animals</span></h1><span class="vi-t">Động vật</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Participle clauses and clear subjects</h2><p class="lead">Decide who performs each action. Use a full clause if a shorter version could attach the action to the wrong subject.</p></div>
+  <div class="box"><h3>1 · Describing action with participles</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Active description</td><td><span class="fml f-pos">verb-ing = who or which + active verb</span><br>The noun performs the action. A participle after the noun can replace a subject relative clause.</td><td><span class="eg">Animals <b>living</b> in groups may warn each other.</span></td></tr>
+    <tr><td>Passive description</td><td><span class="fml f-q">past participle = that is or was + past participle</span><br>The noun receives the action. Keep the past participle, including irregular forms.</td><td><span class="eg">A seal <b>rescued</b> yesterday is resting.</span></td></tr>
+    <tr><td>Simultaneous actions</td><td><span class="fml f-neg">While + verb-ing</span><br>The subject of the main clause also performs the action in the opening phrase.</td><td><span class="eg">While <b>watching</b> the nest, we stayed quiet.</span></td></tr>
+    <tr><td>Passive opening</td><td><span class="fml f-pos">past participle + comma + subject</span><br>Start with a past participle if the main subject receives that action.</td><td><span class="eg"><b>Protected</b> by law, these birds face fewer threats.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Sequence, subjects and negatives</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Earlier action</td><td><span class="fml f-q">having + past participle</span><br>A perfect participle makes clear that one action was completed first.</td><td><span class="eg">Having <b>checked</b> the map, we took the longer path.</span></td></tr>
+    <tr><td>Subject match</td><td><span class="fml f-neg">walking …, the walker …</span><br>The opening action must belong to the subject immediately after the comma.</td><td><span class="eg">Looking through binoculars, <b>the guide</b> counted six cranes.</span></td></tr>
+    <tr><td>Negative clauses</td><td><span class="fml f-pos">not + verb-ing</span><br>Use not before an active participle to give a negative reason.</td><td><span class="eg">Not <b>knowing</b> the route, we followed the ranger.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Full clauses and general statements</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>General characteristics</td><td><span class="fml f-q">singular verb + s / plural base form</span><br>The main verb agrees with the head noun before the reduced clause.</td><td><span class="eg">Birds kept indoors <b>need</b> space to move.</span></td></tr>
+    <tr><td>Full clauses</td><td><span class="fml f-neg">which + finite verb</span><br>Use which for animals or things in these non-defining clauses. Keep a finite verb after it.</td><td><span class="eg">The nest, <b>which</b> was empty, fell down.</span></td></tr>
+    <tr><td>Contrast</td><td><span class="fml f-pos">although + clause / despite + noun</span><br>Although takes a finite clause. Despite can introduce a noun or an -ing phrase.</td><td><span class="eg">The fox escaped <b>despite</b> its injury.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · Notes from a rescue centre</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Animals around you</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Learning about wildlife</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A rescue project can fund one improvement this year. Some animals have nowhere quiet to rest when visitors arrive. Compare the limits of all three options and distinguish welfare from entertainment.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>visitor education</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>habitat improvement</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>fundraising for care</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">healthy habitats</div>
+        <div class="center">Why does wildlife conservation matter?</div>
+        <div class="br">local livelihoods</div>
+        <div class="br">future generations</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · Watching without being noticed</button>
+      <button data-r="2" aria-pressed="false">Part 2 · The dog with two names</button>
+      <button data-r="3" aria-pressed="false">Part 3 · A road through the trees</button>
+      <button data-r="4" aria-pressed="false">Part 4 · When the aquarium goes dark</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Formal email · volunteering</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · planning a nature visit</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Discussion</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Two-part question</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal email · volunteering · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>A wildlife rescue centre needs weekend volunteers. Write to its coordinator, Ms Dao, asking to join. Give your availability, describe relevant skills and ask two questions about the work.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Ms Dao, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Apply for a volunteer role.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Specify regular availability.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Connect skills to suitable tasks.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Ask two questions.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check participle clauses and clear subjects.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal email · volunteering · 124 words</div>
+            <div class="letter">
+              <p>Dear Ms Dao,</p>
+              <p>I am writing to apply for a weekend volunteer position at your wildlife rescue centre. I am particularly interested in helping visitors understand how to observe animals responsibly.</p>
+              <p>I am available every Sunday from eight until midday for the next three months. With a little notice, I could also help on occasional Saturday afternoons during the school holidays.</p>
+              <p><b>Having worked</b> at a museum information desk, I am comfortable answering questions in both English and Vietnamese. I could welcome families, explain the signs near the animal areas and prepare simple visitor guides.</p>
+              <p>Could you tell me whether new volunteers receive training before their first shift? I would also like to know what clothing I should bring for outdoor duties.</p>
+              <p>Yours sincerely,<br>Phuong</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · planning a nature visit · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your cousin Long wants to photograph birds at a reserve with you. Write to Long suggesting a route, explaining two ways to avoid disturbing wildlife and proposing an alternative in case the trail is closed.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Long, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Accept the invitation.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Suggest a route.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Explain two precautions.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Offer a fallback.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check participle clauses and clear subjects.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · planning a nature visit · 128 words</div>
+            <div class="letter">
+              <p>Hi Long,</p>
+              <p>I'd love to spend Sunday morning at the reserve with you. If we catch the first bus, we'll get there before the larger groups arrive.</p>
+              <p>Let's follow the path beside the lake to the wooden screen. There are small openings at different heights, so we should get a good view without standing right beside the birds.</p>
+              <p><b>Watching from behind the screen</b>, we can take photos without moving closer to the nests. Please leave the bread at home too. The guide says that feeding the birds can change their usual behaviour.</p>
+              <p>If the trail is closed, we could visit the centre instead. There's a new exhibition of photographs taken by local volunteers, and someone there might tell us when the path will reopen.</p>
+              <p>See you soon,<br>An</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Discussion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Some people believe the public should have unrestricted access to wildlife sites for education. Others argue that visitor access should be limited to protect animals. Discuss both views and give your opinion. Use a participle clause accurately.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="A visit to a wetland or forest …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the discussion format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Introduce competing aims.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain educational benefits.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Consider animal needs.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Recommend a conditional policy.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check participle clauses and clear subjects.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion · 261 words</div>
+            <div class="letter">
+              <p>A visit to a wetland or forest can teach people more about animals than a page of facts. However, the presence of visitors may change the behaviour they have come to observe. Although I understand the educational argument for open access, I favour carefully designed limits in sensitive areas.</p>
+              <p>People who can visit a wildlife site regularly have opportunities to notice changes over time. Watching birds from the same path each month, students may discover when certain species arrive and which plants provide shelter. These experiences can make local conservation projects feel relevant to ordinary families. Visitors may also support guides and small businesses, giving residents a practical reason to protect the surrounding habitat. A complete closure could weaken these connections and make conservation seem like a distant activity managed by experts.</p>
+              <p>On the other hand, an animal interrupted repeatedly while feeding may have less time to find food for its young. Even quiet visitors can cause a problem if they gather close to a nest. A reserve could close a short section of path during the breeding season while keeping a more distant viewing area open. Small guided groups and recorded observations could also allow people to learn about animals that need greater privacy.</p>
+              <p>I would therefore base access rules on the needs of the species and the conditions at each site. Staff should observe how animals respond, explain the reasons for restrictions and review them when conditions change. In this way, a visit can teach an important lesson about conservation through the care people take while they are there.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Two-part question · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">In some cities, residents regularly see wild animals in residential areas. Why might this happen? How should communities respond when people and wildlife share the same space?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Seeing a wild animal beside a block …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the two-part question format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Frame the two questions.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Explain possible causes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Give practical responses.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Recommend observation before action.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check participle clauses and clear subjects.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question · 265 words</div>
+            <div class="letter">
+              <p>Seeing a wild animal beside a block of flats can be exciting for one resident and worrying for another. Such encounters may result from changes to natural habitats or from the resources available in a city. Communities should first understand what attracts the animals and then look for ways to reduce unnecessary contact.</p>
+              <p>When a road or a housing development divides an area of woodland, animals may have to cross streets to reach places where they previously found food or shelter. Some urban spaces also offer opportunities of their own. Fruit trees in a garden can attract birds, while food left beside open bins may bring other animals close to houses. An increase in reported sightings does not necessarily mean that the population has grown. More people may simply have started noticing and photographing the same individuals.</p>
+              <p>A useful first response would be to ask residents to describe where and when encounters occur. These observations could help local wildlife specialists identify a common route or a source of food. If open rubbish containers are involved, a change to collection times or better lids might help. Schools could explain why children should watch from a distance and ask an adult for assistance if an animal appears injured. People should leave decisions about handling wildlife to qualified staff.</p>
+              <p>Living near wildlife requires attention to both human safety and animal welfare. By combining local observations with expert advice, communities can choose measures suited to their surroundings. Protecting a familiar route through trees, for example, may achieve more in the long term than responding separately to every new sighting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep18-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"list": "<path d=\"M9 6h12M9 12h12M9 18h12\"/><path d=\"M4 6h.01M4 12h.01M4 18h.01\"/>", "plate": "<circle cx=\"12\" cy=\"13\" r=\"7\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/><path d=\"M3 3v6M5 3v6M3 9h2M4 9v12M20 3c-2 0-2 3-2 5s1 2 2 2v11\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "feather": "<path d=\"M20 4C12 4 6 10 6 18l-2 2\"/><path d=\"M20 4c0 8-6 14-14 14M10 14h5M13 10h5\"/>", "cotton": "<circle cx=\"8\" cy=\"9\" r=\"3\"/><circle cx=\"16\" cy=\"9\" r=\"3\"/><circle cx=\"12\" cy=\"6\" r=\"3\"/><path d=\"M12 12v9M9 15l3 2 3-2\"/>", "leaf": "<path d=\"M5 19c0-8 5-14 15-14 0 10-6 15-14 15\"/><path d=\"M5 19l7-7\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-5-5\"/><circle cx=\"11\" cy=\"9.5\" r=\"2\"/><path d=\"M7.5 14.5c.8-1.5 2-2 3.5-2s2.7.5 3.5 2\"/>", "cart": "<path d=\"M3 4h2l2 11h11l2-8H6\"/><circle cx=\"9\" cy=\"19\" r=\"1.5\"/><circle cx=\"17\" cy=\"19\" r=\"1.5\"/>", "chat": "<path d=\"M3 5h12v8H8l-4 3v-3H3z\"/><path d=\"M15 9h6v8h-1v3l-4-3h-5v-4\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l3 3M15 8l2 2\"/>", "squares": "<rect x=\"3\" y=\"3\" width=\"9\" height=\"9\" rx=\"1\"/><rect x=\"12\" y=\"12\" width=\"9\" height=\"9\" rx=\"1\"/><path d=\"M12 7h5v5M7 12v5h5\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>"});
+const SETS=[{"words": [["species", "n", "loài", "an animal species", "list"], ["wild", "adj", "hoang dã", "wild animals", "mountain"], ["pet", "n", "thú nuôi", "care for a pet", "heart"], ["feed", "v", "cho ăn", "feed an animal", "plate"], ["hunt", "v", "săn bắt", "hunt for food", "target"], ["wing", "n", "cánh", "spread its wings", "feather"], ["fur", "n", "lông mao", "thick fur", "cotton"], ["habitat", "n", "môi trường sống", "a natural habitat", "leaf"], ["protect", "v", "bảo vệ", "protect wildlife", "shield"], ["extinct", "adj", "tuyệt chủng", "become extinct", "hourglass"]], "gaps": [{"s": "Scientists have recorded thirty different ___ of butterfly here.", "a": ["species"], "wide": false}, {"s": "The wetland is the natural ___ of this frog.", "a": ["habitat"], "wide": false}, {"s": "The fox's thick winter ___ keeps it warm.", "a": ["fur"], "wide": false}, {"s": "Please do not ___ the ducks any bread.", "a": ["feed"], "wide": false}, {"s": "Fences help ___ young trees from hungry goats.", "a": ["protect"], "wide": false}, {"s": "The dodo became ___ when the last bird died.", "a": ["extinct"], "wide": false}, {"s": "Our only household ___ is a small black cat.", "a": ["pet"], "wide": false}, {"s": "Some owls ___ for mice after sunset.", "a": ["hunt"], "wide": false}, {"s": "A tiger born in the forest is a ___ animal.", "a": ["wild"], "wide": false}, {"s": "The bird could not fly because its left ___ was injured.", "a": ["wing"], "wide": false}]}, {"words": [["endangered", "adj", "có nguy cơ tuyệt chủng", "endangered species", "alert"], ["biodiversity", "n", "đa dạng sinh học", "protect biodiversity", "globe"], ["predator", "n", "động vật săn mồi", "a natural predator", "eye"], ["prey", "n", "con mồi", "catch prey", "search"], ["captivity", "n", "tình trạng nuôi nhốt", "animals in captivity", "wall"], ["animal welfare", "n phr", "phúc lợi động vật", "improve animal welfare", "care"], ["breeding", "n", "việc sinh sản hoặc nhân giống", "a breeding programme", "sprout"], ["wildlife trade", "n phr", "buôn bán động vật hoang dã", "illegal wildlife trade", "cart"]], "gaps": [{"s": "Rules on space and comfort are designed to improve ___ on farms.", "a": ["animal welfare"], "wide": false}, {"s": "Only a few hundred remain, so the species is classified as ___.", "a": ["endangered"], "wide": false}, {"s": "The centre runs a ___ programme to help rare birds produce young.", "a": ["breeding"], "wide": false}, {"s": "The parrot had lived in ___ for years before its release.", "a": ["captivity"], "wide": false}, {"s": "The sale of rare animals across borders is part of the ___.", "a": ["wildlife trade"], "wide": false}, {"s": "The mouse was easy ___ for the hungry owl.", "a": ["prey"], "wide": false}, {"s": "The variety of plants and animals makes this island rich in ___.", "a": ["biodiversity"], "wide": false}, {"s": "An eagle is a powerful ___ that catches smaller birds.", "a": ["predator"], "wide": false}]}, {"words": [["sentient", "adj", "có khả năng cảm nhận", "sentient beings", "empathy"], ["anthropomorphism", "n", "việc gán đặc điểm con người cho loài khác", "avoid anthropomorphism", "chat"], ["keystone species", "n phr", "loài có vai trò then chốt với hệ sinh thái", "protect a keystone species", "key"], ["habitat fragmentation", "n phr", "sự chia cắt môi trường sống", "reduce habitat fragmentation", "squares"], ["coexistence", "n", "sự cùng tồn tại", "human-wildlife coexistence", "link"], ["ecological", "adj", "thuộc sinh thái", "ecological relationships", "cycle"]], "gaps": [{"s": "Removing a single ___ can have an unusually large effect on other organisms.", "a": ["keystone species"], "wide": true}, {"s": "Safe paths for both elephants and farmers encourage peaceful ___.", "a": ["coexistence"], "wide": false}, {"s": "New roads split the forest into isolated patches, causing ___.", "a": ["habitat fragmentation"], "wide": true}, {"s": "Giving a fox human motives in a story is an example of ___.", "a": ["anthropomorphism"], "wide": true}, {"s": "Scientists study the ___ links between island plants and insects.", "a": ["ecological"], "wide": false}, {"s": "Animals capable of experiencing pleasure and pain are described as ___ beings.", "a": ["sentient"], "wide": false}]}];
+const IPA={"species": "/ˈspiːʃiːz/", "wild": "/waɪld/", "pet": "/pet/", "feed": "/fiːd/", "hunt": "/hʌnt/", "wing": "/wɪŋ/", "fur": "/fɜː(r)/", "habitat": "/ˈhæbɪtæt/", "protect": "/prəˈtekt/", "extinct": "/ɪkˈstɪŋkt/", "endangered": "/ɪnˈdeɪndʒəd/", "biodiversity": "/ˌbaɪəʊdaɪˈvɜːsəti/", "predator": "/ˈpredətə(r)/", "prey": "/preɪ/", "captivity": "/kæpˈtɪvəti/", "animal welfare": "/ˌænɪml ˈwelfeə(r)/", "breeding": "/ˈbriːdɪŋ/", "wildlife trade": "/ˈwaɪldlaɪf treɪd/", "sentient": "/ˈsentiənt/", "anthropomorphism": "/ˌænθrəpəˈmɔːfɪzəm/", "keystone species": "/ˈkiːstəʊn spiːʃiːz/", "habitat fragmentation": "/ˈhæbɪtæt ˌfræɡmenˈteɪʃn/", "coexistence": "/ˌkəʊɪɡˈzɪstəns/", "ecological": "/ˌiːkəˈlɒdʒɪkl/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Birds ____ near roads face more noise.", "o": ["living", "live", "lived", "are living"], "a": "A", "e": "The noun performs the action. A participle after the noun can replace a subject relative clause. Birds <b>living</b> near roads face more noise."}, {"q": "The owls ____ by volunteers are recovering.", "o": ["rescue", "rescued", "rescuing", "were rescued"], "a": "B", "e": "The noun receives the action. Keep the past participle, including irregular forms. The owls <b>rescued</b> by volunteers are recovering."}, {"q": "While ____ birds, I made notes.", "o": ["watching", "watch", "watches", "watched"], "a": "A", "e": "The subject of the main clause also performs the action in the opening phrase. While <b>watching</b> birds, I made notes."}, {"q": "____ by a fence, the young trees survived.", "o": ["Protect", "Protects", "Protecting", "Protected"], "a": "D", "e": "Start with a past participle if the main subject receives that action. <b>Protected</b> by a fence, the young trees survived."}, {"q": "Having ____ the gate, the keeper left.", "o": ["check", "checking", "checks", "checked"], "a": "D", "e": "A perfect participle makes clear that one action was completed first. Having <b>checked</b> the gate, the keeper left."}, {"q": "Walking quietly into the forest, ____ spotted a deer.", "o": ["the weather", "the path", "the guide", "the guide's map"], "a": "C", "e": "The opening action must belong to the subject immediately after the comma. Walking quietly into the forest, <b>the guide</b> spotted a deer."}, {"q": "Not ____ the species, I asked an expert.", "o": ["knew", "known", "know", "knowing"], "a": "D", "e": "Use not before an active participle to give a negative reason. Not <b>knowing</b> the species, I asked an expert."}, {"q": "A bird with an injured wing ____ care.", "o": ["need", "needs", "needing", "to need"], "a": "B", "e": "The main verb agrees with the head noun before the reduced clause. A bird with an injured wing <b>needs</b> care."}, {"q": "The pond, ____ attracts frogs, is shallow.", "o": ["that", "whose", "which", "where"], "a": "C", "e": "Use which for animals or things in these non-defining clauses. Keep a finite verb after it. The pond, <b>which</b> attracts frogs, is shallow."}, {"q": "The owl flew well ____ it was young.", "o": ["although", "whereas of", "despite", "despite of"], "a": "A", "e": "Although takes a finite clause. Despite can introduce a noun or an -ing phrase. The owl flew well <b>although</b> it was young."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["While", "walk · reduced clause", "walking", ["walking"], "walk · reduced clause."], [" towards the centre, we noticed birds", "live", "living", ["living"], "The noun performs the action. A participle after the noun can replace a subject relative clause."], [" under the roof. A young owl", "rescue", "rescued", ["rescued"], "The noun receives the action. Keep the past participle, including irregular forms."], [" by local people was in a quiet room.", "protect · passive", "Protected", ["Protected"], "Start with a past participle if the main subject receives that action."], [" by a screen, it could rest. Having", "check", "checked", ["checked"], "A perfect participle makes clear that one action was completed first."], [" our tickets, the guide explained that every animal", "need · general fact", "needs", ["needs"], "The main verb agrees with the head noun before the reduced clause."], [" space. Not", "know", "knowing", ["knowing"], "Use not before an active participle to give a negative reason."], [" the rules, I asked about photographs. The guide showed us a sign,", "relative pronoun", "which", ["which"], "Use which for animals or things in these non-defining clauses. Keep a finite verb after it."], [" explained the ban.", "concession · A", "Although", ["Although"], "Although takes a finite clause. Despite can introduce a noun or an -ing phrase."], [" the owl looked calm, we kept away. We left quietly", "concession · D", "despite", ["despite"], "Although takes a finite clause. Despite can introduce a noun or an -ing phrase."]];
+$("#gConj").innerHTML="<p><i>Notes from a rescue centre</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" our curiosity.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Reserve notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The footpath beside the lake is closed while birds have young in the reeds. You can still watch them from the wooden tower near the main entrance. Please stay on the marked route."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where can visitors observe the birds?",
+    "o": [
+     "The tower",
+     "The car park",
+     "The lakeside path",
+     "The reeds"
+    ],
+    "a": "A",
+    "e": "<b>The tower</b>. <i>The footpath beside the lake is closed while birds have young in the reeds. You can still watch them from the wooden tower near the main entrance. Please stay on the marked route.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Phone message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Nam, the rescue centre has enough old blankets for now. They still need clean towels. Could you bring some on Saturday instead of the bag of blankets we discussed?"
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is needed now?",
+    "o": [
+     "Towels",
+     "Boxes",
+     "Food bowls",
+     "Blankets"
+    ],
+    "a": "A",
+    "e": "<b>Towels</b>. <i>Hi Nam, the rescue centre has enough old blankets for now. They still need clean towels. Could you bring some on Saturday instead of the bag of blankets we discussed?</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Farm visit",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Before entering the field, leave all food in your bags on the coach. The guide will explain how to stand near the fence. Please wait until she has opened the gate."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where should food stay?",
+    "o": [
+     "On the coach",
+     "At the fence",
+     "In the guide's office",
+     "Inside the field"
+    ],
+    "a": "A",
+    "e": "<b>On the coach</b>. <i>Before entering the field, leave all food in your bags on the coach. The guide will explain how to stand near the fence. Please wait until she has opened the gate.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Radio update",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "A brown dog found near the station yesterday has been reunited with its owner. Thanks to everyone who shared the notice. Please take down any copies still displayed in shop windows."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What are listeners asked to do?",
+    "o": [
+     "Find the owner",
+     "Bring the dog to the station",
+     "Remove old notices",
+     "Print more copies"
+    ],
+    "a": "C",
+    "e": "<b>Remove old notices</b>. <i>A brown dog found near the station yesterday has been reunited with its owner. Thanks to everyone who shared the notice. Please take down any copies still displayed in shop windows.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Animal shelter",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our adoption desk opens at ten as usual. The volunteer introduction begins an hour earlier in the training room. If you are here to walk the dogs, report to the yard at eleven."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When does volunteer training begin?",
+    "o": [
+     "Nine",
+     "Eleven",
+     "Ten",
+     "Twelve"
+    ],
+    "a": "A",
+    "e": "<b>Nine</b>. <i>Our adoption desk opens at ten as usual. The volunteer introduction begins an hour earlier in the training room. If you are here to walk the dogs, report to the yard at eleven.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Museum announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The talk about extinct animals is free with your entrance ticket, but seats are limited. Collect a numbered card at reception before visiting the exhibition."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What secures a seat?",
+    "o": [
+     "A numbered card",
+     "A donation",
+     "A guidebook",
+     "A photograph"
+    ],
+    "a": "A",
+    "e": "<b>A numbered card</b>. <i>The talk about extinct animals is free with your entrance ticket, but seats are limited. Collect a numbered card at reception before visiting the exhibition.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Park reminder",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Although ducks often gather by the café, please don't give them your sandwiches. The signs along the water explain what the birds normally eat and why visitors should avoid feeding them."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should visitors avoid?",
+    "o": [
+     "Walking beside water",
+     "Giving sandwiches to ducks",
+     "Reading signs",
+     "Using the café"
+    ],
+    "a": "B",
+    "e": "<b>Giving sandwiches to ducks</b>. <i>Although ducks often gather by the café, please don't give them your sandwiches. The signs along the water explain what the birds normally eat and why visitors should avoid feeding them.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Club message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The wildlife photography competition closes tomorrow. Each entry must include a short note describing how you avoided disturbing the animal. Pictures without this note cannot be considered."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What must accompany each entry?",
+    "o": [
+     "A competition fee",
+     "A map of the nest",
+     "A list of other entrants in the group",
+     "A note about responsible conduct"
+    ],
+    "a": "D",
+    "e": "<b>A note about responsible conduct</b>. <i>The wildlife photography competition closes tomorrow. Each entry must include a short note describing how you avoided disturbing the animal. Pictures without this note cannot be considered.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Weekend volunteers",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I'd like to volunteer at the rescue centre. I work weekdays but I'm free on Sunday mornings. Do you need anyone to feed the animals?"
+     ],
+     [
+      "B",
+      "Only trained staff prepare the food. We need someone to welcome visitors and explain why certain areas are closed."
+     ],
+     [
+      "A",
+      "I could do that. I speak English and Vietnamese and used to work at a hotel. Would I have to give a full tour?"
+     ],
+     [
+      "B",
+      "No, there's a guide for that. You'll work at the gate beside a member of staff for your first two Sundays."
+     ],
+     [
+      "A",
+      "Should I bring anything to the introduction? I thought I'd need to buy a uniform."
+     ],
+     [
+      "B",
+      "We provide a jacket. Please wear comfortable closed shoes because you'll be on your feet most of the morning."
+     ],
+     [
+      "A",
+      "Thanks. I'll complete the application tonight."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "When can the applicant help?",
+     "o": [
+      "Saturday afternoons",
+      "Every day",
+      "Sunday mornings",
+      "Weekday evenings"
+     ],
+     "a": "C",
+     "e": "<b>Sunday mornings</b>. <i>I'd like to volunteer at the rescue centre. I work weekdays but I'm free on Sunday mornings. Do you need anyone to feed the animals?</i>"
+    },
+    {
+     "q": "What work is available?",
+     "o": [
+      "Leading full tours",
+      "Feeding animals",
+      "Preparing meals",
+      "Explaining access rules"
+     ],
+     "a": "D",
+     "e": "<b>Explaining access rules</b>. <i>Only trained staff prepare the food. We need someone to welcome visitors and explain why certain areas are closed.</i>"
+    },
+    {
+     "q": "What relevant experience does the applicant have?",
+     "o": [
+      "Veterinary care",
+      "Teaching biology",
+      "Farm management",
+      "Hotel work"
+     ],
+     "a": "D",
+     "e": "<b>Hotel work</b>. <i>I could do that. I speak English and Vietnamese and used to work at a hotel. Would I have to give a full tour?</i>"
+    },
+    {
+     "q": "What should the applicant wear?",
+     "o": [
+      "A new uniform",
+      "A personal jacket",
+      "Beach sandals",
+      "Comfortable closed shoes"
+     ],
+     "a": "D",
+     "e": "<b>Comfortable closed shoes</b>. <i>We provide a jacket. Please wear comfortable closed shoes because you'll be on your feet most of the morning.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · A garden visitor",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "Did you see that animal beside the fruit tree last night? I think it was a young fox."
+     ],
+     [
+      "B",
+      "I'm not sure. The picture is dark and we can only see its tail. It might be the neighbour's cat."
+     ],
+     [
+      "A",
+      "Should we leave some food outside tonight to get a better picture?"
+     ],
+     [
+      "B",
+      "I'd rather keep our distance. We can watch from the kitchen window without changing what it normally does."
+     ],
+     [
+      "A",
+      "Good point. The nature club is collecting garden observations. Do they accept reports if you can't name the species?"
+     ],
+     [
+      "B",
+      "Yes. Just record the time, place and what you noticed. Their member will look at the photo later."
+     ],
+     [
+      "A",
+      "Then I'll describe the long tail and leave the name blank for now."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why is identification uncertain?",
+     "o": [
+      "The garden is too small",
+      "The photo is lost",
+      "Only part of the animal is visible",
+      "The neighbours disagree about the date"
+     ],
+     "a": "C",
+     "e": "<b>Only part of the animal is visible</b>. <i>I'm not sure. The picture is dark and we can only see its tail. It might be the neighbour's cat.</i>"
+    },
+    {
+     "q": "What does the first speaker initially propose?",
+     "o": [
+      "Closing the kitchen",
+      "Removing the tree",
+      "Buying a pet",
+      "Leaving food outside"
+     ],
+     "a": "D",
+     "e": "<b>Leaving food outside</b>. <i>Should we leave some food outside tonight to get a better picture?</i>"
+    },
+    {
+     "q": "Where will they watch from?",
+     "o": [
+      "A tree",
+      "A neighbour's garden",
+      "A club office",
+      "A kitchen window"
+     ],
+     "a": "D",
+     "e": "<b>A kitchen window</b>. <i>I'd rather keep our distance. We can watch from the kitchen window without changing what it normally does.</i>"
+    },
+    {
+     "q": "What does the club accept?",
+     "o": [
+      "Only professional films",
+      "Photographs taken in daylight only",
+      "Descriptions without certain identification",
+      "Only named animals"
+     ],
+     "a": "C",
+     "e": "<b>Descriptions without certain identification</b>. <i>Yes. Just record the time, place and what you noticed. Their member will look at the photo later.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · A school visit",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "Our class could visit the aquarium on Tuesday, but some parents worry that the children will expect a show."
+     ],
+     [
+      "B",
+      "The education visit is different. There's a short talk about habitats, followed by a quiet observation period. No animals perform tricks."
+     ],
+     [
+      "A",
+      "Could the children draw what they see? Their science teacher wants them to compare how different animals move."
+     ],
+     [
+      "B",
+      "Certainly. We supply paper and pencils. Please divide the class into groups of six before you arrive so the viewing area doesn't get crowded."
+     ],
+     [
+      "A",
+      "We have twenty-four children and four adults. Is there somewhere nearby to eat lunch afterwards?"
+     ],
+     [
+      "B",
+      "There's a public garden opposite the entrance. In wet weather you can use the covered picnic tables behind the shop."
+     ],
+     [
+      "A",
+      "I'll include both places in the letter to parents."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What concerns some parents?",
+     "o": [
+      "The visit is on a weekend",
+      "Children may expect entertainment",
+      "The ticket price is high",
+      "The class is too small"
+     ],
+     "a": "B",
+     "e": "<b>Children may expect entertainment</b>. <i>Our class could visit the aquarium on Tuesday, but some parents worry that the children will expect a show.</i>"
+    },
+    {
+     "q": "What follows the talk?",
+     "o": [
+      "Quiet observation",
+      "A feeding show",
+      "A film competition",
+      "Lunch"
+     ],
+     "a": "A",
+     "e": "<b>Quiet observation</b>. <i>The education visit is different. There's a short talk about habitats, followed by a quiet observation period. No animals perform tricks.</i>"
+    },
+    {
+     "q": "How large should groups be?",
+     "o": [
+      "Twenty-four children",
+      "Four children",
+      "Twelve children",
+      "Six children"
+     ],
+     "a": "D",
+     "e": "<b>Six children</b>. <i>Certainly. We supply paper and pencils. Please divide the class into groups of six before you arrive so the viewing area doesn't get crowded.</i>"
+    },
+    {
+     "q": "Where could they eat if it rains?",
+     "o": [
+      "Inside the viewing area",
+      "Behind the shop",
+      "On the bus only",
+      "Across the open garden"
+     ],
+     "a": "B",
+     "e": "<b>Behind the shop</b>. <i>There's a public garden opposite the entrance. In wet weather you can use the covered picnic tables behind the shop.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · Counting garden birds",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Every spring our neighbourhood club organises a garden bird count. We ask volunteers to spend twenty minutes in one place and note the different kinds of birds they can identify."
+     ],
+     [
+      "",
+      "A common problem is counting the same bird twice. A bird that flies behind a wall may return a few seconds later. For each species we record the largest number visible together at any one time."
+     ],
+     [
+      "",
+      "If you see two birds at first and three later, you should write three rather than five. We know this method may miss some individuals, but it gives everyone a consistent rule."
+     ],
+     [
+      "",
+      "We also need records from gardens where no birds appear. Without them, our map would include only successful visits and give a misleading impression of how widely birds are distributed."
+     ],
+     [
+      "",
+      "Please send your report by Sunday evening. If you're uncertain about a name, add a short description. An experienced member will contact you if more detail would help."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How long should a volunteer observe?",
+     "o": [
+      "Twenty minutes",
+      "Thirty minutes",
+      "An hour",
+      "Ten minutes"
+     ],
+     "a": "A",
+     "e": "<b>Twenty minutes</b>. <i>Every spring our neighbourhood club organises a garden bird count. We ask volunteers to spend twenty minutes in one place and note the different kinds of birds they can identify.</i>"
+    },
+    {
+     "q": "Which number should be recorded?",
+     "o": [
+      "The last bird's position",
+      "The highest number seen together",
+      "Every arrival added up",
+      "The average across a week"
+     ],
+     "a": "B",
+     "e": "<b>The highest number seen together</b>. <i>A common problem is counting the same bird twice. A bird that flies behind a wall may return a few seconds later. For each species we record the largest number visible together at any one time.</i>"
+    },
+    {
+     "q": "What is one limitation?",
+     "o": [
+      "Every bird is counted twice",
+      "Only experts can join",
+      "Maps cannot be used",
+      "Some individuals may be missed"
+     ],
+     "a": "D",
+     "e": "<b>Some individuals may be missed</b>. <i>If you see two birds at first and three later, you should write three rather than five. We know this method may miss some individuals, but it gives everyone a consistent rule.</i>"
+    },
+    {
+     "q": "Why report gardens with no sightings?",
+     "o": [
+      "To reduce the area studied",
+      "To attract more birds",
+      "To map their distribution fairly",
+      "To check whether volunteers own a camera"
+     ],
+     "a": "C",
+     "e": "<b>To map their distribution fairly</b>. <i>We also need records from gardens where no birds appear. Without them, our map would include only successful visits and give a misleading impression of how widely birds are distributed.</i>"
+    },
+    {
+     "q": "What can replace an uncertain name?",
+     "o": [
+      "A ticket number",
+      "A payment",
+      "A neighbour's signature",
+      "A short description"
+     ],
+     "a": "D",
+     "e": "<b>A short description</b>. <i>Please send your report by Sunday evening. If you're uncertain about a name, add a short description. An experienced member will contact you if more detail would help.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · A shelter at night",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "At our animal shelter the busiest time used to be the hour before closing. Visitors arrived after work, volunteers cleaned the public rooms and delivery drivers brought supplies through the main entrance."
+     ],
+     [
+      "",
+      "Several dogs responded to the sudden activity by moving to the back of their spaces. A visitor looking through the glass sometimes assumed that a quiet dog was unfriendly."
+     ],
+     [
+      "",
+      "We began accepting deliveries in the morning and moved cleaning to a time when visitors were absent. We also created an area behind a low screen where each dog could rest out of sight."
+     ],
+     [
+      "",
+      "Some visitors initially complained that they could not see every dog. Our guides now explain why the animals have a choice and show short recordings of their ordinary activities earlier in the day."
+     ],
+     [
+      "",
+      "The staff are tracking how often the dogs choose the quieter spaces and asking visitors what they have learnt. A long queue at the window would tell us very little about animal welfare."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "When was activity greatest?",
+     "o": [
+      "At sunrise",
+      "Just before closing",
+      "At lunchtime",
+      "After midnight"
+     ],
+     "a": "B",
+     "e": "<b>Just before closing</b>. <i>At our animal shelter the busiest time used to be the hour before closing. Visitors arrived after work, volunteers cleaned the public rooms and delivery drivers brought supplies through the main entrance.</i>"
+    },
+    {
+     "q": "How did some people interpret a quiet dog?",
+     "o": [
+      "As hungry",
+      "As injured",
+      "As unfriendly",
+      "As a new arrival"
+     ],
+     "a": "C",
+     "e": "<b>As unfriendly</b>. <i>Several dogs responded to the sudden activity by moving to the back of their spaces. A visitor looking through the glass sometimes assumed that a quiet dog was unfriendly.</i>"
+    },
+    {
+     "q": "When are supplies delivered now?",
+     "o": [
+      "In the morning",
+      "At closing time",
+      "During public tours",
+      "At night"
+     ],
+     "a": "A",
+     "e": "<b>In the morning</b>. <i>We began accepting deliveries in the morning and moved cleaning to a time when visitors were absent. We also created an area behind a low screen where each dog could rest out of sight.</i>"
+    },
+    {
+     "q": "How are hidden dogs introduced to visitors?",
+     "o": [
+      "Through recordings",
+      "By calling them repeatedly",
+      "By removing the screens",
+      "Through drawings only"
+     ],
+     "a": "A",
+     "e": "<b>Through recordings</b>. <i>Some visitors initially complained that they could not see every dog. Our guides now explain why the animals have a choice and show short recordings of their ordinary activities earlier in the day.</i>"
+    },
+    {
+     "q": "Which measure matters to staff?",
+     "o": [
+      "The length of the queue alone",
+      "Ticket prices",
+      "Use of rest areas",
+      "Window size"
+     ],
+     "a": "C",
+     "e": "<b>Use of rest areas</b>. <i>The staff are tracking how often the dogs choose the quieter spaces and asking visitors what they have learnt. A long queue at the window would tell us very little about animal welfare.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Listening for bats",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Last summer our nature club organised an evening walk by the canal. We expected to see bats in the light from the café windows. Instead, the first sign of a bat was a series of clicks from a small box our guide was carrying."
+     ],
+     [
+      "",
+      "Most calls that bats use to find their way are too high for our ears. The box was a detector that turned these sounds into something we could hear. It worked even when the bat itself was hidden against the dark trees."
+     ],
+     [
+      "",
+      "Near the old stone wall we heard something quite different. A slow series of clicks suddenly became much faster. Our guide explained that a bat often calls more frequently as it approaches an insect."
+     ],
+     [
+      "",
+      "We tried to record the change. On our first attempt we could hear little except the noise of a plastic bag rubbing against the microphone. Once we put our picnic things away, the next recording was much clearer."
+     ],
+     [
+      "",
+      "At the end of the walk we sent the best examples to the local museum. The staff are preparing an exhibition about nightlife along the canal, with headphones for visitors who cannot join an evening walk."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What first alerted the group to a bat?",
+     "o": [
+      "A shout from the guide",
+      "A shadow on a window",
+      "Clicks from a device",
+      "A movement in the water"
+     ],
+     "a": "C",
+     "e": "<b>Clicks from a device</b>. <i>Last summer our nature club organised an evening walk by the canal. We expected to see bats in the light from the café windows. Instead, the first sign of a bat was a series of clicks from a small box our guide was carrying.</i>"
+    },
+    {
+     "q": "What is the detector designed to do?",
+     "o": [
+      "Measure flight speed",
+      "Make calls audible",
+      "Light up dark places",
+      "Attract more insects"
+     ],
+     "a": "B",
+     "e": "<b>Make calls audible</b>. <i>Most calls that bats use to find their way are too high for our ears. The box was a detector that turned these sounds into something we could hear. It worked even when the bat itself was hidden against the dark trees.</i>"
+    },
+    {
+     "q": "What could the faster calls indicate?",
+     "o": [
+      "A bat returning to its home",
+      "A bat closing in on prey",
+      "An insect calling for help",
+      "A change in the weather"
+     ],
+     "a": "B",
+     "e": "<b>A bat closing in on prey</b>. <i>Near the old stone wall we heard something quite different. A slow series of clicks suddenly became much faster. Our guide explained that a bat often calls more frequently as it approaches an insect.</i>"
+    },
+    {
+     "q": "What spoiled the first recording?",
+     "o": [
+      "A passing boat on the canal",
+      "A bag against the microphone",
+      "Music from a visitor's phone",
+      "Voices from the nearby café"
+     ],
+     "a": "B",
+     "e": "<b>A bag against the microphone</b>. <i>We tried to record the change. On our first attempt we could hear little except the noise of a plastic bag rubbing against the microphone. Once we put our picnic things away, the next recording was much clearer.</i>"
+    },
+    {
+     "q": "Who will use the recordings?",
+     "o": [
+      "Students at the local college",
+      "Customers at the canal café",
+      "Exhibition staff at a museum",
+      "Researchers in a city laboratory"
+     ],
+     "a": "C",
+     "e": "<b>Exhibition staff at a museum</b>. <i>At the end of the walk we sent the best examples to the local museum. The staff are preparing an exhibition about nightlife along the canal, with headphones for visitors who cannot join an evening walk.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What animals do you notice near home?",["small brown birds", "a pleasant start"],[["Answer", "I see small brown birds …"], ["Develop", "They move between the …"], ["Detail", "Watching them for a minute is …"]],"<p>I see <b>small brown birds</b> outside my kitchen most mornings. They move between the trees looking for food. Watching them for a minute is <b>a pleasant start</b> to my day.</p>")+
+ sq("Q2","Would you like to have a pet?",["work long hours", "daily attention"],[["Answer", "I'd love a dog, but I …"], ["Develop", "A pet needs daily …"], ["Detail", "For now, I sometimes …"]],"<p>I'd love a dog, but I <b>work long hours</b> and live alone. A pet needs <b>daily attention</b> even on busy days. For now, I sometimes help my aunt walk hers.</p>")+
+ sq("Q3","How can children learn to care for pets?",["simple tasks", "set a good example"],[["Answer", "They can start with simple tasks such …"], ["Develop", "Parents should set a good example …"]],"<p>They can start with <b>simple tasks</b> such as checking the water bowl with an adult. Parents should <b>set a good example</b> by respecting an animal's need for rest.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","Have you ever seen a wild animal on a trip?",["walking through a forest", "kept our distance"],[["Answer", "Yes, I saw a monkey while …"], ["Develop", "We stayed on the …"], ["Detail", "It continued eating …"]],"<p>Yes, I saw a monkey while <b>walking through a forest</b> with a guide. We stayed on the path and <b>kept our distance</b>. It continued eating without looking at us.</p>")+
+ sq("Q5","Do you enjoy wildlife programmes?",["animals in their natural habitat", "film from a distance"],[["Answer", "Yes, especially films showing …"], ["Develop", "I enjoy finding out how the team …"]],"<p>Yes, especially films showing <b>animals in their natural habitat</b>. I enjoy finding out how the team managed to <b>film from a distance</b> without disturbing them.</p>")+
+ sq("Q6","What animal would you like to learn more about?",["sea turtles", "find their way back"],[["Answer", "I'd like to …"], ["Develop", "I'm interested in how they find their …"]],"<p>I'd like to learn about <b>sea turtles</b>. I'm interested in how they <b>find their way back</b> to particular beaches after travelling so far.</p>");
+$("#sp2").innerHTML=
+ sq("Q","What should the project prioritise?",["habitat improvement", "Visitor education", "animal welfare"],[["Choice", "I'd put …"], ["Benefit", "Given a sheltered area away from …"], ["Example", "New screens would cost money and would …"], ["Compare", "Visitor education could reduce noise, although even …"], ["Limit", "Fundraising might provide money for future …"], ["Decision", "I'd measure success by how well the …"], ["Add detail", "A rescue centre should …"]],"<p>I'd put <b>habitat improvement</b> first. Given a sheltered area away from visitors, animals could choose when to rest. New screens would cost money and would not solve every care problem, but they would address the immediate need. <b>Visitor education</b> could reduce noise, although even a quiet crowd might disturb some animals. Fundraising might provide money for future care, but the amount raised is uncertain. I'd measure success by how well the animals use the new space, not by how often people see them. A rescue centre should put <b>animal welfare</b> before entertainment.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["the places animals need", "guiding small groups", "observe nature directly"],[["Position", "Protecting wildlife means looking after the places …"], ["First point", "A wetland used by birds can also …"], ["Example", "Local families may earn money by guiding …"], ["Second point", "However, too many visitors could damage …"], ["Detail", "I'd add that conservation gives children a …"], ["Own idea", "Working with local residents, schools could organise …"]],"<p>Protecting wildlife means looking after <b>the places animals need</b> as well as individual species. A wetland used by birds can also store water during heavy rain, helping people who live nearby. Local families may earn money by <b>guiding small groups</b> of visitors and sharing what they know about the area. However, too many visitors could damage the very habitat they came to enjoy. I'd add that conservation gives children a chance to <b>observe nature directly</b> and develop their own questions. Working with local residents, schools could organise careful visits and help keep the paths in good condition.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Should visitors feed wild animals?",["used to human food", "follow the reserve's rules"],[["Answer", "Generally …"], ["Develop", "Animals used to human food …"], ["Detail", "People should follow the reserve's rules …"]],"<p>Generally, no. Animals <b>used to human food</b> may approach visitors too closely. People should <b>follow the reserve's rules</b> and watch from a safe place.</p>")+
+ sq("F2","Can cities support wildlife?",["food and shelter", "protect familiar routes"],[["Answer", "Yes, connected gardens can …"], ["Develop", "By keeping some mature trees, planners can …"]],"<p>Yes, connected gardens can provide <b>food and shelter</b>. By keeping some mature trees, planners can also <b>protect familiar routes</b> for birds and other animals.</p>")+
+ sq("F3","Why might people disagree about closing a wildlife site?",["depend on visitors", "seasonal restriction"],[["Answer", "Guides may depend on visitors for …"], ["Develop", "A seasonal restriction might address …"]],"<p>Guides may <b>depend on visitors</b> for income, while conservation staff worry about disturbance. A <b>seasonal restriction</b> might address both concerns in some places.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Apply for a volunteer role", ["interest in wildlife"], ["I am writing to apply for a …", "I am particularly interested in helping …"]], ["Paragraph 1", "Specify regular availability", ["weekends", "three months"], ["I am available every Sunday from eight …", "With a little notice, I could also …"]], ["Paragraph 2", "Connect skills to suitable tasks", ["languages", "visitor information"], ["Having worked at a museum information desk …", "I could welcome families, explain the signs …"]], ["Closing", "Ask two questions", ["training", "clothing"], ["Could you tell me whether new …", "I would also like to know what …"]]]);
+outline($("#w3Outline"),[["Opening", "Accept the invitation", ["early visit"], ["I'd love to spend Sunday …", "If we catch the first bus, we'll …"]], ["Paragraph 1", "Suggest a route", ["screen", "quiet observation"], ["Let's follow the path beside …", "There are small openings at different heights …"]], ["Paragraph 2", "Explain two precautions", ["distance", "food"], ["Watching from behind the screen, we can …", "Please leave the …"]], ["Closing", "Offer a fallback", ["visitor centre"], ["If the trail is closed …", "There's a new exhibition of photographs taken …"]]]);
+outline($("#w2Outline"),[["Introduction", "Introduce competing aims", ["learning", "protection"], ["A visit to a wetland or forest …", "However, the presence of visitors may change …"]], ["Body 1", "Explain educational benefits", ["direct observation", "local support"], ["People who can visit a wildlife site …", "Watching birds from the same path each …"]], ["Body 2", "Consider animal needs", ["disturbance", "seasonal measures"], ["On the other hand, an animal interrupted …", "Even quiet visitors can cause a problem …"]], ["Conclusion", "Recommend a conditional policy", ["monitor behaviour"], ["I would therefore base access rules on …", "Staff should observe how animals respond, explain …"]]]);
+outline($("#w4Outline"),[["Introduction", "Frame the two questions", ["urban encounters"], ["Seeing a wild animal beside a block …", "Such encounters may result from changes to …"]], ["Body 1", "Explain possible causes", ["habitat changes", "available food"], ["When a road or a housing development …", "Some urban spaces also …"]], ["Body 2", "Give practical responses", ["waste storage", "expert advice"], ["A useful first response would be to …", "These observations could help local wildlife specialists …"]], ["Conclusion", "Recommend observation before action", ["shared responsibility"], ["Living near wildlife requires attention to …", "By combining local observations with expert advice …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "413 words · 10 questions · 15 minutes", "title": "Watching without being noticed", "paras": ["On my first morning as a volunteer at a lakeside reserve, I spent an hour staring at a patch of brown grass. Somewhere behind it, according to the experienced observer beside me, a family of water birds was feeding. I raised my head above the wooden screen for a better look. The adult bird immediately stretched its neck and turned towards us. For the next few minutes it did nothing else.", "My companion asked me to record the time in a notebook. I had expected to write down the number of birds or the colour of their feathers. Instead, my first official entry described something I had done. We waited until the adult returned to feeding and recorded that time too. The gap between those two entries represented a small part of the morning that the bird had spent watching me.", "The reserve had recently become popular with photographers. Most stayed on the marked paths and few made much noise. Still, staff had noticed that birds often stopped feeding when a group gathered at a particular bend. The path there passed close to the water, and people looking for a clear photograph tended to stand together in a gap between two bushes.", "Rather than close the whole path, the managers built a second screen behind the bushes. It had openings at several heights and a narrow approach hidden by tall plants. Visitors could now watch the water without appearing suddenly against the sky. A sign outside explained why the entrance faced away from the lake. Without it, several people admitted, they would have walked straight past in search of a better view.", "For six weeks, volunteers recorded how often birds raised their heads before and after groups arrived. They also noted changes in wind, passing boats and the presence of larger birds. These details mattered because a sudden movement might have several causes. Fewer interruptions were recorded near the new screen, although the observers were careful about drawing conclusions from a single season.", "On my last morning I watched a young bird struggling to swallow a long piece of grass. I could see every movement through a low opening in the wood. Beside me a child whispered that it felt as though we had disappeared. That, I realised, was exactly what the designer had hoped for. I left with a page full of observations and, for the first time, no need to record the effect of my own head appearing above the screen."], "qs": [{"q": "Why did the adult bird turn?", "o": ["A child whispered", "The observer raised their head", "The observer moved the wooden screen", "A boat approached"], "a": "B", "e": "<b>The observer raised their head</b>. Paragraph 1 · <i>Somewhere behind it, according to the experienced observer beside me, a family of water birds was feeding. I raised my head above the wooden screen for a better look. The adult bird immediately stretched its neck and turned towards us.</i>", "t": "Detail", "p": [1]}, {"q": "What did the first time entry record?", "o": ["A change in weather", "The bird's arrival", "The start of a boat trip", "An action by the observer"], "a": "D", "e": "<b>An action by the observer</b>. Paragraph 2 · <i>My companion asked me to record the time in a notebook. I had expected to write down the number of birds or the colour of their feathers.</i>", "t": "Detail", "p": [2]}, {"q": "What did the gap between entries measure?", "o": ["Time needed to count all the birds", "The length of a volunteer shift", "Time spent feeding before visitors arrived", "Time the bird watched the observer"], "a": "D", "e": "<b>Time the bird watched the observer</b>. Paragraph 2 · <i>We waited until the adult returned to feeding and recorded that time too. The gap between those two entries represented a small part of the morning that the bird had spent watching me.</i>", "t": "Detail", "p": [2]}, {"q": "Where did photographers tend to gather?", "o": ["At a gap in the bushes", "Behind the entrance sign", "On a boat", "On a distant hill"], "a": "A", "e": "<b>At a gap in the bushes</b>. Paragraph 3 · <i>Still, staff had noticed that birds often stopped feeding when a group gathered at a particular bend. The path there passed close to the water, and people looking for a clear photograph tended to stand together in a gap between two bushes.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “approach” in paragraph 4 is closest in meaning to ____.", "o": ["large opening", "personal opinion", "path leading in", "sudden movement"], "a": "C", "e": "<b>path leading in</b>. Paragraph 4 · <i>Rather than close the whole path, the managers built a second screen behind the bushes. It had openings at several heights and a narrow approach hidden by tall plants.</i>", "t": "Vocabulary", "p": [4]}, {"q": "What does “Without it” refer to in paragraph 4?", "o": ["Without the second season", "Without the explanatory sign", "Without the wind", "Without the lake"], "a": "B", "e": "<b>Without the explanatory sign</b>. Paragraph 4 · <i>Visitors could now watch the water without appearing suddenly against the sky. A sign outside explained why the entrance faced away from the lake. Without it, several people admitted, they would have walked straight past in search of a better view.</i>", "t": "Reference", "p": [4]}, {"q": "Why were boats and wind recorded?", "o": ["They helped volunteers find the path", "They determined ticket prices", "They attracted photographers", "They might also influence bird behaviour"], "a": "D", "e": "<b>They might also influence bird behaviour</b>. Paragraph 5 · <i>For six weeks, volunteers recorded how often birds raised their heads before and after groups arrived. They also noted changes in wind, passing boats and the presence of larger birds. These details mattered because a sudden movement might have several causes.</i>", "t": "Detail", "p": [5]}, {"q": "What limited the strength of the findings?", "o": ["Nobody recorded arrival times", "Only one season was studied", "The birds were never visible", "The screen was moved every week"], "a": "B", "e": "<b>Only one season was studied</b>. Paragraph 5 · <i>These details mattered because a sudden movement might have several causes. Fewer interruptions were recorded near the new screen, although the observers were careful about drawing conclusions from a single season.</i>", "t": "Detail", "p": [5]}, {"q": "What does the child's comment suggest?", "o": ["The child wanted to leave", "They were too far away to see clearly", "The lake was hidden by fog", "They could watch unnoticed"], "a": "D", "e": "<b>They could watch unnoticed</b>. Paragraph 6 · <i>On my last morning I watched a young bird struggling to swallow a long piece of grass. I could see every movement through a low opening in the wood. Beside me a child whispered that it felt as though we had disappeared.</i>", "t": "Inference", "p": [6]}, {"q": "Which idea connects the beginning and end?", "o": ["The best wildlife records come from photographs", "Closing reserves is the only solution", "Volunteers should always photograph birds", "Our presence can affect wildlife"], "a": "D", "e": "The best answer is <b>“Our presence can affect wildlife”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "414 words · 10 questions · 15 minutes", "title": "The dog with two names", "paras": ["Every morning at six, a brown dog appeared at the gate of a small bakery. The owner called him Coffee because of the colour of his coat. After a few minutes in the yard, he usually disappeared down a narrow street. At the other end of that street, an elderly couple knew him as Button. They had been looking after him in the afternoons for nearly a year.", "Neither household knew about the other until the dog began to put on weight. The baker mentioned the change to a local animal charity, explaining that he had carefully measured the food he provided. A volunteer recognised the description from a photograph the couple had brought in the previous week. They too were worried about the dog's weight and had asked for advice.", "The volunteer arranged a meeting. At first the baker felt slightly hurt. He had imagined that the dog spent its afternoons waiting for him to finish work. The couple had been equally certain that their visitor slept in an empty shed nearby. When the three people compared their routines, they discovered that the dog had been receiving two breakfasts, a lunchtime snack and a large evening meal.", "There was a more important question than what to call him. If the dog became ill or went missing, who would take responsibility? The charity checked for identification and asked around the neighbourhood before helping the two households agree on a permanent arrangement. The couple offered a secure place to sleep and could take the dog to appointments. The baker was happy to continue the morning walk before opening the shop.", "The charity used the story, with permission, to start a conversation about other animals seen regularly in the area. Volunteers invited residents to describe where and when they saw them. They avoided describing every animal on the street as lost. Some had homes nearby, while others needed a safe place and professional attention. A photograph alone rarely explained the difference.", "These days a small card beside the bakery counter tells customers that the dog has a home and asks them to keep their snacks for themselves. He still answers to both names, especially when somebody picks up a walking lead. The baker says the biggest change is that he no longer has to guess what happens after the dog turns the corner. On rainy afternoons the couple sometimes send him a photograph of their sleeping companion, usually stretched across the best chair in the house."], "qs": [{"q": "How did Coffee get his name?", "o": ["From his coat colour", "From a street name", "From the shape of his ears", "From a favourite drink"], "a": "A", "e": "<b>From his coat colour</b>. Paragraph 1 · <i>Every morning at six, a brown dog appeared at the gate of a small bakery. The owner called him Coffee because of the colour of his coat. After a few minutes in the yard, he usually disappeared down a narrow street.</i>", "t": "Detail", "p": [1]}, {"q": "What linked the two households?", "o": ["The couple visited the bakery daily", "A customer saw both meals", "A volunteer recognised the description", "The dog wore two collars"], "a": "C", "e": "<b>A volunteer recognised the description</b>. Paragraph 2 · <i>The baker mentioned the change to a local animal charity, explaining that he had carefully measured the food he provided. A volunteer recognised the description from a photograph the couple had brought in the previous week. They too were worried about the dog's weight and had asked for advice.</i>", "t": "Detail", "p": [2]}, {"q": "What does “They” refer to in paragraph 2?", "o": ["The elderly couple", "The customers", "The two dogs", "The volunteers"], "a": "A", "e": "<b>The elderly couple</b>. Paragraph 2 · <i>The baker mentioned the change to a local animal charity, explaining that he had carefully measured the food he provided. A volunteer recognised the description from a photograph the couple had brought in the previous week. They too were worried about the dog's weight and had asked for advice.</i>", "t": "Reference", "p": [2]}, {"q": "Why did the baker feel hurt?", "o": ["He thought the couple had sold the dog", "He disliked the second name", "He was asked to close earlier", "He thought the dog waited for him"], "a": "D", "e": "<b>He thought the dog waited for him</b>. Paragraph 3 · <i>At first the baker felt slightly hurt. He had imagined that the dog spent its afternoons waiting for him to finish work. The couple had been equally certain that their visitor slept in an empty shed nearby.</i>", "t": "Detail", "p": [3]}, {"q": "What explained the weight change?", "o": ["A new sleeping place", "The dog had several sources of food", "A change of season", "The couple had started a new exercise routine"], "a": "B", "e": "<b>The dog had several sources of food</b>. Paragraph 3 · <i>At first the baker felt slightly hurt. He had imagined that the dog spent its afternoons waiting for him to finish work. The couple had been equally certain that their visitor slept in an empty shed nearby.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “permanent” in paragraph 4 is closest in meaning to ____.", "o": ["legal", "expensive", "lasting", "secret"], "a": "C", "e": "<b>lasting</b>. Paragraph 4 · <i>If the dog became ill or went missing, who would take responsibility? The charity checked for identification and asked around the neighbourhood before helping the two households agree on a permanent arrangement. The couple offered a secure place to sleep and could take the dog to appointments.</i>", "t": "Vocabulary", "p": [4]}, {"q": "What did the couple agree to do?", "o": ["Work at the charity", "House the dog and organise care", "Pay for all the charity's veterinary work", "Lead every morning walk"], "a": "B", "e": "<b>House the dog and organise care</b>. Paragraph 4 · <i>The charity checked for identification and asked around the neighbourhood before helping the two households agree on a permanent arrangement. The couple offered a secure place to sleep and could take the dog to appointments. The baker was happy to continue the morning walk before opening the shop.</i>", "t": "Detail", "p": [4]}, {"q": "Why avoid calling every street animal lost?", "o": ["Every animal looked healthy", "The charity had no cameras", "Some already had local homes", "Residents knew all their names"], "a": "C", "e": "<b>Some already had local homes</b>. Paragraph 5 · <i>They avoided describing every animal on the street as lost. Some had homes nearby, while others needed a safe place and professional attention. A photograph alone rarely explained the difference.</i>", "t": "Detail", "p": [5]}, {"q": "What is the purpose of the card?", "o": ["To prevent extra feeding", "To find a new owner", "To advertise walks", "To request donations"], "a": "A", "e": "<b>To prevent extra feeding</b>. Paragraph 6 · <i>These days a small card beside the bakery counter tells customers that the dog has a home and asks them to keep their snacks for themselves. He still answers to both names, especially when somebody picks up a walking lead.</i>", "t": "Purpose", "p": [6]}, {"q": "Which lesson is most relevant?", "o": ["Animals should always have short names", "A daily walk is enough to keep a dog healthy", "Sharing details helps animal care", "Photographs can replace observation"], "a": "C", "e": "The best answer is <b>“Sharing details helps animal care”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "414 words · 10 questions · 15 minutes", "title": "A road through the trees", "paras": ["From the window of a bus, the new road through the valley looks like a narrow grey line between two areas of forest. A passenger can cross it on foot in a few seconds when traffic is light. For an animal that spends almost its entire life in the branches above the ground, however, the distance between the trees on opposite sides can be considerable.", "Before the road opened, a group of students had mapped the routes taken by squirrels in the valley. They noticed that the animals often returned to the same fruit trees, even when other trees were closer. Some of these familiar routes were interrupted when the branches above the new road were removed. During the following months, the students saw fewer squirrels visiting a group of trees near the river.", "A local engineer suggested building a bridge high above the traffic. The first design consisted of a single thick rope between two trees. It was inexpensive and easy to put in place, but a camera recorded few crossings. On windy afternoons the rope moved from side to side. The team wondered whether a more stable surface would attract animals that were unfamiliar with the new route.", "The second design looked like a narrow ladder lying flat in the air. It was supported along both sides, and short pieces of wood connected the ropes. This time the camera showed several animals crossing regularly. A closer look at the pictures revealed a complication. A squirrel with a distinctive white mark on its tail was responsible for nearly half of the recorded journeys.", "Counting journeys, the students realised, was different from counting individual users. They began keeping separate records for animals they could recognise and those they could not. They also placed cameras near fruit trees on both sides of the road. If the bridge helped animals reach food again, the team hoped to see more activity there, particularly when fruit was available on only one side.", "The project is still being monitored. The engineer has received requests for similar structures in other valleys, but she begins each conversation by asking which animals live there and where they travel. A bridge that works for one group may be useless to another. In some places, keeping existing branches connected may be simpler and cheaper than building anything. The students' earliest drawings, made before there was a road to cross, have proved to be among the most useful tools in deciding what to do next."], "qs": [{"q": "Why does the writer compare passengers and animals?", "o": ["To contrast the barriers they face", "To describe how humans climb", "To explain traffic rules", "To explain the reason for building the road"], "a": "A", "e": "<b>To contrast the barriers they face</b>. Paragraph 1 · <i>From the window of a bus, the new road through the valley looks like a narrow grey line between two areas of forest. A passenger can cross it on foot in a few seconds when traffic is light.</i>", "t": "Purpose", "p": [1]}, {"q": "What had the students recorded before construction?", "o": ["Accidents involving buses", "Changes in wind speed", "Regular routes to fruit trees", "The cost of bridges"], "a": "C", "e": "<b>Regular routes to fruit trees</b>. Paragraph 2 · <i>Before the road opened, a group of students had mapped the routes taken by squirrels in the valley. They noticed that the animals often returned to the same fruit trees, even when other trees were closer.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “interrupted” in paragraph 2 is closest in meaning to ____.", "o": ["extended", "photographed", "broken", "shortened deliberately"], "a": "C", "e": "<b>broken</b>. Paragraph 2 · <i>They noticed that the animals often returned to the same fruit trees, even when other trees were closer. Some of these familiar routes were interrupted when the branches above the new road were removed. During the following months, the students saw fewer squirrels visiting a group of trees near the river.</i>", "t": "Vocabulary", "p": [2]}, {"q": "What might have discouraged crossings?", "o": ["Movement of the rope", "The colour of the camera", "Noise from students", "A shortage of wood"], "a": "A", "e": "<b>Movement of the rope</b>. Paragraph 3 · <i>A local engineer suggested building a bridge high above the traffic. The first design consisted of a single thick rope between two trees. It was inexpensive and easy to put in place, but a camera recorded few crossings.</i>", "t": "Inference", "p": [3]}, {"q": "How did the second bridge differ?", "o": ["It had supports on both sides", "It connected a different pair of trees", "It was built on the ground", "It used only one rope"], "a": "A", "e": "<b>It had supports on both sides</b>. Paragraph 4 · <i>The second design looked like a narrow ladder lying flat in the air. It was supported along both sides, and short pieces of wood connected the ropes. This time the camera showed several animals crossing regularly.</i>", "t": "Detail", "p": [4]}, {"q": "What did the white tail mark reveal?", "o": ["Several species used the bridge", "One animal made many crossings", "The camera missed all evening visits", "The ropes needed cleaning"], "a": "B", "e": "<b>One animal made many crossings</b>. Paragraph 4 · <i>A closer look at the pictures revealed a complication. A squirrel with a distinctive white mark on its tail was responsible for nearly half of the recorded journeys.</i>", "t": "Detail", "p": [4]}, {"q": "Why add cameras near fruit trees?", "o": ["To count passing vehicles", "To film the engineer", "To measure branch length", "To examine access to food"], "a": "D", "e": "<b>To examine access to food</b>. Paragraph 5 · <i>They began keeping separate records for animals they could recognise and those they could not. They also placed cameras near fruit trees on both sides of the road. If the bridge helped animals reach food again, the team hoped to see more activity there, particularly when fruit was available on only one side.</i>", "t": "Detail", "p": [5]}, {"q": "What does “there” refer to in paragraph 5?", "o": ["Inside the bus", "In other valleys", "At the college", "At the fruit trees"], "a": "D", "e": "<b>At the fruit trees</b>. Paragraph 5 · <i>They began keeping separate records for animals they could recognise and those they could not. They also placed cameras near fruit trees on both sides of the road. If the bridge helped animals reach food again, the team hoped to see more activity there, particularly when fruit was available on only one side.</i>", "t": "Reference", "p": [5]}, {"q": "What does the engineer recommend first?", "o": ["Understanding local animal movements", "Ordering identical bridges everywhere", "Removing more branches", "Choosing a cheaper camera"], "a": "A", "e": "<b>Understanding local animal movements</b>. Paragraph 6 · <i>The project is still being monitored. The engineer has received requests for similar structures in other valleys, but she begins each conversation by asking which animals live there and where they travel. A bridge that works for one group may be useless to another.</i>", "t": "Inference", "p": [6]}, {"q": "What is a key message?", "o": ["Every road should be closed at night", "One photograph can prove recovery", "Evidence of use needs careful interpretation", "Squirrels avoid all artificial structures"], "a": "C", "e": "The best answer is <b>“Evidence of use needs careful interpretation”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "415 words · 10 questions · 15 minutes", "title": "When the aquarium goes dark", "paras": ["Visitors to the city's small aquarium used to leave just as some of its most interesting residents were becoming active. As the main lights went off, a small octopus often came out from behind a rock and began exploring the corners of its tank. A member of the cleaning staff was the first to notice that it sometimes carried an empty shell from one end to the other.", "The education department saw an opportunity for evening visits. Families could learn that different animals are active at different times, and additional ticket sales might help pay for improvements to the tanks. The first proposal included guided tours every Friday and Saturday, with groups carrying small lights so they could follow the animals' movements. Posters were almost ready before the animal care team raised a concern.", "The keepers had spent months adjusting the daily pattern of light and darkness in each tank. They were unsure how the animals would respond to moving lights, unfamiliar shadows and groups of people stopping beside the glass after closing time. The octopus might remain behind its rock throughout a visit. Even if it appeared, visitors would have little way of knowing whether its behaviour was typical.", "Instead of opening the building immediately, the teams arranged to show recordings made by equipment already used for observation. They invited a small audience to a classroom beside the entrance. A keeper played short scenes and asked people to describe what they could see before suggesting possible explanations. When the octopus moved its shell, one child said it was tidying its bedroom. Another thought it was building a shelter.", "The keeper resisted the temptation to choose the most entertaining answer. She showed another recording in which the animal remained beside the shell for a long time without touching it. The group discussed what further observations might help them distinguish between the different explanations. Parents later said that their children had continued inventing questions on the journey home.", "The classroom evenings now take place twice a month. They earn less money than a full tour probably would, and some visitors are disappointed that they cannot see the animals directly. The aquarium makes this clear when people book. It also explains that an animal hiding from view can be doing exactly what it needs to do. The education team has changed the final line on its poster. Instead of promising a close encounter with a particular animal, it invites visitors to discover what happens when people leave."], "qs": [{"q": "Who first noticed the shell being moved?", "o": ["A tour guide", "A cleaner", "A ticket seller", "A child"], "a": "B", "e": "<b>A cleaner</b>. Paragraph 1 · <i>As the main lights went off, a small octopus often came out from behind a rock and began exploring the corners of its tank. A member of the cleaning staff was the first to notice that it sometimes carried an empty shell from one end to the other.</i>", "t": "Detail", "p": [1]}, {"q": "What financial benefit was expected?", "o": ["Free transport for families", "Lower classroom rent", "Money for better tanks", "Cheaper lighting"], "a": "C", "e": "<b>Money for better tanks</b>. Paragraph 2 · <i>The education department saw an opportunity for evening visits. Families could learn that different animals are active at different times, and additional ticket sales might help pay for improvements to the tanks. The first proposal included guided tours every Friday and Saturday, with groups carrying small lights so they could follow the animals' movements.</i>", "t": "Detail", "p": [2]}, {"q": "What concerned the keepers?", "o": ["Lack of interest in posters", "The cost of printing", "Disturbance to normal behaviour", "The size of the classroom"], "a": "C", "e": "<b>Disturbance to normal behaviour</b>. Paragraph 3 · <i>The octopus might remain behind its rock throughout a visit. Even if it appeared, visitors would have little way of knowing whether its behaviour was typical.</i>", "t": "Detail", "p": [3]}, {"q": "What does “it” refer to in paragraph 3?", "o": ["The octopus", "The glass", "The shell", "The light pattern"], "a": "A", "e": "<b>The octopus</b>. Paragraph 3 · <i>They were unsure how the animals would respond to moving lights, unfamiliar shadows and groups of people stopping beside the glass after closing time. The octopus might remain behind its rock throughout a visit. Even if it appeared, visitors would have little way of knowing whether its behaviour was typical.</i>", "t": "Reference", "p": [3]}, {"q": "What replaced the proposed tours?", "o": ["Small groups visiting before dawn", "Recorded footage in class", "An outdoor exhibition", "Longer daytime visits"], "a": "B", "e": "<b>Recorded footage in class</b>. Paragraph 4 · <i>Instead of opening the building immediately, the teams arranged to show recordings made by equipment already used for observation. They invited a small audience to a classroom beside the entrance.</i>", "t": "Detail", "p": [4]}, {"q": "What were visitors asked to do first?", "o": ["Describe visible actions", "Choose a favourite tank", "Guess the animal's age", "Take the shell home"], "a": "A", "e": "<b>Describe visible actions</b>. Paragraph 4 · <i>They invited a small audience to a classroom beside the entrance. A keeper played short scenes and asked people to describe what they could see before suggesting possible explanations. When the octopus moved its shell, one child said it was tidying its bedroom.</i>", "t": "Detail", "p": [4]}, {"q": "The expression “resisted the temptation” in paragraph 5 is closest in meaning to ____.", "o": ["accepted an invitation", "delayed making a difficult decision", "forgot the instructions", "avoided an appealing action"], "a": "D", "e": "<b>avoided an appealing action</b>. Paragraph 5 · <i>The keeper resisted the temptation to choose the most entertaining answer. She showed another recording in which the animal remained beside the shell for a long time without touching it.</i>", "t": "Vocabulary", "p": [5]}, {"q": "Why show another recording?", "o": ["To reveal how the first video was made", "To explore other explanations", "To show a different species", "To confirm the bedroom story"], "a": "B", "e": "<b>To explore other explanations</b>. Paragraph 5 · <i>The keeper resisted the temptation to choose the most entertaining answer. She showed another recording in which the animal remained beside the shell for a long time without touching it. The group discussed what further observations might help them distinguish between the different explanations.</i>", "t": "Detail", "p": [5]}, {"q": "What limitation is made clear at booking?", "o": ["Parents cannot attend", "No opportunity to ask questions", "The recordings have no sound", "No live evening viewing"], "a": "D", "e": "<b>No live evening viewing</b>. Paragraph 6 · <i>They earn less money than a full tour probably would, and some visitors are disappointed that they cannot see the animals directly. The aquarium makes this clear when people book. It also explains that an animal hiding from view can be doing exactly what it needs to do.</i>", "t": "Detail", "p": [6]}, {"q": "Which issue is central to the article?", "o": ["Encouraging families to support longer hours", "Teaching visitors while protecting animals", "Training cleaners to guide visitors", "Increasing ticket prices every year"], "a": "B", "e": "The best answer is <b>“Teaching visitors while protecting animals”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep18-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep18-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep18-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep18-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Choose the word or phrase for this definition. <i>an animal hunted by another for food</i>", "o": ["biodiversity", "wildlife trade", "habitat", "prey"], "a": "D", "e": "<b>prey</b> (n) · con mồi. Example: <i>catch prey</i>."}, {"q": "Choose the word or phrase for this definition. <i>the process of producing young animals</i>", "o": ["biodiversity", "habitat", "predator", "breeding"], "a": "D", "e": "<b>breeding</b> (n) · việc sinh sản hoặc nhân giống. Example: <i>a breeding programme</i>."}, {"q": "Choose the word or phrase for this definition. <i>look for and pursue animals for food</i>", "o": ["feed", "pet", "protect", "hunt"], "a": "D", "e": "<b>hunt</b> (v) · săn bắt. Example: <i>hunt for food</i>."}, {"q": "Which expression best matches “buying and selling wild animals or their products”?", "o": ["wildlife trade", "fur", "breeding", "wing"], "a": "A", "e": "<b>wildlife trade</b> (n phr) · buôn bán động vật hoang dã. Example: <i>illegal wildlife trade</i>."}, {"q": "Which expression best matches “the variety of living things in an area”?", "o": ["animal welfare", "species", "biodiversity", "pet"], "a": "C", "e": "<b>biodiversity</b> (n) · đa dạng sinh học. Example: <i>protect biodiversity</i>."}, {"q": "Which expression best matches “an animal kept for companionship”?", "o": ["pet", "captivity", "breeding", "biodiversity"], "a": "A", "e": "<b>pet</b> (n) · thú nuôi. Example: <i>care for a pet</i>."}, {"q": "Which expression best matches “the state of being kept under human control”?", "o": ["fur", "predator", "captivity", "prey"], "a": "C", "e": "<b>captivity</b> (n) · tình trạng nuôi nhốt. Example: <i>animals in captivity</i>."}, {"q": "Complete the phrase for “săn bắt”. <i>____ for food</i>", "o": ["endangered", "feed", "protect", "hunt"], "a": "D", "e": "<b>hunt for food</b> · look for and pursue animals for food."}, {"q": "Complete the phrase for “bảo vệ”. <i>____ wildlife</i>", "o": ["wild", "feed", "protect", "hunt"], "a": "C", "e": "<b>protect wildlife</b> · keep something safe from harm."}, {"q": "Choose the word or phrase for this definition. <i>the natural home of a plant or animal</i>", "o": ["wing", "habitat", "breeding", "predator"], "a": "B", "e": "<b>habitat</b> (n) · môi trường sống. Example: <i>a natural habitat</i>."}, {"q": "Which expression best matches “keep something safe from harm”?", "o": ["hunt", "wild", "protect", "feed"], "a": "C", "e": "<b>protect</b> (v) · bảo vệ. Example: <i>protect wildlife</i>."}, {"q": "Complete the phrase for “việc sinh sản hoặc nhân giống”. <i>a ____ programme</i>", "o": ["breeding", "animal welfare", "prey", "habitat"], "a": "A", "e": "<b>a breeding programme</b> · the process of producing young animals."}, {"q": "Which term means “give food to an animal”?", "o": ["feed", "species", "hunt", "protect"], "a": "A", "e": "<b>feed</b> (v) · cho ăn. Example: <i>feed an animal</i>."}, {"q": "Which term means “an animal that hunts and eats others”?", "o": ["captivity", "predator", "species", "wildlife trade"], "a": "B", "e": "<b>predator</b> (n) · động vật săn mồi. Example: <i>a natural predator</i>."}, {"q": "Which term means “the physical and mental quality of animals' lives”?", "o": ["fur", "animal welfare", "prey", "pet"], "a": "B", "e": "<b>animal welfare</b> (n phr) · phúc lợi động vật. Example: <i>improve animal welfare</i>."}, {"q": "Which term means “the soft hair covering many mammals”?", "o": ["breeding", "species", "biodiversity", "fur"], "a": "D", "e": "<b>fur</b> (n) · lông mao. Example: <i>thick fur</i>."}, {"q": "Which term means “a group of organisms of the same biological kind”?", "o": ["pet", "prey", "species", "wing"], "a": "C", "e": "<b>species</b> (n) · loài. Example: <i>an animal species</i>."}, {"q": "Choose the word or phrase for this definition. <i>at serious risk of disappearing as a species</i>", "o": ["endangered", "extinct", "wild", "wing"], "a": "A", "e": "<b>endangered</b> (adj) · có nguy cơ tuyệt chủng. Example: <i>endangered species</i>."}, {"q": "Choose the word or phrase for this definition. <i>living in nature without human control</i>", "o": ["species", "wild", "endangered", "extinct"], "a": "B", "e": "<b>wild</b> (adj) · hoang dã. Example: <i>wild animals</i>."}, {"q": "Complete the phrase for “hoang dã”. <i>____ animals</i>", "o": ["extinct", "wild", "species", "endangered"], "a": "B", "e": "<b>wild animals</b> · living in nature without human control."}, {"q": "Which term means “having no living members left”?", "o": ["habitat", "extinct", "endangered", "wild"], "a": "B", "e": "<b>extinct</b> (adj) · tuyệt chủng. Example: <i>become extinct</i>."}, {"q": "Which expression best matches “a body part a bird uses for flying”?", "o": ["wing", "breeding", "prey", "predator"], "a": "A", "e": "<b>wing</b> (n) · cánh. Example: <i>spread its wings</i>."}, {"q": "Complete the phrase for “lông mao”. <i>thick ____</i>", "o": ["fur", "biodiversity", "species", "captivity"], "a": "A", "e": "<b>thick fur</b> · the soft hair covering many mammals."}, {"q": "Complete the phrase for “thú nuôi”. <i>care for a ____</i>", "o": ["animal welfare", "biodiversity", "wing", "pet"], "a": "D", "e": "<b>care for a pet</b> · an animal kept for companionship."}, {"q": "Complete the phrase for “cho ăn”. <i>____ an animal</i>", "o": ["protect", "captivity", "feed", "hunt"], "a": "C", "e": "<b>feed an animal</b> · give food to an animal."}, {"q": "The pond, ____ we visited yesterday, supports many insects.", "o": ["what", "which", "that", "who"], "a": "B", "e": "Use which for animals or things in these non-defining clauses. Keep a finite verb after it. The pond, <b>which</b> we visited yesterday, supports many insects."}, {"q": "The group of birds by the gate ____ here every winter.", "o": ["are return", "returns", "returning", "to return"], "a": "B", "e": "The main verb agrees with the head noun before the reduced clause. The group of birds by the gate <b>returns</b> here every winter."}, {"q": "Having ____ the animals, the keeper cleaned the bowls.", "o": ["feed", "feeds", "fed", "feeding"], "a": "C", "e": "A perfect participle makes clear that one action was completed first. Having <b>fed</b> the animals, the keeper cleaned the bowls."}, {"q": "An animal rescued from the streets often ____ time to adjust.", "o": ["requiring", "requires", "are requiring", "require"], "a": "B", "e": "The main verb agrees with the head noun before the reduced clause. An animal rescued from the streets often <b>requires</b> time to adjust."}, {"q": "Flying high above the lake, ____ spotted a fish below.", "o": ["the water", "the shore", "the fishing boat", "an eagle"], "a": "D", "e": "The opening action must belong to the subject immediately after the comma. Flying high above the lake, <b>an eagle</b> spotted a fish below."}, {"q": "People ____ near the wetland often hear frogs at night.", "o": ["stays", "staying", "are staying", "stayed"], "a": "B", "e": "The noun performs the action. A participle after the noun can replace a subject relative clause. People <b>staying</b> near the wetland often hear frogs at night."}, {"q": "Choose the reduced form of “animals that are kept in captivity”.", "o": ["animals keep in captivity", "animals keeping in captivity", "animals kept in captivity", "animals were kept in captivity"], "a": "C", "e": "The noun receives the action. Keep the past participle, including irregular forms. <b>animals kept in captivity</b>"}, {"q": "____ from a distance, the island looks like a bird.", "o": ["Saw", "See", "Seeing", "Seen"], "a": "D", "e": "Start with a past participle if the main subject receives that action. <b>Seen</b> from a distance, the island looks like a bird."}, {"q": "The birds ____ above us are looking for food.", "o": ["are circling", "circle", "circling", "circled"], "a": "C", "e": "The noun performs the action. A participle after the noun can replace a subject relative clause. The birds <b>circling</b> above us are looking for food."}, {"q": "While ____ the gate, the keeper heard a sound.", "o": ["opening", "to open", "open", "opens"], "a": "A", "e": "The subject of the main clause also performs the action in the opening phrase. While <b>opening</b> the gate, the keeper heard a sound."}, {"q": "Not ____ any footprints, we turned back.", "o": ["see", "saw", "to see", "seeing"], "a": "D", "e": "The group is treated as a single unit. Use a finite singular verb. Not <b>seeing</b> any footprints, we turned back."}, {"q": "____ by the storm, the nest needed repairs.", "o": ["Damaged", "Was damaged", "Damage", "Damaging"], "a": "A", "e": "Start with a past participle if the main subject receives that action. <b>Damaged</b> by the storm, the nest needed repairs."}, {"q": "Not ____ to disturb the birds, we stayed behind the screen.", "o": ["want", "wanting", "wants", "wanted"], "a": "B", "e": "Use not before an active participle to give a negative reason. Not <b>wanting</b> to disturb the birds, we stayed behind the screen."}, {"q": "The photos ____ by our guide show three species.", "o": ["taken", "taking", "took", "were taken"], "a": "A", "e": "The noun receives the action. Keep the past participle, including irregular forms. The photos <b>taken</b> by our guide show three species."}, {"q": "The enclosure, ____ has a shaded area, is being cleaned.", "o": ["whose", "that", "which", "where"], "a": "C", "e": "Use which for animals or things in these non-defining clauses. Keep a finite verb after it. The enclosure, <b>which</b> has a shaded area, is being cleaned."}, {"q": "Which sentence has a clear subject match?", "o": ["Walking along the path, a nest came into view.", "Walking along the path, we saw a nest.", "Walking along the path, our bags felt heavy.", "Walking along the path, the rain began."], "a": "B", "e": "The opening action must belong to the subject immediately after the comma. <b>Walking along the path, we saw a nest.</b>"}, {"q": "The visitors remained quiet ____ they were excited.", "o": ["although", "despite of", "despite", "in spite of"], "a": "A", "e": "Although takes a finite clause. Despite can introduce a noun or an -ing phrase. The visitors remained quiet <b>although</b> they were excited."}, {"q": "____ its size, the bird can travel long distances.", "o": ["Despite", "Even though", "Although", "However"], "a": "A", "e": "Although takes a finite clause. Despite can introduce a noun or an -ing phrase. <b>Despite</b> its size, the bird can travel long distances."}, {"q": "Taking notes during the visit, ____ asked the guide a question.", "o": ["the classroom", "the student's pen", "a student", "the notebook"], "a": "C", "e": "The opening action must belong to the subject immediately after the comma. Taking notes during the visit, <b>a student</b> asked the guide a question."}, {"q": "____ in a quiet room, the dog soon settled down.", "o": ["Placing", "Places", "Was placing", "Placed"], "a": "D", "e": "Start with a past participle if the main subject receives that action. <b>Placed</b> in a quiet room, the dog soon settled down."}, {"q": "While ____ for tracks, I found a feather.", "o": ["looks", "look", "looked", "looking"], "a": "D", "e": "The subject of the main clause also performs the action in the opening phrase. While <b>looking</b> for tracks, I found a feather."}, {"q": "Having ____ the race, the horse rested.", "o": ["finishes", "finish", "finishing", "finished"], "a": "D", "e": "A perfect participle makes clear that one action was completed first. Having <b>finished</b> the race, the horse rested."}, {"q": "A turtle ____ in a fishing net was released.", "o": ["caught", "was caught", "catching", "catch"], "a": "A", "e": "The noun receives the action. Keep the past participle, including irregular forms. A turtle <b>caught</b> in a fishing net was released."}, {"q": "A dog ____ its tail ran towards the gate.", "o": ["is wagging", "wags", "wagging", "wagged"], "a": "C", "e": "The dog performs the action, so use the active participle. A dog <b>wagging</b> its tail ran towards the gate."}, {"q": "Having ____ the instructions, we began our task.", "o": ["read", "reading", "reads", "to read"], "a": "A", "e": "A perfect participle makes clear that one action was completed first. Having <b>read</b> the instructions, we began our task."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep18-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

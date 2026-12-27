@@ -35,7 +35,7 @@ function sharedParts(html, number) {
 }
 
 // This function runs inside the lesson, using the same controls as students.
-function exerciseLesson({ number, forms }) {
+function exerciseLesson({ number, forms, unit }) {
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const check = (condition, message) => {
@@ -49,6 +49,7 @@ function exerciseLesson({ number, forms }) {
   const ids = all("[id]").map(el => el.id);
   check(new Set(ids).size === ids.length, "duplicate id");
   check($(".badge").textContent === "Unit " + Number(number), "unit number");
+  check($("h1").textContent === unit.en && $(".vi-t").textContent === unit.vi, "syllabus titles");
   check(all(".tab").length === 7 && !$("#p-vocab").hidden, "initial tab");
   check(all("#setTabs button").length === 3 && all(".word").length === 24 && !$(".vi svg:empty"), "vocabulary");
 
@@ -57,6 +58,9 @@ function exerciseLesson({ number, forms }) {
     const set = "#set" + button.dataset.s;
     const words = all(set + " .word");
     check(!$(set).hidden && words.length, set);
+    const expected = unit.vocab[button.dataset.s].words;
+    check(words.length === expected.length && words.every((el, i) => el.textContent === expected[i]),
+      set + " syllabus vocabulary");
     click("#vCards");
     const cards = all(set + " .card");
     cards.forEach(card => card.click());
@@ -144,6 +148,10 @@ function exerciseLesson({ number, forms }) {
   let reading = "";
   for (const [i, id] of ["#ra", "#rb", "#rc", "#rd"].entries()) {
     click('#rpTabs [data-r="' + (i + 1) + '"]');
+    const paragraphs = all(id + "P .para").map(p => p.textContent.replace(/^\[\d+\]/, "").trim());
+    const count = paragraphs.join(" ").split(/\s+/).length;
+    // The teacher's original passages in Units 1–5 run up to 515 words.
+    check(count >= 400 && count <= (unit.n <= 5 ? 515 : 500), id + " passage length " + count);
     reading += quiz(id + "L", id + "Sb", id + "Rs", id + "S", 10);
     for (const link of all(id + "L .evid")) check($(id + "para" + link.dataset.para), "paragraph link");
   }
@@ -204,10 +212,16 @@ async function run(browser) {
     assert.deepEqual(links.sort(), files, file);
   }
 
+  const units = await page.evaluate(() => window.SYLLABUS.units.map(unit => ({
+    ...unit, file: window.LESSONS[unit.n],
+  })));
+  assert.deepEqual(units.map(unit => unit.file).sort(), files, "one lesson per syllabus unit");
   const reference = sharedParts(read("units/unit-13-travel.html"), "13");
   const keys = new Set();
-  for (const file of files) {
+  for (const unit of units) {
+    const file = unit.file;
     const number = file.match(/unit-(\d+)-/)[1];
+    assert.equal(Number(number), unit.n, file + " syllabus number");
     const html = read(file);
     const parts = sharedParts(html, number);
     for (const [i, [name, block]] of parts.entries()) {
@@ -215,7 +229,7 @@ async function run(browser) {
     }
     const forms = JSON.parse(html.split("const CONJ=")[1].split(";\n")[0]).map(row => row[3]);
     await page.goto(origin + file);
-    const sections = await page.evaluate(exerciseLesson, { number, forms });
+    const sections = await page.evaluate(exerciseLesson, { number, forms, unit });
     for (const [section, key] of Object.entries(sections)) {
       assert(!keys.has(section + key), file + " duplicate " + section + " key");
       keys.add(section + key);

@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 19 · The Natural World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 19</span><h1><span class="hl">The Natural World</span></h1><span class="vi-t">Thế giới tự nhiên</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Imaginary choices, missed opportunities and wishes</h2><p class="lead">Contrast a possible future with a hypothetical present or past. Use could or might to avoid a promise about an uncertain result.</p></div>
+  <div class="box"><h3>1 · Imaginary situations and past results</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Second conditional</td><td><span class="fml f-pos">if + past simple, would + base verb</span><br>Use the past form for an imaginary current situation even when referring to today.</td><td><span class="eg">If the town <b>had</b> a park now, children would play outside.</span></td></tr>
+    <tr><td>Imaginary result</td><td><span class="fml f-q">would / could + base verb</span><br>Use a modal with a base verb in the result clause. Could indicates a possible benefit.</td><td><span class="eg">If we had solar panels, we <b>would use</b> less gas.</span></td></tr>
+    <tr><td>Third conditional</td><td><span class="fml f-neg">if + had + past participle</span><br>A condition that did not happen in the past uses the past perfect.</td><td><span class="eg">If they <b>had planted</b> grass before the storm, less soil might have been lost.</span></td></tr>
+    <tr><td>Past result</td><td><span class="fml f-pos">would have + past participle</span><br>Use a perfect modal to describe an unreal result at a finished past time.</td><td><span class="eg">If I had cycled, I <b>would have saved</b> money yesterday.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Mixed conditionals and wishes</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Mixed conditional</td><td><span class="fml f-q">if + past perfect, would + base verb now</span><br>A different past decision can have an imagined present consequence.</td><td><span class="eg">If we had acted earlier, the river <b>would be</b> cleaner today.</span></td></tr>
+    <tr><td>Present wishes</td><td><span class="fml f-neg">wish + past simple</span><br>Use a past form to express dissatisfaction with a present situation.</td><td><span class="eg">She wishes she <b>lived</b> near a forest today.</span></td></tr>
+    <tr><td>Past regrets</td><td><span class="fml f-pos">wish + past perfect</span><br>Refer to a missed opportunity using had and a past participle.</td><td><span class="eg">They wish they <b>had chosen</b> a better site in 2010.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Desired changes and real events</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Desired change</td><td><span class="fml f-q">wish + would + verb</span><br>Use would when asking for a change in another person's repeated behaviour.</td><td><span class="eg">We wish visitors <b>would stop</b> dropping litter.</span></td></tr>
+    <tr><td>Real possibility</td><td><span class="fml f-neg">if + present, will + base verb</span><br>Use present simple in an open future condition. The result can contain will.</td><td><span class="eg">We will fill the tank if it <b>rains</b> tonight.</span></td></tr>
+    <tr><td>Past passive</td><td><span class="fml f-pos">was / were + participle</span><br>Use the passive for the thing affected by a past decision.</td><td><span class="eg">Two trees <b>were removed</b> by the council yesterday.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · A town meeting after the floods</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Local surroundings</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Everyday choices</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> A town can fund one environmental project. The wetland beside several homes is under pressure from construction. Compare benefits and costs, use a second conditional and recognise uncertainty.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>planting shade trees</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>improving waste collection</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>protecting the wetland</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">street design</div>
+        <div class="center">How could towns respond to hotter summers?</div>
+        <div class="br">public transport</div>
+        <div class="br">shared green space</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · The square that became a sponge</button>
+      <button data-r="2" aria-pressed="false">Part 2 · The last bag on the street</button>
+      <button data-r="3" aria-pressed="false">Part 3 · Shade on the way home</button>
+      <button data-r="4" aria-pressed="false">Part 4 · The repair ticket in the kitchen drawer</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Formal letter · suggesting shade trees</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · changing a picnic plan</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Problem and solution</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Advantages and disadvantages</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Formal letter · suggesting shade trees · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your street becomes very hot in summer. Write to the local council suggesting more shade trees. Describe the problem, recommend suitable locations and explain how residents could help.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear Sir or Madam, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Request shade trees.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Describe the problem.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Suggest practical sites.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Offer support.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check imaginary choices, missed opportunities and wishes.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · formal letter · suggesting shade trees · 131 words</div>
+            <div class="letter">
+              <p>Dear Sir or Madam,</p>
+              <p>I am writing to suggest planting more shade trees along Market Street, particularly on the route between the primary school and the bus station.</p>
+              <p>At three in the afternoon, children and older residents often have to wait in direct sunlight at the crossing. There is a tree on the opposite side, but its shadow falls across a car park at that time.</p>
+              <p><b>If the council planted</b> trees beside the bus stop and near the school gate, both groups would benefit. A site visit with local shopkeepers could help identify positions that would leave entrances clear.</p>
+              <p>Several neighbours are willing to organise a watering schedule during dry weeks. Please let me know whether a council officer could meet us one afternoon to discuss the proposal.</p>
+              <p>Yours faithfully,<br>Thanh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · changing a picnic plan · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your friend Nhi wants to organise a picnic that produces less waste. Write to Nhi. Describe a problem at your last picnic, suggest two changes and say what you will bring.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Nhi, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Welcome the plan.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Describe a previous mistake.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Offer two changes.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Take responsibility.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check imaginary choices, missed opportunities and wishes.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · changing a picnic plan · 128 words</div>
+            <div class="letter">
+              <p>Hi Nhi,</p>
+              <p>I'm glad you're thinking about waste before our picnic on Saturday. We had a lovely time last month, but I felt awful when we packed up.</p>
+              <p>Three people had brought sandwiches for everyone and we ended up throwing some away. I wish we <b>had made</b> a list before going shopping. We also used a surprising number of plastic cups.</p>
+              <p>Why don't we agree on one dish per person this time? If everyone brought a reusable cup and a lunch box, we could share any food left over without buying extra bags.</p>
+              <p>I'll bring a large bottle of homemade lemonade and some cloths for cleaning the table. I can also collect the cups afterwards and wash them at home if that helps.</p>
+              <p>See you on Saturday,<br>Hoa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Problem and solution · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">An imaginary town replaced most of its central green space with parking ten years ago. What problems might this have caused, and how could the town respond now? Consider an alternative past decision and its possible effects today.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="Ten years ago, the imaginary town of …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the problem and solution format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Present the trade-off.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain two problems.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Suggest staged solutions.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Weigh present needs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check imaginary choices, missed opportunities and wishes.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · problem and solution · 262 words</div>
+            <div class="letter">
+              <p>Ten years ago, the imaginary town of Greenford removed most of its central gardens to create parking for shoppers. The decision may have made the shops easier to reach by car, but it could also have left the town less comfortable in summer and more vulnerable to heavy rain. A gradual return of green space would be a practical response.</p>
+              <p>The loss of mature trees means that people walking between shops have fewer places to rest in the shade. This can be particularly difficult for older residents waiting for a bus. In addition, rain running across a large paved surface may reach street drains faster than they can carry it away. <b>If the town had kept</b> a strip of gardens beside the main road, pedestrians might have more shade today and some rainwater could enter the soil there.</p>
+              <p>The council could begin by studying which parking spaces are rarely used. A small section might be converted into planted areas with benches and safe paths. Temporary shade could be provided while the trees grow. Shopkeepers and people who need parking close to an entrance should be involved in choosing locations. After one summer and one rainy season, the town could compare temperatures, drainage problems and access to businesses with conditions before the trial.</p>
+              <p>Greenford cannot recover ten years of tree growth immediately. However, it can learn from the earlier decision by testing changes before applying them across the whole town. A smaller car park with carefully placed gardens could serve several needs while leaving room to adjust the design if unexpected problems arise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Advantages and disadvantages · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Some towns encourage residents to borrow tools and household equipment from a public lending centre instead of buying their own. What are the advantages and disadvantages for residents and the environment?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Many households own equipment that they use …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the advantages and disadvantages format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Introduce shared equipment.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Explain savings.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Consider limitations.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Assess when lending works.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check imaginary choices, missed opportunities and wishes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · advantages and disadvantages · 260 words</div>
+            <div class="letter">
+              <p>Many households own equipment that they use only once or twice a year. A local lending centre would allow several families to share such items, from sewing machines to gardening tools. This arrangement could reduce both spending and waste, although it would require careful management to remain convenient and safe.</p>
+              <p>The main benefit is that people can complete occasional tasks without paying the full price of a machine. For example, a student moving into a small flat might borrow a tool for one afternoon to put up a shelf. There would be no need to store it afterwards. If ten households shared one reliable item instead of buying a separate one each, fewer materials might be needed for production and less packaging would enter the waste system. A centre could also arrange repairs that an individual owner might find too expensive.</p>
+              <p>However, the equipment may be unavailable at the exact time somebody needs it. Gardening tools are likely to be popular on the same sunny weekends. Staff would have to check returned items, explain their safe use and replace damaged parts. These costs could lead to membership fees. There is also an environmental disadvantage if residents have to make several long car journeys to collect and return a relatively small object.</p>
+              <p>Overall, I think the greatest benefits would come from centres located near public transport or places that people already visit, such as libraries. A simple booking system and clear maintenance rules could reduce the disadvantages. For equipment used every day, individual ownership may still be the more practical choice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep19-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "recycle": "<path d=\"M20 11a8 8 0 0 0-14-5L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14 5l2-2\"/><path d=\"M20 20v-4h-4\"/>", "bin": "<path d=\"M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15\"/><path d=\"M10 10v7M14 10v7\"/>", "leaf": "<path d=\"M5 19c0-8 5-14 15-14 0 10-6 15-14 15\"/><path d=\"M5 19l7-7\"/>", "box": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 12h18M7 8V5h10v3\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "truck": "<path d=\"M2 6h11v10H2zM13 10h4l3 3v3h-7\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>", "rough": "<path d=\"M3 15l2-4 2 5 2-6 2 6 2-5 2 6 2-6 2 5 2-4\"/><path d=\"M3 20h18\"/>", "steps": "<path d=\"M3 21h4v-4h4v-4h4V9h4V5h2\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5\"/>", "balance": "<path d=\"M12 3v18M5 21h14\"/><path d=\"M5 7h14\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z\"/>", "umbrella": "<path d=\"M3 12a9 9 0 0 1 18 0z\"/><path d=\"M12 12v7a2 2 0 0 1-4 0\"/>"});
+const SETS=[{"words": [["environment", "n", "môi trường", "protect the environment", "globe"], ["pollution", "n", "ô nhiễm", "air pollution", "alert"], ["recycle", "v", "tái chế", "recycle paper", "recycle"], ["waste", "n v", "rác thải hoặc lãng phí", "reduce waste", "bin"], ["forest", "n", "rừng", "protect a forest", "leaf"], ["flood", "n", "lũ lụt", "a severe flood", "drop"], ["drought", "n", "hạn hán", "a prolonged drought", "sun"], ["climate", "n", "khí hậu", "a changing climate", "weather"], ["resource", "n", "tài nguyên", "natural resources", "box"], ["energy", "n", "năng lượng", "save energy", "bolt"]], "gaps": [{"s": "Months without rain led to a serious ___.", "a": ["drought"], "wide": false}, {"s": "Fresh water is a valuable natural ___.", "a": ["resource"], "wide": false}, {"s": "Smoke from traffic is a major source of air ___.", "a": ["pollution"], "wide": false}, {"s": "The river rose overnight and a sudden ___ covered the road.", "a": ["flood"], "wide": false}, {"s": "A dense ___ of pine trees covers the hillside.", "a": ["forest"], "wide": false}, {"s": "The island has a warm, wet ___ throughout most years.", "a": ["climate"], "wide": false}, {"s": "Turning off unused lights saves ___.", "a": ["energy"], "wide": false}, {"s": "Everyone can help look after the natural ___.", "a": ["environment"], "wide": false}, {"s": "Our school collects old newspapers so a factory can ___ them.", "a": ["recycle"], "wide": false}, {"s": "Taking a lunch box helps reduce plastic ___.", "a": ["waste"], "wide": false}]}, {"words": [["renewable", "adj", "có khả năng tái tạo", "renewable energy", "cycle"], ["emission", "n", "lượng chất phát thải", "carbon emissions", "truck"], ["sustainability", "n", "tính bền vững", "environmental sustainability", "sprout"], ["ecosystem", "n", "hệ sinh thái", "a coastal ecosystem", "link"], ["degradation", "n", "sự suy thoái", "land degradation", "rough"], ["adaptation", "n", "sự thích ứng", "climate adaptation", "adapt"], ["mitigation", "n", "sự giảm nhẹ tác động", "climate mitigation", "shield"], ["carbon footprint", "n phr", "dấu chân carbon", "reduce a carbon footprint", "steps"]], "gaps": [{"s": "Using only as much wood as the forest can replace promotes long-term ___.", "a": ["sustainability"], "wide": false}, {"s": "Loss of fertile soil is a sign of land ___.", "a": ["degradation"], "wide": false}, {"s": "All the organisms in a pond and their physical surroundings form an ___.", "a": ["ecosystem"], "wide": false}, {"s": "Raising homes to cope with higher water levels is an example of climate ___.", "a": ["adaptation"], "wide": false}, {"s": "The factory cut the ___ of harmful gases from its chimneys.", "a": ["emission"], "wide": false}, {"s": "Sunlight is a ___ source of power.", "a": ["renewable"], "wide": false}, {"s": "Travelling by train instead of flying could reduce my ___.", "a": ["carbon footprint"], "wide": true}, {"s": "Cutting greenhouse gases is central to climate change ___.", "a": ["mitigation"], "wide": false}]}, {"words": [["resilience", "n", "khả năng chống chịu phục hồi", "community resilience", "mountain"], ["irreversible", "adj", "không thể đảo ngược", "irreversible damage", "clock"], ["externality", "n", "tác động lên bên ngoài giao dịch", "a negative externality", "coin"], ["trade-off", "n", "sự đánh đổi", "an environmental trade-off", "balance"], ["precautionary", "adj", "mang tính phòng ngừa trước bất định", "a precautionary approach", "umbrella"], ["stewardship", "n", "sự quản lý có trách nhiệm lâu dài", "environmental stewardship", "care"]], "gaps": [{"s": "Responsible care of shared land is known as environmental ___.", "a": ["stewardship"], "wide": false}, {"s": "Once the last member of a species dies, the loss is ___.", "a": ["irreversible"], "wide": false}, {"s": "Closing a path before the storm was a ___ measure.", "a": ["precautionary"], "wide": false}, {"s": "Choosing between more parking and more trees involves a ___.", "a": ["trade-off"], "wide": false}, {"s": "Noise from a factory that affects neighbours at no cost to the owner is a negative ___.", "a": ["externality"], "wide": false}, {"s": "The speed of recovery after the storm showed the community's ___.", "a": ["resilience"], "wide": false}]}];
+const IPA={"environment": "/ɪnˈvaɪrənmənt/", "pollution": "/pəˈluːʃn/", "recycle": "/ˌriːˈsaɪkl/", "waste": "/weɪst/", "forest": "/ˈfɒrɪst/", "flood": "/flʌd/", "drought": "/draʊt/", "climate": "/ˈklaɪmət/", "resource": "/rɪˈsɔːs/", "energy": "/ˈenədʒi/", "renewable": "/rɪˈnjuːəbl/", "emission": "/ɪˈmɪʃn/", "sustainability": "/səˌsteɪnəˈbɪləti/", "ecosystem": "/ˈiːkəʊsɪstəm/", "degradation": "/ˌdeɡrəˈdeɪʃn/", "adaptation": "/ˌædæpˈteɪʃn/", "mitigation": "/ˌmɪtɪˈɡeɪʃn/", "carbon footprint": "/ˌkɑːbən ˈfʊtprɪnt/", "resilience": "/rɪˈzɪliəns/", "irreversible": "/ˌɪrɪˈvɜːsəbl/", "externality": "/ˌekstɜːˈnæləti/", "trade-off": "/ˈtreɪd ɒf/", "precautionary": "/prɪˈkɔːʃənəri/", "stewardship": "/ˈstjuːədʃɪp/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "If our street ____ more shade now, we would walk more.", "o": ["had", "would have", "have had", "has"], "a": "A", "e": "Use the past form for an imaginary current situation even when referring to today. If our street <b>had</b> more shade now, we would walk more."}, {"q": "If buses were cheaper, I ____ them more.", "o": ["will using", "would use", "would to use", "would used"], "a": "B", "e": "Use a modal with a base verb in the result clause. Could indicates a possible benefit. If buses were cheaper, I <b>would use</b> them more."}, {"q": "If we ____ more trees in 2005, we would have enjoyed shade last summer.", "o": ["plant", "would plant", "had planted", "have planted"], "a": "C", "e": "A condition that did not happen in the past uses the past perfect. If we <b>had planted</b> more trees in 2005, we would have enjoyed shade last summer."}, {"q": "If we had fixed the leak, we ____ water last month.", "o": ["would saving", "would have save", "would have saved", "would saved"], "a": "C", "e": "Use a perfect modal to describe an unreal result at a finished past time. If we had fixed the leak, we <b>would have saved</b> water last month."}, {"q": "If the park had survived, our street ____ cooler now.", "o": ["would been", "will been", "would have be", "would be"], "a": "D", "e": "A different past decision can have an imagined present consequence. If the park had survived, our street <b>would be</b> cooler now."}, {"q": "I wish I ____ closer to work now.", "o": ["lived", "had live", "live", "would lived"], "a": "A", "e": "Use a past form to express dissatisfaction with a present situation. I wish I <b>lived</b> closer to work now."}, {"q": "I wish I ____ the train yesterday.", "o": ["would choose", "have chosen", "choose", "had chosen"], "a": "D", "e": "Refer to a missed opportunity using had and a past participle. I wish I <b>had chosen</b> the train yesterday."}, {"q": "I wish drivers ____ leaving engines running.", "o": ["will stopping", "would stop", "would stopped", "would stopping"], "a": "B", "e": "Use would when asking for a change in another person's repeated behaviour. I wish drivers <b>would stop</b> leaving engines running."}, {"q": "If it ____ tomorrow, we will cancel the walk.", "o": ["would rain", "will rain", "rains", "raining"], "a": "C", "e": "Use present simple in an open future condition. The result can contain will. If it <b>rains</b> tomorrow, we will cancel the walk."}, {"q": "The old bridge ____ by workers last year.", "o": ["were removed", "has remove", "was removing", "was removed"], "a": "D", "e": "Use the passive for the thing affected by a past decision. The old bridge <b>was removed</b> by workers last year."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["If the council", "plant · third conditional", "had planted", ["had planted"], "A condition that did not happen in the past uses the past perfect."], [" trees in 2010, the square", "would · be", "would be", ["would be"], "A different past decision can have an imagined present consequence."], [" cooler now. I wish we", "choose · past regret", "had chosen", ["had chosen"], "Refer to a missed opportunity using had and a past participle."], [" a different plan then. If we", "have · imaginary present", "had", ["had"], "Use the past form for an imaginary current situation even when referring to today."], [" a park today, families", "would · use", "would use", ["would use"], "Use a modal with a base verb in the result clause. Could indicates a possible benefit."], [" it. The last tree", "remove · passive", "was removed", ["was removed"], "Use the passive for the thing affected by a past decision."], [" in May. If we had saved it, we", "would · save · past result", "would have saved", ["would have saved"], "Use a perfect modal to describe an unreal result at a finished past time."], [" its nest too. I wish people", "would · stop", "would stop", ["would stop"], "Use would when asking for a change in another person's repeated behaviour."], [" cutting trees without a plan. If it", "rain · real possibility", "rains", ["rains"], "Use present simple in an open future condition. The result can contain will."], [" tomorrow, we will meet inside. I wish I", "live · present wish", "lived", ["lived"], "Use a past form to express dissatisfaction with a present situation."]];
+$("#gConj").innerHTML="<p><i>A town meeting after the floods</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" closer to the hall.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Collection day",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "This week the recycling truck will come on Friday rather than Thursday because of the public holiday. Please leave ordinary rubbish out on Wednesday as usual."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When will recycling be collected?",
+    "o": [
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday"
+    ],
+    "a": "C",
+    "e": "<b>Friday</b>. <i>This week the recycling truck will come on Friday rather than Thursday because of the public holiday. Please leave ordinary rubbish out on Wednesday as usual.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Park notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The lower river path is still under water. Walkers should follow the blue signs up the hill. The yellow route through the forest is reserved for the maintenance team today."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Which route should walkers use?",
+    "o": [
+     "The blue hill route",
+     "The yellow forest route",
+     "The lower path",
+     "The maintenance road"
+    ],
+    "a": "A",
+    "e": "<b>The blue hill route</b>. <i>The lower river path is still under water. Walkers should follow the blue signs up the hill. The yellow route through the forest is reserved for the maintenance team today.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Office update",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Before leaving tonight, switch off monitors and desk lamps. Keep the main computer in the corner running because it is being updated overnight."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should remain on?",
+    "o": [
+     "The main computer",
+     "Desk lamps",
+     "The meeting screen",
+     "All monitors"
+    ],
+    "a": "A",
+    "e": "<b>The main computer</b>. <i>Before leaving tonight, switch off monitors and desk lamps. Keep the main computer in the corner running because it is being updated overnight.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Weather report",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The dry weather will continue until Sunday. Although there may be clouds on Friday, the first useful rain is expected on Monday morning. Gardeners should continue to save water."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When is rain expected?",
+    "o": [
+     "Saturday",
+     "Sunday",
+     "Friday",
+     "Monday"
+    ],
+    "a": "D",
+    "e": "<b>Monday</b>. <i>The dry weather will continue until Sunday. Although there may be clouds on Friday, the first useful rain is expected on Monday morning. Gardeners should continue to save water.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · Shop announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Bring a clean container if you want to buy rice from the new refill counter. A member of staff will weigh it empty so that you pay only for the rice."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why weigh the container first?",
+    "o": [
+     "To calculate a deposit",
+     "To select a size",
+     "To exclude its weight from the price",
+     "To test its strength"
+    ],
+    "a": "C",
+    "e": "<b>To exclude its weight from the price</b>. <i>Bring a clean container if you want to buy rice from the new refill counter. A member of staff will weigh it empty so that you pay only for the rice.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · School voicemail",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Hi Hoa. We've got enough volunteers to plant trees tomorrow. What we need now is someone to organise a weekly watering schedule for the first month. Could you help with that?"
+     ]
+    ]
+   },
+   "q": {
+    "q": "What is Hoa asked to arrange?",
+    "o": [
+     "A watering timetable",
+     "More planting volunteers",
+     "A school trip",
+     "A new garden site"
+    ],
+    "a": "A",
+    "e": "<b>A watering timetable</b>. <i>Hi Hoa. We've got enough volunteers to plant trees tomorrow. What we need now is someone to organise a weekly watering schedule for the first month. Could you help with that?</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Tour guide",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Please keep your lunch bags closed and take every wrapper home. There are no bins on the island because strong winds often carry loose waste towards the sea."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why are bins absent?",
+    "o": [
+     "Lunch is forbidden",
+     "Waste is collected hourly",
+     "The island has no visitors",
+     "Wind can spread litter"
+    ],
+    "a": "D",
+    "e": "<b>Wind can spread litter</b>. <i>Please keep your lunch bags closed and take every wrapper home. There are no bins on the island because strong winds often carry loose waste towards the sea.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Community radio",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The repair café is open on Sunday. This month volunteers can look at lamps and small fans, but our bicycle specialist is away. Please bring bicycles next month instead."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What cannot be checked this Sunday?",
+    "o": [
+     "Lamps",
+     "Bicycles",
+     "Small fans",
+     "Desk lights"
+    ],
+    "a": "B",
+    "e": "<b>Bicycles</b>. <i>The repair café is open on Sunday. This month volunteers can look at lamps and small fans, but our bicycle specialist is away. Please bring bicycles next month instead.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · A cooler playground",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "The head teacher liked our idea for planting trees, but she wants to know where the youngest children usually wait after school."
+     ],
+     [
+      "B",
+      "Most stand beside the main gate. There's shade there in the morning, but by three the sun is directly above the benches."
+     ],
+     [
+      "A",
+      "If we planted trees there now, it would be years before they offered enough protection. What could we do this term?"
+     ],
+     [
+      "B",
+      "The sports department has a spare shade cover. We could ask a professional to check whether it can be fitted safely above the benches."
+     ],
+     [
+      "A",
+      "Good. I'll measure the area and take photographs at three tomorrow. Can you ask the parents about the second gate?"
+     ],
+     [
+      "B",
+      "Yes. Some families have started using it recently, and we should find out why before deciding where the trees go."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What is the problem at the main gate?",
+     "o": [
+      "A broken lock",
+      "No afternoon shade",
+      "Too few teachers",
+      "No morning light"
+     ],
+     "a": "B",
+     "e": "<b>No afternoon shade</b>. <i>Most stand beside the main gate. There's shade there in the morning, but by three the sun is directly above the benches.</i>"
+    },
+    {
+     "q": "Why not depend only on new trees?",
+     "o": [
+      "They cannot grow outdoors",
+      "The school owns no land",
+      "They need time to grow",
+      "They attract too many visitors"
+     ],
+     "a": "C",
+     "e": "<b>They need time to grow</b>. <i>If we planted trees there now, it would be years before they offered enough protection. What could we do this term?</i>"
+    },
+    {
+     "q": "What does the second speaker suggest checking?",
+     "o": [
+      "A spare shade cover",
+      "A new classroom",
+      "A football timetable",
+      "A water tank"
+     ],
+     "a": "A",
+     "e": "<b>A spare shade cover</b>. <i>The sports department has a spare shade cover. We could ask a professional to check whether it can be fitted safely above the benches.</i>"
+    },
+    {
+     "q": "What will the first speaker do tomorrow?",
+     "o": [
+      "Buy new benches",
+      "Plant all the trees",
+      "Interview parents",
+      "Measure and photograph the area"
+     ],
+     "a": "D",
+     "e": "<b>Measure and photograph the area</b>. <i>Good. I'll measure the area and take photographs at three tomorrow. Can you ask the parents about the second gate?</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Lunch without waste",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "How did your class reduce food waste so quickly? Our bins are still full at the end of lunch."
+     ],
+     [
+      "B",
+      "We asked students which part of the meal they usually left. The answer was rice. Everyone received the same large serving."
+     ],
+     [
+      "A",
+      "Did you ask the kitchen to cook less? Some of our students often want more after sport."
+     ],
+     [
+      "B",
+      "We tried a smaller first serving with free extra rice for anyone who wanted it. The cooks adjusted quantities after observing demand for a week."
+     ],
+     [
+      "A",
+      "How did you measure the change? Our kitchen weighs all waste together, including vegetable skins."
+     ],
+     [
+      "B",
+      "We kept food left on plates separate from preparation waste. We also wrote down the number of people eating each day."
+     ],
+     [
+      "A",
+      "I'll suggest that at our meeting. Comparing two days won't mean much if half the school is away."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What was most often left?",
+     "o": [
+      "Vegetable skins",
+      "Rice",
+      "Fruit",
+      "Bread"
+     ],
+     "a": "B",
+     "e": "<b>Rice</b>. <i>We asked students which part of the meal they usually left. The answer was rice. Everyone received the same large serving.</i>"
+    },
+    {
+     "q": "Who might want a larger meal?",
+     "o": [
+      "Cooks before work",
+      "Students after sport",
+      "Teachers in meetings",
+      "Visiting parents"
+     ],
+     "a": "B",
+     "e": "<b>Students after sport</b>. <i>Did you ask the kitchen to cook less? Some of our students often want more after sport.</i>"
+    },
+    {
+     "q": "What could students request free of charge?",
+     "o": [
+      "More rice",
+      "An extra drink",
+      "Another dessert",
+      "A takeaway box"
+     ],
+     "a": "A",
+     "e": "<b>More rice</b>. <i>We tried a smaller first serving with free extra rice for anyone who wanted it. The cooks adjusted quantities after observing demand for a week.</i>"
+    },
+    {
+     "q": "What was recorded besides waste?",
+     "o": [
+      "The number of diners",
+      "The weight of each student",
+      "The price of plates",
+      "The length of lunch"
+     ],
+     "a": "A",
+     "e": "<b>The number of diners</b>. <i>We kept food left on plates separate from preparation waste. We also wrote down the number of people eating each day.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · A wetland visit",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I've booked the guided walk on Saturday. The website says the wetland helps reduce flooding, but I thought it was mainly a place for birds."
+     ],
+     [
+      "B",
+      "It does both. The guide told me that water can spread over the low ground during heavy rain and reach the river more slowly."
+     ],
+     [
+      "A",
+      "Will we be walking through water? My boots are still at my parents' house."
+     ],
+     [
+      "B",
+      "We'll stay on the raised wooden path. Bring a hat instead, because there's very little shade out there."
+     ],
+     [
+      "A",
+      "I'd like to interview the guide for my project. Should I send my questions today?"
+     ],
+     [
+      "B",
+      "Yes. She has another group immediately after ours, but she's happy to answer questions by email later."
+     ],
+     [
+      "A",
+      "I'll send just three questions and ask if she has a map we can use."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What surprised the first speaker?",
+     "o": [
+      "The price of the walk",
+      "The wetland's role in flood management",
+      "The visit date",
+      "The presence of birds"
+     ],
+     "a": "B",
+     "e": "<b>The wetland's role in flood management</b>. <i>I've booked the guided walk on Saturday. The website says the wetland helps reduce flooding, but I thought it was mainly a place for birds.</i>"
+    },
+    {
+     "q": "How does the area help?",
+     "o": [
+      "It prevents all storms",
+      "It slows water reaching the river",
+      "It removes the river",
+      "It stops rain falling"
+     ],
+     "a": "B",
+     "e": "<b>It slows water reaching the river</b>. <i>It does both. The guide told me that water can spread over the low ground during heavy rain and reach the river more slowly.</i>"
+    },
+    {
+     "q": "What should the visitor bring?",
+     "o": [
+      "Heavy boots",
+      "A wooden board",
+      "A hat",
+      "A spare coat"
+     ],
+     "a": "C",
+     "e": "<b>A hat</b>. <i>We'll stay on the raised wooden path. Bring a hat instead, because there's very little shade out there.</i>"
+    },
+    {
+     "q": "Why might the guide reply later?",
+     "o": [
+      "She needs a new map",
+      "She will be away for a month",
+      "She lacks an email address",
+      "She has another group"
+     ],
+     "a": "D",
+     "e": "<b>She has another group</b>. <i>Yes. She has another group immediately after ours, but she's happy to answer questions by email later.</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · A year's electricity bills",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "When our community hall installed new lights, the committee expected a fall in electricity use. Instead, the first bill was higher than the previous one. Several members wondered whether the project had failed."
+     ],
+     [
+      "",
+      "I asked for the number of hours the hall had been open. A dance school had started renting it on three extra evenings each week. The building was being used far more often."
+     ],
+     [
+      "",
+      "We divided the electricity used by the hours of opening and compared the result with a similar period last year. The amount per hour had fallen, even though the total had increased."
+     ],
+     [
+      "",
+      "That calculation still had limits. The dancers used fans and a sound system, while the previous users had mainly attended quiet meetings. We could not separate the energy used by each activity."
+     ],
+     [
+      "",
+      "Next month a technician will install a meter just for the lighting. We hope this will give us stronger evidence before we decide whether to replace the remaining lamps."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What caused concern initially?",
+     "o": [
+      "A broken dance floor",
+      "A closed building",
+      "Fewer evening users",
+      "A higher bill"
+     ],
+     "a": "D",
+     "e": "<b>A higher bill</b>. <i>When our community hall installed new lights, the committee expected a fall in electricity use. Instead, the first bill was higher than the previous one. Several members wondered whether the project had failed.</i>"
+    },
+    {
+     "q": "What had changed at the hall?",
+     "o": [
+      "It opened for additional evenings",
+      "It had fewer lights",
+      "It stopped hosting classes",
+      "It moved location"
+     ],
+     "a": "A",
+     "e": "<b>It opened for additional evenings</b>. <i>I asked for the number of hours the hall had been open. A dance school had started renting it on three extra evenings each week. The building was being used far more often.</i>"
+    },
+    {
+     "q": "What had fallen?",
+     "o": [
+      "Total electricity use",
+      "Electricity use per hour",
+      "The number of meetings allowed",
+      "The number of dancers"
+     ],
+     "a": "B",
+     "e": "<b>Electricity use per hour</b>. <i>We divided the electricity used by the hours of opening and compared the result with a similar period last year. The amount per hour had fallen, even though the total had increased.</i>"
+    },
+    {
+     "q": "Why was the comparison imperfect?",
+     "o": [
+      "The bills were missing",
+      "Activities required different equipment",
+      "Visitors paid different prices",
+      "The hall had no fans"
+     ],
+     "a": "B",
+     "e": "<b>Activities required different equipment</b>. <i>That calculation still had limits. The dancers used fans and a sound system, while the previous users had mainly attended quiet meetings. We could not separate the energy used by each activity.</i>"
+    },
+    {
+     "q": "What will the new meter measure?",
+     "o": [
+      "Visitor numbers",
+      "All sound equipment",
+      "Rental income",
+      "Lighting use only"
+     ],
+     "a": "D",
+     "e": "<b>Lighting use only</b>. <i>Next month a technician will install a meter just for the lighting. We hope this will give us stronger evidence before we decide whether to replace the remaining lamps.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · Where our rain goes",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "As a child I thought every drop that fell on our school roof went straight into the river. Last year my geography class followed the route and discovered a more complicated story."
+     ],
+     [
+      "",
+      "Water from the main roof flows into a tank beside the garden. During dry weeks the caretaker uses that supply for the trees. A sign reminds everyone that the water is not intended for drinking."
+     ],
+     [
+      "",
+      "When the tank is full, extra water moves into a shallow planted area. During ordinary showers much of it gradually enters the soil. During a very heavy storm, some continues towards the street drain."
+     ],
+     [
+      "",
+      "The pupils noticed that leaves often blocked the entrance to the planted area. We began checking it before the rainy season and after days with unusually strong winds."
+     ],
+     [
+      "",
+      "My favourite result was a map drawn by two students. It showed several different journeys for a single drop of rain, depending on how full the tank was and how recently it had rained."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who explored the water route?",
+     "o": [
+      "A fishing club",
+      "A local restaurant",
+      "A geography class",
+      "A building company"
+     ],
+     "a": "C",
+     "e": "<b>A geography class</b>. <i>As a child I thought every drop that fell on our school roof went straight into the river. Last year my geography class followed the route and discovered a more complicated story.</i>"
+    },
+    {
+     "q": "What is stored rainwater used for?",
+     "o": [
+      "Washing dishes",
+      "Watering trees",
+      "Preparing drinks",
+      "Filling a swimming pool"
+     ],
+     "a": "B",
+     "e": "<b>Watering trees</b>. <i>Water from the main roof flows into a tank beside the garden. During dry weeks the caretaker uses that supply for the trees. A sign reminds everyone that the water is not intended for drinking.</i>"
+    },
+    {
+     "q": "Where does water go directly after the tank fills?",
+     "o": [
+      "A classroom",
+      "The river",
+      "A planted area",
+      "The kitchen"
+     ],
+     "a": "C",
+     "e": "<b>A planted area</b>. <i>When the tank is full, extra water moves into a shallow planted area. During ordinary showers much of it gradually enters the soil. During a very heavy storm, some continues towards the street drain.</i>"
+    },
+    {
+     "q": "What caused a blockage?",
+     "o": [
+      "Leaves",
+      "Plastic chairs",
+      "Tree roots",
+      "Sand from a beach"
+     ],
+     "a": "A",
+     "e": "<b>Leaves</b>. <i>The pupils noticed that leaves often blocked the entrance to the planted area. We began checking it before the rainy season and after days with unusually strong winds.</i>"
+    },
+    {
+     "q": "What did the map demonstrate?",
+     "o": [
+      "All trees need equal amounts",
+      "All paths lead to the same collection point",
+      "All rain reaches the sea immediately",
+      "Conditions affect where water goes"
+     ],
+     "a": "D",
+     "e": "<b>Conditions affect where water goes</b>. <i>My favourite result was a map drawn by two students. It showed several different journeys for a single drop of rain, depending on how full the tank was and how recently it had rained.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · Bringing containers back",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "At last year's street festival, drinks were served in cups that visitors could return for a small payment. Our aim was to use the same cups at several events rather than throw thousands away each time."
+     ],
+     [
+      "",
+      "On the first day, the only return point was beside the main entrance. Many visitors left by the riverside gate, and some took the cups home because they did not want to walk back."
+     ],
+     [
+      "",
+      "On day two we opened a second point near that gate. Returns increased, but the team responsible for washing the cups quickly ran out of clean storage boxes."
+     ],
+     [
+      "",
+      "For the next event we will check both the number of washing staff and the space needed for clean cups. We will also print the return locations on the programme."
+     ],
+     [
+      "",
+      "We cannot judge the environmental result from the number of cups purchased. We need to know how often each one is used, how far it travels and how much water is needed to clean it."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What was the main aim?",
+     "o": [
+      "Using cups repeatedly",
+      "Raising drink prices",
+      "Closing a gate",
+      "Selling souvenir cups"
+     ],
+     "a": "A",
+     "e": "<b>Using cups repeatedly</b>. <i>At last year's street festival, drinks were served in cups that visitors could return for a small payment. Our aim was to use the same cups at several events rather than throw thousands away each time.</i>"
+    },
+    {
+     "q": "Why did some people keep cups?",
+     "o": [
+      "Cups were gifts",
+      "The entrance was closed",
+      "No payment was offered",
+      "The return point was inconvenient"
+     ],
+     "a": "D",
+     "e": "<b>The return point was inconvenient</b>. <i>On the first day, the only return point was beside the main entrance. Many visitors left by the riverside gate, and some took the cups home because they did not want to walk back.</i>"
+    },
+    {
+     "q": "What ran out on the second day?",
+     "o": [
+      "Return payments",
+      "Printed tickets",
+      "Drinks",
+      "Clean storage boxes"
+     ],
+     "a": "D",
+     "e": "<b>Clean storage boxes</b>. <i>On day two we opened a second point near that gate. Returns increased, but the team responsible for washing the cups quickly ran out of clean storage boxes.</i>"
+    },
+    {
+     "q": "Where will locations be printed?",
+     "o": [
+      "On shopping bags",
+      "On the river wall",
+      "On the programme",
+      "On staff uniforms"
+     ],
+     "a": "C",
+     "e": "<b>On the programme</b>. <i>For the next event we will check both the number of washing staff and the space needed for clean cups. We will also print the return locations on the programme.</i>"
+    },
+    {
+     "q": "Which information helps evaluate environmental impact?",
+     "o": [
+      "Visitors' favourite flavours",
+      "The stage size",
+      "The number of uses per cup",
+      "The price of music tickets"
+     ],
+     "a": "C",
+     "e": "<b>The number of uses per cup</b>. <i>We cannot judge the environmental result from the number of cups purchased. We need to know how often each one is used, how far it travels and how much water is needed to clean it.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","What is your favourite outdoor place?",["shaded path", "more benches"],[["Answer", "There's a shaded path beside …"], ["Develop", "I go there after dinner because …"], ["Detail", "I wish there were …"]],"<p>There's a <b>shaded path</b> beside a canal near my home. I go there after dinner because it's cooler than the main road. I wish there were <b>more benches</b> for older walkers.</p>")+
+ sq("Q2","Has your neighbourhood changed recently?",["was replaced by", "bring back some shade"],[["Answer", "Yes, a small garden was replaced …"], ["Develop", "It's easier to park now …"], ["Detail", "If I could change one …"]],"<p>Yes, a small garden <b>was replaced by</b> a car park last year. It's easier to park now, but I miss the trees. If I could change one thing, I'd <b>bring back some shade</b>.</p>")+
+ sq("Q3","What happens when it rains heavily?",["collects near the market", "dry more quickly"],[["Answer", "Water sometimes collects …"], ["Develop", "Shop owners move boxes …"], ["Detail", "If the drains were clearer …"]],"<p>Water sometimes <b>collects near the market</b>. Shop owners move boxes away from their doors. If the drains were clearer, the street might <b>dry more quickly</b>.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","How do you reduce waste at home?",["plans meals together", "throw less away"],[["Answer", "My family plans meals …"], ["Develop", "We also use yesterday's vegetables in …"], ["Detail", "It saves …"]],"<p>My family <b>plans meals together</b> before buying food. We also use yesterday's vegetables in soup, which helps us <b>throw less away</b>. It saves money too.</p>")+
+ sq("Q5","Would you prefer to cycle to work?",["a safer route", "make a big difference"],[["Answer", "I would if there …"], ["Develop", "At the moment I take a …"], ["Detail", "A separate path would …"]],"<p>I would if there were <b>a safer route</b>. At the moment I take a bus because the main junction is crowded. A separate path would <b>make a big difference</b>.</p>")+
+ sq("Q6","What habit would you like to change?",["remembered my water bottle", "leave it beside my keys"],[["Answer", "I wish I remembered …"], ["Develop", "Last week I bought …"], ["Detail", "I'm going to leave …"]],"<p>I wish I <b>remembered my water bottle</b> more often. Last week I bought three drinks in plastic bottles. I'm going to <b>leave it beside my keys</b> tonight.</p>");
+$("#sp2").innerHTML=
+ sq("Q","Which local priority would you choose?",["protecting the wetland", "hold some rainwater", "regular transport costs"],[["Choice", "I'd choose …"], ["Benefit", "If the town kept this low ground …"], ["Example", "The council might need to pay for …"], ["Compare", "Shade trees would make streets more …"], ["Limit", "Better waste collection could clean up the …"], ["Decision", "I'd ask local residents and engineers to …"]],"<p>I'd choose <b>protecting the wetland</b>. If the town kept this low ground open, it could <b>hold some rainwater</b> during storms and provide a habitat for birds. The council might need to pay for land and regular maintenance, and we cannot predict exactly how much flooding it would prevent. Shade trees would make streets more comfortable but take years to grow. Better waste collection could clean up the market, although it would involve <b>regular transport costs</b>. I'd ask local residents and engineers to review the wetland plan before committing the full budget.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["wait outdoors", "reduce long waits", "cooler evening hours"],[["Position", "If I were planning for hotter summers …"], ["First point", "A small roof at a bus stop …"], ["Example", "Reliable public transport might also reduce long …"], ["Second point", "In my area a journey takes ten …"], ["Detail", "I would also keep some parks open …"], ["Own idea", "My own suggestion is to ask street …"]],"<p>If I were planning for hotter summers, I would start with the places where people <b>wait outdoors</b>. A small roof at a bus stop could provide protection immediately, while new trees would take time to grow. Reliable public transport might also <b>reduce long waits</b> in the middle of the day. In my area a journey takes ten minutes, but the wait sometimes takes half an hour. I would also keep some parks open later so families could enjoy <b>cooler evening hours</b>. My own suggestion is to ask street vendors where shade is missing, because they spend most of the day outside.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Is recycling always the best first step?",["avoid unnecessary packaging", "reuse containers"],[["Answer", "It helps, but we could …"], ["Develop", "If shops offered refills, many …"]],"<p>It helps, but we could <b>avoid unnecessary packaging</b> before buying something. If shops offered refills, many families might <b>reuse containers</b> more often.</p>")+
+ sq("F2","Can a past decision affect today's environment?",["had protected the old park", "take many years"],[["Answer", "Definitely …"], ["Develop", "If our town had protected the old …"], ["Detail", "Building a replacement …"]],"<p>Definitely. If our town <b>had protected the old park</b>, children would have a cooler place to play now. Building a replacement could <b>take many years</b>.</p>")+
+ sq("F3","Who should pay for cleaner streets?",["provide reliable collection", "understand the charges"],[["Answer", "The council should provide reliable collection, while …"], ["Develop", "Clear information would help …"]],"<p>The council should <b>provide reliable collection</b>, while businesses could help cover the cost of waste they produce. Clear information would help people <b>understand the charges</b>.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Request shade trees", ["Market Street"], ["I am writing to suggest planting more …"]], ["Paragraph 1", "Describe the problem", ["exposed crossing", "afternoon wait"], ["At three in the afternoon, children and …", "There is a tree on the opposite …"]], ["Paragraph 2", "Suggest practical sites", ["bus stop", "clear shop entrances"], ["If the council planted trees beside the …", "A site visit with local shopkeepers could …"]], ["Closing", "Offer support", ["watering schedule", "site visit"], ["Several neighbours are willing to organise …", "Please let me know whether a council …"]]]);
+outline($("#w3Outline"),[["Opening", "Welcome the plan", ["Saturday picnic"], ["I'm glad you're thinking about …", "We had a lovely time last month …"]], ["Paragraph 1", "Describe a previous mistake", ["wasted food", "past regret"], ["Three people had brought sandwiches for everyone …", "I wish we had made …"]], ["Paragraph 2", "Offer two changes", ["shared list", "reusable containers"], ["Why don't we agree on …", "If everyone brought a reusable cup and …"]], ["Closing", "Take responsibility", ["drinks", "washing up"], ["I'll bring a large bottle of homemade …", "I can also collect the cups afterwards …"]]]);
+outline($("#w2Outline"),[["Introduction", "Present the trade-off", ["parking and shared space"], ["Ten years ago, the imaginary town of …", "The decision may have made the shops …"]], ["Body 1", "Explain two problems", ["heat", "rainwater", "past alternative"], ["The loss of mature trees means that …", "This can be particularly difficult for …"]], ["Body 2", "Suggest staged solutions", ["restore shade", "monitor access"], ["The council could begin by studying …", "A small section might be converted into …"]], ["Conclusion", "Weigh present needs", ["avoid certain predictions"], ["Greenford cannot recover ten …", "However, it can learn from the earlier …"]]]);
+outline($("#w4Outline"),[["Introduction", "Introduce shared equipment", ["occasional needs"], ["Many households own equipment that they …", "A local lending centre would allow several …"]], ["Body 1", "Explain savings", ["household cost", "materials"], ["The main benefit is that people can …", "For example, a student moving into a …"]], ["Body 2", "Consider limitations", ["availability", "maintenance", "journeys"], ["However, the equipment may be unavailable …", "Gardening tools are likely to be …"]], ["Conclusion", "Assess when lending works", ["location", "booking arrangements"], ["Overall, I think the greatest benefits would …", "A simple booking system and clear …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "417 words · 10 questions · 15 minutes", "title": "The square that became a sponge", "paras": ["Whenever heavy rain fell on the town of An Phu, the owner of a stationery shop carried the boxes of exercise books nearest the door to a high shelf. The shop stood beside a square covered with smooth stone. Water ran quickly across its surface towards a row of drains, but during summer storms the drains filled within minutes. The lowest point in the square was directly outside the shop.", "For a long time the solution seemed obvious. The town needed larger pipes to carry the water away faster. Then an engineer asked where that water would go. The existing pipes led to a narrow canal beside another neighbourhood. Sending more water there during the busiest part of a storm might simply move the problem from one group of residents to another.", "A landscape designer proposed keeping some water in the square temporarily. Her drawing showed shallow gardens along two edges, with paths between them and a central area for the weekly market. The gardens would sit slightly below the surrounding pavement. Rain flowing into them could gradually enter the soil or reach the canal later, when the water level there had fallen.", "Market traders were worried about losing space, particularly during the festival season. The designer borrowed wooden boxes and used them to mark the proposed gardens on a busy Sunday morning. Within an hour it was clear that the original plan left too little room for a delivery van to turn. Moving one garden a few metres towards the fountain allowed the driver to reach every stall.", "The first major test came in June. Children watched from a covered walkway as the gardens slowly filled. The shop owner kept an eye on the doorstep but left the books where they were. A little water gathered near the fountain and disappeared by the afternoon. During a much stronger storm in August, however, the water reached the shop again, although it did not rise as high as before.", "Residents now help clear leaves from the entrances to the gardens. The town also checks the condition of the soil after each market season. A garden packed hard by hundreds of feet will hold less water than one whose soil remains loose. The square has earned the nickname of the town sponge, but the shop owner has kept the high shelf. He likes the new gardens, especially their yellow flowers, and he is equally fond of having somewhere safe to put the books when the weather is unusually bad."], "qs": [{"q": "Why were the books moved?", "o": ["Traders needed more room", "The shelf was being painted", "The books were on sale", "Water collected outside the door"], "a": "D", "e": "<b>Water collected outside the door</b>. Paragraph 1 · <i>Whenever heavy rain fell on the town of An Phu, the owner of a stationery shop carried the boxes of exercise books nearest the door to a high shelf. The shop stood beside a square covered with smooth stone.</i>", "t": "Detail", "p": [1]}, {"q": "What problem might larger pipes create?", "o": ["Less room for flowers", "A shortage of drinking water", "Increased flooding near the canal", "More expensive exercise books"], "a": "C", "e": "<b>Increased flooding near the canal</b>. Paragraph 2 · <i>Then an engineer asked where that water would go. The existing pipes led to a narrow canal beside another neighbourhood. Sending more water there during the busiest part of a storm might simply move the problem from one group of residents to another.</i>", "t": "Detail", "p": [2]}, {"q": "Why were gardens lower than the paths?", "o": ["To hold rain for a while", "To allow vans to park", "To keep bicycles off the paths", "To make trees taller"], "a": "A", "e": "<b>To hold rain for a while</b>. Paragraph 3 · <i>A landscape designer proposed keeping some water in the square temporarily. Her drawing showed shallow gardens along two edges, with paths between them and a central area for the weekly market. The gardens would sit slightly below the surrounding pavement.</i>", "t": "Detail", "p": [3]}, {"q": "In paragraph 3, what does “them” refer to in “paths between them”?", "o": ["The boxes", "The market traders", "The drains", "The shallow gardens"], "a": "D", "e": "<b>The shallow gardens</b>. Paragraph 3 · <i>A landscape designer proposed keeping some water in the square temporarily. Her drawing showed shallow gardens along two edges, with paths between them and a central area for the weekly market.</i>", "t": "Reference", "p": [3]}, {"q": "What was the purpose of using wooden boxes?", "o": ["To carry plants home", "To mark the deepest flood levels", "To close a road for repairs", "To test a life-size layout"], "a": "D", "e": "<b>To test a life-size layout</b>. Paragraph 4 · <i>Market traders were worried about losing space, particularly during the festival season. The designer borrowed wooden boxes and used them to mark the proposed gardens on a busy Sunday morning. Within an hour it was clear that the original plan left too little room for a delivery van to turn.</i>", "t": "Detail", "p": [4]}, {"q": "How was the delivery problem solved?", "o": ["A garden was moved", "The fountain was removed", "The market changed days", "Vans were banned"], "a": "A", "e": "<b>A garden was moved</b>. Paragraph 4 · <i>Within an hour it was clear that the original plan left too little room for a delivery van to turn. Moving one garden a few metres towards the fountain allowed the driver to reach every stall.</i>", "t": "Detail", "p": [4]}, {"q": "What happened in August?", "o": ["Flooding was less severe", "Water reached the highest shelf", "The shop closed permanently", "The market was cancelled"], "a": "A", "e": "<b>Flooding was less severe</b>. Paragraph 5 · <i>A little water gathered near the fountain and disappeared by the afternoon. During a much stronger storm in August, however, the water reached the shop again, although it did not rise as high as before.</i>", "t": "Detail", "p": [5]}, {"q": "The expression “packed hard” in paragraph 6 is closest in meaning to ____.", "o": ["washed away", "freshly dug", "pressed firmly", "covered in flowers"], "a": "C", "e": "<b>pressed firmly</b>. Paragraph 6 · <i>The town also checks the condition of the soil after each market season. A garden packed hard by hundreds of feet will hold less water than one whose soil remains loose. The square has earned the nickname of the town sponge, but the shop owner has kept the high shelf.</i>", "t": "Vocabulary", "p": [6]}, {"q": "What does keeping the shelf suggest?", "o": ["He wants to display the new plants", "He knows the design has limits", "He expects no future storms", "He dislikes the yellow flowers"], "a": "B", "e": "<b>He knows the design has limits</b>. Paragraph 6 · <i>A garden packed hard by hundreds of feet will hold less water than one whose soil remains loose. The square has earned the nickname of the town sponge, but the shop owner has kept the high shelf. He likes the new gardens, especially their yellow flowers, and he is equally fond of having somewhere safe to put the books when the weather is unusually bad.</i>", "t": "Inference", "p": [6]}, {"q": "Which idea best describes the project?", "o": ["Removing the market to prevent floods", "Turning shops into gardens", "Managing rain by slowing its movement", "Sending all rain directly to a canal"], "a": "C", "e": "The best answer is <b>“Managing rain by slowing its movement”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "413 words · 10 questions · 15 minutes", "title": "The last bag on the street", "paras": ["Early on collection day, residents of Lane Seven put out bags of rubbish beside their front doors. By breakfast time a small truck had usually taken everything away. The system seemed to work well until a school group followed the truck on a map. Its final destination was a disposal site almost forty kilometres away, beside a village that none of the children had visited.", "The children asked their teacher whether it would be possible to send fewer bags there. Their first suggestion was to organise a competition between households. The family producing the smallest number of bags would win a basket of fruit. Before announcing the rules, the teacher gave each group a different kind of shopping bag and asked them to fill it with old newspapers.", "One group managed to fit three times as much paper into its bag as another. A student pointed out that her family could easily win the competition by buying larger bags. Another lived with seven relatives and wondered how they could compete fairly with a person living alone. The class abandoned the prize and began looking for a change that each household could measure against its own starting point.", "Twenty families agreed to weigh their ordinary rubbish for a week. They then spent a month trying to reduce the weight. A restaurant owner showed neighbours how to plan purchases around the food they already had. Several families began sharing large packets of vegetables. Others separated clean paper and metal for a collector who visited on Saturday mornings.", "When the families weighed their rubbish again, most reported a reduction. One household proudly announced that it had cut the weight in half. During a conversation with the children, however, the father explained that he had started taking unwanted packaging to a bin outside his office. His street looked cleaner, but the same material was still making a journey to the disposal site.", "The class decided to add a question to the final survey. Where did the missing material go? Answers included meals made from yesterday's rice, jars holding pencils and boxes waiting for the paper collector. Some changes had prevented waste from being produced, while others had simply changed its destination. Both the children and their neighbours found the difference worth discussing. The truck still travels down Lane Seven, but people now talk about what they buy as often as they talk about what they throw away. The basket of fruit was shared at the last meeting."], "qs": [{"q": "What surprised the children about the collection system?", "o": ["How early school began", "The route the driver took", "Its final destination", "How many trucks arrived"], "a": "C", "e": "<b>Its final destination</b>. Paragraph 1 · <i>The system seemed to work well until a school group followed the truck on a map. Its final destination was a disposal site almost forty kilometres away, beside a village that none of the children had visited.</i>", "t": "Detail", "p": [1]}, {"q": "What was originally going to earn a prize?", "o": ["Putting out the fewest bags", "Walking to the village", "Collecting fruit", "Using only newspapers"], "a": "A", "e": "<b>Putting out the fewest bags</b>. Paragraph 2 · <i>The children asked their teacher whether it would be possible to send fewer bags there. Their first suggestion was to organise a competition between households.</i>", "t": "Detail", "p": [2]}, {"q": "Why was bag counting unreliable?", "o": ["The bags were transparent", "Bags held different amounts", "The truck came too late", "Children could not read maps"], "a": "B", "e": "<b>Bags held different amounts</b>. Paragraph 3 · <i>One group managed to fit three times as much paper into its bag as another. A student pointed out that her family could easily win the competition by buying larger bags. Another lived with seven relatives and wondered how they could compete fairly with a person living alone.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “abandoned” in paragraph 3 is closest in meaning to ____.", "o": ["announced", "paid for", "gave up", "repeated"], "a": "C", "e": "<b>gave up</b>. Paragraph 3 · <i>Another lived with seven relatives and wondered how they could compete fairly with a person living alone. The class abandoned the prize and began looking for a change that each household could measure against its own starting point.</i>", "t": "Vocabulary", "p": [3]}, {"q": "How was progress measured?", "o": ["By comparing the volume of bins on each street", "By tracking household waste by weight", "By adding up shopping bills", "By measuring the length of the street"], "a": "B", "e": "<b>By tracking household waste by weight</b>. Paragraph 4 · <i>Twenty families agreed to weigh their ordinary rubbish for a week. They then spent a month trying to reduce the weight. A restaurant owner showed neighbours how to plan purchases around the food they already had.</i>", "t": "Detail", "p": [4]}, {"q": "What does “They” refer to in paragraph 4?", "o": ["The school staff", "The participating families", "The packets of vegetables", "The collectors"], "a": "B", "e": "<b>The participating families</b>. Paragraph 4 · <i>Twenty families agreed to weigh their ordinary rubbish for a week. They then spent a month trying to reduce the weight.</i>", "t": "Reference", "p": [4]}, {"q": "Why was one family's result misleading?", "o": ["The students recorded the wrong week", "The family had left town", "Rubbish was collected twice", "Wrappers went into another bin"], "a": "D", "e": "<b>Wrappers went into another bin</b>. Paragraph 5 · <i>One household proudly announced that it had cut the weight in half. During a conversation with the children, however, the father explained that he had started taking unwanted packaging to a bin outside his office. His street looked cleaner, but the same material was still making a journey to the disposal site.</i>", "t": "Detail", "p": [5]}, {"q": "What did the extra survey question explore?", "o": ["How to build a disposal site", "Where discarded material went", "How much fruit the students ate", "How far the collection team travelled"], "a": "B", "e": "<b>Where discarded material went</b>. Paragraph 6 · <i>The class decided to add a question to the final survey. Where did the missing material go?</i>", "t": "Detail", "p": [6]}, {"q": "What can be inferred about the project?", "o": ["It led to an individual winner", "It encouraged people to buy larger bins", "It stopped the collection service", "It encouraged thoughtful shopping"], "a": "D", "e": "<b>It encouraged thoughtful shopping</b>. Paragraph 6 · <i>Both the children and their neighbours found the difference worth discussing. The truck still travels down Lane Seven, but people now talk about what they buy as often as they talk about what they throw away. The basket of fruit was shared at the last meeting.</i>", "t": "Inference", "p": [6]}, {"q": "What does the article mainly examine?", "o": ["How to check for real waste reductions", "How to organise efficient rubbish collection", "How fruit is delivered to schools", "Why large families should pay more"], "a": "A", "e": "The best answer is <b>“How to check for real waste reductions”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "416 words · 10 questions · 15 minutes", "title": "Shade on the way home", "paras": ["At the end of the school day, pupils in a riverside district could choose between two routes to the bus station. The direct route took eleven minutes along a wide street lined with shops. The other followed an older road, passed a temple and crossed a small park. It took nearly twice as long. On hot afternoons, however, a surprising number of pupils chose the longer walk.", "A geography teacher asked her class to investigate the choice. Each group carried a simple thermometer and a paper map. Over five afternoons, groups walked both routes at the same time, stopping at agreed points to record the temperature and describe their surroundings. They noted whether they were standing under a tree, beside a wall or in sunlight reflected from a shop window.", "The temperature readings differed less than the class expected. At several stops the air was almost equally warm on both routes. Yet students described the shaded road as far more comfortable. Their teacher explained that a thermometer measuring air temperature in a protected position would not capture every influence on a walker. Direct sunshine, air movement and heat from nearby surfaces could all affect how the journey felt.", "The pupils next marked places where pedestrians had to stand still. The longest wait occurred at a crossing near the station, where the traffic lights sometimes took more than two minutes to change. There was a mature tree nearby, but its shadow fell across an empty car park during the afternoon. A photograph taken in the morning would have given a very different impression of the same crossing.", "When the district asked for suggestions, the class proposed a small roof above the waiting area and new trees along the direct route. The roof would offer immediate protection while the trees grew. A shopkeeper worried that branches would hide her sign. She joined the pupils on a walk and suggested two places where trees could shade the pavement without blocking the entrances to businesses.", "The district has approved the roof and is still considering the planting costs. Next summer the class plans to repeat its walks and interview passengers who use the crossing regularly. A shorter journey may save time, but a comfortable place to wait could matter just as much to somebody carrying a heavy bag. The pupils have learnt to ask a question that was missing from the original map. What happens on this particular part of the street at the time when people actually use it?"], "qs": [{"q": "What was unusual about the pupils' choice?", "o": ["They went farther in the heat", "They always preferred the shops", "They walked only in the morning", "They changed buses to avoid walking"], "a": "A", "e": "<b>They went farther in the heat</b>. Paragraph 1 · <i>At the end of the school day, pupils in a riverside district could choose between two routes to the bus station. The direct route took eleven minutes along a wide street lined with shops.</i>", "t": "Detail", "p": [1]}, {"q": "Why did groups walk simultaneously?", "o": ["To race to the station", "To see which group moved faster", "To match weather conditions", "To finish before school"], "a": "C", "e": "<b>To match weather conditions</b>. Paragraph 2 · <i>Each group carried a simple thermometer and a paper map. Over five afternoons, groups walked both routes at the same time, stopping at agreed points to record the temperature and describe their surroundings. They noted whether they were standing under a tree, beside a wall or in sunlight reflected from a shop window.</i>", "t": "Detail", "p": [2]}, {"q": "What was unexpected about the readings?", "o": ["The direct road was freezing", "Air temperatures were often similar", "The park was always warmer", "The instruments stopped working"], "a": "B", "e": "<b>Air temperatures were often similar</b>. Paragraph 3 · <i>The temperature readings differed less than the class expected. At several stops the air was almost equally warm on both routes. Yet students described the shaded road as far more comfortable.</i>", "t": "Detail", "p": [3]}, {"q": "The expression “capture” in paragraph 3 is closest in meaning to ____.", "o": ["reflect fully", "change suddenly", "hold tightly", "photograph secretly"], "a": "A", "e": "<b>reflect fully</b>. Paragraph 3 · <i>Yet students described the shaded road as far more comfortable. Their teacher explained that a thermometer measuring air temperature in a protected position would not capture every influence on a walker. Direct sunshine, air movement and heat from nearby surfaces could all affect how the journey felt.</i>", "t": "Vocabulary", "p": [3]}, {"q": "Why was the nearby tree less useful in the afternoon?", "o": ["Its roots damaged the pavement", "Its shade missed the queue", "Its branches had been cut", "The lights had been removed"], "a": "B", "e": "<b>Its shade missed the queue</b>. Paragraph 4 · <i>The longest wait occurred at a crossing near the station, where the traffic lights sometimes took more than two minutes to change. There was a mature tree nearby, but its shadow fell across an empty car park during the afternoon. A photograph taken in the morning would have given a very different impression of the same crossing.</i>", "t": "Detail", "p": [4]}, {"q": "What does “its” refer to in paragraph 4?", "o": ["The station's", "The car park's", "The map's", "The mature tree's"], "a": "D", "e": "<b>The mature tree's</b>. Paragraph 4 · <i>The pupils next marked places where pedestrians had to stand still. The longest wait occurred at a crossing near the station, where the traffic lights sometimes took more than two minutes to change. There was a mature tree nearby, but its shadow fell across an empty car park during the afternoon.</i>", "t": "Reference", "p": [4]}, {"q": "Why suggest both a roof and trees?", "o": ["The roof would collect water for the trees", "The park was about to close", "Trees take time to grow", "The trees would support the roof"], "a": "C", "e": "<b>Trees take time to grow</b>. Paragraph 5 · <i>When the district asked for suggestions, the class proposed a small roof above the waiting area and new trees along the direct route. The roof would offer immediate protection while the trees grew.</i>", "t": "Detail", "p": [5]}, {"q": "How did the shopkeeper contribute?", "o": ["She let pupils wait inside her shop", "She changed the bus route", "She bought thermometers", "She suggested where to plant"], "a": "D", "e": "<b>She suggested where to plant</b>. Paragraph 5 · <i>A shopkeeper worried that branches would hide her sign. She joined the pupils on a walk and suggested two places where trees could shade the pavement without blocking the entrances to businesses.</i>", "t": "Detail", "p": [5]}, {"q": "What is still undecided?", "o": ["The expense of planting", "The location of the station", "The approval of the roof", "The number of routes"], "a": "A", "e": "<b>The expense of planting</b>. Paragraph 6 · <i>The district has approved the roof and is still considering the planting costs. Next summer the class plans to repeat its walks and interview passengers who use the crossing regularly.</i>", "t": "Detail", "p": [6]}, {"q": "What is the broader lesson?", "o": ["People should travel only in the cool of the day", "Air temperature predicts every comfort level", "All streets should have identical trees", "Design should reflect how people use a place"], "a": "D", "e": "The best answer is <b>“Design should reflect how people use a place”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "414 words · 10 questions · 15 minutes", "title": "The repair ticket in the kitchen drawer", "paras": ["A year after buying a new refrigerator, Hoa found a folded piece of paper in her kitchen drawer. It was a repair estimate for her previous machine. At the time, replacing the refrigerator had seemed an obvious choice. The new model used less electricity and the shop offered free delivery. Finding the estimate made her wonder how much difference her decision had actually made to the environment.", "Her first step was to compare electricity bills. The amount paid had fallen slightly, but the price of electricity had changed twice during the year. She therefore looked at the number of units used instead. Even this comparison was difficult. Her son had moved away to college, the family had bought a fan and the previous summer had been especially hot.", "An engineering student living next door offered to help. He explained that a label on a refrigerator gives an estimate based on standard conditions. In a real kitchen, the result depends partly on how often the door is opened and how much warm food is put inside. A label can help compare similar machines in a shop without promising an exact saving in every home.", "The student also drew a line across a sheet of paper. At one end he wrote the names of materials needed to make a refrigerator. At the other he drew a small truck carrying an old machine away. Between them he marked the years of everyday use. Hoa had been thinking mainly about the middle of the line. Making, transporting and eventually dealing with an appliance also require energy and resources.", "They could not calculate a precise answer for the old refrigerator. Nobody knew how much longer it would have worked after the proposed repair. The shop could tell them where it had sent the machine, but had no detailed record of which parts had been recovered. Hoa decided to apply what she had learnt to a smaller decision that was still open.", "Her electric kettle had begun to leak. Before ordering another one, she asked a qualified repairer about the cost of replacing the damaged part and whether the kettle would be safe to use afterwards. The repair was inexpensive and came with a short guarantee. She knows that another appliance might lead to a different decision. The useful change is that she now asks about the likely life of a repair as well as the price and efficiency of a replacement. She keeps both estimates in the same drawer."], "qs": [{"q": "What started Hoa's investigation?", "o": ["A broken fan", "A school assignment", "A complaint about delivery", "An old estimate for repairs"], "a": "D", "e": "<b>An old estimate for repairs</b>. Paragraph 1 · <i>A year after buying a new refrigerator, Hoa found a folded piece of paper in her kitchen drawer. It was a repair estimate for her previous machine. At the time, replacing the refrigerator had seemed an obvious choice.</i>", "t": "Detail", "p": [1]}, {"q": "Why were amounts paid hard to compare?", "o": ["The shop offered a refund", "The house was sold", "Electricity prices had changed", "The bills were lost"], "a": "C", "e": "<b>Electricity prices had changed</b>. Paragraph 2 · <i>Her first step was to compare electricity bills. The amount paid had fallen slightly, but the price of electricity had changed twice during the year. She therefore looked at the number of units used instead.</i>", "t": "Detail", "p": [2]}, {"q": "What else affected household energy use?", "o": ["A shorter street", "A change in the local electricity supplier", "A change in household size", "A new kitchen drawer"], "a": "C", "e": "<b>A change in household size</b>. Paragraph 2 · <i>Her first step was to compare electricity bills. The amount paid had fallen slightly, but the price of electricity had changed twice during the year.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “standard” in paragraph 3 is closest in meaning to ____.", "o": ["controlled and uniform", "unusually expensive", "outdated", "private"], "a": "A", "e": "<b>controlled and uniform</b>. Paragraph 3 · <i>An engineering student living next door offered to help. He explained that a label on a refrigerator gives an estimate based on standard conditions. In a real kitchen, the result depends partly on how often the door is opened and how much warm food is put inside.</i>", "t": "Vocabulary", "p": [3]}, {"q": "What is a label useful for?", "o": ["Predicting every household bill", "Estimating the cost of spare parts locally", "Identifying previous owners", "Comparisons under equal conditions"], "a": "D", "e": "<b>Comparisons under equal conditions</b>. Paragraph 3 · <i>An engineering student living next door offered to help. He explained that a label on a refrigerator gives an estimate based on standard conditions. In a real kitchen, the result depends partly on how often the door is opened and how much warm food is put inside.</i>", "t": "Detail", "p": [3]}, {"q": "Why did the student draw a line?", "o": ["To plan a delivery route", "To show stages across an appliance's life", "To calculate the size of the kitchen", "To illustrate a price rise"], "a": "B", "e": "<b>To show stages across an appliance's life</b>. Paragraph 4 · <i>The student also drew a line across a sheet of paper. At one end he wrote the names of materials needed to make a refrigerator.</i>", "t": "Detail", "p": [4]}, {"q": "What does “them” refer to in paragraph 4?", "o": ["The two ends of the line", "Two refrigerator doors", "Two bills", "The student and his neighbour"], "a": "A", "e": "<b>The two ends of the line</b>. Paragraph 4 · <i>At one end he wrote the names of materials needed to make a refrigerator. At the other he drew a small truck carrying an old machine away. Between them he marked the years of everyday use.</i>", "t": "Reference", "p": [4]}, {"q": "What information was unavailable?", "o": ["The model recommended by the repair shop", "The extra life a repair could give", "Whether Hoa owned a kettle", "Where the old machine had been sent"], "a": "B", "e": "<b>The extra life a repair could give</b>. Paragraph 5 · <i>They could not calculate a precise answer for the old refrigerator. Nobody knew how much longer it would have worked after the proposed repair.</i>", "t": "Detail", "p": [5]}, {"q": "What can be inferred from Hoa's later decision?", "o": ["She thinks repairing is always preferable", "She considers safety and lifespan too", "She no longer uses electricity", "She now buys only the cheapest appliance available"], "a": "B", "e": "<b>She considers safety and lifespan too</b>. Paragraph 6 · <i>Her electric kettle had begun to leak. Before ordering another one, she asked a qualified repairer about the cost of replacing the damaged part and whether the kettle would be safe to use afterwards. The repair was inexpensive and came with a short guarantee.</i>", "t": "Inference", "p": [6]}, {"q": "Which issue does the passage examine?", "o": ["The best method of selling kitchen equipment", "How to reduce energy use through cooking habits", "How to decide between repair and replacement", "The difficulties of living near a college"], "a": "C", "e": "The best answer is <b>“How to decide between repair and replacement”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep19-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep19-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep19-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep19-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Complete the phrase for “khí hậu”. <i>a changing ____</i>", "o": ["drought", "climate", "forest", "ecosystem"], "a": "B", "e": "<b>a changing climate</b> · the typical weather of a place over many years."}, {"q": "Which expression best matches “a decline in environmental quality”?", "o": ["pollution", "adaptation", "drought", "degradation"], "a": "D", "e": "<b>degradation</b> (n) · sự suy thoái. Example: <i>land degradation</i>."}, {"q": "Choose the word or phrase for this definition. <i>living things interacting with each other and their surroundings</i>", "o": ["environment", "mitigation", "sustainability", "ecosystem"], "a": "D", "e": "<b>ecosystem</b> (n) · hệ sinh thái. Example: <i>a coastal ecosystem</i>."}, {"q": "Complete the phrase for “sự giảm nhẹ tác động”. <i>climate ____</i>", "o": ["emission", "environment", "mitigation", "waste"], "a": "C", "e": "<b>climate mitigation</b> · action to reduce the causes of climate change."}, {"q": "Complete the phrase for “năng lượng”. <i>save ____</i>", "o": ["energy", "climate", "waste", "degradation"], "a": "A", "e": "<b>save energy</b> · power used to provide heat, light or movement."}, {"q": "Choose the word or phrase for this definition. <i>action to reduce the causes of climate change</i>", "o": ["mitigation", "carbon footprint", "environment", "forest"], "a": "A", "e": "<b>mitigation</b> (n) · sự giảm nhẹ tác động. Example: <i>climate mitigation</i>."}, {"q": "Which expression best matches “the total greenhouse gases linked to a person or activity”?", "o": ["flood", "carbon footprint", "emission", "climate"], "a": "B", "e": "<b>carbon footprint</b> (n phr) · dấu chân carbon. Example: <i>reduce a carbon footprint</i>."}, {"q": "Which term means “the surroundings in which living things exist”?", "o": ["ecosystem", "environment", "resource", "carbon footprint"], "a": "B", "e": "<b>environment</b> (n) · môi trường. Example: <i>protect the environment</i>."}, {"q": "Complete the phrase for “tái chế”. <i>____ paper</i>", "o": ["carbon footprint", "adaptation", "recycle", "waste"], "a": "C", "e": "<b>recycle paper</b> · process used materials to make new products."}, {"q": "Which term means “power used to provide heat, light or movement”?", "o": ["pollution", "energy", "environment", "waste"], "a": "B", "e": "<b>energy</b> (n) · năng lượng. Example: <i>save energy</i>."}, {"q": "Which expression best matches “a useful supply of something”?", "o": ["drought", "degradation", "resource", "climate"], "a": "C", "e": "<b>resource</b> (n) · tài nguyên. Example: <i>natural resources</i>."}, {"q": "Choose the word or phrase for this definition. <i>harmful substances entering the environment</i>", "o": ["pollution", "energy", "waste", "climate"], "a": "A", "e": "<b>pollution</b> (n) · ô nhiễm. Example: <i>air pollution</i>."}, {"q": "Choose the word or phrase for this definition. <i>naturally replaced as it is used</i>", "o": ["energy", "mitigation", "drought", "renewable"], "a": "D", "e": "<b>renewable</b> (adj) · có khả năng tái tạo. Example: <i>renewable energy</i>."}, {"q": "Which expression best matches “water spreading over normally dry land”?", "o": ["ecosystem", "pollution", "waste", "flood"], "a": "D", "e": "<b>flood</b> (n) · lũ lụt. Example: <i>a severe flood</i>."}, {"q": "Complete the phrase for “sự suy thoái”. <i>land ____</i>", "o": ["ecosystem", "mitigation", "degradation", "sustainability"], "a": "C", "e": "<b>land degradation</b> · a decline in environmental quality."}, {"q": "Which term means “adjustment to actual or expected climate effects”?", "o": ["ecosystem", "adaptation", "degradation", "flood"], "a": "B", "e": "<b>adaptation</b> (n) · sự thích ứng. Example: <i>climate adaptation</i>."}, {"q": "Choose the word or phrase for this definition. <i>a large area covered with trees</i>", "o": ["forest", "flood", "sustainability", "ecosystem"], "a": "A", "e": "<b>forest</b> (n) · rừng. Example: <i>protect a forest</i>."}, {"q": "Which expression best matches “the release of a gas into the air”?", "o": ["drought", "ecosystem", "adaptation", "emission"], "a": "D", "e": "<b>emission</b> (n) · lượng chất phát thải. Example: <i>carbon emissions</i>."}, {"q": "Which expression best matches “process used materials to make new products”?", "o": ["sustainability", "environment", "recycle", "renewable"], "a": "C", "e": "<b>recycle</b> (v) · tái chế. Example: <i>recycle paper</i>."}, {"q": "Which term means “unwanted material that is thrown away”?", "o": ["mitigation", "waste", "carbon footprint", "flood"], "a": "B", "e": "<b>waste</b> (n v) · rác thải hoặc lãng phí. Example: <i>reduce waste</i>."}, {"q": "Choose the word or phrase for this definition. <i>the typical weather of a place over many years</i>", "o": ["environment", "sustainability", "climate", "forest"], "a": "C", "e": "<b>climate</b> (n) · khí hậu. Example: <i>a changing climate</i>."}, {"q": "Which term means “a long period with too little rain”?", "o": ["drought", "carbon footprint", "mitigation", "emission"], "a": "A", "e": "<b>drought</b> (n) · hạn hán. Example: <i>a prolonged drought</i>."}, {"q": "Complete the phrase for “rừng”. <i>protect a ____</i>", "o": ["forest", "sustainability", "carbon footprint", "mitigation"], "a": "A", "e": "<b>protect a forest</b> · a large area covered with trees."}, {"q": "Which term means “the ability to continue without exhausting resources”?", "o": ["climate", "carbon footprint", "forest", "sustainability"], "a": "D", "e": "<b>sustainability</b> (n) · tính bền vững. Example: <i>environmental sustainability</i>."}, {"q": "Complete the phrase for “ô nhiễm”. <i>air ____</i>", "o": ["sustainability", "emission", "pollution", "flood"], "a": "C", "e": "<b>air pollution</b> · harmful substances entering the environment."}, {"q": "If I ____ nearer the park, I would walk there every day.", "o": ["lived", "had live", "will live", "live"], "a": "A", "e": "Use the past form for an imaginary current situation even when referring to today. If I <b>lived</b> nearer the park, I would walk there every day."}, {"q": "If they had built the bridge in 2015, we ____ it now.", "o": ["could have use", "could use", "will using", "would used"], "a": "B", "e": "A different past decision can have an imagined present consequence. If they had built the bridge in 2015, we <b>could use</b> it now."}, {"q": "If it had rained last night, the tank ____ by dawn.", "o": ["would fill yesterday", "would have filling", "would have filled", "will have fill"], "a": "C", "e": "Use a perfect modal to describe an unreal result at a finished past time. If it had rained last night, the tank <b>would have filled</b> by dawn."}, {"q": "I wish the neighbours ____ their engines off when waiting.", "o": ["will turning", "would turning", "would turn", "would turned"], "a": "C", "e": "Use would when asking for a change in another person's repeated behaviour. I wish the neighbours <b>would turn</b> their engines off when waiting."}, {"q": "If we had repaired the pipe yesterday, it ____ now.", "o": ["would not have leak", "would not leaking", "will not leaking", "would not be leaking"], "a": "D", "e": "A different past decision can have an imagined present consequence. If we had repaired the pipe yesterday, it <b>would not be leaking</b> now."}, {"q": "If the sun ____ tomorrow, we will dry the clothes outside.", "o": ["shining", "will shine", "shines", "would shine"], "a": "C", "e": "Use present simple in an open future condition. The result can contain will. If the sun <b>shines</b> tomorrow, we will dry the clothes outside."}, {"q": "I wish I ____ the meeting about the park last Monday.", "o": ["have attend", "had attended", "would attend", "attend"], "a": "B", "e": "Refer to a missed opportunity using had and a past participle. I wish I <b>had attended</b> the meeting about the park last Monday."}, {"q": "What ____ if the forest disappeared?", "o": ["would happened", "would happen", "would to happen", "will happening"], "a": "B", "e": "Use a modal with a base verb in the result clause. Could indicates a possible benefit. What <b>would happen</b> if the forest disappeared?"}, {"q": "The birds might ____ elsewhere last spring if the pond had dried up.", "o": ["have nested", "had nested", "have nest", "nesting"], "a": "A", "e": "Use a perfect modal to describe an unreal result at a finished past time. The birds might <b>have nested</b> elsewhere last spring if the pond had dried up."}, {"q": "We will check the garden if the storm ____ before noon.", "o": ["ending", "ends", "will end", "would end"], "a": "B", "e": "Use present simple in an open future condition. The result can contain will. We will check the garden if the storm <b>ends</b> before noon."}, {"q": "My flat has no balcony. I wish it ____ one.", "o": ["will have", "had", "had have", "has"], "a": "B", "e": "Use a past form to express dissatisfaction with a present situation. My flat has no balcony. I wish it <b>had</b> one."}, {"q": "If I were in charge, I ____ a weekly repair service.", "o": ["would organise", "organised to", "would organising", "will organised"], "a": "A", "e": "Use a modal with a base verb in the result clause. Could indicates a possible benefit. If I were in charge, I <b>would organise</b> a weekly repair service."}, {"q": "If the factory ____ less waste, the river would be cleaner.", "o": ["produces", "produced", "would produced", "will produce"], "a": "B", "e": "Use the past form for an imaginary current situation even when referring to today. If the factory <b>produced</b> less waste, the river would be cleaner."}, {"q": "I wish we ____ enough space for a garden today.", "o": ["had having", "have", "can have had", "had"], "a": "D", "e": "Use a past form to express dissatisfaction with a present situation. I wish we <b>had</b> enough space for a garden today."}, {"q": "Which sentence links a past choice to a present result?", "o": ["If we had kept the trees, we would have shade now.", "If we had more space, we would plant trees now.", "If we had kept the trees, we would have had shade last June.", "If we keep the trees, we will have shade next year."], "a": "A", "e": "A different past decision can have an imagined present consequence. <b>If we had kept the trees, we would have shade now.</b>"}, {"q": "Three more recycling bins ____ last week.", "o": ["was added", "have adding", "were added", "are add"], "a": "C", "e": "Use the passive for the thing affected by a past decision. Three more recycling bins <b>were added</b> last week."}, {"q": "We wish we ____ those trees down last year.", "o": ["won't cut", "don't cut", "haven't cutting", "hadn't cut"], "a": "D", "e": "Refer to a missed opportunity using had and a past participle. We wish we <b>hadn't cut</b> those trees down last year."}, {"q": "If the town ____ the river earlier, the fish might have survived.", "o": ["has cleaned", "would clean", "will clean", "had cleaned"], "a": "D", "e": "A condition that did not happen in the past uses the past perfect. If the town <b>had cleaned</b> the river earlier, the fish might have survived."}, {"q": "If I had ____ the leak, I would have reported it.", "o": ["saw", "see", "seeing", "seen"], "a": "D", "e": "A condition that did not happen in the past uses the past perfect. If I had <b>seen</b> the leak, I would have reported it."}, {"q": "If the old wall ____ last summer, the flood might have caused less damage.", "o": ["had been repaired", "had repair", "would repaired", "has been repaired"], "a": "A", "e": "The wall received the action. The unreal past condition requires had been + past participle. If the old wall <b>had been repaired</b> last summer, the flood might have caused less damage."}, {"q": "The wetland ____ by a local group in 2010.", "o": ["were protected", "was protecting", "was protected", "has been protected"], "a": "C", "e": "Use the passive for the thing affected by a past decision. The wetland <b>was protected</b> by a local group in 2010."}, {"q": "I wish people ____ litter beside the canal.", "o": ["do not leaving", "will leaving", "would not left", "would not leave"], "a": "D", "e": "Use would when asking for a change in another person's repeated behaviour. I wish people <b>would not leave</b> litter beside the canal."}, {"q": "If we had packed bottles, we ____ any water yesterday.", "o": ["wouldn't buying", "wouldn't have buy", "wouldn't have bought", "won't bought"], "a": "C", "e": "Use a perfect modal to describe an unreal result at a finished past time. If we had packed bottles, we <b>wouldn't have bought</b> any water yesterday."}, {"q": "If the route were flatter, more children ____ to school.", "o": ["could cycle", "would to cycle", "could cycled", "would cycling"], "a": "A", "e": "Use a modal with a base verb in the result clause. Could indicates a possible benefit. If the route were flatter, more children <b>could cycle</b> to school."}, {"q": "I wish my street ____ quieter at night.", "o": ["were", "has", "is", "will be"], "a": "A", "e": "Use a past form to express dissatisfaction with a present situation. I wish my street <b>were</b> quieter at night."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep19-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>

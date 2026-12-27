@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSTEP Unit 16 · Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: full-width app — compact banner, sticky tab bar, each tab uses the full screen with sub-tabs and two-column work areas (theory | practice); Reading is a full-height split screen */
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --fg:#17292b; --muted:#557074; --line:#d6e5e3;
+  --accent:#0d7277; --accent-soft:#e0f2f0; --ok:#1d7a4a; --ok-soft:#e5f4ec; --bad:#c2412f; --bad-soft:#fdece8;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --hl:#ffeaa0;
+  --hero:#0a4f54; --hero-2:#0d6b70; --on-hero:#ffffff; --sun:#ffc53d; --coral:#ff7a59; --lilac:#7c6cf0;
+  --t1:#d8f0ed; --t2:#ffe3da; --t3:#fff0c7; --t4:#e7e3ff; --ink:#163235;
+  --f-head:"Lexend", "Source Sans 3", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162425; --fg:#e3eeed; --muted:#93acaf; --line:#27393b;
+  --accent:#5fd0c7; --accent-soft:#173a3a; --ok:#5cc28c; --ok-soft:#173326; --bad:#f08a76; --bad-soft:#3b1f1a;
+  --warn:#f0c060; --warn-soft:#3a2f17; --hl:#5a4a16;
+  --hero:#08393d; --hero-2:#0b4f53; --on-hero:#ffffff; --sun:#ffcf5c; --coral:#ff8a6c; --lilac:#a497ff;
+  --t1:#163d3b; --t2:#40261f; --t3:#3d3418; --t4:#29264a; --ink:#0c2224; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h2,h3,h4{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:24px} h3{font-size:18px} h4{font-size:16px}
+ul{margin:0;padding-left:20px} li + li{margin-top:3px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/22px 22px,linear-gradient(120deg,var(--hero),var(--hero-2));color:var(--on-hero);padding-inline:24px;padding-block:14px}
+.hero-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.hero .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hero .badge{background:var(--sun);color:var(--ink);font-family:var(--f-head);font-weight:700;padding:3px 11px;border-radius:999px;font-size:14px;align-self:center}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--coral) 62%,var(--coral) 92%,transparent 92%);padding:0 4px}
+.hero .vi-t{font-family:var(--f-head);color:var(--sun);font-weight:600;font-size:18px}
+.hero .meta{font-size:14px;opacity:.9}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs-in{display:flex;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px 7px;color:var(--muted);font-weight:600;white-space:nowrap;font-size:15px;display:flex;gap:7px;align-items:center}
+.tab .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;background:var(--surface)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+main{padding-inline:24px;padding-block:18px 32px}
+section.pane{display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--muted);margin-top:4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.box > * + *{margin-top:12px}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.abbr{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pager{display:flex;justify-content:flex-end;padding:0 24px 32px}
+.sub{font-family:var(--f-head);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cols2{display:flex;flex-direction:column;gap:16px}
+.side{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.side > .sticky{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* sub-tabs */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.subtabs button .cnt{font-size:12px;opacity:.8}
+
+/* icons & spots */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{display:flex;gap:16px;align-items:center}
+.head > div{min-width:0}
+.spot{width:64px;height:64px;flex:none}
+.vi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.vi.c1{background:var(--t1);color:var(--accent)}.vi.c2{background:var(--t2);color:var(--coral)}.vi.c3{background:var(--t3);color:var(--warn)}.vi.c4{background:var(--t4);color:var(--lilac)}
+.wcell{display:flex;gap:10px;align-items:center}
+.box h3 .ic,.box h4 .ic{color:var(--accent);margin-right:6px}
+
+/* theory blocks (from the Speaking / Writing handbooks) */
+.formula{font-family:var(--f-head);font-size:16px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--t4);color:var(--lilac);line-height:1.45}
+.formula.teal{background:var(--accent-soft);color:var(--accent)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:15px}
+.callout b{display:block}
+.callout.tip{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout.warning{border-left-color:var(--warn);background:var(--warn-soft)}
+.example{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:15px}
+.steps{display:grid;gap:6px}
+.steps > div{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--surface)}
+.steps b{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.mini b{display:block;color:var(--accent)} .mini span{font-size:12px;color:var(--muted)} .mini p{font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tone{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.tone.inf{border-top:4px solid var(--ok)} .tone.for{border-top:4px solid var(--accent)}
+.tone p{margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.timeline > div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.timeline b{display:block;color:var(--accent);font-size:16px;font-family:var(--f-head)}
+.structure{display:grid;gap:6px}
+.structure > div{display:grid;grid-template-columns:28px 130px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.structure > div > span{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12px}
+.structure p{color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.word{font-weight:700;white-space:nowrap}
+.pos{color:var(--muted);font-size:13px;margin-left:4px}
+.say{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;padding:0;flex:none}
+.say svg{width:15px;height:15px}
+.vn{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.vn.show,.reveal-all .vn{filter:none;user-select:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font-weight:600;font-size:14px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{perspective:800px;height:160px;border:0;background:none;padding:0;text-align:center}
+.card-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:var(--fg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .vi{width:48px;height:48px;font-size:25px;border-radius:14px;margin-bottom:4px}
+.face .w{font-size:18px;font-weight:700}
+.face .m{font-weight:600}
+.face .c{font-family:var(--f-read);font-style:italic;font-size:15px;color:var(--muted)}
+
+/* click matching */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.pcol{display:flex;flex-direction:column;gap:7px}
+.pcol .lab{margin-bottom:2px}
+.pi{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px;text-align:left;font-size:15.5px;display:flex;gap:8px;align-items:center;min-height:42px;transition:background .15s,border-color .15s}
+.pi:hover:not(:disabled){border-color:var(--accent)}
+.pi.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pi.done{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.pi.err{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+.pi .pn2{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.pi.en{font-weight:700}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* exercises */
+.ex-title{display:flex;gap:8px;align-items:center}
+.q{padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qline{font-family:var(--f-read);font-size:17px;line-height:1.95}
+input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+input.gap{width:170px;max-width:100%;font-family:var(--f-body);font-size:16px;padding:3px 8px}
+input.gap.wide{width:220px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-soft)}
+input[type=text].line{min-width:0;flex:1 1 220px}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.65;font-family:var(--f-read);font-size:16.5px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px;border-radius:6px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{font-size:15px;border-radius:6px;padding:7px 12px;margin-top:6px}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb b.k{color:var(--ok)} .fb.bad b.k{color:var(--bad)}
+.score{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.score small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px dashed var(--accent);color:var(--accent);padding:2px 10px;border-radius:5px;font-weight:600;font-size:15px}
+
+/* grammar table */
+.gtable th{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg);font-family:var(--f-head);background:var(--accent-soft)}
+.gtable th:first-child{width:140px}
+.gtable td:first-child{font-weight:700;color:var(--muted);font-size:14px}
+.fml{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.f-pos{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.f-neg{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.f-q{background:var(--t4);color:var(--lilac);border:1px solid var(--lilac)}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;margin-right:6px;font-size:14px}
+.eg{font-family:var(--f-read);display:block;margin-top:3px}
+.eg b{color:var(--accent)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast > div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.contrast .s{font-family:var(--f-read);font-size:18px;font-weight:600}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* MCQ */
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-child{border-top:0;padding-top:4px}
+.stem{font-weight:600;margin:0 0 8px}
+.stem .n{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.qt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;min-width:16px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done .opt{cursor:default}
+
+/* speaking cards */
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.sq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.sq > * + *{margin-top:10px}
+.sq .qq{font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;gap:10px}
+.sq .qq .n{color:#fff;background:var(--coral);border-radius:6px;padding:0 8px;font-size:14px;height:24px;display:inline-grid;place-items:center;flex:none}
+.rounds{display:flex;flex-wrap:wrap;gap:6px}
+.rounds span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.rounds span.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.struct{font-family:var(--f-read);background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:16px}
+.struct ul{padding-left:18px}
+.model{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;background:var(--ok-soft);padding:12px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.model p + p{margin-top:8px}
+.model .lab{font-family:var(--f-body);margin-bottom:4px}
+.moves{display:grid;gap:5px}
+.moves > div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:baseline;background:var(--bg);border-radius:6px;padding:6px 10px}
+.moves b{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.moves span{font-family:var(--f-read);font-size:16px}
+.body2{display:flex;flex-direction:column;gap:12px}
+
+ul.frames{margin:0;padding-left:18px;font-family:var(--f-read);font-size:15.5px}
+ul.frames li + li{margin-top:4px}
+.ipa{font-family:"Lucida Sans Unicode","Segoe UI","DejaVu Sans",Arial,sans-serif;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.order{display:flex;flex-wrap:wrap;gap:6px}
+.order > div{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--surface)}
+.order b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.order span{font-family:var(--f-read);font-size:16px}
+.order .noun{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.order .noun b{color:var(--surface)}
+.tc,.ts,.tp{border-radius:4px;padding:1px 4px;font-family:var(--f-read)}
+.tc{background:var(--t1)}.ts{background:var(--t2)}.tp{background:var(--t4)}
+.player{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--surface);display:grid;place-items:center;flex:none}
+.pbtn.on{background:var(--coral)}
+.player .pt{font-weight:700}.player .pc{font-size:13px;color:var(--muted)}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.pbar{display:flex;align-items:center;gap:8px}
+.pseek{flex:1;min-width:60px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%));outline-offset:4px}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.pseek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.pskip{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700;flex:none}
+.ptime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.mcq .player{margin:0 0 10px}
+.lgroup{border-top:2px solid var(--accent-soft);padding-top:12px;margin-top:6px}
+.lgroup .lab{margin-bottom:8px;color:var(--accent)}
+.lgroup + .mcq{border-top:0}
+@media (max-width:520px){.pbar{flex-wrap:wrap;row-gap:4px}.ptime{min-width:0;margin-left:auto}.pskip{padding:2px 5px}}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tscript{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.tscript + .tscript{margin-top:10px}
+.tscript p{padding:2px 6px;border-radius:4px;transition:background .2s}
+.tscript p + p{margin-top:4px}
+.tscript p.now{background:var(--hl)}
+.tscript b.sp{color:var(--accent);font-family:var(--f-body)}
+.situ{background:var(--t3);border-radius:10px;padding:12px 16px}
+.options3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.options3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.options3 .ic{font-size:26px;color:var(--coral);display:block;margin:0 auto 4px}
+.mind{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1 / span 2;background:var(--accent);color:var(--surface);border-radius:12px;padding:14px;max-width:280px;text-align:center;font-family:var(--f-head);font-weight:600}
+.mind .br{background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:600}
+.mind .br.own{border-style:dashed;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;display:inline-block}
+.timer.low{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.check input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:none}
+
+/* reading */
+.exam{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:540px}
+.examtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.examtop .meta{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{overflow-y:auto;padding:18px 26px;min-width:0}
+.col.passage{border-right:1px solid var(--line)}
+.passage h3{font-family:var(--f-read);font-size:23px;font-weight:600;margin-bottom:12px}
+.passage p.para{font-family:var(--f-read);font-size:17.5px;line-height:1.8;margin:0 0 14px;padding:4px 6px;border-radius:4px;transition:background .3s}
+.passage p.para.flash{background:var(--hl)}
+.pn{font-family:var(--f-body);font-weight:700;color:var(--accent);font-size:14px;margin-right:6px}
+.qhead{font-size:14px;color:var(--muted);margin:0 0 6px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px}
+.navgrid button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:5px;font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.evid{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.skill{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.skill b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.skill.need{border-color:var(--bad);background:var(--bad-soft)}
+
+/* writing */
+.ol{display:grid;grid-template-columns:150px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ol + .ol{margin-top:8px}
+.ol .k{font-family:var(--f-head);font-weight:600;color:var(--accent)}
+.ol .idea{font-weight:700;margin-bottom:4px}
+.ol .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ol .kw span{background:var(--t3);border-radius:4px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.ol .st{font-family:var(--f-read);font-size:15.5px;color:var(--muted)}
+.letter{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;background:var(--surface);font-family:var(--f-read);font-size:16.5px;line-height:1.7}
+.letter p + p{margin-top:10px}
+.wc-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.taskq{font-family:var(--f-read);font-size:17px;background:var(--t3);border-radius:10px;padding:12px 16px}
+
+@media (max-width:1100px){
+  .cols2,.side{grid-template-columns:1fr}
+  .side > .sticky{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  main{padding-inline:16px}.hero{padding-inline:16px}.pager{padding-inline:16px}
+  .exam{height:auto;min-height:0}
+  .split{grid-template-columns:1fr}
+  .col{overflow:visible;padding:16px}
+  .col.passage{border-right:0;border-bottom:1px solid var(--line)}
+  .opts,.contrast,.compare,.grid3,.options3{grid-template-columns:1fr}
+  .ol,.steps > div,.moves > div{grid-template-columns:1fr;gap:2px}
+  .structure > div{grid-template-columns:28px 1fr}.structure > div p{grid-column:2}
+  .mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;max-width:none}
+}
+@media (max-width:520px){.pairs{grid-template-columns:1fr 1fr;gap:6px 8px}.pi{font-size:14px;padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Writing: task and outline on the left, answer on the right */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .wleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px){.wgrid{grid-template-columns:1fr}.wgrid .wleft{position:static;max-height:none;overflow:visible}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="t"><span class="badge">Unit 16</span><h1><span class="hl">Technology</span></h1><span class="vi-t">Công nghệ</span></div>
+    <div class="meta"><a href="../index.html" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)">← Khóa học</a> · VSTEP Preparation · Teacher Hà Chí Thanh</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson sections"><div class="tabs-in" id="tabBar" role="tablist"></div></nav>
+
+<main>
+
+<!-- ================= VOCABULARY ================= -->
+<section class="pane" id="p-vocab">
+  <div><h2>Vocabulary</h2><p class="lead">24 words and phrases in three sets. Learn a set, then practise it straight away.</p></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="subtabs" id="setTabs" role="group" aria-label="Word sets"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="View"><button id="vList" aria-pressed="true">Word list</button><button id="vCards" aria-pressed="false">Flashcards</button></div>
+      <button class="btn ghost small" id="vReveal">Show all meanings</button>
+    </div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ================= GRAMMAR ================= -->
+<section class="pane" id="p-grammar" hidden>
+  <div><h2>Processes in progress and completed changes</h2><p class="lead">Separate ongoing work from finished changes. Shorten a relative clause only when its meaning stays clear.</p></div>
+  <div class="box"><h3>1 · Passive forms across time</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>In progress now</td><td><span class="fml f-pos">am / is / are being + past participle</span><br>The subject receives an action that is happening now. Match be to that subject.</td><td><span class="eg">At this moment two devices <b>are being tested</b> by a teacher.</span></td></tr>
+    <tr><td>In progress then</td><td><span class="fml f-q">was / were being + past participle</span><br>Use the past continuous passive for work underway at a particular past time.</td><td><span class="eg">At noon yesterday both devices <b>were being repaired</b> by staff.</span></td></tr>
+    <tr><td>Completed changes</td><td><span class="fml f-neg">has / have been + past participle</span><br>A completed change with a present result takes the present perfect passive here.</td><td><span class="eg">Both guides <b>have been updated</b> since Monday.</span></td></tr>
+    <tr><td>Finished time</td><td><span class="fml f-pos">was / were + past participle</span><br>With a finished time such as yesterday, use the past simple passive for a completed action.</td><td><span class="eg">The cameras <b>were installed</b> two days ago.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>2 · Modal verbs and reduced relative clauses</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Modal passive</td><td><span class="fml f-q">modal + be + past participle</span><br>The modal is followed by the base form be and the past participle.</td><td><span class="eg">This device <b>must be stored</b> in a dry room by staff.</span></td></tr>
+    <tr><td>Active reduction</td><td><span class="fml f-neg">people who use → people using</span><br>The noun before the participle performs the action. Use the -ing form.</td><td><span class="eg">People <b>using</b> small screens need larger buttons.</span></td></tr>
+    <tr><td>Passive reduction</td><td><span class="fml f-pos">files that are stored → files stored</span><br>Use a past participle when the noun receives the action.</td><td><span class="eg">Photos <b>stored</b> by the school need clear labels.</span></td></tr>
+  </tbody></table></div></div>
+  <div class="box"><h3>3 · Relative clauses and perfect forms</h3><div class="tablewrap"><table class="gtable"><thead><tr><th>Focus</th><th>Form and use</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Full relative clauses</td><td><span class="fml f-q">who for people / which for things</span><br>In a non-defining relative clause use who for people and which for things. Keep the commas.</td><td><span class="eg">The app, <b>which</b> works offline, is free.</span></td></tr>
+    <tr><td>Active perfect</td><td><span class="fml f-neg">has / have + past participle</span><br>When the subject does the work, use an active form. Check singular and plural agreement.</td><td><span class="eg">The students <b>have uploaded</b> all their files this week.</span></td></tr>
+    <tr><td>Earlier passive</td><td><span class="fml f-pos">had been + past participle</span><br>This passive describes a completed action before another past event.</td><td><span class="eg">All notes <b>had been saved</b> by the system before the power failed last night.</span></td></tr>
+  </tbody></table></div></div>
+
+  <div class="box">
+    <h3>Practice 1 · Multiple choice</h3>
+    <p class="lead">Choose the best answer A, B, C or D.</p>
+    <div id="gMcq"></div>
+    <div class="row"><button class="btn" id="gMcqSubmit">Check answers</button><button class="btn ghost" id="gMcqReset">Try again</button><span class="score" id="gMcqScore"></span></div>
+  </div>
+  <div class="box">
+    <h3>Practice 2 · A progress report from the library</h3>
+    <p class="lead">Complete the text using the cues in brackets. Write only the missing word or words in each gap.</p>
+    <div class="qline" id="gConj"></div>
+    <div class="row"><button class="btn" id="gConjCheck">Check</button><button class="btn ghost" id="gConjShow">Show answers</button><span class="score" id="gConjScore"></span></div>
+    <div id="gConjFb"></div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="pane" id="p-listen" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Listening</h2><p class="lead">Read the questions first, then play the recording. In the real test you hear each recording only once; here you can replay it while you practise.</p></div>
+    <div class="row"><label class="abbr" for="lsRate">Speed</label><select id="lsRate"><option value="0.8">Slow</option><option value="0.92" selected>Normal</option><option value="1.02">Exam speed</option></select></div>
+  </div>
+  <div class="howto" id="lsNote"><b>Audio:</b> the recordings are read aloud by your device's English voice. If you hear nothing, turn up the volume or open the page in Chrome or Edge.</div>
+  <div class="subtabs" id="lsTabs" role="group" aria-label="Listening part">
+    <button data-p="1" aria-pressed="true">Part 1 · Short announcements</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Conversation</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Talk</button>
+  </div>
+  <div class="stack" id="ls-1"></div>
+  <div class="stack" id="ls-2" hidden></div>
+  <div class="stack" id="ls-3" hidden></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="pane" id="p-speak" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Speaking</h2><p class="lead">Answer each question first. Then open the word bank and structure, compare with the sample answer, and speak again.</p></div>
+    <div class="row"><span class="timer" id="sTimer">0:00</span><button class="btn ghost small" data-sec="45">45 s</button><button class="btn ghost small" data-sec="60">1 min</button><button class="btn ghost small" data-sec="120">2 min</button><button class="btn ghost small" data-sec="180">3 min</button></div>
+  </div>
+  <div class="subtabs" id="spTabs" role="group" aria-label="Speaking part">
+    <button data-p="1" aria-pressed="true">Part 1 · Social interaction</button>
+    <button data-p="2" aria-pressed="false">Part 2 · Solution discussion</button>
+    <button data-p="3" aria-pressed="false">Part 3 · Topic development</button>
+  </div>
+
+  <div class="stack" id="sp-1">
+    <div class="sub">Topic 1 · Useful devices</div>
+    <div class="qgrid" id="sp1a"></div>
+    <div class="sub">Topic 2 · Learning online</div>
+    <div class="qgrid" id="sp1b"></div>
+  </div>
+
+  <div class="stack" id="sp-2" hidden>
+    <div class="box">
+      <div class="situ"><p><b>Situation:</b> Your English class needs one tool to organise notes, recordings and assignments. Some people share devices and have limited data. Consider usability, privacy and access.</p></div>
+      <div class="options3">
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>a shared folder</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>a learning platform</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>a messaging group</div>
+      </div>
+    </div>
+    <div id="sp2"></div>
+  </div>
+
+  <div class="stack" id="sp-3" hidden>
+    <div class="box">
+      <div class="mind">
+        <div class="br">flexible study</div>
+        <div class="center">How can technology make education more accessible?</div>
+        <div class="br">assistive features</div>
+        <div class="br">cost and connection</div>
+        <div class="br own">your own idea</div>
+      </div>
+    </div>
+    <div id="sp3"></div>
+    <div class="sub">Follow-up questions</div>
+    <div class="qgrid" id="sp3f"></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="pane" id="p-reading" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Reading</h2><p class="lead">Four passages, 40 questions, as in the real test (60 minutes). Skim each paragraph, read the question, find the evidence, then compare the options.</p></div>
+    <div class="subtabs" role="group" aria-label="Passage" id="rpTabs">
+      <button data-r="1" aria-pressed="true">Part 1 · When a recommendation becomes a routine</button>
+      <button data-r="2" aria-pressed="false">Part 2 · A library in a lunch box</button>
+      <button data-r="3" aria-pressed="false">Part 3 · The missing button</button>
+      <button data-r="4" aria-pressed="false">Part 4 · Should a computer write the captions?</button>
+    </div>
+  </div>
+  <div id="exam1"></div>
+  <div id="exam2" hidden></div>
+  <div id="exam3" hidden></div>
+  <div id="exam4" hidden></div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="pane" id="p-write" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div><h2>Writing</h2><p class="lead">VSTEP Writing has two tasks: <b>Task 1</b> is a letter or email (at least 120 words, about 20 minutes) and <b>Task 2</b> is an essay (at least 250 words, about 40 minutes). Task 2 counts for two thirds of the writing score. This unit gives you two letters and two essays of different types.</p></div>
+    <div class="subtabs" id="wTabs" role="group" aria-label="Writing task">
+      <button data-w="1" aria-pressed="true">Task 1A · Semi-formal email · a new system</button>
+      <button data-w="3" aria-pressed="false">Task 1B · Informal email · recommending a device</button>
+      <button data-w="2" aria-pressed="false">Task 2A · Two-part question</button>
+      <button data-w="4" aria-pressed="false">Task 2B · Discussion</button>
+    </div>
+  </div>
+
+  <!-- TASK 1A -->
+  <div class="wgrid" id="w-1">
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1A · Semi-formal email · a new system · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>You are the class representative. Write an email informing classmates about a new online learning system. Explain what has changed, what is still being tested and how users should report a problem.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w1Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w1Txt" style="min-height:300px" placeholder="Dear classmates, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w1Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w1k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w1k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w1k3"><span>Announce the new service.</span></label>
+              <label class="check"><input type="checkbox" id="w1k4"><span>Describe completed changes.</span></label>
+              <label class="check"><input type="checkbox" id="w1k5"><span>Explain work in progress.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w1k6"><span>Give a reporting procedure.</span></label>
+              <label class="check"><input type="checkbox" id="w1k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w1k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w1k9"><span>Check processes in progress and completed changes.</span></label>
+              <label class="check"><input type="checkbox" id="w1k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w1Model">Show sample</button></div>
+          <div id="w1Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · semi-formal email · a new system · 124 words</div>
+            <div class="letter">
+              <p>Dear classmates,</p>
+              <p>Our new learning system will be available from Monday morning. Please use your usual college account to sign in through the student website.</p>
+              <p>All lecture notes <b>have been moved</b> into weekly folders. The old links in our chat will no longer work. A separate button has also been added to each folder so that you can upload your assignment directly.</p>
+              <p>Automatic captions <b>are still being tested</b> on the recorded lectures. If you notice an error, please check the written notes before using the information in your work.</p>
+              <p>To report a problem, open the Help form and give the week number, the device you used and a short description of what happened. Please leave out passwords and other personal details.</p>
+              <p>Best wishes,<br>Linh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 1B -->
+  <div class="wgrid" id="w-3" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 1B · Informal email · recommending a device · at least 120 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 20 minutes on this task.</p><p>Your friend Van needs a device for online evening classes and has a limited budget. Write to Van recommending an option. Explain why it fits the course, mention a limitation and offer help.</p><p style="margin-top:8px">You should write at least 120 words. You do not need to include your name or addresses. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w3Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your letter</h3>
+          <textarea id="w3Txt" style="min-height:300px" placeholder="Hi Van, …" aria-label="Your letter"></textarea>
+          <div class="wc-count" id="w3Count">0 words · at least 120 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w3k1"><span>At least 120 words.</span></label>
+              <label class="check"><input type="checkbox" id="w3k2"><span>Use a greeting and ending appropriate for the reader.</span></label>
+              <label class="check"><input type="checkbox" id="w3k3"><span>Recognise the budget.</span></label>
+              <label class="check"><input type="checkbox" id="w3k4"><span>Recommend a practical option.</span></label>
+              <label class="check"><input type="checkbox" id="w3k5"><span>Identify a limitation.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w3k6"><span>Offer help.</span></label>
+              <label class="check"><input type="checkbox" id="w3k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w3k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w3k9"><span>Check processes in progress and completed changes.</span></label>
+              <label class="check"><input type="checkbox" id="w3k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample letter</h3><button class="btn ghost small" data-toggle="w3Model">Show sample</button></div>
+          <div id="w3Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · informal email · recommending a device · 131 words</div>
+            <div class="letter">
+              <p>Hi Van,</p>
+              <p>It's great that you've joined the evening course. Since you're trying to save money, I'd check the college library before buying a new tablet.</p>
+              <p>Several laptops <b>have been bought</b> for students who need a device at home. I borrowed one last term and found the keyboard comfortable for writing essays. It also had a camera and a microphone, so I could take part in group discussions without buying anything extra.</p>
+              <p>The main drawback is that the laptops are popular during exams. You'll need to reserve one in advance and check how long you can keep it.</p>
+              <p>Would you like me to come to the library with you on Friday? We could try a video call there and make sure everything works before your first class.</p>
+              <p>All the best,<br>Quang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2A -->
+  <div class="wgrid" id="w-2" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2A · Two-part question · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Many people rely on digital recommendations when choosing what to watch or read. Why are these tools popular? How can users make sure they still encounter a variety of ideas?</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w2Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w2Txt" style="min-height:440px" placeholder="A person looking for a short video …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w2Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w2k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w2k2"><span>Follow the two-part question format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w2k3"><span>Identify both questions.</span></label>
+              <label class="check"><input type="checkbox" id="w2k4"><span>Explain popularity.</span></label>
+              <label class="check"><input type="checkbox" id="w2k5"><span>Give specific strategies.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w2k6"><span>Connect both answers.</span></label>
+              <label class="check"><input type="checkbox" id="w2k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w2k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w2k9"><span>Check processes in progress and completed changes.</span></label>
+              <label class="check"><input type="checkbox" id="w2k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w2Model">Show sample</button></div>
+          <div id="w2Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · two-part question · 265 words</div>
+            <div class="letter">
+              <p>A person looking for a short video about cooking or a book for a holiday can face thousands of possibilities. Digital recommendations are popular because they make this choice easier. However, users may need to make a deliberate effort to discover ideas outside their usual interests.</p>
+              <p>The most obvious attraction is the time saved. After a long working day, many people would prefer to start watching a programme immediately rather than spend half an hour comparing titles. A service that remembers previous choices can offer something suitable within seconds. Recommendations can also help beginners who lack the vocabulary to search for a subject. Someone learning photography, for example, might discover a useful lesson about lighting after watching a basic guide to using a camera. The learner may never have thought of searching for that particular topic.</p>
+              <p>There are several ways to keep these suggestions from becoming too narrow. One is to decide on a question before opening an app and search for answers from different sources. A student interested in city transport could compare an interview with a bus driver, a passenger survey and a local news report. Another approach is to ask friends or librarians for occasional recommendations. Their choices may reflect experiences that a system using only the reader's recent activity would overlook.</p>
+              <p>In conclusion, the appeal of digital suggestions comes from their speed and their ability to introduce unfamiliar material in a familiar area. I would continue to use them for convenience while setting aside some time each week to look for a subject or viewpoint that I would not normally choose.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- TASK 2B -->
+  <div class="wgrid" id="w-4" hidden>
+      <div class="stack wleft">
+        <div class="box">
+          <span class="tag">Task 2B · Discussion · at least 250 words</span>
+          <div class="taskq"><p class="lab" style="margin-bottom:8px">You should spend about 40 minutes on this task.</p><p>Write an essay for an educated reader on the following topic.</p><p style="margin:8px 0;font-weight:600">Some people think schools should use artificial intelligence to give students feedback on their writing. Others believe that only teachers should provide this feedback. Discuss both views and give your opinion.</p><p>Give reasons and include relevant examples from your own knowledge or experience.</p><p style="margin-top:8px">You should write at least 250 words. Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar.</p></div>
+        </div>
+        <div class="box">
+          <h3>Outline · paragraph by paragraph</h3>
+          <div id="w4Outline"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>Your essay</h3>
+          <textarea id="w4Txt" style="min-height:440px" placeholder="Asking for feedback on a first draft …" aria-label="Your essay"></textarea>
+          <div class="wc-count" id="w4Count">0 words · at least 250 words</div>
+          <div class="cols2">
+            <div>
+              <label class="check"><input type="checkbox" id="w4k1"><span>At least 250 words.</span></label>
+              <label class="check"><input type="checkbox" id="w4k2"><span>Follow the discussion format throughout.</span></label>
+              <label class="check"><input type="checkbox" id="w4k3"><span>Present the disagreement.</span></label>
+              <label class="check"><input type="checkbox" id="w4k4"><span>Consider automated comments.</span></label>
+              <label class="check"><input type="checkbox" id="w4k5"><span>Consider teacher feedback.</span></label>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="w4k6"><span>Propose a division of responsibility.</span></label>
+              <label class="check"><input type="checkbox" id="w4k7"><span>Organise related points into paragraphs.</span></label>
+              <label class="check"><input type="checkbox" id="w4k8"><span>Use precise vocabulary from this unit.</span></label>
+              <label class="check"><input type="checkbox" id="w4k9"><span>Check processes in progress and completed changes.</span></label>
+              <label class="check"><input type="checkbox" id="w4k10"><span>Check spelling, punctuation and verb forms.</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row" style="justify-content:space-between"><h3>Sample essay</h3><button class="btn ghost small" data-toggle="w4Model">Show sample</button></div>
+          <div id="w4Model" hidden>
+            <div class="lab" style="margin-bottom:6px">B1+ · discussion · 273 words</div>
+            <div class="letter">
+              <p>Asking for feedback on a first draft used to mean waiting until a teacher had time to read it. Today a writing tool can suggest changes almost immediately. Although I understand why some people would leave all feedback to teachers, I believe carefully limited use of technology can support classroom learning.</p>
+              <p>The strongest argument for automatic feedback is that students can practise while their ideas are still fresh. A learner who repeatedly leaves out articles, for example, could examine several marked sentences and try to correct them before the next lesson. This may be especially helpful in a large class where a teacher has little time to discuss every sentence with every learner. A student working at home can also ask for a simpler explanation of an unfamiliar grammar rule.</p>
+              <p>Teachers, however, understand the assignment and the person who wrote it. A computer may recommend a more formal expression even when the task is a friendly letter. It may also change the meaning of a sentence that describes a personal experience. A teacher can ask what the student intended and use the answer to explain why one choice fits better. Schools must also consider privacy, particularly when drafts contain names, family details or information about other students.</p>
+              <p>I would allow learners to experiment with short anonymous examples using a service approved by the school. They should be able to explain why they accepted or rejected each suggestion. Teachers should remain responsible for judging the quality of the argument and giving final feedback. Used in this way, the technology can create more opportunities to practise without taking important decisions away from learners and teachers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= UNIT TEST ================= -->
+<section class="pane" id="p-test" hidden>
+  <div><h2>Unit test</h2><p class="lead">50 multiple-choice questions. Questions 1–25 test the vocabulary in Sets 1 and 2; questions 26–50 test the grammar of this unit. Do the test without looking at the word list.</p></div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Vocabulary and grammar test</h3><div class="row"><span class="timer" id="testT">45:00</span><button class="btn ghost small" id="testTb">Start timer</button></div></div>
+    <p class="qhead">Choose the best answer A, B, C or D. Suggested time: 45 minutes. Tap a number to jump to a question.</p>
+    <div class="navgrid" id="testN"></div>
+    <div id="testList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="score" id="testScore">Answered 0 / 50</div>
+      <div class="row"><button class="btn ghost" id="testReset">Try again</button><button class="btn" id="testSubmit">Submit and see answers</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="pager"><button class="btn" id="nextBtn">Next →</button></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(he|she|it)'s\b/g,"$1 is").replace(/[.!?,\s]+$/,"").replace(/\s+/g," ").trim();
+function seg(groupSel,attr,onPick){$(groupSel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(groupSel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));onPick(b.dataset[attr]);});}
+
+/* ---------- icons ---------- */
+const I={
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ hourglass:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2M12 10v4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ shy:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M10 15.5c1.2.7 2.8.7 4 0"/><path d="M6.8 13.2h1.4M15.8 13.2h1.4"/>',
+ honest:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+ selfish:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M21 9h-4l2-2m-2 2l2 2M3 9h4L5 7m2 2l-2 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ care:'<path d="M3 14h3v6H3zM6 15l4-1h3a2 2 0 0 1 0 4h-3M13 18l5-2a1.5 1.5 0 0 1 1.5 2.6L13 21H6"/><path d="M15 10s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M9 10V3l4 2-4 2"/>',
+ wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ adapt:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.3L20 16M20 20v-4h-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sparkles:'<path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+ sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6zM7 21h10"/>',
+ megaphone:'<path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+ empathy:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M12 13s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.9 1.5 1.5 0 0 1 3 .9c0 1.8-3 3.6-3 3.6z"/>',
+ weather:'<path d="M8 3v1.5M3.8 5.8l1 1M2 10h1.5M5.5 11.5A3.5 3.5 0 0 1 11 7M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+ scales:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+ grammar:'<path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ read:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ bank:'<path d="M3 7h18M5 7v10M19 7v10M3 17h18M7 11h4M7 14h6"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""}</svg>`;
+const SPOT_C=[["--t1","--accent"],["--t2","--coral"],["--t3","--sun"],["--t4","--lilac"]];
+function spot(name,k){const [bg,fg]=SPOT_C[k%4];return `<svg class="spot" viewBox="0 0 76 76" aria-hidden="true">
+ <path d="M38 4c18 0 34 12 34 32S58 72 36 72 4 58 4 38 20 4 38 4z" fill="var(${bg})"/>
+ <rect x="20" y="18" width="38" height="38" rx="10" fill="var(--surface)" transform="rotate(-8 39 37)" stroke="var(${fg})" stroke-width="2"/>
+ <g transform="translate(27 25)" fill="none" stroke="var(${fg})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[name]}</g>
+ <path d="M64 10l1.6 3.6 3.6 1.6-3.6 1.6L64 20.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--sun)"/>
+ <circle cx="10" cy="62" r="3" fill="var(--coral)"/><circle cx="68" cy="60" r="2" fill="var(${fg})"/></svg>`;}
+
+/* ---------- tabs ---------- */
+I.headphones='<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1zM21 14h-3v6h2a1 1 0 0 0 1-1z"/>';
+const TABS=[["vocab","Vocabulary","book"],["grammar","Grammar","grammar"],["listen","Listening","headphones"],["speak","Speaking","mic"],["reading","Reading","read"],["write","Writing","mail"],["test","Unit Test","list"]];
+$("#tabBar").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="dot">${ic(t[2])}</span>${t[1]}</button>`).join("");
+TABS.forEach((t,k)=>{const sec=$("#p-"+t[0]);const first=sec.firstElementChild;const h=first.querySelector("h2")?first.querySelector("h2").parentElement:null;if(!h)return;
+  const wrap=document.createElement("div");wrap.className="head";h.before(wrap);wrap.insertAdjacentHTML("afterbegin",spot(t[2],k));wrap.appendChild(h);});
+let cur=0;
+function go(i){cur=i;$$(".tab").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  $$("section.pane").forEach(p=>p.hidden=p.id!=="p-"+TABS[i][0]);store.set("vstep16-tab",TABS[i][0]);
+  $("#nextBtn").hidden=i===TABS.length-1;if(i<TABS.length-1)$("#nextBtn").textContent=`Next: ${TABS[i+1][1]} →`;window.scrollTo({top:0});}
+$("#tabBar").onclick=e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)};
+$("#nextBtn").onclick=()=>go(cur+1);
+
+/* ---------- speech & misc ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".say");if(b){e.stopPropagation();say(b.dataset.say);return;}
+  const v=e.target.closest(".vn");if(v){v.classList.toggle("show");return;}
+  const t=e.target.closest("[data-toggle]");if(t){const el=$("#"+t.dataset.toggle);el.hidden=!el.hidden;t.textContent=el.hidden?"Show sample":"Hide sample";}});
+function shuffleSeed(arr,seed){const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- click matching: pairs=[[english, vietnamese]] ---------- */
+function clickMatch(el,pairs,seed){
+  const right=shuffleSeed(pairs.map((_,i)=>i),seed);
+  el.innerHTML=`<div class="pairs"><div class="pcol"><div class="lab">Word</div>${pairs.map((p,i)=>`<button class="pi en" data-side="L" data-i="${i}">${p[0]}<span class="pn2"></span></button>`).join("")}</div>
+   <div class="pcol"><div class="lab">Meaning</div>${right.map(i=>`<button class="pi" data-side="R" data-i="${i}">${pairs[i][1]}<span class="pn2"></span></button>`).join("")}</div></div>
+   <div class="row" style="margin-top:12px"><span class="score">0 / ${pairs.length}</span><span class="abbr" data-r="err"></span><button class="btn ghost small" data-r="reset">Reset</button><button class="btn ghost small" data-r="show">Show answers</button></div>`;
+  let sel=null,done=0,err=0;
+  const upd=()=>{el.querySelector(".score").textContent=`${done} / ${pairs.length}`+(done===pairs.length?" · Well done!":"");el.querySelector('[data-r="err"]').textContent=err?`${err} wrong ${err>1?"tries":"try"}`:"";};
+  const lock=(a,b,n)=>{[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done");x.disabled=true;x.querySelector(".pn2").textContent=n;});};
+  el.querySelector(".pairs").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b||b.disabled)return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove("sel");sel=b===sel?null:b;if(sel)sel.classList.add("sel");if(b.dataset.side==="L")say(b.firstChild.textContent);return;}
+    if(sel.dataset.i===b.dataset.i){done++;lock(sel,b,done);sel=null;}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err");});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","sel"));},450);sel=null;}
+    upd();});
+  el.querySelector('[data-r="reset"]').onclick=()=>clickMatch(el,pairs,seed+1);
+  el.querySelector('[data-r="show"]').onclick=()=>{let n=done;pairs.forEach((_,i)=>{const a=el.querySelector(`.pi[data-side="L"][data-i="${i}"]`);if(a.disabled)return;
+    const r=el.querySelector(`.pi[data-side="R"][data-i="${i}"]`);n++;lock(a,r,n);});done=pairs.length;upd();};
+}
+/* gap fill */
+function gapfill(el,bank,items){
+  el.innerHTML=(bank?`<div class="wordbank" style="margin-bottom:6px">${bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:"")+
+   items.map((q,i)=>`<div class="q"><div class="qline"><b>${i+1}.</b> ${q.s.replace("___",`<input type="text" class="gap${q.wide?" wide":""}" id="${el.id}-${i}" autocomplete="off" aria-label="Gap ${i+1}">`)}</div></div>`).join("")+
+   `<div class="row" style="margin-top:10px"><button class="btn small" data-a="chk">Check</button><button class="btn ghost small" data-a="show">Show answers</button><span class="score"></span></div>`;
+  const sc=el.querySelector(".score");
+  const run=reveal=>{let s=0;items.forEach((q,i)=>{const inp=$(`#${el.id}-${i}`);const ok=q.a.some(a=>norm(a)===norm(inp.value));if(ok)s++;
+    if(reveal&&!ok)inp.value=q.a[0];inp.classList.remove("ok","no");inp.classList.add(ok||reveal?"ok":"no");});sc.textContent=reveal?"":`${s} / ${items.length}`;};
+  el.querySelector('[data-a="chk"]').onclick=()=>run(false);el.querySelector('[data-a="show"]').onclick=()=>run(true);
+}
+/* MCQ */
+function mcq(listSel,data,opt){
+  const st={ans:{},done:false};const root=$(listSel);
+  root.innerHTML=data.map((q,i)=>`<div class="mcq" id="${opt.id}${i}"><p class="stem"><span class="n">${i+1+(opt.start||0)}.</span>${q.q}${q.t?`<span class="qt">${q.t}</span>`:""}</p>
+   <div class="opts${opt.one?" one":""}">${q.o.map((o,j)=>{const L="ABCD"[j];return `<label class="opt" data-q="${i}" data-l="${L}"><input type="radio" name="${opt.id}${i}" value="${L}"><span class="L">${L}.</span><span>${o}</span></label>`}).join("")}</div>
+   <div class="ansbox" id="${opt.id}x${i}"></div></div>`).join("");
+  root.addEventListener("change",e=>{if(st.done)return;const lab=e.target.closest(".opt");if(!lab)return;const i=+lab.dataset.q;st.ans[i]=lab.dataset.l;
+    $$(`#${opt.id}${i} .opt`).forEach(o=>o.classList.toggle("sel",o.dataset.l===st.ans[i]));opt.onChange&&opt.onChange(st);});
+  function grade(){st.done=true;root.classList.add("done");let s=0;
+    data.forEach((q,i)=>{const a=st.ans[i];const ok=a===q.a;if(ok)s++;
+      $$(`#${opt.id}${i} .opt`).forEach(o=>{o.classList.remove("sel");o.querySelector("input").disabled=true;if(o.dataset.l===q.a)o.classList.add("right");else if(o.dataset.l===a)o.classList.add("wrong");});
+      $(`#${opt.id}x${i}`).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="k">${ok?"Correct":(a?"Incorrect – you chose "+a:"Not answered")}. Answer: ${q.a}</b> — ${q.e}${opt.extra?opt.extra(q,i):""}</div>`;});
+    return s;}
+  function reset(){st.ans={};st.done=false;root.classList.remove("done");
+    $$(`${listSel} .opt`).forEach(o=>{o.className="opt";const inp=o.querySelector("input");inp.disabled=false;inp.checked=false;});
+    $$(`${listSel} .ansbox`).forEach(b=>b.innerHTML="");}
+  return {st,grade,reset};}
+
+/* ================= VOCABULARY ================= */
+Object.assign(I,{"phone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>", "laptop": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"11\" rx=\"1\"/><path d=\"M2 19h20\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l3 3M15 8l2 2\"/>", "send": "<path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4z\"/>", "getoff": "<rect x=\"3\" y=\"3\" width=\"9\" height=\"18\" rx=\"1\"/><path d=\"M9 12h12M18 9l3 3-3 3\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "box": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 12h18M7 8V5h10v3\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "person": "<circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M4 21c0-4 4-7 8-7s8 3 8 7\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1\"/>", "steps": "<path d=\"M3 21h4v-4h4v-4h4V9h4V5h2\"/>", "bridge": "<path d=\"M6 4v16M18 4v16\"/><path d=\"M2 15h20\"/><path d=\"M2 8c2 0 3-1 4-3c2 5 10 5 12 0c1 2 2 3 4 3\"/><path d=\"M10 8.5v6.5M14 8.5v6.5\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01M15 9h.01\"/>", "transfer": "<path d=\"M4 8h15l-4-4\"/><path d=\"M20 16H5l4 4\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.5\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>"});
+const SETS=[{"words": [["device", "n", "thiết bị", "a mobile device", "phone"], ["screen", "n", "màn hình", "a touch screen", "laptop"], ["password", "n", "mật khẩu", "change a password", "key"], ["upload", "v", "tải lên", "upload a document", "send"], ["download", "v", "tải xuống", "download a file", "getoff"], ["connect", "v", "kết nối", "connect to a network", "link"], ["update", "v n", "cập nhật", "install an update", "cycle"], ["store", "v", "lưu trữ", "store information", "box"], ["online", "adj adv", "trực tuyến", "an online service", "globe"], ["user", "n", "người dùng", "a new user", "person"]], "gaps": [{"s": "Before going offline, ___ the map from the website to your phone.", "a": ["download"], "wide": false}, {"s": "An internet connection is required to attend this ___ lesson.", "a": ["online"], "wide": false}, {"s": "Each new ___ receives a personal account.", "a": ["user"], "wide": false}, {"s": "A tablet is a useful portable ___ for reading.", "a": ["device"], "wide": false}, {"s": "Use the Submit button to ___ your essay from your laptop to the class site.", "a": ["upload"], "wide": false}, {"s": "Use this cable to ___ the printer to the computer.", "a": ["connect"], "wide": false}, {"s": "I cannot see the text because my ___ is too dark.", "a": ["screen"], "wide": false}, {"s": "The latest software ___ fixed the printing problem.", "a": ["update"], "wide": false}, {"s": "Never share your account ___ with friends.", "a": ["password"], "wide": false}, {"s": "We need a safe place to ___ our digital photographs.", "a": ["store"], "wide": false}]}, {"words": [["privacy", "n", "sự riêng tư", "protect privacy", "shield"], ["cybersecurity", "n", "an ninh mạng", "improve cybersecurity", "wall"], ["automation", "n", "tự động hóa", "workplace automation", "gear"], ["artificial intelligence", "n phr", "trí tuệ nhân tạo", "an artificial intelligence system", "bulb"], ["algorithm", "n", "thuật toán", "a recommendation algorithm", "steps"], ["digital divide", "n phr", "khoảng cách tiếp cận công nghệ", "bridge the digital divide", "bridge"], ["reliable", "adj", "đáng tin cậy", "a reliable connection", "check"], ["user-friendly", "adj", "dễ sử dụng", "a user-friendly interface", "smile"]], "gaps": [{"s": "Protecting computer systems from digital threats is part of ___.", "a": ["cybersecurity"], "wide": false}, {"s": "Unequal internet access between rich and poor households illustrates the ___.", "a": ["digital divide"], "wide": false}, {"s": "Our connection is so ___ that calls almost never drop.", "a": ["reliable"], "wide": false}, {"s": "Large buttons and simple menus make the app ___.", "a": ["user-friendly"], "wide": false}, {"s": "Thanks to ___, the system now sends reminders without human help.", "a": ["automation"], "wide": false}, {"s": "A branch of computing called ___ enables software to recognise speech.", "a": ["artificial intelligence"], "wide": true}, {"s": "A search engine uses an ___ to rank results step by step.", "a": ["algorithm"], "wide": false}, {"s": "Ask before posting a friend's photo to respect their ___.", "a": ["privacy"], "wide": false}]}, {"words": [["interoperability", "n", "khả năng các hệ thống làm việc cùng nhau", "system interoperability", "transfer"], ["surveillance", "n", "sự giám sát có hệ thống", "digital surveillance", "eye"], ["obsolescence", "n", "sự lỗi thời", "technological obsolescence", "clock"], ["accountability", "n", "trách nhiệm giải trình", "algorithmic accountability", "scales"], ["proprietary", "adj", "thuộc sở hữu riêng có kiểm soát", "proprietary software", "tag"], ["unintended consequence", "n phr", "hệ quả ngoài dự kiến", "an unintended consequence", "alert"]], "gaps": [{"s": "A rise in paper use was an ___ of the digital filing policy.", "a": ["unintended consequence"], "wide": true}, {"s": "The company owns this ___ format and controls who may use it.", "a": ["proprietary"], "wide": false}, {"s": "The two systems can exchange and use data thanks to their ___.", "a": ["interoperability"], "wide": true}, {"s": "The rapid ___ of old devices makes replacement expensive.", "a": ["obsolescence"], "wide": false}, {"s": "Constant digital ___ at work can make employees feel watched.", "a": ["surveillance"], "wide": false}, {"s": "The policy requires clear ___ for decisions made by software.", "a": ["accountability"], "wide": false}]}];
+const IPA={"device": "/dɪˈvaɪs/", "screen": "/skriːn/", "password": "/ˈpɑːswɜːd/", "upload": "/ˌʌpˈləʊd/", "download": "/ˌdaʊnˈləʊd/", "connect": "/kəˈnekt/", "update": "/ˈʌpdeɪt/", "store": "/stɔː(r)/", "online": "/ˌɒnˈlaɪn/", "user": "/ˈjuːzə(r)/", "privacy": "/ˈprɪvəsi/", "cybersecurity": "/ˌsaɪbəsɪˈkjʊərəti/", "automation": "/ˌɔːtəˈmeɪʃn/", "artificial intelligence": "/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/", "algorithm": "/ˈælɡərɪðəm/", "digital divide": "/ˌdɪdʒɪtl dɪˈvaɪd/", "reliable": "/rɪˈlaɪəbl/", "user-friendly": "/ˌjuːzə ˈfrendli/", "interoperability": "/ˌɪntərɒpərəˈbɪləti/", "surveillance": "/sɜːˈveɪləns/", "obsolescence": "/ˌɒbsəˈlesns/", "accountability": "/əˌkaʊntəˈbɪləti/", "proprietary": "/prəˈpraɪətri/", "unintended consequence": "/ˌʌnɪnˈtendɪd ˈkɒnsɪkwəns/"};
+$("#setTabs").innerHTML=SETS.map((S,i)=>`<button data-s="${i}" aria-pressed="${i===0}">Set ${i+1}<span class="cnt">${S.words.length} words</span></button>`).join("");
+let num=0,vk=0;
+$("#sets").innerHTML=SETS.map((S,si)=>{
+  const rows=S.words.map(w=>({w,n:++num,c:(vk++%4)+1}));
+  return `<div class="cols2" id="set${si}"${si?" hidden":""}>
+   <div class="box">
+    <div class="vlist"><div class="tablewrap"><table>
+     <thead><tr><th>#</th><th>Word</th><th>IPA</th><th>Meaning</th><th>Example phrase</th><th></th></tr></thead><tbody>
+     ${rows.map(({w,n,c})=>`<tr><td class="num">${String(n).padStart(2,"0")}</td><td><div class="wcell"><span class="vi c${c}">${ic(w[4])}</span><div><span class="word">${w[0]}</span><span class="pos">(${w[1]})</span></div></div></td><td class="ipa">${IPA[w[0]]}</td>
+      <td><span class="vn" title="Tap to show">${w[2]}</span></td><td><i>${w[3]}</i></td><td><button class="say" data-say="${esc(w[0])}. ${esc(w[3])}" aria-label="Listen: ${esc(w[0])}">${spk}</button></td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="vcards cards" hidden>${rows.map(({w,c})=>`<button class="card" aria-label="Card ${esc(w[0])}"><div class="card-in">
+      <div class="face"><span class="vi c${c}">${ic(w[4])}</span><span class="w">${w[0]}</span><span class="ipa">${IPA[w[0]]}</span><span class="abbr">(${w[1]})</span></div>
+      <div class="face back"><span class="m">${w[2]}</span><span class="c">${w[3]}</span></div></div></button>`).join("")}</div>
+   </div>
+   <div class="stack">
+    <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
+    <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
+   </div></div>`;}).join("");
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
+$("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
+function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
+$("#vList").onclick=()=>vmode(false);$("#vCards").onclick=()=>vmode(true);
+$("#vReveal").onclick=()=>{const on=$("#sets").classList.toggle("reveal-all");$("#vReveal").textContent=on?"Blur meanings":"Show all meanings";};
+
+/* ================= GRAMMAR ================= */
+const GM=[{"q": "Right now a new screen ____ by the team.", "o": ["has testing", "is testing", "are being tested", "is being tested"], "a": "D", "e": "The subject receives an action that is happening now. Match be to that subject. Right now a new screen <b>is being tested</b> by the team."}, {"q": "When I arrived, the screen ____ by a technician.", "o": ["were being repaired", "was repairing", "was been repaired", "was being repaired"], "a": "D", "e": "Use the past continuous passive for work underway at a particular past time. When I arrived, the screen <b>was being repaired</b> by a technician."}, {"q": "The app ____ twice so far this month.", "o": ["have been updated", "has been updated", "have update", "has been updating"], "a": "B", "e": "A completed change with a present result takes the present perfect passive here. The app <b>has been updated</b> twice so far this month."}, {"q": "The new system ____ last Friday.", "o": ["was installed", "were installed", "has been installed", "have been installed"], "a": "A", "e": "With a finished time such as yesterday, use the past simple passive for a completed action. The new system <b>was installed</b> last Friday."}, {"q": "Records ____ securely by the office.", "o": ["must be stored", "must stored", "must be storing", "must to store"], "a": "A", "e": "The modal is followed by the base form be and the past participle. Records <b>must be stored</b> securely by the office."}, {"q": "Students ____ the lab must sign in.", "o": ["using", "are using", "use", "used"], "a": "A", "e": "The noun before the participle performs the action. Use the -ing form. Students <b>using</b> the lab must sign in."}, {"q": "Files ____ on this device are private.", "o": ["storing", "are stored", "store", "stored"], "a": "D", "e": "Use a past participle when the noun receives the action. Files <b>stored</b> on this device are private."}, {"q": "Mai, ____ designed the app, is here.", "o": ["that", "who", "which", "what"], "a": "B", "e": "In a non-defining relative clause use who for people and which for things. Keep the commas. Mai, <b>who</b> designed the app, is here."}, {"q": "The librarian ____ five guides so far.", "o": ["has been uploaded", "have uploaded", "has uploaded", "have uploading"], "a": "C", "e": "When the subject does the work, use an active form. Check singular and plural agreement. The librarian <b>has uploaded</b> five guides so far."}, {"q": "By the time the laptop failed yesterday, the work ____ automatically.", "o": ["had saving", "had been save", "had been saved", "has been saved"], "a": "C", "e": "This passive describes a completed action before another past event. By the time the laptop failed yesterday, the work <b>had been saved</b> automatically."}];
+const G=mcq("#gMcq",GM,{id:"gm"});
+$("#gMcqSubmit").onclick=()=>{if(G.st.done)return;const s=G.grade();$("#gMcqScore").textContent=`${s} / ${GM.length}`;};
+$("#gMcqReset").onclick=()=>{G.reset();$("#gMcqScore").textContent="";};
+const CONJ=[["The old catalogue", "install · past simple passive", "was installed", ["was installed"], "With a finished time such as yesterday, use the past simple passive for a completed action."], [" in 2018. When I arrived yesterday, the main computer", "repair · past continuous passive", "was being repaired", ["was being repaired"], "Use the past continuous passive for work underway at a particular past time."], [". Luckily, all records", "save · past perfect passive", "had been saved", ["had been saved"], "This passive describes a completed action before another past event."], [" before the fault occurred. A new search tool", "test · present continuous passive", "is being tested", ["is being tested"], "The subject receives an action that is happening now. Match be to that subject."], [" right now. Three guides", "update · present perfect passive", "have been updated", ["have been updated"], "A completed change with a present result takes the present perfect passive here."], [" so far. Readers", "use · reduced active", "using", ["using"], "The noun before the participle performs the action. Use the -ing form."], [" phones can open files", "store · reduced passive", "stored", ["stored"], "Use a past participle when the noun receives the action."], [" locally. Lan,", "relative pronoun", "who", ["who"], "In a non-defining relative clause use who for people and which for things. Keep the commas."], [" runs the desk,", "upload · present perfect active", "has uploaded", ["has uploaded"], "When the subject does the work, use an active form. Check singular and plural agreement."], [" a video. Personal details", "must · store · passive", "must be stored", ["must be stored"], "The modal is followed by the base form be and the past participle."]];
+$("#gConj").innerHTML="<p><i>A progress report from the library</i></p><p style='margin-top:6px'>"+CONJ.map((c,i)=>`${c[0]} <b>(${i+1})</b> <input type="text" class="gap wide" id="cj${i}" autocomplete="off" aria-label="Answer ${i+1}"> <span class="abbr">(${c[1]})</span>`).join(" ")+" separately.</p>";
+const normForm=s=>norm(s).replace(/^'ve /,"have ");
+function conj(reveal){let s=0;const out=[];CONJ.forEach((c,i)=>{const inp=$("#cj"+i);
+  // Match the full answer too: some gaps require the subject of a relative clause.
+  const v=normForm(inp.value),withoutSubject=v.replace(/^(i|we|you|they|he|she|it)\s+/,"");
+  const ok=c[3].some(a=>{const expected=normForm(a);return expected===v||expected===withoutSubject;});
+  if(ok)s++;
+  if(reveal&&!ok)inp.value=c[2];inp.className="gap wide "+(ok||reveal?"ok":"no");if(!ok||reveal)out.push(`<b>${i+1}. ${c[2]}</b> — ${c[4]}`);});
+  $("#gConjScore").textContent=reveal?"":`${s} / ${CONJ.length}`;$("#gConjFb").innerHTML=out.length?`<div class="fb info">${out.join("<br>")}</div>`:`<div class="fb ok"><b class="k">All correct!</b></div>`;}
+$("#gConjCheck").onclick=()=>conj(false);$("#gConjShow").onclick=()=>conj(true);
+
+const LS={
+ "p1": [
+  {
+   "clip": {
+    "label": "Recording 1 · Computer lab",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The ground-floor computer room is being painted. For printing, please go to room six upstairs. If you need a computer for longer than ten minutes, book a place in the library."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Where can students print?",
+    "o": [
+     "Room six",
+     "The office",
+     "The library",
+     "The ground floor"
+    ],
+    "a": "A",
+    "e": "<b>Room six</b>. <i>The ground-floor computer room is being painted. For printing, please go to room six upstairs. If you need a computer for longer than ten minutes, book a place in the library.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 2 · Voice message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Linh, I got your homework file, but only the first page opens. Please send the whole document again as a single PDF. There's no need to print anything."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What should Linh do?",
+    "o": [
+     "Print the first page",
+     "Send the full document again",
+     "Upload the first page separately",
+     "Collect the homework"
+    ],
+    "a": "B",
+    "e": "<b>Send the full document again</b>. <i>Linh, I got your homework file, but only the first page opens. Please send the whole document again as a single PDF. There's no need to print anything.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 3 · Travel tip",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our walking tour includes several narrow streets where mobile reception is poor. Download the route while you're still connected to the hotel network. The map will then work offline."
+     ]
+    ]
+   },
+   "q": {
+    "q": "Why download the map now?",
+    "o": [
+     "The phone needs charging",
+     "The signal may be weak later",
+     "The hotel closes early",
+     "The tour has changed"
+    ],
+    "a": "B",
+    "e": "<b>The signal may be weak later</b>. <i>Our walking tour includes several narrow streets where mobile reception is poor. Download the route while you're still connected to the hotel network. The map will then work offline.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 4 · Library notice",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Tablet loans are normally for three days. During exam week you must return each tablet before the library closes on the day you borrow it. The usual rules still apply to books."
+     ]
+    ]
+   },
+   "q": {
+    "q": "How long can a tablet be kept during exams?",
+    "o": [
+     "Until the next morning",
+     "Three days",
+     "Until closing that day",
+     "One week"
+    ],
+    "a": "C",
+    "e": "<b>Until closing that day</b>. <i>Tablet loans are normally for three days. During exam week you must return each tablet before the library closes on the day you borrow it. The usual rules still apply to books.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 5 · School broadcast",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "We've updated the classroom screens. To report a fault, tell reception the room number and describe what you see. The equipment number is already on our system."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What information is already recorded?",
+    "o": [
+     "The user's name",
+     "The repair date",
+     "The cause of each fault",
+     "The equipment number"
+    ],
+    "a": "D",
+    "e": "<b>The equipment number</b>. <i>We've updated the classroom screens. To report a fault, tell reception the room number and describe what you see. The equipment number is already on our system.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 6 · Office message",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Tomorrow's online meeting will begin at ten. Please join five minutes early to check your microphone. Leave your camera off until the chair welcomes you."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When should staff connect?",
+    "o": [
+     "10.05",
+     "9.55",
+     "10.00",
+     "9.50"
+    ],
+    "a": "B",
+    "e": "<b>9.55</b>. <i>Tomorrow's online meeting will begin at ten. Please join five minutes early to check your microphone. Leave your camera off until the chair welcomes you.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 7 · Museum guide",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "You may take photos in this gallery for personal use. Please ask before sharing pictures that include other visitors. Flash photography is not allowed near the paintings."
+     ]
+    ]
+   },
+   "q": {
+    "q": "When should visitors ask permission?",
+    "o": [
+     "Before taking any picture in the building",
+     "Before entering the shop",
+     "Before using headphones",
+     "Before sharing pictures of visitors"
+    ],
+    "a": "D",
+    "e": "<b>Before sharing pictures of visitors</b>. <i>You may take photos in this gallery for personal use. Please ask before sharing pictures that include other visitors. Flash photography is not allowed near the paintings.</i>"
+   }
+  },
+  {
+   "clip": {
+    "label": "Recording 8 · Service announcement",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "The city app is being updated tonight. You can still check bus times, but ticket purchases will be unavailable after eight. Buy your ticket at the station if travelling late."
+     ]
+    ]
+   },
+   "q": {
+    "q": "What will be unavailable in the app?",
+    "o": [
+     "Viewing bus times",
+     "Buying tickets",
+     "Reading the map",
+     "Checking stops"
+    ],
+    "a": "B",
+    "e": "<b>Buying tickets</b>. <i>The city app is being updated tonight. You can still check bus times, but ticket purchases will be unavailable after eight. Buy your ticket at the station if travelling late.</i>"
+   }
+  }
+ ],
+ "p2": [
+  {
+   "clip": {
+    "label": "Conversation 1 · Sharing class files",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I found three copies of the project in the class chat. Which one should I edit?"
+     ],
+     [
+      "B",
+      "None of those. The newest version is in the shared folder. I put a link at the top of the chat yesterday."
+     ],
+     [
+      "A",
+      "When I tried that link, I could read the file but I couldn't change anything."
+     ],
+     [
+      "B",
+      "I gave everyone reading access while we agreed on the plan. I'll give the four writers editing rights now."
+     ],
+     [
+      "A",
+      "Can we keep the photos in the same place? Two students don't want their pictures shown outside the class."
+     ],
+     [
+      "B",
+      "Let's put them in a separate folder for the teacher. We can use drawings for the public presentation."
+     ],
+     [
+      "A",
+      "Good idea. I'll draw the diagram tonight and check the link again."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Where is the latest version?",
+     "o": [
+      "In three chat messages",
+      "In a shared folder",
+      "On a camera",
+      "On paper"
+     ],
+     "a": "B",
+     "e": "<b>In a shared folder</b>. <i>None of those. The newest version is in the shared folder. I put a link at the top of the chat yesterday.</i>"
+    },
+    {
+     "q": "What difficulty did the first speaker have?",
+     "o": [
+      "The chat was closed",
+      "The file was empty",
+      "The link was missing",
+      "Editing was unavailable"
+     ],
+     "a": "D",
+     "e": "<b>Editing was unavailable</b>. <i>When I tried that link, I could read the file but I couldn't change anything.</i>"
+    },
+    {
+     "q": "Who will be allowed to edit?",
+     "o": [
+      "Four writers",
+      "Every student",
+      "One photographer",
+      "The public"
+     ],
+     "a": "A",
+     "e": "<b>Four writers</b>. <i>I gave everyone reading access while we agreed on the plan. I'll give the four writers editing rights now.</i>"
+    },
+    {
+     "q": "What will replace photos in public?",
+     "o": [
+      "Audio clips",
+      "Names",
+      "Drawings",
+      "Statistics"
+     ],
+     "a": "C",
+     "e": "<b>Drawings</b>. <i>Let's put them in a separate folder for the teacher. We can use drawings for the public presentation.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 2 · Buying a device",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "I'm choosing between these two tablets for my father. He wants to read newspapers and speak to relatives abroad."
+     ],
+     [
+      "B",
+      "The smaller one is cheaper and has a better camera, but the larger screen may be easier for reading."
+     ],
+     [
+      "A",
+      "Could I see what happens when the letters are made bigger? He finds small print difficult."
+     ],
+     [
+      "B",
+      "Of course. On this model the article adjusts to the new size. On the cheaper one you need to move the page sideways."
+     ],
+     [
+      "A",
+      "He'd find that frustrating. What about the battery? He often forgets to charge things."
+     ],
+     [
+      "B",
+      "Both last about a day with ordinary use. The larger tablet comes with a stand, but the keyboard costs extra."
+     ],
+     [
+      "A",
+      "I'll take the larger one without the keyboard, then. The stand will be useful for calls."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who will use the tablet?",
+     "o": [
+      "A colleague",
+      "The customer's father",
+      "The customer's teacher",
+      "The salesperson"
+     ],
+     "a": "B",
+     "e": "<b>The customer's father</b>. <i>I'm choosing between these two tablets for my father. He wants to read newspapers and speak to relatives abroad.</i>"
+    },
+    {
+     "q": "Which advantage does the smaller model have?",
+     "o": [
+      "A larger screen",
+      "A free keyboard",
+      "Longer battery life",
+      "A better camera"
+     ],
+     "a": "D",
+     "e": "<b>A better camera</b>. <i>The smaller one is cheaper and has a better camera, but the larger screen may be easier for reading.</i>"
+    },
+    {
+     "q": "What happens on the cheaper model with large text?",
+     "o": [
+      "Text disappears",
+      "The camera opens",
+      "Readers must move sideways",
+      "The tablet switches off"
+     ],
+     "a": "C",
+     "e": "<b>Readers must move sideways</b>. <i>Of course. On this model the article adjusts to the new size. On the cheaper one you need to move the page sideways.</i>"
+    },
+    {
+     "q": "What is the final choice?",
+     "o": [
+      "Large tablet with no keyboard",
+      "Neither tablet",
+      "Large tablet and extra keyboard",
+      "Small tablet with a stand"
+     ],
+     "a": "A",
+     "e": "<b>Large tablet with no keyboard</b>. <i>I'll take the larger one without the keyboard, then. The stand will be useful for calls.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Conversation 3 · A recorded lecture",
+    "meta": "Two speakers",
+    "lines": [
+     [
+      "A",
+      "Did you try the automatic captions on yesterday's lecture? I used them on the bus because I'd forgotten my headphones."
+     ],
+     [
+      "B",
+      "I did. Most words were right, but the software turned the lecturer's surname into a type of vegetable."
+     ],
+     [
+      "A",
+      "I noticed a bigger problem. It gave the deadline as the fifteenth when she actually said the fifth."
+     ],
+     [
+      "B",
+      "We should tell her. I can send the exact time in the recording so she can find the mistake quickly."
+     ],
+     [
+      "A",
+      "Thanks. I'll check the course calendar before I post anything in our group."
+     ],
+     [
+      "B",
+      "The calendar is correct. Could you also remind people that the captions are still being tested?"
+     ],
+     [
+      "A",
+      "Certainly. They're useful, especially in noisy places, but we shouldn't rely on them for important dates."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Why did the first speaker use captions?",
+     "o": [
+      "A broken screen",
+      "Missing headphones",
+      "A request from the lecturer",
+      "A foreign language"
+     ],
+     "a": "B",
+     "e": "<b>Missing headphones</b>. <i>Did you try the automatic captions on yesterday's lecture? I used them on the bus because I'd forgotten my headphones.</i>"
+    },
+    {
+     "q": "What important error occurred?",
+     "o": [
+      "An incorrect deadline",
+      "A deleted assignment",
+      "A missing title",
+      "A wrong room"
+     ],
+     "a": "A",
+     "e": "<b>An incorrect deadline</b>. <i>I noticed a bigger problem. It gave the deadline as the fifteenth when she actually said the fifth.</i>"
+    },
+    {
+     "q": "What will the second speaker send?",
+     "o": [
+      "A vegetable picture",
+      "A copy of the corrected captions",
+      "A point in the recording",
+      "A full transcript"
+     ],
+     "a": "C",
+     "e": "<b>A point in the recording</b>. <i>We should tell her. I can send the exact time in the recording so she can find the mistake quickly.</i>"
+    },
+    {
+     "q": "What should classmates be reminded of?",
+     "o": [
+      "The lecture is cancelled",
+      "Recordings are available for a fee",
+      "Captions are still being tested",
+      "The calendar is wrong"
+     ],
+     "a": "C",
+     "e": "<b>Captions are still being tested</b>. <i>The calendar is correct. Could you also remind people that the captions are still being tested?</i>"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "clip": {
+    "label": "Talk 1 · The public computer desk",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "Our library used to measure demand for computers by counting bookings. The machines were occupied for most of the day, so we assumed we needed to buy more equipment."
+     ],
+     [
+      "",
+      "A closer look showed that people often booked an hour for a task taking only ten minutes. They were worried that they might need help and did not know how long they would have to wait."
+     ],
+     [
+      "",
+      "We introduced a desk where a volunteer helps visitors practise common tasks on demonstration files. Personal accounts remain private, and visitors enter their own information when they are ready."
+     ],
+     [
+      "",
+      "We also kept two machines for short visits. People printing a single document can now finish quickly without waiting behind someone writing a long job application."
+     ],
+     [
+      "",
+      "The waiting list has become shorter. We have postponed buying additional computers until we know whether this improvement continues during the busy college application period."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "How was demand originally measured?",
+     "o": [
+      "Visitor age",
+      "Cost of repairs",
+      "Printing speed",
+      "Number of bookings"
+     ],
+     "a": "D",
+     "e": "<b>Number of bookings</b>. <i>Our library used to measure demand for computers by counting bookings. The machines were occupied for most of the day, so we assumed we needed to buy more equipment.</i>"
+    },
+    {
+     "q": "Why did some people reserve extra time?",
+     "o": [
+      "Short sessions cost more",
+      "They played games",
+      "They were taking exams",
+      "They might need assistance"
+     ],
+     "a": "D",
+     "e": "<b>They might need assistance</b>. <i>A closer look showed that people often booked an hour for a task taking only ten minutes. They were worried that they might need help and did not know how long they would have to wait.</i>"
+    },
+    {
+     "q": "What do volunteers use for practice?",
+     "o": [
+      "Demonstration files",
+      "Private accounts",
+      "Personal bank statements",
+      "Real applications"
+     ],
+     "a": "A",
+     "e": "<b>Demonstration files</b>. <i>We introduced a desk where a volunteer helps visitors practise common tasks on demonstration files. Personal accounts remain private, and visitors enter their own information when they are ready.</i>"
+    },
+    {
+     "q": "Who benefits from the two reserved machines?",
+     "o": [
+      "People with brief tasks",
+      "Computer engineers",
+      "People writing long reports",
+      "Only college teachers"
+     ],
+     "a": "A",
+     "e": "<b>People with brief tasks</b>. <i>We also kept two machines for short visits. People printing a single document can now finish quickly without waiting behind someone writing a long job application.</i>"
+    },
+    {
+     "q": "What decision has been delayed?",
+     "o": [
+      "Opening a volunteer desk",
+      "Purchasing more computers",
+      "Printing documents",
+      "Starting applications"
+     ],
+     "a": "B",
+     "e": "<b>Purchasing more computers</b>. <i>The waiting list has become shorter. We have postponed buying additional computers until we know whether this improvement continues during the busy college application period.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 2 · When the lift gets a new screen",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "A hospital replaced the printed guide beside its lifts with a digital screen. The new display could be updated immediately whenever a department moved to another floor."
+     ],
+     [
+      "",
+      "The first version showed four pages in a repeating sequence. A person who missed the page for the dental department had to wait almost a minute before seeing it again."
+     ],
+     [
+      "",
+      "We watched how visitors used the guide. Several photographed a page with their phones so they could read it slowly. Others asked staff for directions before the sequence had finished."
+     ],
+     [
+      "",
+      "The designers changed the display to a fixed list of departments with floor numbers in large type. Temporary changes now appear in a separate strip across the bottom."
+     ],
+     [
+      "",
+      "The hospital has also kept a printed guide at reception. It helps during power cuts and gives visitors something they can carry when they walk away from the lifts."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "What was the main advantage of a digital guide?",
+     "o": [
+      "Quick changes to information",
+      "Automatic appointments",
+      "Fewer hospital departments",
+      "Lower lift speeds"
+     ],
+     "a": "A",
+     "e": "<b>Quick changes to information</b>. <i>A hospital replaced the printed guide beside its lifts with a digital screen. The new display could be updated immediately whenever a department moved to another floor.</i>"
+    },
+    {
+     "q": "What made the first design inconvenient?",
+     "o": [
+      "Finding a working touchscreen",
+      "An entrance charge",
+      "Very loud music",
+      "Waiting for the right page"
+     ],
+     "a": "D",
+     "e": "<b>Waiting for the right page</b>. <i>The first version showed four pages in a repeating sequence. A person who missed the page for the dental department had to wait almost a minute before seeing it again.</i>"
+    },
+    {
+     "q": "Why did visitors take photographs?",
+     "o": [
+      "To copy staff names",
+      "To advertise the hospital",
+      "To report lost phones",
+      "To read at their own pace"
+     ],
+     "a": "D",
+     "e": "<b>To read at their own pace</b>. <i>We watched how visitors used the guide. Several photographed a page with their phones so they could read it slowly. Others asked staff for directions before the sequence had finished.</i>"
+    },
+    {
+     "q": "Where do temporary notices now appear?",
+     "o": [
+      "Above the main door",
+      "Inside every lift",
+      "At the bottom",
+      "On four separate pages"
+     ],
+     "a": "C",
+     "e": "<b>At the bottom</b>. <i>The designers changed the display to a fixed list of departments with floor numbers in large type. Temporary changes now appear in a separate strip across the bottom.</i>"
+    },
+    {
+     "q": "Why retain a paper guide?",
+     "o": [
+      "It cleans the screen",
+      "It measures queues",
+      "It works without electricity",
+      "It changes automatically"
+     ],
+     "a": "C",
+     "e": "<b>It works without electricity</b>. <i>The hospital has also kept a printed guide at reception. It helps during power cuts and gives visitors something they can carry when they walk away from the lifts.</i>"
+    }
+   ]
+  },
+  {
+   "clip": {
+    "label": "Talk 3 · A town archive goes online",
+    "meta": "One speaker",
+    "lines": [
+     [
+      "",
+      "When we began putting old photographs online, we wanted former residents living far away to explore the town's history without travelling back. Our collection now covers nearly eighty years."
+     ],
+     [
+      "",
+      "A computer tool suggested labels for objects in each image. It recognised bicycles and houses quite well, but it sometimes described a fishing boat pulled onto land as a building."
+     ],
+     [
+      "",
+      "Volunteers checked the suggested labels and added street names. We invited older residents to help because many roads have changed names since the photographs were taken."
+     ],
+     [
+      "",
+      "One family asked us to remove a photograph showing a private celebration. We took it down while discussing permission and introduced a clear contact link below every public image."
+     ],
+     [
+      "",
+      "Next year we hope to offer smaller versions of the files. Beautiful pictures are of little use to people who have to wait several minutes for each one to appear on a slow connection."
+     ]
+    ]
+   },
+   "qs": [
+    {
+     "q": "Who was a particular audience for the archive?",
+     "o": [
+      "Students visiting from other towns",
+      "Building companies",
+      "People who had moved away",
+      "Professional cyclists"
+     ],
+     "a": "C",
+     "e": "<b>People who had moved away</b>. <i>When we began putting old photographs online, we wanted former residents living far away to explore the town's history without travelling back. Our collection now covers nearly eighty years.</i>"
+    },
+    {
+     "q": "What was sometimes mistaken for a building?",
+     "o": [
+      "A fishing boat",
+      "A bicycle",
+      "A tree",
+      "A street sign"
+     ],
+     "a": "A",
+     "e": "<b>A fishing boat</b>. <i>A computer tool suggested labels for objects in each image. It recognised bicycles and houses quite well, but it sometimes described a fishing boat pulled onto land as a building.</i>"
+    },
+    {
+     "q": "Why involve older residents?",
+     "o": [
+      "They owned the computer tool",
+      "They needed driving lessons",
+      "They knew older street names",
+      "They had collected all the pictures"
+     ],
+     "a": "C",
+     "e": "<b>They knew older street names</b>. <i>Volunteers checked the suggested labels and added street names. We invited older residents to help because many roads have changed names since the photographs were taken.</i>"
+    },
+    {
+     "q": "How did the archive respond to a family's concern?",
+     "o": [
+      "It agreed to publish the family's full account",
+      "It took the image down for review",
+      "It published the family's address",
+      "It closed the entire project"
+     ],
+     "a": "B",
+     "e": "<b>It took the image down for review</b>. <i>One family asked us to remove a photograph showing a private celebration. We took it down while discussing permission and introduced a clear contact link below every public image.</i>"
+    },
+    {
+     "q": "Why make smaller files?",
+     "o": [
+      "To help users with slow internet",
+      "To remove personal details from photographs",
+      "To print larger posters",
+      "To change the subjects"
+     ],
+     "a": "A",
+     "e": "<b>To help users with slow internet</b>. <i>Next year we hope to offer smaller versions of the files. Beautiful pictures are of little use to people who have to wait several minutes for each one to appear on a slow connection.</i>"
+    }
+   ]
+  }
+ ]
+};
+/* ================= LISTENING ================= */
+(function(){
+  const CLIPS={};let cid=0;
+  const ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  if(!ttsOK)$("#lsNote").innerHTML="<b>Audio is not available in this browser.</b> Open the page in Chrome, Edge or Safari, or read the transcript after answering.";
+  let voices=[];
+  const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    voices=all.sort((a,b)=>(/en-GB/i.test(b.lang)-/en-GB/i.test(a.lang))||(/en-US/i.test(b.lang)-/en-US/i.test(a.lang)));}catch(e){}};
+  if(ttsOK){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+  const playIcon='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const rate=()=>+$("#lsRate").value||0.92;
+  const mmss=s=>fmt(Math.max(0,Math.round(s)));
+  /* split a clip into sentence chunks with estimated start times (seconds) */
+  function timeline(C){let t=0;const r=rate();
+    C.chunks.forEach((c,i)=>{c.t0=t;c.d=Math.max(0.8,c.s.length/(14.5*r));t+=c.d+(C.chunks[i+1]&&C.chunks[i+1].li!==c.li?0.38:0.08);});
+    C.total=t;const el=$(`.pseek[data-seek="${C.id}"]`);if(el){el.max=C.total.toFixed(1);}}
+  const idxAt=(C,t)=>{let k=0;C.chunks.forEach((c,i)=>{if(c.t0<=t+0.01)k=i;});return k;};
+  function paint(C,t){const el=$(`.pseek[data-seek="${C.id}"]`);if(!el)return;
+    if(!C.drag)el.value=t.toFixed(1);el.style.setProperty("--p",(C.total?Math.min(100,t/C.total*100):0)+"%");
+    $(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(t)} / ${mmss(C.total)}`;}
+  function mark(C,li){$$(`#tr-${C.id} p`).forEach(p=>p.classList.remove("now"));if(li!=null){const p=$(`#tr-${C.id}-${li}`);if(p)p.classList.add("now");}}
+  function setBtn(C,on){const b=$(`.pbtn[data-play="${C.id}"]`);if(!b)return;b.classList.toggle("on",on);b.innerHTML=on?pauseIcon:playIcon;b.setAttribute("aria-label",on?"Pause":"Play");}
+  let token=0,cur=null,tick=null;
+  function pause(){token++;clearInterval(tick);tick=null;try{speechSynthesis.cancel();}catch(e){}
+    if(cur){const C=cur;cur=null;setBtn(C,false);mark(C,null);paint(C,C.chunks[C.pos].t0);}}
+  function play(C){
+    pause();if(!ttsOK)return;loadV();timeline(C);
+    const my=++token;cur=C;setBtn(C,true);
+    let started=performance.now();
+    tick=setInterval(()=>{if(my!==token)return;const c=C.chunks[C.pos];if(!c)return;paint(C,c.t0+Math.min(c.d,(performance.now()-started)/1000));},200);
+    const next=()=>{if(my!==token)return;
+      if(C.pos>=C.chunks.length){C.pos=0;cur=null;clearInterval(tick);tick=null;setBtn(C,false);mark(C,null);paint(C,0);return;}
+      const c=C.chunks[C.pos];mark(C,c.li);paint(C,c.t0);started=performance.now();
+      const u=new SpeechSynthesisUtterance(c.s);u.lang="en-GB";u.rate=rate();
+      const v=voices.length?voices[Math.min(c.k,voices.length-1)]:null;if(v){u.voice=v;u.lang=v.lang;}
+      u.pitch=(c.k>0&&voices.length<2)?0.8:1;
+      u.onend=()=>{if(my!==token)return;const nx=C.chunks[++C.pos];
+        if(nx)setTimeout(next,nx.li!==c.li?380:80);else next();};
+      u.onerror=()=>{if(my!==token)return;C.pos++;next();};
+      speechSynthesis.speak(u);};
+    next();
+  }
+  /* jump to a time: playback restarts from the sentence that contains it */
+  function seek(C,t){timeline(C);t=Math.max(0,Math.min(C.total-0.1,t));C.pos=idxAt(C,t);
+    if(cur===C)play(C);else paint(C,C.chunks[C.pos].t0);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".pbtn");if(b){const C=CLIPS[b.dataset.play];if(cur===C)pause();else play(C);return;}
+    const k=e.target.closest(".pskip");if(k){const C=CLIPS[k.dataset.id];timeline(C);
+      const now=cur===C?+$(`.pseek[data-seek="${C.id}"]`).value:C.chunks[C.pos].t0;seek(C,now+(+k.dataset.skip));}});
+  document.addEventListener("input",e=>{const r=e.target.closest(".pseek");if(!r)return;const C=CLIPS[r.dataset.seek];C.drag=true;
+    r.style.setProperty("--p",(+r.value/C.total*100)+"%");$(`.ptime[data-time="${C.id}"]`).textContent=`${mmss(+r.value)} / ${mmss(C.total)}`;});
+  document.addEventListener("change",e=>{const r=e.target.closest(".pseek");if(r){const C=CLIPS[r.dataset.seek];C.drag=false;seek(C,+r.value);return;}
+    if(e.target.id==="lsRate"){const was=cur;Object.values(CLIPS).forEach(C=>{timeline(C);paint(C,C.chunks[C.pos].t0);});if(was)play(was);}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  function player(clip,label){const id="c"+(cid++);
+    const spk=[...new Set(clip.lines.map(l=>l[0]))];const chunks=[];
+    clip.lines.forEach((l,li)=>{(l[1].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[l[1]]).forEach(s=>chunks.push({li,s:s.trim(),k:spk.indexOf(l[0])}));});
+    const C={id,clip,chunks,pos:0,total:0,drag:false};CLIPS[id]=C;timeline(C);
+    return {id,html:`<div class="player"><button class="pbtn" data-play="${id}" aria-label="Play">${playIcon}</button>
+     <div class="pmain"><div class="ptop"><span class="pt">${label}</span><span class="pc">${clip.meta||""}</span></div>
+     <div class="pbar"><button class="pskip" data-id="${id}" data-skip="-5" aria-label="Back 5 seconds">−5s</button>
+      <input type="range" class="pseek" data-seek="${id}" min="0" max="${C.total.toFixed(1)}" step="0.1" value="0" aria-label="Seek ${esc(label)}" style="--p:0%">
+      <button class="pskip" data-id="${id}" data-skip="5" aria-label="Forward 5 seconds">+5s</button>
+      <span class="ptime" data-time="${id}">0:00 / ${mmss(C.total)}</span></div></div></div>`};}
+  function transcript(id,clip,head){return `<div class="tscript" id="tr-${id}">${head?`<div class="lab" style="margin-bottom:4px">${head}</div>`:""}${clip.lines.map((l,i)=>`<p id="tr-${id}-${i}">${l[0]?`<b class="sp">${l[0]}:</b> `:""}${esc(l[1])}</p>`).join("")}</div>`;}
+  /* groups = [{clip, qs:[...]}]; mode "stem": player under the question (one recording per question); mode "group": player before each group of questions */
+  function part(n,intro,groups,start,mode,noun){
+    const host=$("#ls-"+n);const qs=[].concat(...groups.map(g=>g.qs));
+    const ps=groups.map((g,k)=>player(g.clip,g.clip.label||`${noun} ${k+1}`));
+    host.innerHTML=`<div class="box"><p class="lead" style="margin-top:0">${intro}</p></div>
+     <div class="box"><h3>Questions ${start+1}–${start+qs.length}</h3><div id="lsq${n}"></div>
+      <div class="row"><button class="btn" id="lsS${n}">Check answers</button><button class="btn ghost" id="lsR${n}">Try again</button><button class="btn ghost" id="lsT${n}">Show transcript</button><span class="score" id="lsSc${n}"></span></div></div>
+     <div class="box" id="lsTr${n}" hidden><h3>Transcript</h3>${ps.map((p,k)=>transcript(p.id,groups[k].clip,groups[k].clip.label||`${noun} ${k+1}`)).join("")}</div>`;
+    const M=mcq(`#lsq${n}`,qs,{id:"lq"+n,one:true,start});
+    let first=0;
+    groups.forEach((g,k)=>{
+      if(mode==="stem"){const st=$(`#lq${n}${first} .stem`);if(st)st.insertAdjacentHTML("afterend",ps[k].html);}
+      else{const q=$(`#lq${n}${first}`);if(q)q.insertAdjacentHTML("beforebegin",`<div class="lgroup"><div class="lab">${noun} ${k+1} · Questions ${start+first+1}–${start+first+g.qs.length}</div>${ps[k].html}</div>`);}
+      first+=g.qs.length;});
+    $("#lsS"+n).onclick=()=>{if(M.st.done)return;const s=M.grade();$("#lsSc"+n).textContent=`${s} / ${qs.length}`;$("#lsTr"+n).hidden=false;$("#lsT"+n).textContent="Hide transcript";};
+    $("#lsR"+n).onclick=()=>{M.reset();$("#lsSc"+n).textContent="";$("#lsTr"+n).hidden=true;$("#lsT"+n).textContent="Show transcript";};
+    $("#lsT"+n).onclick=()=>{const t=$("#lsTr"+n);t.hidden=!t.hidden;$("#lsT"+n).textContent=t.hidden?"Show transcript":"Hide transcript";};
+    return qs.length;
+  }
+  const P1=LS.p1.map(x=>({clip:x.clip,qs:[x.q]}));
+  const P2=Array.isArray(LS.p2)?LS.p2:[{clip:LS.p2.clip,qs:LS.p2.qs}];
+  const P3=Array.isArray(LS.p3)?LS.p3:[{clip:LS.p3.clip,qs:LS.p3.qs}];
+  const n1=part(1,`You will hear ${P1.length} short announcements, messages or instructions. Each question has its own recording: play it, then choose the best answer.`,P1,0,"stem","Recording");
+  const n2=part(2,`You will hear ${P2.length>1?P2.length+" conversations":"a conversation"}. Read the questions for each conversation, play the recording, then choose the best answers.`,P2,n1,"group","Conversation");
+  const n3=part(3,`You will hear ${P3.length>1?P3.length+" talks":"a talk"}. Read the questions for each talk, play the recording, then choose the best answers.`,P3,n1+n2,"group","Talk");
+  const tl=["Announcements","Conversations","Talks"],rg=[[1,n1],[n1+1,n1+n2],[n1+n2+1,n1+n2+n3]];
+  $$("#lsTabs button").forEach((b,i)=>b.textContent=`Part ${i+1} · ${tl[i]} · Q${rg[i][0]}–${rg[i][1]}`);
+  seg("#lsTabs","p",p=>{pause();[1,2,3].forEach(i=>$("#ls-"+i).hidden=String(i)!==p);});
+  $("#tabBar").addEventListener("click",pause);
+  $("#nextBtn").addEventListener("click",pause);
+})();
+
+/* ================= SPEAKING ================= */
+let qid=0;
+function sq(n,q,words,struct,model,wide){const id="sq"+(qid++);return `<div class="sq${wide?" wide":""}" id="${id}" data-stage="1"><div class="qq"><span class="n">${n}</span><span>${q}</span></div>
+ <div class="rounds"><span class="on">1 · Speak</span><span>2 · Word bank &amp; structure</span><span>3 · Sample</span><span>4 · Speak again</span></div>
+ <div class="body2"><div class="s2" hidden><div class="lab" style="margin-bottom:4px">${ic("bank")} Word bank</div><div class="wordbank">${words.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+  <div class="lab" style="margin:10px 0 4px">${ic("route")} Structure</div><div class="moves">${struct.map(([l,f])=>`<div><b>${l}</b><span>${f}</span></div>`).join("")}</div></div>
+ <div class="s3 model" hidden><div class="lab">Sample answer (B1+)</div>${model}</div></div>
+ <div class="row"><button class="btn small" data-next="${id}">Show word bank &amp; structure</button></div></div>`;}
+const NEXT_L=["","Show word bank & structure","Show sample answer","Hide sample · speak again","Start again"];
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next]");if(!b)return;const c=$("#"+b.dataset.next);let s=+c.dataset.stage;s=s>=4?1:s+1;c.dataset.stage=s;
+  c.querySelector(".s2").hidden=s<2;c.querySelector(".s3").hidden=s!==3;
+  c.querySelectorAll(".rounds span").forEach((x,i)=>x.classList.toggle("on",i===s-1));b.textContent=NEXT_L[s];});
+
+$("#sp1a").innerHTML=
+ sq("Q1","Which device do you use most often?",["within reach", "check the bus timetable"],[["Answer", "My phone is within …"], ["Develop", "I use it to check the …"], ["Detail", "For longer writing tasks, though …"]],"<p>My phone is <b>within reach</b> most of the day. I use it to <b>check the bus timetable</b> and listen to English. For longer writing tasks, though, I still prefer a laptop.</p>")+
+ sq("Q2","What makes a device easy to use?",["clear screen", "adjust the text size"],[["Answer", "I like a clear screen …"], ["Develop", "My father can adjust the text size …"], ["Detail", "That's a good …"]],"<p>I like a <b>clear screen</b> and buttons with familiar words. My father can <b>adjust the text size</b> on his tablet without asking for help. That's a good sign for me.</p>")+
+ sq("Q3","Have you ever repaired an old device?",["was replaced", "better value"],[["Answer", "Yes, the battery in my …"], ["Develop", "The computer still worked well, so a …"], ["Detail", "I still use …"]],"<p>Yes, the battery in my laptop <b>was replaced</b> last year. The computer still worked well, so a repair seemed <b>better value</b> than a new machine. I still use it for class.</p>");
+$("#sp1b").innerHTML=
+ sq("Q4","What do you enjoy about online lessons?",["replay difficult sections", "learn at my own pace"],[["Answer", "I can replay difficult sections and …"], ["Develop", "That lets me learn …"], ["Detail", "I miss talking …"]],"<p>I can <b>replay difficult sections</b> and pause to write down new words. That lets me <b>learn at my own pace</b>. I miss talking to classmates, though.</p>")+
+ sq("Q5","How do you organise your digital notes?",["a separate folder", "find the latest version"],[["Answer", "I keep a separate …"], ["Develop", "Each file starts with the date, so …"], ["Detail", "I also keep a …"]],"<p>I keep <b>a separate folder</b> for each course. Each file starts with the date, so I can <b>find the latest version</b> quickly. I also keep a backup of my essays.</p>")+
+ sq("Q6","What happens when your connection is poor?",["download materials in advance", "catch up afterwards"],[["Answer", "I usually download materials in advance …"], ["Develop", "When a live class freezes, I tell …"]],"<p>I usually <b>download materials in advance</b> if I know I'll be travelling. When a live class freezes, I tell my partner and <b>catch up afterwards</b> using the recording.</p>");
+$("#sp2").innerHTML=
+ sq("Q","Which tool would work best for your class?",["a shared folder", "limit access", "weekly checklist"],[["Choice", "I'd choose a shared folder …"], ["Benefit", "Most classmates already know how to open …"], ["Example", "We could limit access to class members …"], ["Compare", "A learning platform offers useful quizzes but …"], ["Limit", "A folder cannot show progress automatically, so …"]],"<p>I'd choose <b>a shared folder</b> with one section for each week. Most classmates already know how to open a link, and small files could be downloaded at college for use offline. We could <b>limit access</b> to class members and ask people to sign out on shared devices. A learning platform offers useful quizzes but needs more training, while files in a busy chat can disappear under new messages. A folder cannot show progress automatically, so I'd add a <b>weekly checklist</b> and ask the teacher to mark the latest version clearly.</p>");
+$("#sp3").innerHTML=
+ sq("Q","Develop the topic. Use the mind map and give examples.",["a chance to study", "Accurate captions", "a low-data version"],[["Position", "Technology can give more people a chance …"], ["First point", "Recorded lessons allow working adults …"], ["Example", "For example, a shop assistant might watch …"], ["Second point", "Accurate captions also help learners who cannot …"], ["Detail", "However, a large video can be …"], ["Own idea", "My suggestion is to provide a low-data …"], ["Conclusion", "A choice of formats would make the …"]],"<p>Technology can give more people <b>a chance to study</b> if we plan for different circumstances. Recorded lessons allow working adults to study after their shifts. For example, a shop assistant might watch one short section during a quiet lunch break. <b>Accurate captions</b> also help learners who cannot hear a speaker clearly or need more time with unfamiliar words. However, a large video can be expensive to download on a phone. My suggestion is to provide <b>a low-data version</b> with text and pictures alongside each recording. A choice of formats would make the same lesson useful to a wider group.</p>");
+$("#sp3f").innerHTML=
+ sq("F1","Should every school provide devices?",["loan scheme", "repair equipment"],[["Answer", "A loan scheme could help …"], ["Develop", "Schools would also need a budget …"]],"<p>A <b>loan scheme</b> could help families who share one phone. Schools would also need a budget to <b>repair equipment</b> and support new users.</p>")+
+ sq("F2","When should people check an automated answer?",["important facts", "consult the original source"],[["Answer", "I'd always check important facts …"], ["Develop", "A confident explanation can contain errors …"]],"<p>I'd always check <b>important facts</b> such as dates and fees. A confident explanation can contain errors, so I would <b>consult the original source</b>.</p>")+
+ sq("F3","What digital skill will matter in the future?",["manage privacy settings", "view their information"],[["Answer", "Knowing how to manage privacy settings …"], ["Develop", "People need to understand who can …"]],"<p>Knowing how to <b>manage privacy settings</b> will matter as more tasks move online. People need to understand who can <b>view their information</b> before sharing it.</p>");
+seg("#spTabs","p",p=>{[1,2,3].forEach(i=>$("#sp-"+i).hidden=String(i)!==p);});
+let sT=null;$$("[data-sec]").forEach(b=>b.onclick=()=>{clearInterval(sT);let l=+b.dataset.sec;$("#sTimer").textContent=fmt(l);sT=setInterval(()=>{l--;$("#sTimer").textContent=fmt(Math.max(l,0));$("#sTimer").classList.toggle("low",l<=10);if(l<=0)clearInterval(sT);},1000);});
+
+/* writing outlines */
+function outline(el,rows){el.innerHTML=rows.map(([k,idea,pts,kw])=>`<div class="ol"><div class="k">${k}</div><div><div class="idea">${idea}</div><ul class="frames">${pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="kw" style="margin-top:8px">${kw.map(w=>`<span>${w}</span>`).join("")}</div></div></div>`).join("");}
+outline($("#w1Outline"),[["Opening", "Announce the new service", ["Monday launch"], ["Our new learning system will …", "Please use your usual college account …"]], ["Paragraph 1", "Describe completed changes", ["weekly folders", "assignment link"], ["All lecture notes have …", "The old links in our …"]], ["Paragraph 2", "Explain work in progress", ["captions", "temporary alternative"], ["Automatic captions are still being …", "If you notice an error, please check …"]], ["Closing", "Give a reporting procedure", ["help form", "privacy"], ["To report a problem, open the Help …", "Please leave out passwords …"]]]);
+outline($("#w3Outline"),[["Opening", "Recognise the budget", ["evening course"], ["It's great that you've …", "Since you're trying to save money, I'd …"]], ["Paragraph 1", "Recommend a practical option", ["college loan", "keyboard"], ["Several laptops have been bought for …", "I borrowed one last term and …"]], ["Paragraph 2", "Identify a limitation", ["availability", "reservation"], ["The main drawback is that …", "You'll need to reserve one in advance …"]], ["Closing", "Offer help", ["visit the desk together"], ["Would you like me to come …", "We could try a video call there …"]]]);
+outline($("#w2Outline"),[["Introduction", "Identify both questions", ["convenience", "range of ideas"], ["A person looking for a short video …", "Digital recommendations are popular because …"]], ["Body 1", "Explain popularity", ["too much choice", "new learners"], ["The most obvious attraction …", "After a long working day, many people …"]], ["Body 2", "Give specific strategies", ["independent searches", "other people"], ["There are several ways to keep …", "One is to decide on a question …"]], ["Conclusion", "Connect both answers", ["intentional use"], ["In conclusion, the appeal of digital suggestions …", "I would continue to use them for …"]]]);
+outline($("#w4Outline"),[["Introduction", "Present the disagreement", ["speed", "professional judgement"], ["Asking for feedback on a first draft …", "Today a writing tool …"]], ["Body 1", "Consider automated comments", ["quick practice", "example"], ["The strongest argument for automatic feedback is …", "A learner who repeatedly leaves out articles …"]], ["Body 2", "Consider teacher feedback", ["meaning", "privacy"], ["Teachers, however, understand the assignment …", "A computer may recommend a more formal …"]], ["Conclusion", "Propose a division of responsibility", ["low-risk practice", "human assessment"], ["I would allow learners to experiment with …", "They should be able to explain …"]]]);
+
+/* ================= READING ================= */
+function exam(host,cfg){
+  const id=cfg.id;
+  host.innerHTML=`<div class="exam"><div class="examtop"><div class="row"><strong>${cfg.part}</strong><span class="meta">${cfg.meta}</span></div>
+   <div class="row"><span class="timer" id="${id}T">15:00</span><button class="btn ghost small" id="${id}Tb">Start timer</button><button class="btn ghost small" id="${id}Rs">Reset</button><button class="btn small" id="${id}Sb">Submit</button></div></div>
+   <div class="split"><div class="col passage" id="${id}P"><h3>${cfg.title}</h3>${cfg.paras.map((p,i)=>`<p class="para" id="${id}para${i+1}"><span class="pn">[${i+1}]</span>${esc(p)}</p>`).join("")}</div>
+   <div class="col" id="${id}Q"><p class="qhead">Choose the best answer A, B, C or D. Base your answers on the passage.</p><div class="navgrid" id="${id}N"></div><div id="${id}S" style="margin-top:10px"></div><div id="${id}L" style="margin-top:6px"></div></div></div></div>`;
+  const R=mcq(`#${id}L`,cfg.qs,{id:id+"q",one:true,onChange:()=>paint(),
+    extra:q=>q.p.length?`<br>${q.p.map(p=>`<button class="evid" data-para="${p}">See paragraph [${p}]</button>`).join(" · ")}`:""});
+  $(`#${id}N`).innerHTML=cfg.qs.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  function paint(){$$(`#${id}N button`).forEach((b,i)=>{b.className=R.st.done?(R.st.ans[i]===cfg.qs[i].a?"r":"w"):(R.st.ans[i]?"ans":"");});}
+  const scrollIn=(col,el)=>{if(getComputedStyle(col).overflowY==="auto")col.scrollTo({top:el.offsetTop-col.offsetTop-8,behavior:"smooth"});else el.scrollIntoView({behavior:"smooth",block:"start"});};
+  $(`#${id}N`).onclick=e=>{const b=e.target.closest("button");if(b)scrollIn($(`#${id}Q`),$(`#${id}q${b.dataset.go}`));};
+  host.addEventListener("click",e=>{const b=e.target.closest(".evid");if(!b)return;const p=$(`#${id}para${b.dataset.para}`);scrollIn($(`#${id}P`),p);p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),2200);});
+  let left=900,tick=null;const draw=()=>{$(`#${id}T`).textContent=fmt(left);$(`#${id}T`).classList.toggle("low",left<=120);};
+  $(`#${id}Tb`).onclick=()=>{if(R.st.done)return;if(tick){clearInterval(tick);tick=null;$(`#${id}Tb`).textContent="Resume";}else{tick=setInterval(()=>{left--;draw();if(left<=0)submit();},1000);$(`#${id}Tb`).textContent="Pause";}};
+  function submit(){if(R.st.done)return;clearInterval(tick);tick=null;const s=R.grade();paint();
+    const by={};cfg.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(R.st.ans[i]===q.a)by[q.t][0]++;});
+    $(`#${id}S`).innerHTML=`<div class="score">Score ${s} / 10<small>Time: ${fmt(900-left)}</small></div><div class="skills">${Object.entries(by).map(([k,[a,b]])=>`<div class="skill${a<b?" need":""}">${k}<b>${a} / ${b}</b></div>`).join("")}</div>`;
+    $(`#${id}Sb`).disabled=true;$(`#${id}Tb`).disabled=true;$(`#${id}Q`).scrollTo({top:0,behavior:"smooth"});}
+  $(`#${id}Sb`).onclick=submit;
+  $(`#${id}Rs`).onclick=()=>{R.reset();clearInterval(tick);tick=null;left=900;draw();$(`#${id}Tb`).textContent="Start timer";$(`#${id}Tb`).disabled=false;$(`#${id}Sb`).disabled=false;$(`#${id}S`).innerHTML="";paint();};
+}
+exam($("#exam1"),{"id": "ra", "part": "Part 1", "meta": "420 words · 10 questions · 15 minutes", "title": "When a recommendation becomes a routine", "paras": ["The first thing An did after buying a second-hand guitar was to look for a video about changing the strings. She watched a patient teacher demonstrate each movement slowly and replayed the difficult parts several times. The following evening, a row of guitar lessons appeared on her home screen. Delighted, she chose one on basic chords. Within a week she had learnt enough to accompany a friend at a birthday party.", "An had discovered a useful side of recommendation systems. A large video service cannot ask a human librarian to choose a programme for every visitor. Instead, a computer program looks for patterns in activities such as watching, searching and saving. If people who watched a particular lesson often went on to enjoy another, the system might offer that second lesson to a new viewer with a similar history.", "By the end of the month, however, An had a problem. She wanted to learn about songwriting, but her screen was full of videos showing how to repair instruments. During one weekend she had spent hours comparing ways to fix a loose part on her guitar. The repair was complete, yet the service continued to treat this brief period of intense interest as a guide to what she wanted next.", "For a college project, An kept a diary of her choices for ten days. On alternate days she picked something from the home screen. On the others she wrote a question in her notebook before opening the service and searched for an answer herself. The suggested videos helped her discover a musician she now admires. The deliberate searches took longer, but they led her to a series of exercises in writing lyrics.", "Her classmates were interested in the diary, especially the number of times she watched a video simply because it started playing automatically. One student pointed out that the diary could not reveal exactly how the system made its choices. Another noted that writing down a goal might itself change how carefully somebody watched. An added both observations to the final page of her report.", "She still accepts recommendations, particularly when she has a few minutes to spare and no clear plan. On practice evenings, though, she puts a sheet of music beside the keyboard before opening her laptop. Sometimes she switches the screen off after a single lesson. Her measure of a useful evening has changed. It is no longer the number of interesting videos she has found, but whether she can play something she could not play yesterday."], "qs": [{"q": "Why did An first look for a video?", "o": ["To compose a song", "To plan a party", "To sell an instrument", "To replace guitar strings"], "a": "D", "e": "<b>To replace guitar strings</b>. Paragraph 1 · <i>The first thing An did after buying a second-hand guitar was to look for a video about changing the strings. She watched a patient teacher demonstrate each movement slowly and replayed the difficult parts several times.</i>", "t": "Detail", "p": [1]}, {"q": "What may influence a recommendation?", "o": ["Patterns in other viewers' choices", "The price of the instrument", "An examination result", "A personal visit from a teacher"], "a": "A", "e": "<b>Patterns in other viewers' choices</b>. Paragraph 2 · <i>A large video service cannot ask a human librarian to choose a programme for every visitor. Instead, a computer program looks for patterns in activities such as watching, searching and saving. If people who watched a particular lesson often went on to enjoy another, the system might offer that second lesson to a new viewer with a similar history.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “patterns” in paragraph 2 is closest in meaning to ____.", "o": ["repeated tendencies", "decorative designs", "private messages", "legal rules"], "a": "A", "e": "<b>repeated tendencies</b>. Paragraph 2 · <i>A large video service cannot ask a human librarian to choose a programme for every visitor. Instead, a computer program looks for patterns in activities such as watching, searching and saving. If people who watched a particular lesson often went on to enjoy another, the system might offer that second lesson to a new viewer with a similar history.</i>", "t": "Vocabulary", "p": [2]}, {"q": "Why did repair videos keep appearing?", "o": ["Her teacher requested them", "She deliberately requested more lessons on repairs", "An unusual weekend shaped suggestions", "She had stopped using the service"], "a": "C", "e": "<b>An unusual weekend shaped suggestions</b>. Paragraph 3 · <i>By the end of the month, however, An had a problem. She wanted to learn about songwriting, but her screen was full of videos showing how to repair instruments. During one weekend she had spent hours comparing ways to fix a loose part on her guitar.</i>", "t": "Detail", "p": [3]}, {"q": "How did An organise her experiment?", "o": ["She compared viewing habits with her classmates", "She alternated search methods", "She invited classmates to choose daily", "She watched only repair lessons"], "a": "B", "e": "<b>She alternated search methods</b>. Paragraph 4 · <i>On alternate days she picked something from the home screen. On the others she wrote a question in her notebook before opening the service and searched for an answer herself. The suggested videos helped her discover a musician she now admires.</i>", "t": "Detail", "p": [4]}, {"q": "What does “they” refer to in paragraph 4?", "o": ["The ten days", "The suggested videos", "The deliberate searches", "The musicians"], "a": "C", "e": "<b>The deliberate searches</b>. Paragraph 4 · <i>On the others she wrote a question in her notebook before opening the service and searched for an answer herself. The suggested videos helped her discover a musician she now admires. The deliberate searches took longer, but they led her to a series of exercises in writing lyrics.</i>", "t": "Reference", "p": [4]}, {"q": "What could the diary not establish?", "o": ["Whether some videos started automatically", "Exactly how recommendations were generated", "How long the project lasted", "Which videos An watched"], "a": "B", "e": "<b>Exactly how recommendations were generated</b>. Paragraph 5 · <i>Her classmates were interested in the diary, especially the number of times she watched a video simply because it started playing automatically. One student pointed out that the diary could not reveal exactly how the system made its choices. Another noted that writing down a goal might itself change how carefully somebody watched.</i>", "t": "Detail", "p": [5]}, {"q": "What might have influenced An's attention?", "o": ["Buying another guitar", "Meeting a librarian", "Writing down a goal", "Changing classrooms"], "a": "C", "e": "<b>Writing down a goal</b>. Paragraph 5 · <i>One student pointed out that the diary could not reveal exactly how the system made its choices. Another noted that writing down a goal might itself change how carefully somebody watched. An added both observations to the final page of her report.</i>", "t": "Inference", "p": [5]}, {"q": "How does An now judge progress?", "o": ["By the number of saved lessons", "By her classmates' reactions", "By a new skill she can demonstrate", "By her viewing time"], "a": "C", "e": "<b>By a new skill she can demonstrate</b>. Paragraph 6 · <i>Her measure of a useful evening has changed. It is no longer the number of interesting videos she has found, but whether she can play something she could not play yesterday.</i>", "t": "Detail", "p": [6]}, {"q": "What is the passage mainly about?", "o": ["Choosing between suggestions and personal searches", "Choosing between college courses", "Repairing a second-hand guitar", "Measuring musical progress by the number of lessons completed"], "a": "A", "e": "The best answer is <b>“Choosing between suggestions and personal searches”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam2"),{"id": "rb", "part": "Part 2", "meta": "419 words · 10 questions · 15 minutes", "title": "A library in a lunch box", "paras": ["When a small metal box arrived at a school in the hills, the head teacher thought the delivery company had made a mistake. She had ordered a digital library and expected several large cases of equipment. The box was barely bigger than the container she used for lunch. Inside were a small computer, a power cable and a folded sheet of instructions with a drawing of a smiling bird.", "The school had received twelve tablets the previous year. Students could take photographs and write notes on them, but the internet connection was too slow to open most educational websites. On wet days it sometimes disappeared completely. The new computer offered a different arrangement. It stored a collection of books, diagrams and short films on site and created a local network that the tablets could join without reaching the wider internet.", "The first lesson was about rivers. Groups of three gathered around four tablets and watched an animation of water travelling from a mountain to the sea. They could pause the movement and go back to an earlier stage. The teacher then asked each group to draw the route of a stream near the school. One child noticed that the stream flowed underground for a short distance, something the animation did not show.", "Keeping the library useful required more work than starting it. Each month a teacher took a memory card to the district office to collect new material. Before making it available, staff checked the language and age level. A beautifully illustrated guide to local plants turned out to be written for university students. The teachers kept the pictures, with permission, and worked with older pupils to write simpler descriptions.", "There were practical difficulties too. The computer needed electricity, and a loose connection once interrupted a class halfway through a story. A technician showed two staff members how to check the equipment. The school also kept printed copies of essential materials. During one particularly long power cut, students acted out the missing end of the interrupted story and later compared their version with the author's.", "The head teacher would still welcome a reliable internet connection. Students want to exchange their drawings with a school on the coast and ask questions about life near the sea. The little box cannot provide that conversation. What it has done is make the existing tablets useful on ordinary mornings, without requiring teachers to guess whether a page will open before the bell rings. The smiling bird is now painted on the library door."], "qs": [{"q": "What surprised the head teacher?", "o": ["The small size of the delivery", "The number of books ordered", "The name of the school", "The cost of lunch"], "a": "A", "e": "<b>The small size of the delivery</b>. Paragraph 1 · <i>When a small metal box arrived at a school in the hills, the head teacher thought the delivery company had made a mistake. She had ordered a digital library and expected several large cases of equipment.</i>", "t": "Detail", "p": [1]}, {"q": "What prevented the tablets from being fully useful?", "o": ["A shortage of charging cables", "An unfamiliar alphabet", "Poor internet access", "A ban on photographs"], "a": "C", "e": "<b>Poor internet access</b>. Paragraph 2 · <i>The new computer offered a different arrangement. It stored a collection of books, diagrams and short films on site and created a local network that the tablets could join without reaching the wider internet.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “on site” in paragraph 2 is closest in meaning to ____.", "o": ["at the school", "at a distant office", "for sale", "under construction"], "a": "A", "e": "<b>at the school</b>. Paragraph 2 · <i>The school had received twelve tablets the previous year. Students could take photographs and write notes on them, but the internet connection was too slow to open most educational websites.</i>", "t": "Vocabulary", "p": [2]}, {"q": "What did a child notice?", "o": ["The animation had no mountains", "The animation showed a route through the school", "The tablets could not pause", "Part of a stream ran underground"], "a": "D", "e": "<b>Part of a stream ran underground</b>. Paragraph 3 · <i>The teacher then asked each group to draw the route of a stream near the school. One child noticed that the stream flowed underground for a short distance, something the animation did not show.</i>", "t": "Detail", "p": [3]}, {"q": "Why did staff change the plant guide?", "o": ["It described foreign plants", "Its pictures were too small", "It had no author", "Its language was too advanced"], "a": "D", "e": "<b>Its language was too advanced</b>. Paragraph 4 · <i>Each month a teacher took a memory card to the district office to collect new material. Before making it available, staff checked the language and age level. A beautifully illustrated guide to local plants turned out to be written for university students.</i>", "t": "Detail", "p": [4]}, {"q": "In paragraph 4, what does “it” refer to in “Before making it available”?", "o": ["The memory card reader", "The monthly journey", "The district office", "The new material"], "a": "D", "e": "<b>The new material</b>. Paragraph 4 · <i>Keeping the library useful required more work than starting it. Each month a teacher took a memory card to the district office to collect new material. Before making it available, staff checked the language and age level.</i>", "t": "Reference", "p": [4]}, {"q": "What helped during a power cut?", "o": ["A technician finished the story", "They collected a new recording from the district office", "They acted out their own ending", "A second internet service started"], "a": "C", "e": "<b>They acted out their own ending</b>. Paragraph 5 · <i>The school also kept printed copies of essential materials. During one particularly long power cut, students acted out the missing end of the interrupted story and later compared their version with the author's.</i>", "t": "Detail", "p": [5]}, {"q": "What is beyond the box's present ability?", "o": ["Serving books to tablets", "Providing maps and pictures without an internet connection", "Showing a local collection", "Exchanging drawings with another class"], "a": "D", "e": "<b>Exchanging drawings with another class</b>. Paragraph 6 · <i>The head teacher would still welcome a reliable internet connection. Students want to exchange their drawings with a school on the coast and ask questions about life near the sea. The little box cannot provide that conversation.</i>", "t": "Detail", "p": [6]}, {"q": "What does the head teacher value most?", "o": ["A complete replacement for the school's printed materials", "Buying more computers", "Fewer teachers in class", "Reliable access to teaching materials"], "a": "D", "e": "<b>Reliable access to teaching materials</b>. Paragraph 6 · <i>The head teacher would still welcome a reliable internet connection. Students want to exchange their drawings with a school on the coast and ask questions about life near the sea.</i>", "t": "Inference", "p": [6]}, {"q": "Which description fits the passage?", "o": ["A proposal to close a library", "Learning with limited internet access", "A competition between publishers", "Designing new equipment for university science courses"], "a": "B", "e": "The best answer is <b>“Learning with limited internet access”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam3"),{"id": "rc", "part": "Part 3", "meta": "420 words · 10 questions · 15 minutes", "title": "The missing button", "paras": ["On the morning a town introduced its new parking app, a line of drivers formed outside the information office. Many were holding phones showing exactly the same page. They had chosen a parking area, entered a vehicle number and selected a length of stay. Now they wanted to pay. According to the instructions, a blue button should have appeared at the bottom of the screen. None of the drivers could see it.", "At first the support team suspected a problem with the payment service. An engineer checked the records and found that payments were arriving regularly from other users in the same streets. She tried the app on her own phone while standing beside the queue. The button appeared immediately. A man beside her offered to exchange phones for a minute, and the difference became obvious.", "The man had adjusted his phone to display larger letters. The app respected this setting, which meant he could read the street names easily. However, the designers had allowed a fixed amount of space for the instructions. With larger text, the last line pushed the payment button below the visible area. The page had been designed to fit a single screen, so there was no way to move down to it.", "The team had tested the app on phones of different ages and sizes. Each device, however, had been returned to its original settings before the tests began. This made comparisons between models easier but removed many of the adjustments real people use every day. A volunteer with reduced vision had asked to test the service on her own device during development. The team had lent her a standard phone instead.", "An immediate change allowed drivers to move down the page. For the next version, the team invited residents to complete three ordinary tasks using their own phones. The designers watched without offering advice unless a participant asked for help. One driver repeatedly touched the map to select a street, while the app expected him to type its name. Another wanted a clear way to correct a vehicle number before paying.", "The town still accepts coins at several machines. Officials had originally planned to remove all of them when the app opened. They now intend to review the decision after a full year of use. The engineer keeps a picture of the two phones on her desk. When somebody says a feature works perfectly, she often points at the picture and asks a question that has become familiar to her colleagues. On whose phone?"], "qs": [{"q": "Where did the drivers get stuck?", "o": ["When installing the app", "When entering a number", "At the payment stage", "When choosing a street"], "a": "C", "e": "<b>At the payment stage</b>. Paragraph 1 · <i>On the morning a town introduced its new parking app, a line of drivers formed outside the information office. Many were holding phones showing exactly the same page.</i>", "t": "Detail", "p": [1]}, {"q": "What weakened the first explanation?", "o": ["The phones had no signal", "Other drivers were able to pay", "The machines had no coins", "The problem disappeared after a change of network"], "a": "B", "e": "<b>Other drivers were able to pay</b>. Paragraph 2 · <i>At first the support team suspected a problem with the payment service. An engineer checked the records and found that payments were arriving regularly from other users in the same streets. She tried the app on her own phone while standing beside the queue.</i>", "t": "Detail", "p": [2]}, {"q": "The expression “obvious” in paragraph 2 is closest in meaning to ____.", "o": ["clear", "temporary", "expensive", "unimportant"], "a": "A", "e": "<b>clear</b>. Paragraph 2 · <i>The button appeared immediately. A man beside her offered to exchange phones for a minute, and the difference became obvious.</i>", "t": "Vocabulary", "p": [2]}, {"q": "What pushed the button out of sight?", "o": ["A street photograph", "A warning from the bank", "Extra lines of enlarged text", "A new map"], "a": "C", "e": "<b>Extra lines of enlarged text</b>. Paragraph 3 · <i>However, the designers had allowed a fixed amount of space for the instructions. With larger text, the last line pushed the payment button below the visible area. The page had been designed to fit a single screen, so there was no way to move down to it.</i>", "t": "Detail", "p": [3]}, {"q": "What does “it” refer to in paragraph 3?", "o": ["The man's vehicle", "The support team", "The street name", "The payment button"], "a": "D", "e": "<b>The payment button</b>. Paragraph 3 · <i>However, the designers had allowed a fixed amount of space for the instructions. With larger text, the last line pushed the payment button below the visible area. The page had been designed to fit a single screen, so there was no way to move down to it.</i>", "t": "Reference", "p": [3]}, {"q": "What was wrong with the early testing?", "o": ["Nobody tried making a payment", "The tests took place outdoors", "Only old devices were available", "Personal settings had been removed"], "a": "D", "e": "<b>Personal settings had been removed</b>. Paragraph 4 · <i>The team had tested the app on phones of different ages and sizes. Each device, however, had been returned to its original settings before the tests began. This made comparisons between models easier but removed many of the adjustments real people use every day.</i>", "t": "Detail", "p": [4]}, {"q": "Why did the designers mostly remain silent?", "o": ["To save mobile data", "To stop participants exchanging phones", "To observe users' independent actions", "To keep the project secret"], "a": "C", "e": "<b>To observe users' independent actions</b>. Paragraph 5 · <i>For the next version, the team invited residents to complete three ordinary tasks using their own phones. The designers watched without offering advice unless a participant asked for help. One driver repeatedly touched the map to select a street, while the app expected him to type its name.</i>", "t": "Detail", "p": [5]}, {"q": "How did one driver expect to choose a street?", "o": ["By scanning a ticket", "By calling the council", "By reading its name aloud", "By touching the map"], "a": "D", "e": "<b>By touching the map</b>. Paragraph 5 · <i>The designers watched without offering advice unless a participant asked for help. One driver repeatedly touched the map to select a street, while the app expected him to type its name. Another wanted a clear way to correct a vehicle number before paying.</i>", "t": "Detail", "p": [5]}, {"q": "What has been postponed?", "o": ["Launching the application", "Removing all coin machines", "Opening the information office", "Hiring a designer"], "a": "B", "e": "<b>Removing all coin machines</b>. Paragraph 6 · <i>The town still accepts coins at several machines. Officials had originally planned to remove all of them when the app opened.</i>", "t": "Detail", "p": [6]}, {"q": "What does the writer emphasise?", "o": ["Training residents to avoid large letters", "Testing designs as people actually use them", "Choosing the most powerful phone", "Teaching drivers to restore their original phone settings"], "a": "B", "e": "The best answer is <b>“Testing designs as people actually use them”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+exam($("#exam4"),{"id": "rd", "part": "Part 4", "meta": "420 words · 10 questions · 15 minutes", "title": "Should a computer write the captions?", "paras": ["When the city museum began recording talks by visiting artists, the education team wanted to make the videos easier to follow. Some visitors could not hear the speakers clearly. Others were learning English and found it useful to see unfamiliar words while listening. A computer service offered to produce written captions within minutes, a task that had previously taken a member of staff most of an afternoon.", "The first result looked impressive. The software divided the talk into short lines and placed each line near the moment the words were spoken. The sentences were generally smooth and even included punctuation. Then the artist watched the video. Her family name had become the name of a fruit, and the village where she had grown up had apparently moved to a different country.", "A less amusing error appeared in a discussion of the artist's early work. She had said that she had never sold a particular picture. The program had missed a single word and reported that she had sold it. A viewer relying on the captions would have received a different account of the painting's history. Because the sentence was perfectly natural, a quick reader might easily have missed the mistake.", "The team decided to compare three methods on similar recordings. One assistant typed everything from the beginning. A second checked computer captions while listening to the recording. A third read the computer version without hearing the original. The last method was fastest, but it missed changes in meaning. Checking against the sound took longer and still saved considerable time compared with typing every line.", "Speed was only one consideration. Several artists shared personal stories during their talks, and the museum needed to know where recordings would be stored and who could use them. It began asking speakers for permission before sending audio to an outside service. Those who preferred to keep the recording inside the museum could choose a slower process carried out by staff.", "Today the museum prepares a list of names and specialist words before each event. A staff member checks the captions against the sound, paying particular attention to dates, quantities and negative statements. The speaker then sees the final version before publication. The team has kept the technology because it gives people more time to deal with difficult decisions. The captions are now usually available the following day. That is slower than the original promise of a few minutes, but visitors can have more confidence that the words on the screen belong to the person speaking."], "qs": [{"q": "Which group could benefit besides people with hearing difficulties?", "o": ["English learners", "Travel agents", "Camera manufacturers", "Picture dealers"], "a": "A", "e": "<b>English learners</b>. Paragraph 1 · <i>Some visitors could not hear the speakers clearly. Others were learning English and found it useful to see unfamiliar words while listening. A computer service offered to produce written captions within minutes, a task that had previously taken a member of staff most of an afternoon.</i>", "t": "Detail", "p": [1]}, {"q": "What amused the artist?", "o": ["Her surname became a fruit", "Her picture appeared upside down", "The talk appeared twice", "The recording had no colour"], "a": "A", "e": "<b>Her surname became a fruit</b>. Paragraph 2 · <i>Then the artist watched the video. Her family name had become the name of a fruit, and the village where she had grown up had apparently moved to a different country.</i>", "t": "Detail", "p": [2]}, {"q": "What changed the painting's history?", "o": ["A wrong date in the title", "The loss of a negative word", "A missing photograph", "A change in the artist's voice"], "a": "B", "e": "<b>The loss of a negative word</b>. Paragraph 3 · <i>The program had missed a single word and reported that she had sold it. A viewer relying on the captions would have received a different account of the painting's history. Because the sentence was perfectly natural, a quick reader might easily have missed the mistake.</i>", "t": "Detail", "p": [3]}, {"q": "What does “it” refer to in paragraph 3?", "o": ["The village", "The picture", "The video service", "The program"], "a": "B", "e": "<b>The picture</b>. Paragraph 3 · <i>A less amusing error appeared in a discussion of the artist's early work. She had said that she had never sold a particular picture. The program had missed a single word and reported that she had sold it.</i>", "t": "Reference", "p": [3]}, {"q": "Which method was quickest?", "o": ["Checking the text while listening at high speed", "Listening while checking", "Reading captions without listening", "Asking the artist to type"], "a": "C", "e": "<b>Reading captions without listening</b>. Paragraph 4 · <i>One assistant typed everything from the beginning. A second checked computer captions while listening to the recording. A third read the computer version without hearing the original.</i>", "t": "Detail", "p": [4]}, {"q": "The expression “considerable” in paragraph 4 is closest in meaning to ____.", "o": ["substantial", "limited", "unexpected", "unnecessary"], "a": "A", "e": "<b>substantial</b>. Paragraph 4 · <i>A third read the computer version without hearing the original. The last method was fastest, but it missed changes in meaning. Checking against the sound took longer and still saved considerable time compared with typing every line.</i>", "t": "Vocabulary", "p": [4]}, {"q": "Why is permission requested?", "o": ["The talks may include personal details", "The recordings will all be sold to other museums", "All talks must be translated", "The equipment is borrowed"], "a": "A", "e": "<b>The talks may include personal details</b>. Paragraph 5 · <i>Speed was only one consideration. Several artists shared personal stories during their talks, and the museum needed to know where recordings would be stored and who could use them. It began asking speakers for permission before sending audio to an outside service.</i>", "t": "Detail", "p": [5]}, {"q": "What is prepared before a talk?", "o": ["A video of the audience", "A list of unusual names and terms", "A full translation of the artist's introduction", "A price for each painting"], "a": "B", "e": "<b>A list of unusual names and terms</b>. Paragraph 6 · <i>Today the museum prepares a list of names and specialist words before each event. A staff member checks the captions against the sound, paying particular attention to dates, quantities and negative statements.</i>", "t": "Detail", "p": [6]}, {"q": "What can be inferred about the team?", "o": ["It publishes unchecked recordings", "It accepts a delay for accuracy", "It plans to replace all staff", "It expects the speakers to correct every line alone"], "a": "B", "e": "<b>It accepts a delay for accuracy</b>. Paragraph 6 · <i>The speaker then sees the final version before publication. The team has kept the technology because it gives people more time to deal with difficult decisions. The captions are now usually available the following day.</i>", "t": "Inference", "p": [6]}, {"q": "Which process does the passage recommend?", "o": ["Using only printed museum guides", "Choosing a caption service entirely on processing speed", "Publishing the fastest version", "Using software with human checks"], "a": "D", "e": "The best answer is <b>“Using software with human checks”</b>. Compare the opening and the conclusion.", "t": "Main idea", "p": [1, 6]}]});
+seg("#rpTabs","r",r=>{[1,2,3,4].forEach(i=>$("#exam"+i).hidden=String(i)!==r);});
+
+/* ================= WRITING ================= */
+seg("#wTabs","w",w=>{[1,2,3,4].forEach(i=>$("#w-"+i).hidden=String(i)!==w);});
+[["w1Txt","w1Count","at least 120 words",n=>n>=120],["w3Txt","w3Count","at least 120 words",n=>n>=120],["w2Txt","w2Count","at least 250 words",n=>n>=250],["w4Txt","w4Count","at least 250 words",n=>n>=250]].forEach(([t,c,lab,okf])=>{
+  const el=$("#"+t);el.value=store.get("vstep16-"+t)||"";
+  const upd=()=>{const n=(el.value.trim().match(/\S+/g)||[]).length;$("#"+c).textContent=`${n} words · ${lab}`;$("#"+c).style.color=okf(n)?"var(--ok)":"var(--muted)";};
+  el.addEventListener("input",()=>{store.set("vstep16-"+t,el.value);upd();});upd();});
+$$('input[type=checkbox]').forEach(c=>{c.checked=store.get("vstep16-"+c.id)==="1";c.addEventListener("change",()=>store.set("vstep16-"+c.id,c.checked?"1":"0"));});
+
+/* ================= UNIT TEST ================= */
+const TEST=[{"q": "Complete the phrase for “màn hình”. <i>a touch ____</i>", "o": ["screen", "artificial intelligence", "cybersecurity", "user"], "a": "A", "e": "<b>a touch screen</b> · the surface on which a computer displays images."}, {"q": "Complete the phrase for “dễ sử dụng”. <i>a ____ interface</i>", "o": ["reliable", "online", "user-friendly", "user"], "a": "C", "e": "<b>a user-friendly interface</b> · easy for people to operate."}, {"q": "Which term means “the gap between groups with different access to technology”?", "o": ["digital divide", "password", "privacy", "algorithm"], "a": "A", "e": "<b>digital divide</b> (n phr) · khoảng cách tiếp cận công nghệ. Example: <i>bridge the digital divide</i>."}, {"q": "Choose the word or phrase for this definition. <i>copy data from a server to your own device</i>", "o": ["connect", "upload", "download", "store"], "a": "C", "e": "<b>download</b> (v) · tải xuống. Example: <i>download a file</i>."}, {"q": "Which expression best matches “available through the internet”?", "o": ["online", "user-friendly", "connect", "reliable"], "a": "A", "e": "<b>online</b> (adj adv) · trực tuyến. Example: <i>an online service</i>."}, {"q": "Choose the word or phrase for this definition. <i>technology that enables machines to perform tasks requiring human-like intelligence</i>", "o": ["algorithm", "cybersecurity", "artificial intelligence", "screen"], "a": "C", "e": "<b>artificial intelligence</b> (n phr) · trí tuệ nhân tạo. Example: <i>an artificial intelligence system</i>."}, {"q": "Choose the word or phrase for this definition. <i>control over access to personal information</i>", "o": ["password", "privacy", "automation", "device"], "a": "B", "e": "<b>privacy</b> (n) · sự riêng tư. Example: <i>protect privacy</i>."}, {"q": "Complete the phrase for “trí tuệ nhân tạo”. <i>an ____ system</i>", "o": ["algorithm", "password", "screen", "artificial intelligence"], "a": "D", "e": "<b>an artificial intelligence system</b> · technology that enables machines to perform tasks requiring human-like intelligence."}, {"q": "Which expression best matches “a defined sequence of computational instructions”?", "o": ["user", "algorithm", "artificial intelligence", "privacy"], "a": "B", "e": "<b>algorithm</b> (n) · thuật toán. Example: <i>a recommendation algorithm</i>."}, {"q": "Which term means “send a file from your computer to a server”?", "o": ["update", "store", "upload", "connect"], "a": "C", "e": "<b>upload</b> (v) · tải lên. Example: <i>upload a document</i>."}, {"q": "Which term means “a piece of equipment designed for a purpose”?", "o": ["privacy", "user", "cybersecurity", "device"], "a": "D", "e": "<b>device</b> (n) · thiết bị. Example: <i>a mobile device</i>."}, {"q": "Which expression best matches “a secret string used to sign in”?", "o": ["cybersecurity", "device", "password", "automation"], "a": "C", "e": "<b>password</b> (n) · mật khẩu. Example: <i>change a password</i>."}, {"q": "Choose the word or phrase for this definition. <i>the surface on which a computer displays images</i>", "o": ["digital divide", "screen", "user", "password"], "a": "B", "e": "<b>screen</b> (n) · màn hình. Example: <i>a touch screen</i>."}, {"q": "Choose the word or phrase for this definition. <i>consistently working as expected</i>", "o": ["user", "online", "reliable", "user-friendly"], "a": "C", "e": "<b>reliable</b> (adj) · đáng tin cậy. Example: <i>a reliable connection</i>."}, {"q": "Which expression best matches “the protection of digital systems against attacks”?", "o": ["cybersecurity", "user", "automation", "artificial intelligence"], "a": "A", "e": "<b>cybersecurity</b> (n) · an ninh mạng. Example: <i>improve cybersecurity</i>."}, {"q": "Complete the phrase for “an ninh mạng”. <i>improve ____</i>", "o": ["artificial intelligence", "cybersecurity", "password", "user"], "a": "B", "e": "<b>improve cybersecurity</b> · the protection of digital systems against attacks."}, {"q": "Which expression best matches “easy for people to operate”?", "o": ["user-friendly", "password", "reliable", "online"], "a": "A", "e": "<b>user-friendly</b> (adj) · dễ sử dụng. Example: <i>a user-friendly interface</i>."}, {"q": "Complete the phrase for “cập nhật”. <i>install an ____</i>", "o": ["store", "upload", "connect", "update"], "a": "D", "e": "<b>install an update</b> · a newer version containing changes."}, {"q": "Complete the phrase for “sự riêng tư”. <i>protect ____</i>", "o": ["password", "privacy", "cybersecurity", "user"], "a": "B", "e": "<b>protect privacy</b> · control over access to personal information."}, {"q": "Which expression best matches “link two pieces of equipment”?", "o": ["download", "store", "upload", "connect"], "a": "D", "e": "<b>connect</b> (v) · kết nối. Example: <i>connect to a network</i>."}, {"q": "Which term means “a person who operates a system”?", "o": ["screen", "device", "digital divide", "user"], "a": "D", "e": "<b>user</b> (n) · người dùng. Example: <i>a new user</i>."}, {"q": "Which term means “a newer version containing changes”?", "o": ["download", "connect", "update", "upload"], "a": "C", "e": "<b>update</b> (v n) · cập nhật. Example: <i>install an update</i>."}, {"q": "Complete the phrase for “tự động hóa”. <i>workplace ____</i>", "o": ["device", "automation", "cybersecurity", "artificial intelligence"], "a": "B", "e": "<b>workplace automation</b> · using machines to perform tasks previously done by people."}, {"q": "Choose the word or phrase for this definition. <i>keep data for later use</i>", "o": ["store", "upload", "update", "connect"], "a": "A", "e": "<b>store</b> (v) · lưu trữ. Example: <i>store information</i>."}, {"q": "Which term means “using machines to perform tasks previously done by people”?", "o": ["screen", "user", "algorithm", "automation"], "a": "D", "e": "<b>automation</b> (n) · tự động hóa. Example: <i>workplace automation</i>."}, {"q": "The link ____ before the students arrived yesterday.", "o": ["had been remove", "has removed", "had been removed", "had removed"], "a": "C", "e": "This passive describes a completed action before another past event. The link <b>had been removed</b> before the students arrived yesterday."}, {"q": "Nam, ____ maintains our website, is away today.", "o": ["who", "whose", "that", "which"], "a": "A", "e": "In a non-defining relative clause use who for people and which for things. Keep the commas. Nam, <b>who</b> maintains our website, is away today."}, {"q": "Can the settings ____ without an internet connection?", "o": ["change them", "are changed", "been changed", "be changed"], "a": "D", "e": "The modal is followed by the base form be and the past participle. Can the settings <b>be changed</b> without an internet connection?"}, {"q": "Several changes ____ to the layout so far.", "o": ["have been made", "have been make", "have making", "has been made"], "a": "A", "e": "A completed change with a present result takes the present perfect passive here. Several changes <b>have been made</b> to the layout so far."}, {"q": "All accounts should ____ with strong passwords.", "o": ["be protected", "protect", "being protected", "have protecting"], "a": "A", "e": "The modal is followed by the base form be and the past participle. All accounts should <b>be protected</b> with strong passwords."}, {"q": "Our files ____ by the team when the lights went out.", "o": ["was being copied", "were copying", "were being copied", "have copying"], "a": "C", "e": "Use the past continuous passive for work underway at a particular past time. Our files <b>were being copied</b> by the team when the lights went out."}, {"q": "The messages ____ to the wrong folder have been recovered.", "o": ["sending", "were sent", "sent", "send"], "a": "C", "e": "Use a past participle when the noun receives the action. The messages <b>sent</b> to the wrong folder have been recovered."}, {"q": "People ____ the app for the first time need clear instructions.", "o": ["opened", "opens", "opening", "are opening"], "a": "C", "e": "The noun before the participle performs the action. Use the -ing form. People <b>opening</b> the app for the first time need clear instructions."}, {"q": "A volunteer ____ the captions for three videos this week so far.", "o": ["have checked", "checking", "has been checked", "has checked"], "a": "D", "e": "When the subject does the work, use an active form. Check singular and plural agreement. A volunteer <b>has checked</b> the captions for three videos this week so far."}, {"q": "These instructions ____ by a teacher in 2019.", "o": ["were written", "was written", "have been written", "were writing"], "a": "A", "e": "With a finished time such as yesterday, use the past simple passive for a completed action. These instructions <b>were written</b> by a teacher in 2019."}, {"q": "At ten yesterday a new printer ____ by two workers.", "o": ["has delivered", "was delivering", "was being delivered", "were being delivered"], "a": "C", "e": "Use the past continuous passive for work underway at a particular past time. At ten yesterday a new printer <b>was being delivered</b> by two workers."}, {"q": "The first message ____ at six yesterday.", "o": ["has been sent", "was sent", "was sending", "were sent"], "a": "B", "e": "With a finished time such as yesterday, use the past simple passive for a completed action. The first message <b>was sent</b> at six yesterday."}, {"q": "Personal details must never ____ in a public chat.", "o": ["be posting", "be posted", "to be posted", "posted"], "a": "B", "e": "The modal is followed by the base form be and the past participle. Personal details must never <b>be posted</b> in a public chat."}, {"q": "Our developers ____ two new tools since January.", "o": ["have created", "creating", "has created", "have been created"], "a": "A", "e": "When the subject does the work, use an active form. Check singular and plural agreement. Our developers <b>have created</b> two new tools since January."}, {"q": "By the time I signed in yesterday, my request ____ by the office.", "o": ["has approved", "had been approved", "had approved", "had been approving"], "a": "B", "e": "This passive describes a completed action before another past event. By the time I signed in yesterday, my request <b>had been approved</b> by the office."}, {"q": "The error ____ already been corrected.", "o": ["has", "have", "was", "is"], "a": "A", "e": "A completed change with a present result takes the present perfect passive here. The error <b>has</b> already been corrected."}, {"q": "A student ____ a laptop at home can borrow one.", "o": ["lacked", "lacking", "lacks", "is lacking"], "a": "B", "e": "The noun before the participle performs the action. Use the -ing form. A student <b>lacking</b> a laptop at home can borrow one."}, {"q": "____ the new timetable been uploaded yet?", "o": ["Have", "Is", "Does", "Has"], "a": "D", "e": "A completed change with a present result takes the present perfect passive here. <b>Has</b> the new timetable been uploaded yet?"}, {"q": "The device ____ by the library is on the table.", "o": ["providing", "provided", "provides", "was provided"], "a": "B", "e": "Use a past participle when the noun receives the action. The device <b>provided</b> by the library is on the table."}, {"q": "Two older computers ____ by the technician as we speak.", "o": ["being replacing", "are being replaced", "is being replaced", "are replacing"], "a": "B", "e": "The subject receives an action that is happening now. Match be to that subject. Two older computers <b>are being replaced</b> by the technician as we speak."}, {"q": "This screen, ____ was installed last year, is still working.", "o": ["that", "who", "what", "which"], "a": "D", "e": "In a non-defining relative clause use who for people and which for things. Keep the commas. This screen, <b>which</b> was installed last year, is still working."}, {"q": "Which phrase means “users who are waiting”?", "o": ["users are waiting", "users waited", "users waiting", "users to waited"], "a": "C", "e": "The noun before the participle performs the action. Use the -ing form. <b>users waiting</b>"}, {"q": "Why ____ by staff right now?", "o": ["does the network restarting", "is restarting the network", "the network is being restarted", "is the network being restarted"], "a": "D", "e": "In a direct question put is before the subject. The present continuous passive ends in being + past participle. Why <b>is the network being restarted</b> by staff right now?"}, {"q": "Choose the shorter form of “the report that was prepared by Linh”.", "o": ["the report has prepared Linh", "the report preparing by Linh", "the report prepares by Linh", "the report prepared by Linh"], "a": "D", "e": "Use a past participle when the noun receives the action. <b>the report prepared by Linh</b>"}, {"q": "The website ____ by an engineer at this very moment.", "o": ["is checking", "being checked", "is being checked", "are checked"], "a": "C", "e": "The subject receives an action that is happening now. Match be to that subject. The website <b>is being checked</b> by an engineer at this very moment."}];
+const NV=25;
+const T=mcq("#testList",TEST,{id:"t",onChange:st=>{$("#testScore").textContent=`Answered ${Object.keys(st.ans).length} / ${TEST.length}`;tpaint();}});
+$("#t0").insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:8px 0 4px">Part A · Vocabulary (Sets 1 and 2) · Questions 1–${NV}</div>`);
+$("#t"+NV).insertAdjacentHTML("beforebegin",`<div class="sub" style="margin:18px 0 4px">Part B · Grammar · Questions ${NV+1}–${TEST.length}</div>`);
+$("#testN").innerHTML=TEST.map((_,i)=>`<button data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+function tpaint(){$$("#testN button").forEach((b,i)=>{b.className=T.st.done?(T.st.ans[i]===TEST[i].a?"r":"w"):(T.st.ans[i]?"ans":"");});}
+$("#testN").onclick=e=>{const b=e.target.closest("button");if(b)$("#t"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});};
+let tLeft=2700,tTick=null;const tDraw=()=>{$("#testT").textContent=fmt(tLeft);$("#testT").classList.toggle("low",tLeft<=300);};
+$("#testTb").onclick=()=>{if(T.st.done)return;if(tTick){clearInterval(tTick);tTick=null;$("#testTb").textContent="Resume";}else{tTick=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0)tSubmit();},1000);$("#testTb").textContent="Pause";}};
+function tSubmit(){if(T.st.done)return;clearInterval(tTick);tTick=null;T.grade();tpaint();let v=0,g=0;TEST.forEach((q,i)=>{if(T.st.ans[i]===q.a){i<NV?v++:g++}});
+  $("#testScore").innerHTML=`Score ${v+g} / ${TEST.length}<small>Vocabulary ${v} / ${NV} · Grammar ${g} / ${TEST.length-NV} · Time ${fmt(2700-tLeft)}</small>`;$("#testSubmit").disabled=true;$("#testTb").disabled=true;
+  $("#testN").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#testSubmit").onclick=tSubmit;
+$("#testReset").onclick=()=>{T.reset();clearInterval(tTick);tTick=null;tLeft=2700;tDraw();$("#testTb").textContent="Start timer";$("#testTb").disabled=false;$("#testScore").textContent=`Answered 0 / ${TEST.length}`;$("#testSubmit").disabled=false;tpaint();};
+
+const h=location.hash.replace("#","");const saved=store.get("vstep16-tab");
+const si=TABS.findIndex(t=>t[0]===(TABS.some(t=>t[0]===h)?h:saved));go(si<0?0:si);
+})();
+</script>
