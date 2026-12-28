@@ -9,6 +9,17 @@ const files = fs.readdirSync(path.join(root, "units")).filter(f => f.endsWith(".
   .map(f => "units/" + f);
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
+// A word from a different unit's Set 3 is still outside the Speaking word bank.
+function speakingCheck(units) {
+  const normalize = s => s.toLowerCase().replace(/[^a-z]+/g, " ").trim();
+  const terms = units.flatMap(unit => unit.vocab[2].words).map(normalize);
+  const set3 = new RegExp("\\b(?:" + [...new Set(terms)].join("|") + ")(?:s|es)?\\b");
+  return (text, source) => {
+    const match = normalize(text).match(set3);
+    assert(!match, source + " contains Set 3 vocabulary: " + match?.[0]);
+  };
+}
+
 // Compare the parts of the template that carry no teaching material.
 function sharedParts(html, number) {
   const common = html.replaceAll("vstep" + number + "-", "vstepXX-");
@@ -216,6 +227,7 @@ async function run(browser) {
     ...unit, file: window.LESSONS[unit.n],
   })));
   assert.deepEqual(units.map(unit => unit.file).sort(), files, "one lesson per syllabus unit");
+  const checkSpeaking = speakingCheck(units);
   const reference = sharedParts(read("units/unit-13-travel.html"), "13");
   const keys = new Set();
   for (const unit of units) {
@@ -230,6 +242,12 @@ async function run(browser) {
     const forms = JSON.parse(html.split("const CONJ=")[1].split(";\n")[0]).map(row => row[3]);
     await page.goto(origin + file);
     const sections = await page.evaluate(exerciseLesson, { number, forms, unit });
+    // Include the hidden hints, sample answers, choices and mind maps in all three parts.
+    const prompts = await page.locator("#p-speak").evaluate(el => {
+      const items = el.querySelectorAll(".wordbank .chip, .moves span, .model, .options3 > div, .mind > div");
+      return [...items].map(item => item.textContent).join("\n");
+    });
+    checkSpeaking(prompts, file);
     for (const [section, key] of Object.entries(sections)) {
       assert(!keys.has(section + key), file + " duplicate " + section + " key");
       keys.add(section + key);
@@ -263,6 +281,18 @@ async function run(browser) {
     assert.deepEqual(errors, [], file);
     console.log("PASS", file);
   }
+  const practice = "practice/speaking/questions.js";
+  await page.goto("about:blank");
+  await page.addScriptTag({ path: path.join(root, practice) });
+  const questions = await page.evaluate(() => QUESTIONS);
+  for (const q of questions) {
+    const hints = [
+      ...q.wordbank.map(w => w.term), ...q.structure, q.b1, ...q.keywords,
+      ...(q.diagramIdeas || []), ...(q.furtherQuestionModels || []).map(item => item.model),
+    ];
+    checkSpeaking(hints.join("\n"), practice + " " + q.id);
+  }
+  console.log("PASS", practice, questions.length, "questions");
 }
 
 (async () => {

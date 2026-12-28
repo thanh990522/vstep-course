@@ -2018,7 +2018,7 @@ const QUESTIONS = [
     ],
     "diagramIdeas": [
       "Reduce stress",
-      "Prevent burnout",
+      "Avoid getting too tired",
       "Improve work-life balance"
     ],
     "furtherQuestions": [

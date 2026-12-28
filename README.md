@@ -52,6 +52,9 @@ riêng 4 bài đọc của Unit 1–5 giữ nguyên bản gốc, dài 442–515 
 | Writing | 4 đề: **Task 1A, 1B** là thư / email (ít nhất 120 từ, khoảng 20 phút), hai dạng khác nhau (ví dụ thân mật và trang trọng); **Task 2A, 2B** là bài luận (ít nhất 250 từ, khoảng 40 phút), hai dạng khác nhau (opinion, discussion, advantages – disadvantages, causes – solutions, two-part question) |
 | Unit Test | 50 câu: 25 từ vựng chỉ dùng Set 1–2 (không dùng từ Set 3, kể cả làm phương án nhiễu) + 25 ngữ pháp |
 
+Gợi ý Speaking dùng từ và cụm từ phù hợp với trình độ B1–B2. Tránh từ thuộc Set 3 của cả 21 unit
+trong ngân hàng từ, khung câu, phương án lựa chọn, sơ đồ ý và câu trả lời mẫu, kể cả ở mục Practice.
+
 Vị trí đáp án trắc nghiệm (Listening, Reading, bài tập ngữ pháp, Unit Test): mỗi unit một bộ đáp án riêng;
 bốn chữ A–D xuất hiện đều nhau, không quá 3 câu liền nhau cùng một đáp án và không lặp theo chu kỳ kiểu ABCD.
 
