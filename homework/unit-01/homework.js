@@ -9,7 +9,7 @@ const tests = {
 };
 const clock = seconds => [Math.floor(seconds / 60), Math.floor(seconds % 60)]
   .map(v => String(v).padStart(2, "0")).join(":");
-const key = skill => "vstep01-homework-v1-" + skill;
+const key = skill => "vstep01-homework-v2-" + skill;
 const answered = state => state.answers.filter(a => a !== null).length;
 const score = (state, items) => items.filter(q => state.answers[q.index] === q.answer).length;
 const remaining = state => Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
@@ -141,6 +141,12 @@ function updateProgress() {
   }
 }
 
+// Keep imported exam text separate from markup.
+function escapeText(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
 function questionHTML(q) {
   const chosen = state.answers[q.index];
   const right = chosen === q.answer;
@@ -148,16 +154,16 @@ function questionHTML(q) {
     const mark = state.done ? i === q.answer ? "good" : i === chosen ? "bad" : "" : "";
     return `<label class="${mark}"><input type="radio" name="a${q.index}" data-index="${q.index}" value="${i}"
         ${chosen === i ? "checked" : ""} ${state.done ? "disabled" : ""}>
-        <b>${letters[i]}</b><span>${text}</span></label>`;
+        <b>${letters[i]}</b><span>${escapeText(text)}</span></label>`;
   }).join("");
   const listening = skill === "listening";
   const cue = listening ? "Listen from " + clock(Math.max(0, q.cue - test.blocks[q.page].start - 2))
     : q.cue ? "Paragraph " + q.cue : "Whole passage";
   return `<fieldset id="q${q.index}">
-      <legend><b>${q.index + 1}.</b> ${q.question}</legend>${options}
+      <legend><b>${q.index + 1}.</b> ${escapeText(q.question)}</legend>${options}
       ${state.done ? `<div class="feedback ${right ? "good" : "bad"}">
         <strong>${right ? "Correct" : chosen === null ? "Not answered" : "Incorrect"} · Answer ${letters[q.answer]}</strong>
-        <p>${q.explain}</p><button class="ghost" data-cue="${q.cue}">${cue} ↗</button>
+        <p lang="vi">${escapeText(q.explain)}</p><button class="ghost" data-cue="${q.cue}">${cue}</button>
       </div>` : ""}
     </fieldset>`;
 }
@@ -186,7 +192,8 @@ function render() {
   const first = block.questions[0].index + 1;
   const last = block.questions.at(-1).index + 1;
   const range = first === last ? "Question " + first : "Questions " + first + "–" + last;
-  const heading = `<div class="label">${test.title} · Part ${block.part} · ${range}</div><h2>${block.title}</h2>`;
+  const heading = `<div class="label">${test.title} · Part ${block.part} · ${range}</div><h2>${escapeText(block.title)}</h2>`;
+  const review = state.done ? `<p class="insight" lang="vi"><strong>Personality</strong> · ${escapeText(block.focus)}</p>` : "";
   if (listening) {
     const peers = test.blocks.filter(b => b.part === block.part);
     const kind = ["", "Clip", "Conversation", "Talk"][block.part];
@@ -197,13 +204,14 @@ function render() {
     $("#material").innerHTML = heading + `<div class="sound">
       <button id="play">▶ Play</button><output id="time"></output>
       <input id="seek" type="range" min="0" value="0" step="0.1" aria-label="Audio position"></div>
-      <p id="notice" role="status"></p><p class="note">ELLLO · ${source(block)} · Recorded speech</p>
-      <div id="clips">${clips}</div>`;
+      <p id="notice" role="status" lang="vi"></p>
+      <p class="note" lang="vi">${publisher(block)} · ${escapeText(block.source)} · Câu gốc ${block.original}</p>
+      <div id="clips">${clips}</div>` + review;
     disposePlayer = prepareAudio(block);
   } else {
     const words = block.paragraphs.join(" ").split(/\s+/).length;
-    $("#material").innerHTML = heading + `<div class="note">${words} words · Suggested time 15 minutes</div>` +
-      block.paragraphs.map((p,i) => `<p class="passage" id="p${i+1}"><b>[${i+1}]</b>${p}</p>`).join("");
+    $("#material").innerHTML = heading + `<div class="note">${words} words · Suggested time 15 minutes</div>` + review +
+      block.paragraphs.map((p,i) => `<p class="passage" id="p${i+1}"><b>[${i+1}]</b>${escapeText(p)}</p>`).join("");
   }
   $("#material").scrollTop = 0;
   $("#questions").innerHTML = block.questions.map(questionHTML).join("");
@@ -253,121 +261,111 @@ $("#next").onclick = () => {
 $("#back").onclick = home;
 $("#submit").onclick = confirmAction;
 $$("[data-open]").forEach(b => b.onclick = () => start(b.dataset.open));
-// Stream the original recordings from a pinned revision. Each short response
-// has its own start and end, even when several come from the same Mixer.
-const revision = "69a4641aeba5946e8b54da96112dd740bda1e384";
-const origins = [
-  "https://cdn.jsdelivr.net/gh/appsstore8/elllo@" + revision + "/audios/",
-  "https://raw.githubusercontent.com/appsstore8/elllo/" + revision + "/audios/"
-];
-const source = block => {
-  const id = block.track.split("-")[0].replace(/^M|A$/g, "").replace(/^0+/, "");
-  return ["", "Mixer ", "Views ", "Story "][block.part] + id;
-};
-const credits = {
-  "Mixer 77": "Shyness",
-  "Mixer 142": "First impressions",
-  "Mixer 88": "Qualities of a leader",
-  "Views 1071": "Gareth · My best friend",
-  "Views 1184": "Maria · Personality",
-  "Views 1397": "Abidemi & Rory · Introverts and extroverts",
-  "Story 28": "Nathaniel · My grandmother",
-  "Story 17": "Christine · My sister’s business",
-  "Story 16": "Christine · A book lover"
-};
-const uniqueTracks = new Map(LISTENING.map(b => [b.track,b]));
-$("#tracks").innerHTML = [...uniqueTracks.values()].map(b =>
-  `<li><a href="${origins[0] + b.track}" target="_blank" rel="noopener noreferrer">${source(b)} · ${credits[source(b)]}</a></li>`
-).join("");
+function publisher(block) {
+  return new URL(block.url).hostname === "lamtracnghiem.com" ? "Làm Trắc Nghiệm" : "Đề Thi Trắc Nghiệm";
+}
 
-let context;
+function externalLink(url, title) {
+  return `<a href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(title)}</a>`;
+}
+
+function credit(block, last = block) {
+  const firstIndex = block.questions[0].index + 1;
+  const lastIndex = last.questions.at(-1).index + 1;
+  const numbers = block === last ? block.original : block.original + "–" + last.original;
+  const origin = publisher(block) + " · " + block.source;
+  const extra = block.also ? `<br>Đối chiếu tại ${externalLink("https://lamtracnghiem.com/luyen-thi-vstep/", "Làm Trắc Nghiệm · " + block.also)}` : "";
+  const clip = block.track ? " · " + externalLink(block.track + "#t=" + block.start + "," + last.end,
+    "Audio " + clock(block.start) + "–" + clock(last.end)) : "";
+  return `<li><strong>Câu ${firstIndex}–${lastIndex}</strong> · ${externalLink(block.url, origin)} · Câu gốc ${numbers}${clip}${extra}</li>`;
+}
+
+// Part 1 uses the first eight short extracts from the same paper.
+$("#tracks").innerHTML = credit(LISTENING[0], LISTENING[7]) + LISTENING.slice(8).map(b => credit(b)).join("");
+$("#texts").innerHTML = READING.map(b => credit(b)).join("");
+
+// Play a time range without buffering an entire long recording into Web Audio.
 function prepareAudio(block) {
   const play = $("#play"), seek = $("#seek"), notice = $("#notice"), time = $("#time");
   const duration = block.end - block.start;
-  const controller = new AbortController();
-  let audio, node, began, frame;
+  const audio = new Audio();
+  audio.preload = "none";
   seek.max = duration;
-
+  let disposed = false, frame, timeout, attempt = 0;
   function position(value) {
     seek.value = value;
     time.textContent = clock(value) + " / " + clock(duration);
   }
   function stop() {
+    attempt++;
+    clearTimeout(timeout);
     cancelAnimationFrame(frame);
-    if (node) {
-      node.onended = null;
-      node.stop();
-      node.disconnect();
-      node = null;
-    }
+    audio.pause();
     play.textContent = "▶ Play";
     play.dataset.playing = "false";
+    notice.textContent = "";
   }
-  function begin() {
+  function check() {
+    if (disposed || audio.paused) return;
+    if (audio.currentTime >= block.end) {
+      stop();
+      position(0);
+    } else if (!audio.seeking) {
+      position(Math.max(0, audio.currentTime - block.start));
+    }
+  }
+  function draw() {
+    check();
+    if (!audio.paused && !disposed) frame = requestAnimationFrame(draw);
+  }
+  function unavailable() {
+    if (disposed) return;
     stop();
-    const offset = +seek.value >= duration - 0.1 ? 0 : +seek.value;
-    began = context.currentTime - offset;
-    node = context.createBufferSource();
-    node.buffer = audio;
-    node.connect(context.destination);
-    node.onended = () => { stop(); position(0); };
-    node.start(0, block.start + offset, duration - offset);
-    play.textContent = "Pause";
-    play.dataset.playing = "true";
-    function draw() {
-      position(Math.min(duration, context.currentTime - began));
-      frame = requestAnimationFrame(draw);
-    }
-    draw();
+    const link = document.createElement("a");
+    link.textContent = "Mở tệp gốc";
+    link.href = block.track + "#t=" + block.start + "," + block.end;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    notice.append("Chưa phát được audio. ", link, " (" + clock(block.start) + "–" + clock(block.end) + ").");
+    audio.removeAttribute("src");
+    audio.load();
   }
-
-  async function load() {
-    for (const origin of origins) {
-      if (controller.signal.aborted) return;
-      const request = new AbortController();
-      const abort = () => request.abort();
-      const timeout = setTimeout(abort, 20000);
-      controller.signal.addEventListener("abort", abort);
-      try {
-        const response = await fetch(origin + block.track, {signal:request.signal, referrerPolicy:"no-referrer"});
-        if (!response.ok) continue;
-        const decoded = await context.decodeAudioData(await response.arrayBuffer());
-        if (decoded.duration >= block.end - 0.3) return decoded;
-      } catch { /* Try the second host if the first one is unavailable. */ }
-      finally {
-        clearTimeout(timeout);
-        controller.signal.removeEventListener("abort", abort);
-      }
-    }
-    throw new Error("Recording unavailable");
-  }
-
+  audio.ontimeupdate = check;
+  audio.onended = () => { stop(); position(0); };
+  audio.onerror = unavailable;
+  audio.onwaiting = () => { if (!audio.paused) notice.textContent = "Đang tải audio…"; };
+  audio.onplaying = () => {
+    clearTimeout(timeout);
+    notice.textContent = "";
+  };
   position(0);
   seek.oninput = () => {
     position(+seek.value);
-    if (node) begin();
+    if (!audio.paused) audio.currentTime = block.start + +seek.value;
   };
   play.onclick = async () => {
-    if (node) return stop();
-    play.disabled = true;
-    notice.textContent = "Loading audio…";
+    if (!audio.paused) return stop();
+    const token = ++attempt;
+    if (+seek.value >= duration - 0.1) position(0);
+    if (!audio.hasAttribute("src")) audio.src = block.track;
+    notice.textContent = "Đang tải audio…";
+    timeout = setTimeout(unavailable, 30000);
     try {
-      context ??= new (window.AudioContext || window.webkitAudioContext)();
-      await context.resume();
-      audio ??= await load();
-      if (controller.signal.aborted) return;
-      notice.textContent = "";
-      begin();
+      audio.currentTime = block.start + +seek.value;
+      play.textContent = "Pause";
+      play.dataset.playing = "true";
+      await audio.play();
+      if (!disposed && attempt === token) draw();
     } catch {
-      notice.innerHTML = `Audio unavailable. Check your connection and try again or
-        <a href="${origins[1] + block.track}" target="_blank" rel="noopener noreferrer">open the recording</a>
-        (${clock(block.start)}–${clock(block.end)}).`;
-    } finally { play.disabled = false; }
+      if (attempt === token) unavailable();
+    }
   };
   return () => {
-    controller.abort();
+    disposed = true;
     stop();
-    audio = null;
+    audio.onerror = audio.onended = audio.onplaying = audio.onwaiting = audio.ontimeupdate = null;
+    audio.removeAttribute("src");
+    audio.load();
   };
 }
 

@@ -1,547 +1,603 @@
 const LISTENING = [
   {
     "part": 1,
-    "title": "A question about shyness",
-    "track": "077-MXR-Shy.mp3",
-    "start": 0.0,
-    "end": 17.0,
+    "title": "Making an appointment",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "1",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 81,
+    "end": 118,
+    "focus": "Flexible · Người nhận lịch tìm cách sắp xếp cho khách dù buổi chiều đó khá bất tiện.",
     "questions": [
       {
-        "cue": 7,
-        "question": "What makes a difference to how shy the speaker feels?",
+        "question": "When is the man's appointment?",
         "options": [
-          "Whether the people are familiar",
-          "How many people are in the room",
-          "How much time there is to talk",
-          "Whether the meeting is at work"
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Tuesday"
         ],
-        "explain": "The speaker contrasts being with people they know and people they do not know.",
-        "answer": 0
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "The start of a friendship",
-    "track": "M142-Impression.mp3",
-    "start": 0.0,
-    "end": 16.0,
-    "questions": [
-      {
-        "cue": 4,
-        "question": "Why did this friend make a good first impression?",
-        "options": [
-          "She recommended an interesting subject to study.",
-          "She introduced the speaker to her school friends.",
-          "She helped the speaker settle in at university.",
-          "She offered to share a flat near the university."
-        ],
-        "explain": "The friend helped with studying and adjusting to university life.",
-        "answer": 2
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "Making decisions",
-    "track": "088-MXR-Leader.mp3",
-    "start": 0.0,
-    "end": 39.0,
-    "questions": [
-      {
-        "cue": 15,
-        "question": "What should a strong leader be prepared to do?",
-        "options": [
-          "Wait for pressure to disappear",
-          "Ask others to make difficult choices",
-          "Keep the same plan in every situation",
-          "Adapt when circumstances change"
-        ],
-        "explain": "The speaker values strength but also says leaders should adapt and make decisions at the right time.",
-        "answer": 3
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "Enjoying a conversation",
-    "track": "077-MXR-Shy.mp3",
-    "start": 38.5,
-    "end": 63.0,
-    "questions": [
-      {
-        "cue": 53,
-        "question": "What does the speaker prefer to talk about?",
-        "options": [
-          "Personal achievements",
-          "Ways to meet strangers",
-          "Plans for the future",
-          "Other people's lives"
-        ],
-        "explain": "The speaker enjoys talking but is reserved about personal matters.",
-        "answer": 3
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "An unexpected friendship",
-    "track": "M142-Impression.mp3",
-    "start": 40.9,
-    "end": 67.0,
-    "questions": [
-      {
-        "cue": 56,
-        "question": "What changed the speaker's first opinion of her friend?",
-        "options": [
-          "Having a conversation",
-          "Spending five years apart",
-          "Working on a class project",
-          "Hearing a friend's advice"
-        ],
-        "explain": "At first neither liked the other. Talking made the speaker realise they could become close friends.",
-        "answer": 0
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "Two qualities",
-    "track": "088-MXR-Leader.mp3",
-    "start": 57.2,
-    "end": 83.6,
-    "questions": [
-      {
-        "cue": 73,
-        "question": "How does a good leader show an open mind?",
-        "options": [
-          "By following the largest group",
-          "By recognising a mistake",
-          "By avoiding a firm decision",
-          "By keeping doubts private"
-        ],
-        "explain": "The speaker pairs confidence in a decision with the ability to admit when it was wrong.",
-        "answer": 1
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "Someone new",
-    "track": "M142-Impression.mp3",
-    "start": 88.0,
-    "end": 104.65,
-    "questions": [
-      {
-        "cue": 89,
-        "question": "How did the speaker see her friend at first?",
-        "options": [
-          "Sociable and different from others",
-          "Quiet and rather serious",
-          "Confident about her schoolwork",
-          "Friendly but quite conventional"
-        ],
-        "explain": "The speaker describes her friend as outgoing and original and admires her style.",
-        "answer": 0
-      }
-    ]
-  },
-  {
-    "part": 1,
-    "title": "Meeting strangers",
-    "track": "077-MXR-Shy.mp3",
-    "start": 89.7,
-    "end": 127.25,
-    "questions": [
-      {
-        "cue": 105,
-        "question": "Why does the speaker like talking to someone new?",
-        "options": [
-          "It is easier to keep the meeting short.",
-          "It makes quiet occasions less formal.",
-          "There are plenty of questions to ask.",
-          "They usually have the same interests."
-        ],
-        "explain": "Knowing little about the other person gives this speaker more to talk about.",
-        "answer": 2
-      }
-    ]
-  },
-  {
-    "part": 2,
-    "title": "A close friendship",
-    "track": "1071A-Gareth-Bestfriend.mp3",
-    "start": 0.0,
-    "end": 190.22,
-    "questions": [
-      {
-        "cue": 12,
-        "question": "Where did the man first meet his best friend?",
-        "options": [
-          "At work during a holiday",
-          "At his mother's home",
-          "At a university in England",
-          "At a school in America"
-        ],
-        "explain": "Gareth met his wife at university in England when he was eighteen.",
-        "answer": 2
-      },
-      {
-        "cue": 35,
-        "question": "How is he different with some other friends?",
-        "options": [
-          "He shares every detail of his day.",
-          "He gets angry with them more easily.",
-          "He is more relaxed in their company.",
-          "He keeps some feelings to himself."
-        ],
-        "explain": "He holds back with some friends but feels free to express his emotions with his wife.",
-        "answer": 3
-      },
-      {
         "cue": 101,
-        "question": "Why are they planning to travel to America?",
-        "options": [
-          "To introduce his children to a friend",
-          "To take part in a television show",
-          "To return to his old university",
-          "To spend Christmas with his mother"
-        ],
-        "explain": "His mother is living in America, and they plan to visit her at Christmas.",
-        "answer": 3
-      },
+        "answer": 1,
+        "explain": "Anh ấy bận họp cả thứ Tư và đi Pháp thứ Sáu. Tiệm đồng ý xếp lịch vào chiều thứ Năm."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "A postcard from an aunt",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "2",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 118.5,
+    "end": 145,
+    "focus": "Observant · Người xem nhận ra những cái cây trong ảnh và phân biệt chúng với ngọn núi bị khuất.",
+    "questions": [
       {
-        "cue": 141,
-        "question": "Why does he think avoiding every disagreement can be harmful?",
+        "question": "Which scene is shown on the aunt’s postcard?",
         "options": [
-          "Hidden feelings can turn into resentment.",
-          "It leaves the couple less time for their children.",
-          "Friends may feel obliged to take sides.",
-          "Partners may lose their interest in travel."
+          "A village beside a river",
+          "A village beside the sea",
+          "A village with mountains clearly visible",
+          "A village on top of a hill"
         ],
-        "explain": "Keeping problems inside can lead to resentment. He values discussing differences and making up.",
-        "answer": 0
+        "cue": 129,
+        "answer": 0,
+        "explain": "Người xem nói ngôi làng nằm ngay bên một dòng sông. Những ngọn núi ở ngoài tầm nhìn."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "A flight to Milan",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "3",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 146,
+    "end": 172.5,
+    "focus": "Worried · Phản ứng lo lắng ở đây có nguyên nhân cụ thể là nguy cơ trễ cuộc họp.",
+    "questions": [
+      {
+        "question": "What time will the plane to Milan leave?",
+        "options": [
+          "01:00",
+          "07:15",
+          "08:15",
+          "06:15"
+        ],
+        "cue": 156,
+        "answer": 2,
+        "explain": "Chuyến bay dự kiến khởi hành lúc 7 giờ 15 và trễ một tiếng. Hành khách nhắc lại giờ mới là 8 giờ 15."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "A birthday present",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "4",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 173,
+    "end": 208,
+    "focus": "Thoughtful · Jane chọn quà dựa trên việc mẹ thường làm.",
+    "questions": [
+      {
+        "question": "Which present has the girl bought her mother?",
+        "options": [
+          "earrings",
+          "music CD",
+          "watch",
+          "pen"
+        ],
+        "cue": 185,
+        "answer": 3,
+        "explain": "Jane nhắc đến một món đồ màu vàng rất hữu dụng cho người hay viết thư. Cô đã cân nhắc đĩa nhạc, còn bố đã mua hoa tai."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "In the kitchen",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "5",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 209,
+    "end": 242,
+    "focus": "Impatient · Người con hỏi bánh đã chín chưa và nói mình đang đói. Cảm giác sốt ruột lúc chờ chưa đủ để kết luận người này hay thiếu kiên nhẫn.",
+    "questions": [
+      {
+        "question": "What time will the pie be ready?",
+        "options": [
+          "four fifteen",
+          "five o'clock",
+          "twenty past five",
+          "ten to five"
+        ],
+        "cue": 227,
+        "answer": 2,
+        "explain": "Năm giờ chỉ là lúc kiểm tra bánh và giảm nhiệt. “Twenty past” là lúc lấy bánh ra, tức 5 giờ 20."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "After-school plans",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "6",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 243,
+    "end": 276,
+    "focus": "Organised · Judy tính cả thời gian đạp xe đến bể bơi trước khi nhận lời chơi tennis.",
+    "questions": [
+      {
+        "question": "What time is the swimming lesson today?",
+        "options": [
+          "half past four",
+          "a quarter to five",
+          "a quarter past five",
+          "half past five"
+        ],
+        "cue": 256,
+        "answer": 1,
+        "explain": "Buổi bơi thường bắt đầu lúc 5 giờ 15. Hôm nay học sớm nửa tiếng, lúc 4 giờ 45."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "School subjects",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "7",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 277,
+    "end": 309,
+    "focus": "Preference · Thích một giáo viên và thích một môn học là hai nhận xét khác nhau.",
+    "questions": [
+      {
+        "question": "Which subject does the boy like best?",
+        "options": [
+          "information technology",
+          "geography",
+          "sports",
+          "design"
+        ],
+        "cue": 293,
+        "answer": 2,
+        "explain": "Cậu bé thích giáo viên Tin học mới. Khi nói về giáo viên Thể thao nghiêm khắc hơn, cậu khẳng định đó vẫn là môn yêu thích. Địa lý là môn cậu thích năm ngoái."
+      }
+    ]
+  },
+  {
+    "part": 1,
+    "title": "Choosing a T-shirt",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "8",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 309.5,
+    "end": 344,
+    "focus": "Flexible · Người mua giữ hai yêu cầu về kiểu dáng nhưng sẵn sàng thay đổi màu áo.",
+    "questions": [
+      {
+        "question": "Which T-shirt does the boy decide to buy?",
+        "options": [
+          "a short-sleeved T-shirt with a round neck",
+          "a V-neck black T-shirt",
+          "a long-sleeved T-shirt",
+          "a sleeveless white T-shirt"
+        ],
+        "cue": 331,
+        "answer": 0,
+        "explain": "Cậu chọn cổ tròn, tay ngắn và chấp nhận đổi màu vì loại màu đen chỉ có tay dài."
       }
     ]
   },
   {
     "part": 2,
-    "title": "Maria and a friend",
-    "track": "1184-Maria-Personality.mp3",
-    "start": 0.0,
-    "end": 179.72,
+    "title": "A study session",
+    "source": "Đề 3 · Listening Test 4",
+    "url": "https://dethitracnghiem.vn/bai-thi/chon-thi-thu-vstep-de-4-listening-test-4/",
+    "original": "17–20",
+    "track": "https://dethitracnghiem.vn/wp-content/uploads/2025/08/noname-2.mp3",
+    "start": 696,
+    "end": 748,
+    "focus": "Punctual · Nghe các từ chỉ tần suất và ví dụ về kỳ thi trước để nhận ra thói quen của James.",
     "questions": [
       {
-        "cue": 7,
-        "question": "What would Maria like to change about her school life?",
+        "question": "When is the woman supposed to meet James?",
         "options": [
-          "Spend more time studying",
-          "Take fewer subjects",
-          "Move to a different school",
-          "Study with a larger group"
+          "At noon",
+          "At four o'clock",
+          "At four fifteen",
+          "At ten o'clock"
         ],
-        "explain": "She wishes she were more studious and explains that she rarely spends an evening at home studying.",
-        "answer": 0
+        "cue": 699,
+        "answer": 1,
+        "explain": "Jane hẹn gặp James lúc bốn giờ để học. Mười lăm phút là khoảng thời gian người bạn thường dự trù thêm."
       },
       {
-        "cue": 44,
-        "question": "What habit does Maria want to change when talking?",
+        "question": "What can be inferred about James?",
         "options": [
-          "Forgetting people's names",
-          "Answering before thinking",
-          "Waiting too long to reply",
-          "Speaking too quietly"
+          "He is very lazy.",
+          "He is punctual.",
+          "He is not very punctual.",
+          "He is very busy."
         ],
-        "explain": "She wants to pause because she sometimes speaks before thinking.",
-        "answer": 1
+        "cue": 704,
+        "answer": 2,
+        "explain": "James hay để mọi người phải chờ. Anh còn từng đến muộn gần 20 phút trong một kỳ thi."
       },
       {
-        "cue": 69,
-        "question": "When does Maria think people respond well to openness?",
+        "question": "What is true about the man?",
         "options": [
-          "When people agree on a subject",
-          "When it makes the speaker look clever",
-          "When everyone already knows each other",
-          "When it shows interest in them"
+          "He knows both Jane and James.",
+          "He is Jane's teacher.",
+          "He doesn't know james.",
+          "He is an irresponsible man."
         ],
-        "explain": "Maria distinguishes genuine interest in the other person from showing off.",
-        "answer": 3
+        "cue": 715,
+        "answer": 0,
+        "explain": "Người nói biết Jane, thường có hẹn với James và nhớ cả lần James đi thi muộn. Cả ba quen biết nhau."
       },
       {
-        "cue": 112,
-        "question": "Why did the late-night calls stop?",
+        "question": "Why does Jane have this appointment?",
         "options": [
-          "Her friend spoke to the caller.",
-          "The caller moved to another school.",
-          "Maria changed her number.",
-          "Maria stopped answering them."
+          "To meet her old friends",
+          "To complain about James' behavior",
+          "To have an interview",
+          "To prepare for her exam"
         ],
-        "explain": "Maria says he stopped calling after she no longer picked up.",
-        "answer": 3
+        "cue": 737,
+        "answer": 3,
+        "explain": "Jane nói ngày mai họ có bài kiểm tra Hóa quan trọng nên sẽ học đến khá muộn."
       }
     ]
   },
   {
     "part": 2,
-    "title": "Different sides of ourselves",
-    "track": "1397-AbidemiRory-01-Personality.mp3",
-    "start": 0.0,
-    "end": 201.41,
+    "title": "Deciding how to spend the evening",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "13–16",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 566,
+    "end": 665,
+    "focus": "Tired hay difficult? Người phụ nữ đang mệt tối nay. Một lần bất đồng chưa đủ để kết luận ai đó khó tính.",
     "questions": [
       {
-        "cue": 15,
-        "question": "Which invitation would Rory be happiest to accept?",
+        "question": "Why does the man want to go out?",
         "options": [
-          "An evening with familiar friends",
-          "A party full of strangers",
-          "A talk to other teachers",
-          "A concert where he must sing"
+          "Because he feels bored staying at home.",
+          "Because he feels safe staying at home.",
+          "Because he feels cold staying at home.",
+          "Because he feels hot staying at home."
         ],
-        "explain": "He prefers his own company more as he gets older, but enjoys going out with his friends.",
-        "answer": 0
+        "cue": 568,
+        "answer": 0,
+        "explain": "Khi người phụ nữ muốn ở nhà, anh nói như thế hơi chán và rủ cô đi xem phim hoặc xem kịch."
       },
       {
-        "cue": 71,
-        "question": "What helps Rory act more outgoing in class?",
+        "question": "Why does the woman want to stay at home?",
         "options": [
-          "Knowing his students outside school",
-          "Teaching a very small group",
-          "Feeling in control of his surroundings",
-          "Having another teacher beside him"
+          "Because she has coughs.",
+          "Because she feels tired.",
+          "Because she has toothache.",
+          "Because she has stomach ache."
         ],
-        "explain": "He feels comfortable in his own classroom and can act differently there.",
-        "answer": 2
+        "cue": 570,
+        "answer": 1,
+        "explain": "Cô nói mình mệt nên muốn thuê phim và xem ở nhà."
       },
       {
-        "cue": 120,
-        "question": "Why does the woman perform less often now?",
+        "question": "Why doesn't the woman want to watch an Italian film?",
         "options": [
-          "She has lost interest in singing.",
-          "She gets nervous in front of crowds.",
-          "She dislikes every kind of attention.",
-          "Her work leaves little time to practise."
+          "Because she is short of money.",
+          "Because she is serious about it.",
+          "Because she's afraid she will fall asleep watching it.",
+          "Because she has stomach ache"
         ],
-        "explain": "She enjoys singing and some attention, but a large audience makes her very nervous.",
-        "answer": 1
+        "cue": 593,
+        "answer": 2,
+        "explain": "Cô cho rằng bộ phim Ý quá nghiêm túc và sợ mình sẽ ngủ quên khi xem."
       },
       {
-        "cue": 157,
-        "question": "What change have some students reported?",
+        "question": "Why doesn't the woman want to watch a Robert de Niro film?",
         "options": [
-          "They act differently in another language.",
-          "They become quieter as they get older.",
-          "They feel less confident around close friends.",
-          "They prefer studying without a teacher."
+          "Because she feels too busy to watch it.",
+          "Because she feels too serious to watch it.",
+          "Because she doesn't want to watch it the third time.",
+          "Because she dislikes watching a film twice."
         ],
-        "explain": "Some students say they seem more outgoing when speaking a different language.",
-        "answer": 0
+        "cue": 623,
+        "answer": 3,
+        "explain": "Cô đã xem hết những phim đó và nói rằng cô ghét xem một bộ phim hai lần."
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "A young filmmaker and her character",
+    "source": "ĐH Ngân hàng · Listening Test 2",
+    "url": "https://dethitracnghiem.vn/bai-thi/thi-thu-vstep-dai-hoc-ngan-hang-listening-test-2/",
+    "original": "17–20",
+    "track": "https://dethitracnghiem.vn/wp-content/uploads/2025/10/Audio-part-2.2.mp3",
+    "start": 365,
+    "end": 497,
+    "focus": "Creative and independent · Người làm phim phân biệt việc ít bận tâm tới lời đánh giá với việc thờ ơ với người khác.",
+    "questions": [
+      {
+        "question": "How does the filmmaker describe the character she plays?",
+        "options": [
+          "She is artistic and worries about what people think.",
+          "She always expects things to go well.",
+          "She is completely different from the filmmaker.",
+          "She is artistic and does not worry much about other people’s opinions."
+        ],
+        "cue": 379,
+        "answer": 3,
+        "explain": "Nhân vật có năng khiếu nghệ thuật và ít bận tâm người khác nghĩ gì về mình. Cô gái nói mình cũng giống nhân vật ở điểm đó."
+      },
+      {
+        "question": "What did the filmmaker think of the experience of making the film?",
+        "options": [
+          "It was easy for her.",
+          "It was quite relaxing.",
+          "It was demanding for her.",
+          "It was beyond her ability."
+        ],
+        "cue": 433,
+        "answer": 2,
+        "explain": "Thời gian và kinh phí rất hạn hẹp. Cô cho biết mình phải liên tục làm việc để đoàn phim có thể tiếp tục."
+      },
+      {
+        "question": "How many scenes did she typically film in the afternoon?",
+        "options": [
+          "5–6 scenes",
+          "2–3 scenes",
+          "3–4 scenes",
+          "1–2 scenes"
+        ],
+        "cue": 473,
+        "answer": 1,
+        "explain": "Cô quay hai hoặc ba cảnh buổi sáng và “the same again after lunch”, tức cũng hai hoặc ba cảnh buổi chiều."
+      },
+      {
+        "question": "Which days did she have off?",
+        "options": [
+          "Sundays",
+          "Mondays",
+          "Saturdays",
+          "None of these"
+        ],
+        "cue": 490,
+        "answer": 0,
+        "explain": "Cuối cuộc phỏng vấn, cô nói rất thích những ngày Chủ nhật được nghỉ."
       }
     ]
   },
   {
     "part": 3,
-    "title": "A person I admire",
-    "track": "028-Ghana-Nathaniel-Grandmother.mp3",
-    "start": 0.0,
-    "end": 57.67,
+    "title": "First impressions at work",
+    "source": "Đề 1 · Listening Test 2",
+    "url": "https://dethitracnghiem.vn/bai-thi/thi-thu-vstep-online-de-1-listening-test-2/",
+    "original": "21–25",
+    "track": "https://dethitracnghiem.vn/wp-content/uploads/2025/07/B7-VSTEP-Test-2-Listening.mp3",
+    "start": 757,
+    "end": 901,
+    "focus": "Reliable · Đồng phục có thể tạo cảm giác đáng tin. Hãy phân biệt ấn tượng ban đầu với tính cách thực sự.",
     "questions": [
       {
-        "cue": 0,
-        "question": "Who is the speaker describing?",
+        "question": "The presenter doesn't wear a suit because ...",
         "options": [
-          "His older neighbour",
-          "His father's sister",
-          "His childhood teacher",
-          "His mother's mother"
+          "He is not an important person.",
+          "He wants to discuss a different fashion trend.",
+          "The presentation is not formal.",
+          "He works for a fashion company."
         ],
-        "explain": "The opening expression “maternal grandmother” means the mother of one's mother.",
-        "answer": 3
+        "cue": 781,
+        "answer": 2,
+        "explain": "Diễn giả cố ý mặc đồ thường để báo hiệu buổi thuyết trình sẽ không quá trang trọng."
       },
       {
-        "cue": 9,
-        "question": "Where did she spend her early years?",
+        "question": "According to the speaker, which statement is TRUE?",
         "options": [
-          "On a farm outside the city",
-          "In several different countries",
-          "In the city of Accra",
-          "In a village near a school"
+          "It's important to look casually-dressed in public.",
+          "A suit may be necessary when meeting a client.",
+          "Wearing shorts is OK, sometimes.",
+          "Nobody can describe the way he's dressed."
         ],
-        "explain": "He says she lived in Accra during her formative years, when she was growing up.",
-        "answer": 2
+        "cue": 808,
+        "answer": 1,
+        "explain": "Diễn giả nêu việc gặp khách hàng là một dịp cần mặc com lê, nhất là khi khách cũng mặc như vậy."
       },
       {
-        "cue": 19,
-        "question": "How does he describe her present way of life?",
+        "question": "What does the phrase \"Dress-down Fridays\" mean?",
         "options": [
-          "Busy with travel",
-          "Peaceful and quiet",
-          "Full of social events",
-          "Focused on a new job"
+          "Employees must wear fashionable clothes on Fridays.",
+          "Employees can wear anything they want on Fridays.",
+          "Employees are required to wear special clothes on Fridays.",
+          "Employees may dress more informally on Fridays."
         ],
-        "explain": "After many years working in the city, she now lives quietly in a village.",
-        "answer": 1
+        "cue": 823,
+        "answer": 3,
+        "explain": "“Dress-down Fridays” cho phép nhân viên mặc trang phục ít trang trọng hơn vào thứ Sáu."
       },
       {
-        "cue": 30,
-        "question": "Why does he turn to her in difficult situations?",
+        "question": "According to the speaker, who may be the most informal dressers?",
         "options": [
-          "She takes over his daily duties.",
-          "She gives him a place to stay.",
-          "She helps him find a solution.",
-          "She introduces him to new people."
+          "People working in IT",
+          "People working in banks.",
+          "People working in customer services.",
+          "People working with clients."
         ],
-        "explain": "He values her help when he faces a difficult choice.",
-        "answer": 2
+        "cue": 837,
+        "answer": 0,
+        "explain": "Khi hỏi ai mặc quần jean thứ Sáu, diễn giả đoán nhiều người trong nhóm này làm ngành công nghệ thông tin."
       },
       {
-        "cue": 42,
-        "question": "What especially impresses the speaker about her?",
+        "question": "How do customers feel when they see someone in a recognisable uniform?",
         "options": [
-          "Her knowledge of how the city has changed",
-          "Her ability to manage everyday tasks at her age",
-          "Her decision to keep working after retirement",
-          "Her ability to remember people's names"
+          "reliable",
+          "recognised",
+          "experienced",
+          "reassured"
         ],
-        "explain": "He is struck by her strength and the way she still carries out her normal duties after ninety.",
-        "answer": 1
+        "cue": 880,
+        "answer": 3,
+        "explain": "Người nói dùng “feel reassured” để nói về cảm giác yên tâm của khách hàng khi nhìn thấy đồng phục quen thuộc."
       }
     ]
   },
   {
     "part": 3,
-    "title": "A new venture",
-    "track": "017-Chrstine-Kenya-Sister-beads.mp3",
-    "start": 0.0,
-    "end": 60.08,
+    "title": "Human needs and personal growth",
+    "source": "Đề 3 · Listening Test 1",
+    "url": "https://dethitracnghiem.vn/bai-thi/thi-thu-vstep-de-4-listening-test-1/",
+    "original": "21–25",
+    "track": "https://dethitracnghiem.vn/wp-content/uploads/2025/08/Megabook-Cam-hung-hoc-tap.mp3",
+    "start": 966,
+    "end": 1263.8,
+    "focus": "Self-respect · Chú ý điểm khác nhau giữa sự tôn trọng từ người khác và lòng tự trọng.",
     "questions": [
       {
-        "cue": 3,
-        "question": "What has the younger sister recently managed to do?",
+        "question": "What is the lecture mainly about?",
         "options": [
-          "Earn money from a long-standing hobby",
-          "Open a shop with a family member",
-          "Finish a professional training course",
-          "Find a part-time job as a teacher"
+          "A process for meeting human needs",
+          "A system of classifying human needs",
+          "A comparison of different approaches to human development",
+          "Experiments testing a theory of human development"
         ],
-        "explain": "She has turned her love of making things with beads into a source of income.",
-        "answer": 0
+        "cue": 973,
+        "answer": 1,
+        "explain": "Giảng viên trình bày các tầng nhu cầu của Maslow, từ nhu cầu sinh lý đến nhu cầu phát triển bản thân."
       },
       {
-        "cue": 20,
-        "question": "Why did she start using Instagram for this activity?",
+        "question": "According to the professor, what did Maslow realize from studying monkeys?",
         "options": [
-          "To find cheaper materials",
-          "To promote her products",
-          "To take lessons online",
-          "To contact former teachers"
+          "They are very genetically similar to humans",
+          "They need very little other than food and water",
+          "They placed meeting certain needs before meeting others",
+          "They need the same things humans need"
         ],
-        "explain": "The account helps her advertise her work and reach customers.",
-        "answer": 1
+        "cue": 996,
+        "answer": 2,
+        "explain": "Khi vừa đói vừa khát, khỉ tìm nước trước thức ăn. Ví dụ minh họa việc một số nhu cầu được ưu tiên hơn những nhu cầu khác."
       },
       {
-        "cue": 31,
-        "question": "What is the speaker particularly pleased about?",
+        "question": "According to the professor, which of the following is a feature of self-actualized individuals?",
         "options": [
-          "The whole family can work together.",
-          "Her sister can share what she knows.",
-          "Her sister has more free time now.",
-          "Her sister has stopped worrying."
+          "Having completed growth",
+          "Being well-loved by all people",
+          "Having a limited sense of humor",
+          "Having a well-developed awareness of ethics"
         ],
-        "explain": "She is happy that her sister can share her knowledge and passion with other people.",
-        "answer": 1
+        "cue": 1221,
+        "answer": 3,
+        "explain": "Giảng viên nhấn mạnh ý thức đạo đức mạnh mẽ, sự khiêm tốn và lòng tôn trọng người khác."
       },
       {
-        "cue": 43,
-        "question": "What difficulty does the sister still face?",
+        "question": "Why does the professor say “get the idea”?",
         "options": [
-          "She sometimes lacks confidence.",
-          "She is short of ideas for designs.",
-          "She often loses interest in projects.",
-          "She cannot find any customers."
+          "To challenge students to explain what she meant",
+          "To check that the students understand the examples of esteem needs",
+          "To introduce the next idea in the lecture",
+          "To see if students need additional examples"
         ],
-        "explain": "The speaker says her sister sometimes doubts herself.",
-        "answer": 0
+        "cue": 1148,
+        "answer": 1,
+        "explain": "Sau khi liệt kê địa vị, danh tiếng và sự công nhận, giảng viên kiểm tra xem người nghe đã hiểu nhóm ví dụ này chưa."
       },
       {
-        "cue": 53,
-        "question": "How does the speaker feel about her sister's future?",
+        "question": "What would the professor be most likely to talk about next?",
         "options": [
-          "Surprised by her lack of effort",
-          "Worried that she is moving too fast",
-          "Unsure whether to support her",
-          "Hopeful about her chances"
+          "How educators have applied Maslow's ideas in classrooms",
+          "What a person can do to attain self-actualization",
+          "How Maslow's ideas are challenged by experts",
+          "Why certain people meet more of their needs than others"
         ],
-        "explain": "The speaker believes her sister will go far and repeatedly wishes her well.",
-        "answer": 3
+        "cue": 1243,
+        "answer": 0,
+        "explain": "Cuối bài, giảng viên chuyển sang việc đáp ứng nhu cầu cơ bản của trẻ và dẫn vào cách các nhà giáo dục áp dụng lý thuyết."
       }
     ]
   },
   {
     "part": 3,
-    "title": "A surprising description",
-    "track": "016-Chrstine-Kenya-Bibliophile.mp3",
-    "start": 0.0,
-    "end": 60.6,
+    "title": "Body language across cultures",
+    "source": "Đề 1 · Practice Test 1",
+    "url": "https://lamtracnghiem.com/luyen-thi-vstep/",
+    "original": "31–35",
+    "track": "https://lamtracnghiem.com/wp-content/uploads/THI-THU/VSTEP/B7-VSTEP-Test-1-Listening.mp3",
+    "start": 1196.45,
+    "end": 1381.8,
+    "focus": "First impressions · Một người tránh nhìn thẳng có thể đang thể hiện sự tôn trọng. Cử chỉ cần được hiểu trong bối cảnh văn hóa.",
     "questions": [
       {
-        "cue": 3,
-        "question": "Why did the speaker know so little about the other woman?",
+        "question": "Who is listening to the orientation talk?",
         "options": [
-          "They had never had a friend in common.",
-          "They had rarely spoken in the past.",
-          "They had only exchanged letters.",
-          "They had met only that morning."
+          "the director of international students",
+          "new international students",
+          "the teachers of international department",
+          "all first-year students in the college"
         ],
-        "explain": "The speaker calls the woman an acquaintance and says they used to talk very little.",
-        "answer": 1
+        "cue": 1197,
+        "answer": 1,
+        "explain": "Người nói chào mừng sinh viên đến buổi định hướng dành cho sinh viên quốc tế tại trường."
       },
       {
-        "cue": 14,
-        "question": "What brought the two women together again?",
+        "question": "What is the purpose of this talk?",
         "options": [
-          "Visiting a former teacher",
-          "Giving support to a mutual friend",
-          "Attending a language course",
-          "Waiting to enter a bookshop"
+          "to introduce common problems in non-verbal communication.",
+          "to deal with all international students' problems.",
+          "to explain why students must use English in class.",
+          "to introduce the director for international student affairs"
         ],
-        "explain": "They spent time in the same place because both had come to support a friend.",
-        "answer": 1
+        "cue": 1228,
+        "answer": 0,
+        "explain": "Chủ đề đầu tiên là những hiểu lầm trong giao tiếp phi ngôn ngữ giữa các nền văn hóa."
       },
       {
-        "cue": 25,
-        "question": "What did the woman want to find out?",
+        "question": "According to the speaker, what is body language?",
         "options": [
-          "Whether the speaker had finished the book that morning",
-          "Whether the book was suitable for their friend",
-          "Whether reading was a real interest or a way to pass time",
-          "Whether the speaker preferred paper or electronic books"
+          "It's the use of verb tenses and modals.",
+          "It's the way to ask for directions",
+          "It's the language used in class only.",
+          "It's the language of movements and facial expressions."
         ],
-        "explain": "She asked whether the speaker was bored or genuinely enjoyed books.",
-        "answer": 2
+        "cue": 1262,
+        "answer": 3,
+        "explain": "Theo định nghĩa trong bài, ngôn ngữ cơ thể bao gồm chuyển động và nét mặt, chẳng hạn như cách ngồi, đứng, cười hoặc cau mày."
       },
       {
-        "cue": 39,
-        "question": "What new thing did the speaker learn about herself?",
+        "question": "According to the speaker, in American culture …",
         "options": [
-          "She enjoyed reading only when she was alone.",
-          "Her friend had exactly the same reading habits.",
-          "There was a special word for people like her.",
-          "She found it difficult to talk about books."
+          "Eye contact is the same as most cultures.",
+          "making eye contact is a sign of disrespect.",
+          "people don't look in others' eyes while talking.",
+          "eye contact is considered as a sign of honesty."
         ],
-        "explain": "The other woman called her a bibliophile, a word she did not know.",
-        "answer": 2
+        "cue": 1318,
+        "answer": 3,
+        "explain": "Theo người nói, trong bối cảnh văn hóa Mỹ, giao tiếp bằng mắt thường được hiểu là biểu hiện của sự trung thực và thẳng thắn."
       },
       {
-        "cue": 48,
-        "question": "What does the speaker find amusing in the end?",
+        "question": "What does the speaker recommend about handshakes in the US?",
         "options": [
-          "She forgot a name just after learning how to pronounce it.",
-          "She had brought a book but had no time to read it.",
-          "She recognised a book but could not remember its author.",
-          "She reads a lot but did not know the word for a book lover."
+          "A handshake shouldn't be too strong.",
+          "Handshakes are not common.",
+          "Handshakes need to be firm.",
+          "Shaking hands is not important."
         ],
-        "explain": "The irony is that an enthusiastic reader had never learnt the word describing that very interest.",
-        "answer": 3
+        "cue": 1353,
+        "answer": 2,
+        "explain": "Người nói nhắc đến một cái bắt tay chắc, liên hệ nó với sức mạnh và nhấn mạnh lại lời khuyên này ở cuối đoạn."
       }
     ]
   }

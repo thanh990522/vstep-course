@@ -12,10 +12,17 @@ const files = new Set(["units/unit-01-personality.html",
 async function run(browser, live) {
   const page = await browser.newPage();
   const errors = [];
+  // Inspect actual media positions, including seeks inside a long recording.
+  await page.addInitScript(() => {
+    const NativeAudio = Audio;
+    window.Audio = class extends NativeAudio {
+      constructor() { super(); window.recording = this; }
+    };
+  });
   page.on("pageerror", e => errors.push(e.message));
   await page.route("**/*", route => {
     const url = route.request().url();
-    if (live && /^https:\/\/(cdn\.jsdelivr\.net|raw\.githubusercontent\.com)\//.test(url)) {
+    if (live && /^https:\/\/(dethitracnghiem\.vn|lamtracnghiem\.com)\/wp-content\/uploads\/.+\.mp3$/.test(url)) {
       return route.continue();
     }
     const file = url.slice(origin.length);
@@ -31,7 +38,12 @@ async function run(browser, live) {
   await page.goto(origin + "units/unit-01-personality.html");
   await page.click("a[href*=homework]");
   await page.waitForURL(origin + directory + "index.html");
-  assert.equal(await page.locator("#tracks a").count(), 9);
+  assert.equal(await page.locator("#tracks li").count(), 7);
+  assert.equal(await page.locator("#tracks a[href*='.mp3#t=']").count(), 7);
+  assert.equal(await page.locator("#texts li").count(), 4);
+  assert.doesNotMatch(await page.locator("#texts").textContent(), /undefined/);
+  const links = await page.locator(".sources a").evaluateAll(els => els.map(e => new URL(e.href).hostname));
+  assert.deepEqual([...new Set(links)].sort(), ["dethitracnghiem.vn","lamtracnghiem.com"]);
   assert.doesNotMatch(await page.locator("#tracks").textContent(), /undefined/);
   const datasets = await page.evaluate(() => ({listening:LISTENING,reading:READING}));
   for (const [skill, blocks] of Object.entries(datasets)) {
@@ -44,6 +56,12 @@ async function run(browser, live) {
     assert(Math.max(...distribution)-Math.min(...distribution) <= 1);
     assert.equal(new Set(items.map(q => q.question)).size, total);
     for (const b of blocks) {
+      assert.match(b.url, /^https:\/\/(dethitracnghiem\.vn|lamtracnghiem\.com)\//);
+      assert(b.source && b.original && b.focus);
+      if (listening) {
+        assert.match(b.track, /^https:\/\/(dethitracnghiem\.vn|lamtracnghiem\.com)\/wp-content\/uploads\/.+\.mp3$/);
+        assert(b.start >= 0 && b.end > b.start);
+      }
       if (!listening) {
         const wc = b.paragraphs.join(" ").split(/\s+/).length;
         assert(wc >= 400 && wc <= 500);
@@ -61,7 +79,7 @@ async function run(browser, live) {
     await page.click("#submit");
     assert.match(await page.textContent("#message"), new RegExp(total + " câu"));
     await page.click('[value="cancel"]');
-    assert.equal(await page.locator(".feedback").count(),0);
+    assert.equal(await page.locator(".feedback, .insight").count(),0);
 
     for (let i=0; i<blocks.length; i++) {
       const block = blocks[i];
@@ -71,6 +89,8 @@ async function run(browser, live) {
         await page.waitForFunction(() => +document.querySelector("#seek").value > 0 ||
           document.querySelector("#notice a"), null, {timeout:48000});
         assert.equal(await page.textContent("#notice"), "", block.track);
+        const recording = await page.evaluate(() => [window.recording.currentTime,window.recording.duration]);
+        assert(recording[0] >= block.start && recording[0] < block.end && recording[1] >= block.end, String(recording));
         await page.click("#play");
         assert.equal(await page.getAttribute("#play","data-playing"),"false");
         await page.evaluate(() => {
@@ -80,12 +100,12 @@ async function run(browser, live) {
         });
         await page.click("#play");
         await page.waitForFunction(() => document.querySelector("#play").dataset.playing === "false"
-          && document.querySelector("#seek").value === "0",null,{timeout:4000});
+          && document.querySelector("#seek").value === "0",null,{timeout:35000});
         console.log("PASS audio", i+1,block.track);
       } else if (listening && i === 0) {
         await page.click("#play");
         await page.locator("#notice a").waitFor();
-        assert.match(await page.getAttribute("#notice a","href"),/\.mp3$/);
+        assert.match(await page.getAttribute("#notice a","href"),/\.mp3#t=\d+(?:\.\d+)?,\d+(?:\.\d+)?$/);
       }
       for (const q of block.questions) await page.check('#q'+q.index+' input[value="'+q.answer+'"]');
       if (i===1) {
@@ -103,13 +123,20 @@ async function run(browser, live) {
     await page.click("#n" + (total-1));
     assert.equal(await page.locator("fieldset input:enabled").count(),0);
     assert.equal(await page.locator(".feedback.good").count(),sizes.at(-1));
+    assert.match(await page.locator(".insight").textContent(), /Personality/);
     if (!listening) {
-      await page.click("#q39 .feedback button");
-      assert.equal(await page.locator("#p7.focus").count(),1);
+      for (const q of items) {
+        await page.evaluate(i => document.querySelector("#n"+i).click(),q.index);
+        await page.click("#q"+q.index+" .feedback button");
+        assert.equal(await page.locator(".passage.focus").count(),q.cue ? 1 : 0);
+        if(q.cue) assert.equal(await page.locator("#p"+q.cue+".focus").count(),1);
+      }
     } else if (live) {
       await page.click("#q34 .feedback button");
       await page.waitForFunction(()=>document.querySelector("#play").dataset.playing === "true");
-      assert(+await page.inputValue("#seek") >= 45);
+      const cue = items.at(-1).cue - 2;
+      await page.waitForFunction(c => !recording.paused && !recording.seeking && recording.currentTime > c,cue,{timeout:35000});
+      assert(+await page.inputValue("#seek") >= cue - blocks.at(-1).start - 0.1);
     }
     for (const width of [320,375,768,1280]) {
       await page.setViewportSize({width,height:760});

@@ -32,12 +32,21 @@ hoặc [mở trang bài tập](homework/unit-01/index.html). Mỗi đề có đ�
 trên trình duyệt và tự nộp khi hết giờ. Thời gian vẫn trôi nếu đóng trang. Khi mở lại,
 trang kiểm tra thời hạn trước khi cho làm tiếp.
 
-- Listening có 35 câu trong 40 phút. Tám ý kiến ngắn, ba hội thoại và ba bài nói cá nhân
-  sử dụng bản thu của [ELLLO](https://elllo.org/). Học viên cần kết nối mạng và có thể nghe lại.
-  Trang lấy MP3 từ [kho appsstore8/elllo](https://github.com/appsstore8/elllo/tree/69a4641aeba5946e8b54da96112dd740bda1e384/audios)
-  qua jsDelivr, có đường dẫn dự phòng trên GitHub. Kho khóa học không lưu bản sao MP3.
-- Reading có 40 câu trong 60 phút, chia đều cho bốn bài đọc. Các bài và câu hỏi được
-  biên soạn riêng cho chủ đề Personality. Xem nguồn tham khảo trong mục nguồn học liệu trên trang bài tập.
+Hai đề luyện tổng hợp cho chủ đề **Personality** trích từ
+[Đề Thi Trắc Nghiệm](https://dethitracnghiem.vn/thi-thu-vstep/) và
+[Làm Trắc Nghiệm](https://lamtracnghiem.com/luyen-thi-vstep/). Mục **Nguồn học liệu và cấu trúc đề**
+ghi số đề, khoảng câu gốc và mốc nghe. Đáp án và lời giải tiếng Việt được biên soạn theo
+dẫn chứng trong bản thu và bài đọc. Một số lựa chọn được chỉnh cho rõ nghĩa và đổi thứ tự.
+
+- Listening có 35 câu trong 40 phút. Tám đoạn ngắn luyện nghe chi tiết trong đời sống.
+  Ba hội thoại và ba bài nói khai thác sự đúng giờ, cảm xúc nhất thời, tính độc lập,
+  ấn tượng ban đầu, động cơ hành vi và giao tiếp phi ngôn ngữ. Trang phát 14 đoạn từ
+  5 tệp MP3 trực tuyến trên hai trang nguồn. Học viên cần kết nối mạng và có thể nghe lại.
+- Reading có 40 câu trong 60 phút. Mỗi bài có 10 câu. Bốn văn bản về sự tận tâm,
+  tính khiêm tốn, sự kiên trì và cảm xúc được trích gọn. Số đoạn cùng vị trí chèn câu
+  được đánh theo bản hiển thị trên web.
+- Sau khi nộp, chọn một câu để xem giải thích, chuyển đến đoạn văn hoặc nghe lại từ
+  mốc tương ứng. Mục **Personality** liên hệ từng đoạn với nội dung Unit 1.
 
 Khi chỉnh đề, `cue` trong `listening.js` là số giây từ đầu tệp gốc. Trong `reading.js`,
 `cue` là số thứ tự đoạn văn, dùng 0 cho câu hỏi toàn bài. `answer` đánh số từ 0 đến 3.
