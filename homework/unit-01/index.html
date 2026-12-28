@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homework · Unit 1 · Personality | VSTEP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="listening.js"></script>
+<script defer src="reading.js"></script>
+<script defer src="homework.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="phones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2zM21 14a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14M5 9h3m8 0h3M5 13h3m8 0h3"/></symbol>
+</svg>
+<header><div class="wrap">
+  <a class="back" href="../../units/unit-01-personality.html">← Unit 1 · Personality</a>
+  <span>VSTEP Preparation</span>
+</div></header>
+<main>
+  <p class="wrap warning" id="storage" role="alert" hidden>Trình duyệt không lưu được bài. Hãy giữ trang này mở đến khi nộp bài.</p>
+  <section id="home">
+    <div class="intro"><div class="wrap">
+      <div class="tag">UNIT 1 &nbsp; / &nbsp; PERSONALITY</div>
+      <h1><span>Homework</span></h1>
+      <p>Luyện nghe và đọc về tính cách qua những lựa chọn, lời nói và hành động hằng ngày.</p>
+    </div></div>
+    <div class="wrap">
+      <div class="choices">
+        <article class="card">
+          <div class="tile"><svg><use href="#phones"/></svg></div>
+          <h2>Listening</h2>
+          <strong>35 câu · 3 phần · 40 phút</strong>
+          <p>8 đoạn chia sẻ ngắn, 3 hội thoại và 3 bài nói. Dùng tai nghe và kết nối mạng để nghe giọng người thật từ ELLLO. Bạn có thể nghe lại khi làm bài.</p>
+          <div class="status" id="listeningStatus"></div>
+          <button data-open="listening">Bắt đầu Listening →</button>
+        </article>
+        <article class="card">
+          <div class="tile peach"><svg><use href="#book"/></svg></div>
+          <h2>Reading</h2>
+          <strong>40 câu · 4 bài đọc · 60 phút</strong>
+          <p>Mỗi bài có 10 câu hỏi. Dành khoảng 15 phút cho mỗi bài để đọc, tìm dẫn chứng và chọn đáp án phù hợp nhất.</p>
+          <div class="status" id="readingStatus"></div>
+          <button data-open="reading">Bắt đầu Reading →</button>
+        </article>
+      </div>
+      <div class="info">
+        <h3>Cách làm bài</h3>
+        <p>Hai đề tính giờ và chấm điểm riêng. Chọn một đáp án A–D cho mỗi câu. Bài làm được lưu trên trình duyệt này. Thời gian vẫn chạy khi rời trang và bài tự nộp khi hết giờ.</p>
+        <p>Sau khi nộp, chọn số câu để xem giải thích, nghe lại từ mốc gợi ý hoặc tìm đoạn văn liên quan.</p>
+      </div>
+      <details class="info">
+        <summary>Nguồn học liệu và cấu trúc đề</summary>
+        <p>Đây là hai đề luyện tự biên soạn theo cấu trúc VSTEP.3-5, không phải đề thi chính thức. Phần nghe đầu tiên dùng các ý kiến ngắn về tính cách thay cho thông báo.</p>
+        <p>Bản thu của <a href="https://elllo.org/">English Listening Lesson Library Online (ELLLO)</a>. Phần 1 trích các lượt nói trong Mixer 77, 88 và 142. Phần 2 dùng Views 1071, 1184 và 1397. Phần 3 gồm ba câu chuyện cá nhân. Trang phát trực tuyến từ <a href="https://github.com/appsstore8/elllo/tree/69a4641aeba5946e8b54da96112dd740bda1e384/audios">kho âm thanh appsstore8/elllo</a>. Quyền đối với bản thu thuộc về chủ sở hữu tương ứng.</p>
+        <ul id="tracks"></ul>
+        <p>Các tình huống và câu hỏi đọc được viết cho Unit 1. Kiến thức nền tham khảo chương 11 và <a href="https://openstax.org/books/psychology-2e/pages/11-review-questions">câu hỏi ôn tập</a> trong <cite>Psychology 2e</cite> của OpenStax (Spielman, Jenkins và Lovett), các mục <a href="https://openstax.org/books/psychology-2e/pages/11-1-what-is-personality">11.1</a>, <a href="https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches">11.4</a>, <a href="https://openstax.org/books/psychology-2e/pages/11-7-trait-theorists">11.7</a> và <a href="https://openstax.org/books/psychology-2e/pages/11-8-cultural-understandings-of-personality">11.8</a>.</p>
+        <p>Bài đọc 3 cũng tham khảo nghiên cứu của Kidd, Palmeri và Aslin (2013), <a href="https://doi.org/10.1016/j.cognition.2012.08.004">Rational snacking</a>, về ảnh hưởng của trải nghiệm trước đó đến quyết định chờ đợi.</p>
+      </details>
+      <footer>VSTEP Preparation · Teacher Hà Chí Thanh</footer>
+    </div>
+  </section>
+  <section id="exam" hidden>
+    <div class="bar">
+      <div class="wrap tools">
+        <button class="plain" id="back">← Homework</button>
+        <strong id="skill"></strong>
+        <span id="count"></span>
+        <span id="timer" role="timer"></span>
+        <button id="submit"></button>
+      </div>
+      <div class="track"><div id="progress"></div></div>
+    </div>
+    <div class="wrap work">
+      <div id="result" hidden></div>
+      <nav id="parts" aria-label="Các phần của bài thi"></nav>
+      <details id="sheet">
+        <summary>Phiếu trả lời <span id="summary"></span></summary>
+        <div id="numbers"></div>
+      </details>
+      <div id="spread">
+        <div class="panel" id="material" lang="en"></div>
+        <div class="panel" id="questions" lang="en"></div>
+      </div>
+      <div class="bottom">
+        <button class="ghost" id="prev">← Trước</button>
+        <span id="where"></span>
+        <button id="next">Tiếp →</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="message"></p>
+      <div><button class="ghost" value="cancel" autofocus>Quay lại</button><button value="ok" id="agree">Nộp bài</button></div>
+    </form>
+  </dialog>
+  <noscript>Bạn cần bật JavaScript để làm bài.</noscript>
+</main>
+</body>
+</html>

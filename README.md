@@ -12,6 +12,7 @@ data/Syllabus_VSTEP_21_unit.xlsx  File Excel đề cương gốc (đủ 7 sheet)
 data/lessons.js             Đường dẫn đến từng bài học
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
 units/                      Các bài học (Unit 1–21)
+homework/unit-01/           Hai đề Listening và Reading về tính cách
 practice/speaking/          Luyện nói B1 theo Part 1, 2 và 3
 practice/writing/           Lý thuyết Task 1, Task 2 và luyện viết có chấm điểm
 ```
@@ -23,6 +24,24 @@ Mỗi bài giữ 24 mục từ, nghĩa tiếng Việt, cụm từ ví dụ và t
 [đề cương Excel](data/Syllabus_VSTEP_21_unit.xlsx). Các bài đọc, kịch bản nghe, câu hỏi và bài mẫu
 được biên soạn mới theo mục tiêu và trọng tâm ngữ pháp của từng unit. Phần Listening dùng
 giọng đọc của trình duyệt và có bản chép lời.
+
+## Homework · Unit 1
+
+Chọn **Homework · Listening & Reading** ở đầu [Unit 1](units/unit-01-personality.html)
+hoặc [mở trang bài tập](homework/unit-01/index.html). Mỗi đề có đồng hồ riêng, lưu bài
+trên trình duyệt và tự nộp khi hết giờ. Thời gian vẫn trôi nếu đóng trang. Khi mở lại,
+trang kiểm tra thời hạn trước khi cho làm tiếp.
+
+- Listening có 35 câu trong 40 phút. Tám ý kiến ngắn, ba hội thoại và ba bài nói cá nhân
+  sử dụng bản thu của [ELLLO](https://elllo.org/). Học viên cần kết nối mạng và có thể nghe lại.
+  Trang lấy MP3 từ [kho appsstore8/elllo](https://github.com/appsstore8/elllo/tree/69a4641aeba5946e8b54da96112dd740bda1e384/audios)
+  qua jsDelivr, có đường dẫn dự phòng trên GitHub. Kho khóa học không lưu bản sao MP3.
+- Reading có 40 câu trong 60 phút, chia đều cho bốn bài đọc. Các bài và câu hỏi được
+  biên soạn riêng cho chủ đề Personality. Xem nguồn tham khảo trong mục nguồn học liệu trên trang bài tập.
+
+Khi chỉnh đề, `cue` trong `listening.js` là số giây từ đầu tệp gốc. Trong `reading.js`,
+`cue` là số thứ tự đoạn văn, dùng 0 cho câu hỏi toàn bài. `answer` đánh số từ 0 đến 3.
+Khi đổi thứ tự câu hỏi hoặc lựa chọn, tăng phiên bản khóa lưu bài trong `homework.js`.
 
 ## Practice · Luyện kỹ năng B1
 
@@ -78,12 +97,16 @@ của từng bài (ví dụ `vstep01-` cho Unit 1).
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
 node tools/test_lessons.cjs
+node tools/test_homework.cjs
+node tools/test_homework.cjs --audio
 ```
 
 Bộ kiểm thử so sánh CSS và các đoạn mã dùng chung, kiểm tra liên kết từ trang chủ và đề cương,
 đối chiếu tiêu đề và từng nhóm từ với đề cương, rồi thử 7 phần của mỗi bài trên Chromium.
 Các bước kiểm tra bao gồm độ dài bài đọc và bài viết mẫu, chấm điểm, lưu nháp và bố cục màn hình nhỏ.
-Phần nghe mô phỏng dịch vụ đọc văn bản để kiểm tra các nút điều khiển. Chất lượng giọng đọc phụ thuộc thiết bị.
+Phần nghe trong 7 tab mô phỏng dịch vụ đọc văn bản để kiểm tra các nút điều khiển.
+Kiểm thử Homework mặc định kiểm tra khi mất kết nối. Tùy chọn `--audio` tải và phát
+14 đoạn nghe thật trên Chromium, kiểm tra tạm dừng, tua và nghe lại theo dẫn chứng.
 
 ## Cập nhật đề cương
 
