@@ -221,6 +221,15 @@ async function run(browser) {
     await page.goto(origin + file);
     const links = await page.locator('a[href^="units/"]').evaluateAll(as => as.map(a => a.getAttribute("href")));
     assert.deepEqual(links.sort(), files, file);
+    const shortcuts = await page.locator(".foot").evaluateAll(feet => feet.map(foot => {
+      const link = foot.querySelector("a.homework");
+      return [foot.querySelector('a[href^="units/"]')?.getAttribute("href"),
+        link?.getAttribute("href"), link?.innerText.trim()];
+    }));
+    assert.deepEqual(shortcuts, files.map(lesson => {
+      const num = lesson.match(/unit-(\d+)-/)[1];
+      return [lesson, "homework/unit-" + num + "/index.html", "Homework"];
+    }), file + " homework links must match the lesson on each card");
   }
 
   const units = await page.evaluate(() => window.SYLLABUS.units.map(unit => ({

@@ -66,9 +66,8 @@ section{padding-block:48px}
 .stage-h h3{font-size:20px;font-weight:700}
 .stage-h span{color:var(--muted);font-size:15px}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit}
-a.card{transition:transform .18s,box-shadow .18s,border-color .18s}
-a.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,79,84,.14);border-color:var(--accent)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:not(.later):hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,79,84,.14);border-color:var(--accent)}
 .card .top{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 14px;background:var(--tint)}
 .card .num{font-family:var(--f-head);font-weight:800;font-size:38px;line-height:1;color:var(--ink);opacity:.2;margin-left:auto}
 @media (prefers-color-scheme:dark){.card .num{color:#fff;opacity:.16}}
@@ -79,12 +78,19 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,79,84,.14
 .row{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .row svg{color:var(--accent);margin-top:2px}
 .row b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;padding-top:10px;border-top:1px dashed var(--line)}
 .resume{font-size:14px;color:var(--muted)}
+.card:not(.later) .resume{flex-basis:100%}
 .resume strong{color:var(--fg)}
 .go{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-head);font-weight:700;color:var(--accent);font-size:15px}
 .go svg{transition:transform .15s}
-a.card:hover .go svg{transform:translateX(4px)}
+.card .go{min-height:44px;text-decoration:none}
+/* Keep the rest of the card clickable without nesting the two links. */
+.card .go::after{content:"";position:absolute;inset:0}
+.card .go:hover svg{transform:translateX(4px)}
+.homework{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font:600 14px var(--f-head);text-decoration:none}
+.homework:hover{box-shadow:inset 0 0 0 1px currentColor}
+.homework svg.i{width:18px;height:18px}
 .card.later .top{background:var(--bg)}
 .card.later h3,.card.later .body{opacity:.75}
 .lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
@@ -254,19 +260,23 @@ document.getElementById("skills").innerHTML=TABS.map(t=>
 let resumeUnit=null;
 const lockIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const card=u=>{
+  const num=String(u.n).padStart(2,"0");
   const last=u.file?tabName(get(u.key+"-tab")):null;
+  const action=last?"Học tiếp":"Vào học";
   if(last&&!resumeUnit)resumeUnit=u;
   const inner=`<div class="top">
       <div><div class="badge">Unit ${u.n}</div><h3>${esc(u.en)}</h3><div class="vi">${esc(u.vi)}</div></div>
-      <div class="num" aria-hidden="true">${String(u.n).padStart(2,"0")}</div>
+      <div class="num" aria-hidden="true">${num}</div>
     </div>
     <div class="body">
       <div class="row">${ic("grammar")}<div><b>Grammar</b>${esc(u.grammar)}</div></div>
       <div class="foot">${u.file
-        ?`<span class="resume">${last?`Đang học: <strong>${esc(last)}</strong>`:"Chưa bắt đầu"}</span><span class="go">${last?"Học tiếp":"Vào học"} ${ic("arrow")}</span>`
+        ?`<span class="resume">${last?`Đang học: <strong>${esc(last)}</strong>`:"Chưa bắt đầu"}</span>
+          <a class="go" href="${esc(u.file)}" aria-label="${action} Unit ${u.n} · ${esc(u.en)}">${action} ${ic("arrow")}</a>
+          <a class="homework" href="homework/unit-${num}/index.html" aria-label="Homework Unit ${u.n} · ${esc(u.en)}">${ic("list")}Homework</a>`
         :`<span class="resume">Buổi ${esc(u.sessions)}</span><span class="lock">${lockIc}Sắp có</span>`}</div>
     </div>`;
-  return u.file?`<a class="card" href="${esc(u.file)}" style="--tint:${TINT[u.stage]}">${inner}</a>`
+  return u.file?`<article class="card" style="--tint:${TINT[u.stage]}">${inner}</article>`
                :`<div class="card later" aria-disabled="true">${inner}</div>`;
 };
 document.getElementById("unitGrid").innerHTML=D.stages.map(st=>`<div class="stage" style="--tint:${TINT[st.code]}">

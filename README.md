@@ -28,7 +28,8 @@ giọng đọc của trình duyệt và có bản chép lời.
 
 ## Homework · 21 Unit
 
-[Mở danh sách Homework](homework/index.html) hoặc chọn **Homework · Listening & Reading**
+Chọn **Homework** trên thẻ từng Unit ở [trang chủ](index.html#units) hoặc [đề cương](syllabus.html).
+Bạn cũng có thể mở [danh sách Homework](homework/index.html) hoặc chọn **Homework · Listening & Reading**
 ở đầu mỗi bài học. Mỗi Unit có hai đề độc lập. Đồng hồ vẫn chạy khi rời trang.
 Trang lưu câu trả lời theo từng Unit và kỹ năng trên trình duyệt, tự nộp khi hết giờ
 và kiểm tra thời hạn khi mở lại.

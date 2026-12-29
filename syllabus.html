@@ -76,6 +76,8 @@ main{padding-block:28px 8px}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px}
 .go{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--f-head);font-weight:700;padding:9px 16px;border-radius:10px;min-height:44px}
 @media (prefers-color-scheme:dark){.go{color:var(--ink)}}
+.go.homework{background:var(--accent-soft);color:var(--accent)}
+.go.homework:hover{box-shadow:inset 0 0 0 1px currentColor}
 .soon{font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
 .empty{padding:20px;text-align:center;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:20px;padding-block:24px;color:var(--muted);font-size:14px}
@@ -119,6 +121,7 @@ const TINT={"GĐ1":"var(--t1)","GĐ2":"var(--t3)","GĐ3":"var(--t4)"};
 const LEVEL={B1:"Set 1 · B1",B2:"Set 2 · B2",C1:"Set 3 · C1"};
 const gIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-4 8 4 8M16 4l4 8-4 8M14 4l-4 16"/></svg>';
 const aIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const listIc='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg>';
 
 const ready=D.units.filter(u=>L[u.n]).length;
 $("#sub").textContent=`${D.units.length} unit · ${D.stages.length} giai đoạn từ B1 hướng B2 · ${ready} bài đã có trên web · Teacher Hà Chí Thanh`;
@@ -130,7 +133,10 @@ const unit=u=>`<article class="u" id="unit-${u.n}" style="--tint:${TINT[u.stage]
     <p class="goal">${esc(u.goal)}</p>
     <div class="gram">${gIc}<div><b>${esc(u.grammar)}</b>${u.grammarEn?`<div class="en">${esc(u.grammarEn)}</div>`:""}${u.review?`<div class="rv">Ôn nối tiếp: ${esc(u.review)}</div>`:""}</div></div>
     ${u.vocab.map(v=>`<div class="vrow"><span class="lv">${esc(LEVEL[v.level]||v.set)}</span><div class="words">${v.words.map(w=>`<span class="w">${esc(w)}</span>`).join("")}</div></div>`).join("")}
-    <div class="foot">${L[u.n]?`<a class="go" href="${esc(L[u.n])}">Vào bài học Unit ${u.n} ${aIc}</a>`:`<span class="soon">Bài học sắp có</span>`}</div>
+    <div class="foot">${L[u.n]?`
+      <a class="go" href="${esc(L[u.n])}">Vào bài học Unit ${u.n} ${aIc}</a>
+      <a class="go homework" href="homework/unit-${String(u.n).padStart(2,"0")}/index.html" aria-label="Homework Unit ${u.n} · ${esc(u.en)}">${listIc}Homework</a>`
+      :`<span class="soon">Bài học sắp có</span>`}</div>
   </div></article>`;
 $("#list").innerHTML=D.stages.map(s=>`<section class="stage" id="${s.code}" style="--tint:${TINT[s.code]}">
   <div class="stage-h"><h2>${esc(s.name)}</h2><span>${esc(s.units)} · ${esc(s.about)}</span></div>
