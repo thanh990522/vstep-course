@@ -144,3 +144,10 @@ form div{margin-top:20px;justify-content:flex-end}
   #where{font-size:14px}
   .passage{font-size:17px}
 }
+
+.catalogue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin-top:-46px}
+.catalogue a{display:flex;gap:14px;align-items:center;text-decoration:none;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:18px}
+.catalogue a:hover{border-color:var(--teal);box-shadow:0 6px 24px #0a515516}
+.catalogue a span{font:600 16px var(--head);padding:11px;border-radius:10px;color:var(--teal);background:var(--tint)}
+.catalogue strong{font:600 18px/1.25 var(--head);color:var(--fg)}
+header .wrap a:last-child{flex-shrink:0}

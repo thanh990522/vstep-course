@@ -9,7 +9,8 @@ const tests = {
 };
 const clock = seconds => [Math.floor(seconds / 60), Math.floor(seconds % 60)]
   .map(v => String(v).padStart(2, "0")).join(":");
-const key = skill => "vstep01-homework-v2-" + skill;
+const { unit, topic } = document.documentElement.dataset;
+const key = skill => "vstep" + unit + "-homework-v2-" + skill;
 const answered = state => state.answers.filter(a => a !== null).length;
 const score = (state, items) => items.filter(q => state.answers[q.index] === q.answer).length;
 const remaining = state => Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
@@ -193,7 +194,7 @@ function render() {
   const last = block.questions.at(-1).index + 1;
   const range = first === last ? "Question " + first : "Questions " + first + "–" + last;
   const heading = `<div class="label">${test.title} · Part ${block.part} · ${range}</div><h2>${escapeText(block.title)}</h2>`;
-  const review = state.done ? `<p class="insight" lang="vi"><strong>Personality</strong> · ${escapeText(block.focus)}</p>` : "";
+  const review = state.done ? `<p class="insight" lang="vi"><strong>${escapeText(topic)}</strong> · ${escapeText(block.focus)}</p>` : "";
   if (listening) {
     const peers = test.blocks.filter(b => b.part === block.part);
     const kind = ["", "Clip", "Conversation", "Talk"][block.part];
@@ -277,11 +278,19 @@ function credit(block, last = block) {
   const extra = block.also ? `<br>Đối chiếu tại ${externalLink("https://lamtracnghiem.com/luyen-thi-vstep/", "Làm Trắc Nghiệm · " + block.also)}` : "";
   const clip = block.track ? " · " + externalLink(block.track + "#t=" + block.start + "," + last.end,
     "Audio " + clock(block.start) + "–" + clock(last.end)) : "";
-  return `<li><strong>Câu ${firstIndex}–${lastIndex}</strong> · ${externalLink(block.url, origin)} · Câu gốc ${numbers}${clip}${extra}</li>`;
+  return `<li><strong>Câu ${firstIndex === lastIndex ? firstIndex : firstIndex + "–" + lastIndex}</strong> · ${externalLink(block.url, origin)} · Câu gốc ${numbers}${clip}${extra}</li>`;
 }
 
-// Part 1 uses the first eight short extracts from the same paper.
-$("#tracks").innerHTML = credit(LISTENING[0], LISTENING[7]) + LISTENING.slice(8).map(b => credit(b)).join("");
+// Only group short clips if both the audio and the original numbering are consecutive.
+const credits = [];
+for (let i = 0; i < LISTENING.length; i++) {
+  const first = LISTENING[i];
+  while (first.part === 1 && LISTENING[i + 1]?.part === 1 &&
+         LISTENING[i + 1].track === first.track && LISTENING[i + 1].url === first.url &&
+         Number(LISTENING[i + 1].original) === Number(LISTENING[i].original) + 1) i++;
+  credits.push(credit(first, LISTENING[i]));
+}
+$("#tracks").innerHTML = credits.join("");
 $("#texts").innerHTML = READING.map(b => credit(b)).join("");
 
 // Play a time range without buffering an entire long recording into Web Audio.

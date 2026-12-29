@@ -12,7 +12,8 @@ data/Syllabus_VSTEP_21_unit.xlsx  File Excel đề cương gốc (đủ 7 sheet)
 data/lessons.js             Đường dẫn đến từng bài học
 tools/build_syllabus.py     Script chuyển file Excel → data/syllabus.js
 units/                      Các bài học (Unit 1–21)
-homework/unit-01/           Hai đề Listening và Reading về tính cách
+homework/                   Danh sách bài tập và trình làm bài dùng chung
+homework/unit-01/ … unit-21/   Đề Listening và Reading của từng Unit
 practice/speaking/          Luyện nói B1 theo Part 1, 2 và 3
 practice/writing/           Lý thuyết Task 1, Task 2 và luyện viết có chấm điểm
 ```
@@ -25,32 +26,33 @@ Mỗi bài giữ 24 mục từ, nghĩa tiếng Việt, cụm từ ví dụ và t
 được biên soạn mới theo mục tiêu và trọng tâm ngữ pháp của từng unit. Phần Listening dùng
 giọng đọc của trình duyệt và có bản chép lời.
 
-## Homework · Unit 1
+## Homework · 21 Unit
 
-Chọn **Homework · Listening & Reading** ở đầu [Unit 1](units/unit-01-personality.html)
-hoặc [mở trang bài tập](homework/unit-01/index.html). Mỗi đề có đồng hồ riêng, lưu bài
-trên trình duyệt và tự nộp khi hết giờ. Thời gian vẫn trôi nếu đóng trang. Khi mở lại,
-trang kiểm tra thời hạn trước khi cho làm tiếp.
+[Mở danh sách Homework](homework/index.html) hoặc chọn **Homework · Listening & Reading**
+ở đầu mỗi bài học. Mỗi Unit có hai đề độc lập. Đồng hồ vẫn chạy khi rời trang.
+Trang lưu câu trả lời theo từng Unit và kỹ năng trên trình duyệt, tự nộp khi hết giờ
+và kiểm tra thời hạn khi mở lại.
 
-Hai đề luyện tổng hợp cho chủ đề **Personality** trích từ
+- **Listening** có 35 câu trong 40 phút. Phần 1 gồm 8 đoạn ngắn, phần 2 gồm 3 hội thoại
+  với 4 câu mỗi đoạn và phần 3 gồm 3 bài nghe dài với 5 câu mỗi bài.
+  Cần kết nối mạng để phát trực tiếp bản thu gốc. Nếu số câu trong bản thu khác với
+  số trên trang, hãy theo số trên phiếu trả lời của trang.
+- **Reading** có 40 câu trong 60 phút. Bốn văn bản có độ dài khác nhau, mỗi bài có
+  10 câu. Số đoạn và vị trí chèn câu theo bản hiển thị trên web.
+- Sau khi nộp, chọn một câu để xem đáp án, giải thích bằng tiếng Việt và nghe lại
+  từ mốc gợi ý hoặc xem đoạn văn liên quan.
+
+Các đề được ghép theo chủ đề từ
 [Đề Thi Trắc Nghiệm](https://dethitracnghiem.vn/thi-thu-vstep/) và
 [Làm Trắc Nghiệm](https://lamtracnghiem.com/luyen-thi-vstep/). Mục **Nguồn học liệu và cấu trúc đề**
-ghi số đề, khoảng câu gốc và mốc nghe. Đáp án và lời giải tiếng Việt được biên soạn theo
-dẫn chứng trong bản thu và bài đọc. Một số lựa chọn được chỉnh cho rõ nghĩa và đổi thứ tự.
+ghi tên bài thi, khoảng câu gốc và mốc nghe. Một số đoạn nghe và bài đọc được dùng lại
+ở các chủ đề liên quan. Các câu hỏi và lựa chọn có chỉnh sửa để rõ nghĩa, khớp dữ kiện
+và cân bằng thứ tự đáp án. Khóa học biên soạn đáp án và giải thích theo bản thu và văn bản.
 
-- Listening có 35 câu trong 40 phút. Tám đoạn ngắn luyện nghe chi tiết trong đời sống.
-  Ba hội thoại và ba bài nói khai thác sự đúng giờ, cảm xúc nhất thời, tính độc lập,
-  ấn tượng ban đầu, động cơ hành vi và giao tiếp phi ngôn ngữ. Trang phát 14 đoạn từ
-  5 tệp MP3 trực tuyến trên hai trang nguồn. Học viên cần kết nối mạng và có thể nghe lại.
-- Reading có 40 câu trong 60 phút. Mỗi bài có 10 câu. Bốn văn bản về sự tận tâm,
-  tính khiêm tốn, sự kiên trì và cảm xúc được trích gọn. Số đoạn cùng vị trí chèn câu
-  được đánh theo bản hiển thị trên web.
-- Sau khi nộp, chọn một câu để xem giải thích, chuyển đến đoạn văn hoặc nghe lại từ
-  mốc tương ứng. Mục **Personality** liên hệ từng đoạn với nội dung Unit 1.
-
-Khi chỉnh đề, `cue` trong `listening.js` là số giây từ đầu tệp gốc. Trong `reading.js`,
-`cue` là số thứ tự đoạn văn, dùng 0 cho câu hỏi toàn bài. `answer` đánh số từ 0 đến 3.
-Khi đổi thứ tự câu hỏi hoặc lựa chọn, tăng phiên bản khóa lưu bài trong `homework.js`.
+Từng thư mục Unit chứa trang giới thiệu và hai tệp đề. Trong `listening.js`, `cue` là
+số giây từ đầu tệp gốc. Trong `reading.js`, `cue` là số thứ tự đoạn văn, dùng 0 cho
+câu hỏi toàn bài. `answer` đánh số từ 0 đến 3. Nếu đổi thứ tự câu hỏi hoặc lựa chọn,
+hãy đổi phiên bản khóa lưu bài cho đề bị thay đổi trong `homework/homework.js`.
 
 ## Practice · Luyện kỹ năng B1
 
@@ -108,6 +110,8 @@ npx playwright install chromium
 node tools/test_lessons.cjs
 node tools/test_homework.cjs
 node tools/test_homework.cjs --audio
+node tools/test_homework_course.cjs
+node tools/test_homework_course.cjs --audio
 ```
 
 Bộ kiểm thử so sánh CSS và các đoạn mã dùng chung, kiểm tra liên kết từ trang chủ và đề cương,
@@ -115,7 +119,10 @@ Bộ kiểm thử so sánh CSS và các đoạn mã dùng chung, kiểm tra liê
 Các bước kiểm tra bao gồm độ dài bài đọc và bài viết mẫu, chấm điểm, lưu nháp và bố cục màn hình nhỏ.
 Phần nghe trong 7 tab mô phỏng dịch vụ đọc văn bản để kiểm tra các nút điều khiển.
 Kiểm thử Homework mặc định kiểm tra khi mất kết nối. Tùy chọn `--audio` tải và phát
-14 đoạn nghe thật trên Chromium, kiểm tra tạm dừng, tua và nghe lại theo dẫn chứng.
+14 đoạn nghe thật của Unit 1 trên Chromium, kiểm tra tạm dừng, tua và nghe lại theo dẫn chứng.
+Bộ `test_homework_course.cjs` kiểm tra cấu trúc, nguồn, liên kết, lưu bài, chấm điểm, xem lại,
+làm lại và hết giờ trên cả 21 Unit. Khi thêm `--audio`, bộ này phát thử và tua đến cuối
+đoạn có mốc kết thúc muộn nhất trên từng tệp MP3 riêng biệt.
 
 ## Cập nhật đề cương
 

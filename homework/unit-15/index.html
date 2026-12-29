@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" data-unit="15" data-topic="Communication">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homework · Unit 15 · Communication | VSTEP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script defer src="listening.js"></script>
+<script defer src="reading.js"></script>
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="phones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2zM21 14a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14M5 9h3m8 0h3M5 13h3m8 0h3"/></symbol>
+</svg>
+<header><div class="wrap">
+  <a class="back" href="../../units/unit-15-communication.html">← Unit 15 · Communication</a>
+  <a class="back" href="../index.html">Tất cả bài tập</a>
+</div></header>
+<main>
+  <p class="wrap warning" id="storage" role="alert" hidden>Trình duyệt không lưu được bài. Hãy giữ trang này mở đến khi nộp bài.</p>
+  <section id="home">
+    <div class="intro"><div class="wrap">
+      <div class="tag">UNIT 15 &nbsp; / &nbsp; COMMUNICATION</div>
+      <h1><span>Homework</span></h1>
+      <p>Phân biệt thông điệp, phương tiện truyền tin và cách ngôn ngữ vận hành.</p>
+    </div></div>
+    <div class="wrap">
+      <div class="choices">
+        <article class="card">
+          <div class="tile"><svg><use href="#phones"/></svg></div>
+          <h2>Listening</h2>
+          <strong>35 câu · 3 phần · 40 phút</strong>
+          <p>8 đoạn ngắn, 3 hội thoại và 3 bài nói. Nhận diện mục đích giao tiếp qua điện thoại, ngôn ngữ cơ thể, bản dịch và mạng xã hội. Bạn cần kết nối mạng để phát bản thu gốc.</p>
+          <div class="status" id="listeningStatus"></div>
+          <button data-open="listening">Bắt đầu Listening →</button>
+        </article>
+        <article class="card">
+          <div class="tile peach"><svg><use href="#book"/></svg></div>
+          <h2>Reading</h2>
+          <strong>40 câu · 4 bài đọc · 60 phút</strong>
+          <p>Mỗi bài có 10 câu hỏi. Đọc từ “The first mobile call” đến “Learning another language”. Dành khoảng 15 phút cho mỗi bài.</p>
+          <div class="status" id="readingStatus"></div>
+          <button data-open="reading">Bắt đầu Reading →</button>
+        </article>
+      </div>
+      <div class="info">
+        <h3>Cách làm bài</h3>
+        <p>Hai đề tính giờ và chấm điểm riêng. Chọn một đáp án A–D cho mỗi câu. Bài làm được lưu trên trình duyệt này. Thời gian vẫn chạy khi rời trang và bài tự nộp khi hết giờ.</p>
+        <p>Chọn Play để nghe từng đoạn. Bạn có thể tua và nghe lại. Sau khi nộp, chọn số câu để xem giải thích tiếng Việt, nghe lại từ mốc gợi ý hoặc tìm đoạn văn liên quan.</p>
+      </div>
+      <details class="info">
+        <summary>Nguồn học liệu và cấu trúc đề</summary>
+        <p>Hai đề luyện theo cấu trúc VSTEP.3-5 được ghép từ các phần của
+          <a href="https://dethitracnghiem.vn/thi-thu-vstep/" target="_blank" rel="noopener noreferrer">Đề Thi Trắc Nghiệm</a> và
+          <a href="https://lamtracnghiem.com/luyen-thi-vstep/" target="_blank" rel="noopener noreferrer">Làm Trắc Nghiệm</a>.
+          Các đoạn nghe ngắn luyện kỹ năng bắt chi tiết. Những phần còn lại kết hợp chủ đề của Unit với các tình huống thường gặp trong đề VSTEP.</p>
+        <p>Trang phát trực tiếp từng đoạn từ bản thu của nguồn. Các bài đọc có độ dài khác nhau. Một số đoạn có thể xuất hiện ở Unit khác để ôn tập. Câu hỏi và lựa chọn đã được biên tập cho khớp với bản thu, nội dung và số đoạn hiển thị. Khi số câu trong bản thu khác với số trên web, hãy làm theo số trên web. Đáp án và giải thích do khóa học biên soạn dựa trên bản thu và văn bản.</p>
+        <h3>Listening</h3>
+        <ul id="tracks" class="sources"></ul>
+        <h3>Reading</h3>
+        <ul id="texts" class="sources"></ul>
+        <p>Ở Làm Trắc Nghiệm, chọn kỹ năng và tìm đúng số đề, số bài ghi ở trên. Các liên kết mở trong thẻ mới.</p>
+      </details>
+      <footer>VSTEP Preparation · Teacher Hà Chí Thanh</footer>
+    </div>
+  </section>
+  <section id="exam" hidden>
+    <div class="bar">
+      <div class="wrap tools">
+        <button class="plain" id="back">← Homework</button>
+        <strong id="skill"></strong>
+        <span id="count"></span>
+        <span id="timer" role="timer"></span>
+        <button id="submit"></button>
+      </div>
+      <div class="track"><div id="progress"></div></div>
+    </div>
+    <div class="wrap work">
+      <div id="result" hidden></div>
+      <nav id="parts" aria-label="Các phần của bài thi"></nav>
+      <details id="sheet">
+        <summary>Phiếu trả lời <span id="summary"></span></summary>
+        <div id="numbers"></div>
+      </details>
+      <div id="spread">
+        <div class="panel" id="material" lang="en"></div>
+        <div class="panel" id="questions" lang="en"></div>
+      </div>
+      <div class="bottom">
+        <button class="ghost" id="prev">← Trước</button>
+        <span id="where"></span>
+        <button id="next">Tiếp →</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="message"></p>
+      <div><button class="ghost" value="cancel" autofocus>Quay lại</button><button value="ok" id="agree">Nộp bài</button></div>
+    </form>
+  </dialog>
+  <noscript>Bạn cần bật JavaScript để làm bài.</noscript>
+</main>
+</body>
+</html>

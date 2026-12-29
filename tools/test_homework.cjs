@@ -7,7 +7,8 @@ const origin = "http://localhost/vstep-course/";
 const root = path.resolve(__dirname, "..");
 const directory = "homework/unit-01/";
 const files = new Set(["units/unit-01-personality.html",
-  ...["index.html", "style.css", "listening.js", "reading.js", "homework.js"].map(f => directory + f)]);
+  "homework/style.css", "homework/homework.js",
+  ...["index.html", "listening.js", "reading.js"].map(f => directory + f)]);
 
 async function run(browser, live) {
   const page = await browser.newPage();
