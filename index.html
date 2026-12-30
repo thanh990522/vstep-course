@@ -32,7 +32,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+.wrap{margin:0 auto;padding-inline:24px}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* hero */
@@ -66,6 +66,7 @@ section{padding-block:48px}
 .stage-h h3{font-size:20px;font-weight:700}
 .stage-h span{color:var(--muted);font-size:15px}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+@media (min-width:1880px){.units{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
 .card:not(.later):hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,79,84,.14);border-color:var(--accent)}
 .card .top{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 14px;background:var(--tint)}
