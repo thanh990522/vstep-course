@@ -916,42 +916,45 @@ const SETS=[
   ["straight","adj","thẳng","straight hair","straight"],["beard","n","râu cằm","grow a beard","beard"],
   ["moustache","n","ria mép","have a moustache","moustache"],["middle-aged","adj","trung niên","a middle-aged man","clock"],
   ["look like","v phr","trông giống","look like a relative","users"],["recognise","v","nhận ra","recognise a face","scan"]],
+  bank:["recognise","moustache","appearance","middle-aged","height","curly","beard","look like","slim","straight"],
   gaps:[
-   {s:"My brother is of average ___ – not very tall and not very short.",a:["height"]},
-   {s:"She has beautiful ___ hair that falls in small rings around her face.",a:["curly"]},
-   {s:"I'd describe my aunt as a ___ woman in her late forties.",a:["middle-aged"]},
-   {s:"He goes running every morning, so he has a ___ figure.",a:["slim"]},
+   {s:"Many people say I ___ my mother, especially when I smile.",a:["look like"]},
    {s:"My father decided to grow a ___ during the holidays, and now his chin is covered in dark hair.",a:["beard"]},
+   {s:"My brother is of average ___ – not very tall and not very short.",a:["height"]},
+   {s:"Her hair is completely ___ – it has no waves or curls at all.",a:["straight"]},
    {s:"My grandfather has a thick grey ___ above his upper lip.",a:["moustache"]},
    {s:"In my opinion, your ___ is less important than your personality.",a:["appearance"]},
-   {s:"Many people say I ___ my mother, especially when I smile.",a:["look like"]},
+   {s:"I'd describe my aunt as a ___ woman in her late forties.",a:["middle-aged"]},
+   {s:"He goes running every morning, so he has a ___ figure.",a:["slim"]},
    {s:"I hadn't seen my cousin for ten years, so I didn't ___ him at the airport.",a:["recognise","recognize"]},
-   {s:"Her hair is completely ___ – it has no waves or curls at all.",a:["straight"]}]},
+   {s:"She has beautiful ___ hair that falls in small rings around her face.",a:["curly"]}]},
  {words:[
   ["resemble","v","giống về diện mạo","resemble a parent","copy"],["distinctive","adj","dễ phân biệt","distinctive features","finger"],
   ["well-groomed","adj","chỉn chu về vẻ ngoài","a well-groomed applicant","scissors"],["complexion","n","nước da","a clear complexion","palette"],
   ["facial expression","n phr","biểu cảm khuôn mặt","read a facial expression","smile"],["body image","n phr","cảm nhận về cơ thể bản thân","positive body image","mirror"],
   ["self-conscious","adj","ngượng vì quá để ý bản thân","self-conscious about appearance","shy"],["first impression","n phr","ấn tượng ban đầu","form a first impression","sparkles"]],
+  bank:["first impression","facial expression","resemble","self-conscious","complexion","distinctive","body image","well-groomed"],
   gaps:[
-   {s:"People often say that I ___ my father because we have the same nose.",a:["resemble"]},
-   {s:"A good profile photo should show your ___ features clearly, such as a dimple or a scar.",a:["distinctive"]},
-   {s:"The receptionist was very ___: her hair was neat and her uniform was perfectly ironed.",a:["well-groomed"]},
-   {s:"Drinking enough water and sleeping well can help you keep a clear ___.",a:["complexion"]},
-   {s:"It is hard to read his ___ because he rarely smiles or frowns.",a:["facial expression"],wide:true},
-   {s:"Social media can damage teenagers' ___ when they compare themselves with edited photos.",a:["body image"]},
    {s:"He feels ___ about his height, so he avoids standing next to taller friends in photos.",a:["self-conscious"]},
-   {s:"People usually form a ___ within a few seconds of meeting someone new.",a:["first impression"],wide:true}]},
+   {s:"People often say that I ___ my father because we have the same nose.",a:["resemble"]},
+   {s:"Drinking enough water and sleeping well can help you keep a clear ___.",a:["complexion"]},
+   {s:"People usually form a ___ within a few seconds of meeting someone new.",a:["first impression"],wide:true},
+   {s:"Social media can damage teenagers' ___ when they compare themselves with edited photos.",a:["body image"]},
+   {s:"The receptionist was very ___: her hair was neat and her uniform was perfectly ironed.",a:["well-groomed"]},
+   {s:"It is hard to read his ___ because he rarely smiles or frowns.",a:["facial expression"],wide:true},
+   {s:"A good profile photo should show your ___ features clearly, such as a dimple or a scar.",a:["distinctive"]}]},
  {words:[
   ["unassuming","adj","giản dị, không phô trương","an unassuming appearance","leaf"],["conspicuous","adj","dễ gây chú ý","conspicuous clothing","target"],
   ["perception","n","sự nhìn nhận","public perception","eye"],["resemblance","n","sự giống nhau","a striking resemblance","users"],
   ["superficial","adj","hời hợt, chỉ xét bề ngoài","a superficial judgement","layers"],["preconceived","adj","có sẵn trước khi tìm hiểu","preconceived ideas","tag"]],
+  bank:["perception","superficial","unassuming","preconceived","conspicuous","resemblance"],
   gaps:[
-   {s:"Despite being very rich, he has an ___ appearance and always wears simple clothes.",a:["unassuming"]},
-   {s:"Wearing a bright orange jacket to a formal ceremony would be very ___.",a:["conspicuous"]},
-   {s:"The new advertisement changed the public ___ of the brand.",a:["perception"]},
    {s:"There is a striking ___ between the two sisters – people often mix them up.",a:["resemblance"]},
+   {s:"Despite being very rich, he has an ___ appearance and always wears simple clothes.",a:["unassuming"]},
    {s:"Judging someone only by their haircut is a ___ judgement.",a:["superficial"]},
-   {s:"Before I met my new neighbour, I had some ___ ideas about him, but they were all wrong.",a:["preconceived"]}]}
+   {s:"The new advertisement changed the public ___ of the brand.",a:["perception"]},
+   {s:"Before I met my new neighbour, I had some ___ ideas about him, but they were all wrong.",a:["preconceived"]},
+   {s:"Wearing a bright orange jacket to a formal ceremony would be very ___.",a:["conspicuous"]}]}
 ];
 const IPA={"appearance":"/əˈpɪərəns/","height":"/haɪt/","slim":"/slɪm/","curly":"/ˈkɜːli/","straight":"/streɪt/","beard":"/bɪəd/",
  "moustache":"/məˈstɑːʃ/","middle-aged":"/ˌmɪdl ˈeɪdʒd/","look like":"/lʊk laɪk/","recognise":"/ˈrekəɡnaɪz/",
@@ -977,7 +980,7 @@ $("#sets").innerHTML=SETS.map((S,si)=>{
     <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
     <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
    </div></div>`;}).join("");
-SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),S.bank||shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
 seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
 $("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
 function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}

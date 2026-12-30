@@ -867,42 +867,45 @@ const SETS=[
   ["honest","adj","trung thực","an honest answer","honest"],["kind","adj","tử tế","kind to others","heart"],
   ["sociable","adj","hòa đồng","a sociable person","users"],["hard-working","adj","chăm chỉ","a hard-working student","briefcase"],
   ["generous","adj","hào phóng","generous with time","gift"],["selfish","adj","ích kỷ","selfish behaviour","selfish"]],
+  bank:["selfish","kind","shy","hard-working","patient","generous","reliable","honest","sociable","confident"],
   gaps:[
-   {s:"I would choose Minh as our team leader because he is very ___. He speaks in front of large groups without feeling nervous.",a:["confident"]},
    {s:"My new colleague usually arrives early and stays late to finish her tasks. She is really ___.",a:["hard-working"]},
    {s:"Another advantage is that Lan is ___: she always tells the truth, even when it is difficult.",a:["honest"]},
+   {s:"A good teacher needs to be ___ with children who need more time to answer.",a:["patient"]},
    {s:"My best friend is so ___. She often shares her lunch and gives up her free time to help me.",a:["generous"]},
    {s:"You can always count on Nam. If he promises to help, he will be there. He is completely ___.",a:["reliable"]},
-   {s:"However, he is a little ___ with strangers, so he doesn't talk much at the first meeting.",a:["shy"]},
-   {s:"A good teacher needs to be ___ with children who need more time to answer.",a:["patient"]},
+   {s:"I would choose Minh as our team leader because he is very ___. He speaks in front of large groups without feeling nervous.",a:["confident"]},
    {s:"I'd like to tell you about my neighbour. She is very ___ to everyone and always asks how we are.",a:["kind"]},
-   {s:"My cousin loves parties and chatting with new people. He is the most ___ person in our family.",a:["sociable"]},
-   {s:"Some people only think about what they want. This kind of ___ behaviour makes teamwork difficult.",a:["selfish"]}]},
+   {s:"However, he is a little ___ with strangers, so he doesn't talk much at the first meeting.",a:["shy"]},
+   {s:"Some people only think about what they want. This kind of ___ behaviour makes teamwork difficult.",a:["selfish"]},
+   {s:"My cousin loves parties and chatting with new people. He is the most ___ person in our family.",a:["sociable"]}]},
  {words:[
   ["open-minded","adj","cởi mở","an open-minded leader","bulb"],["considerate","adj","biết nghĩ cho người khác","considerate towards others","care"],
   ["ambitious","adj","có tham vọng","an ambitious graduate","mountain"],["stubborn","adj","bướng bỉnh","a stubborn attitude","wall"],
   ["sensitive","adj","nhạy cảm","sensitive to criticism","drop"],["adaptable","adj","dễ thích nghi","adaptable employees","adapt"],
   ["self-esteem","n","lòng tự trọng và sự tự tin","build self-esteem","sun"],["make an impression","phr","tạo ấn tượng","make a good impression","sparkles"]],
+  bank:["adaptable","stubborn","considerate","sensitive","make an impression","ambitious","open-minded","self-esteem"],
   gaps:[
-   {s:"In my opinion, a good leader should be ___ and listen to ideas that are different from his own.",a:["open-minded"]},
-   {s:"My roommate is very ___. She always turns her music down when I am studying.",a:["considerate"]},
-   {s:"Hoa is an ___ graduate. She wants to become a manager within five years.",a:["ambitious"]},
    {s:"He is so ___ that he never changes his mind, even when he is clearly wrong.",a:["stubborn"]},
-   {s:"Be careful with your comments. Tuan is quite ___ to criticism.",a:["sensitive"]},
-   {s:"Our company needs ___ employees who can work well when plans suddenly change.",a:["adaptable"]},
    {s:"Praising children for their effort can help them build ___.",a:["self-esteem"]},
-   {s:"I wanted to ___ on my new manager, so I prepared carefully for our first meeting.",a:["make a good impression","make an impression"],wide:true}]},
+   {s:"In my opinion, a good leader should be ___ and listen to ideas that are different from his own.",a:["open-minded"]},
+   {s:"Our company needs ___ employees who can work well when plans suddenly change.",a:["adaptable"]},
+   {s:"My roommate is very ___. She always turns her music down when I am studying.",a:["considerate"]},
+   {s:"Be careful with your comments. Tuan is quite ___ to criticism.",a:["sensitive"]},
+   {s:"I wanted to ___ on my new manager, so I prepared carefully for our first meeting.",a:["make a good impression","make an impression"],wide:true},
+   {s:"Hoa is an ___ graduate. She wants to become a manager within five years.",a:["ambitious"]}]},
  {words:[
   ["conscientious","adj","tận tâm và cẩn thận","a conscientious worker","clipboard"],["resilient","adj","có khả năng phục hồi","remain resilient","sprout"],
   ["assertive","adj","quyết đoán đúng mực","assertive communication","megaphone"],["empathetic","adj","biết đồng cảm","an empathetic listener","empathy"],
   ["disposition","n","tính khí","a calm disposition","weather"],["integrity","n","sự chính trực","act with integrity","scales"]],
+  bank:["disposition","assertive","conscientious","integrity","empathetic","resilient"],
   gaps:[
-   {s:"She is a ___ worker who checks every detail before sending a report.",a:["conscientious"]},
-   {s:"Although he failed the exam twice, he remained ___ and passed on his third try.",a:["resilient"]},
    {s:"If you disagree with your manager, be ___: explain your view clearly but respectfully.",a:["assertive"]},
-   {s:"An ___ listener tries to understand how you feel before giving advice.",a:["empathetic"]},
+   {s:"A leader with ___ keeps promises and acts honestly even when nobody is watching.",a:["integrity"]},
+   {s:"Although he failed the exam twice, he remained ___ and passed on his third try.",a:["resilient"]},
    {s:"My grandfather has a calm ___; he rarely gets angry.",a:["disposition"]},
-   {s:"A leader with ___ keeps promises and acts honestly even when nobody is watching.",a:["integrity"]}]}
+   {s:"She is a ___ worker who checks every detail before sending a report.",a:["conscientious"]},
+   {s:"An ___ listener tries to understand how you feel before giving advice.",a:["empathetic"]}]}
 ];
 const IPA={"reliable":"/rɪˈlaɪəbl/","patient":"/ˈpeɪʃnt/","confident":"/ˈkɒnfɪdənt/","shy":"/ʃaɪ/","honest":"/ˈɒnɪst/","kind":"/kaɪnd/",
  "sociable":"/ˈsəʊʃəbl/","hard-working":"/ˌhɑːdˈwɜːkɪŋ/","generous":"/ˈdʒenərəs/","selfish":"/ˈselfɪʃ/",
@@ -928,7 +931,7 @@ $("#sets").innerHTML=SETS.map((S,si)=>{
     <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
     <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
    </div></div>`;}).join("");
-SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),S.bank||shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
 seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
 $("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
 function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}

@@ -897,42 +897,45 @@ const SETS=[
   ["reach","v","vươn tới hoặc đến","reach the exit","up"],["follow","v","làm theo hoặc đi theo","follow instructions","route"],
   ["avoid","v","tránh","avoid a mistake","ban"],["help out","phr v","giúp một tay","help out at an event","care"],
   ["take part","v phr","tham gia","take part in a clean-up","users"],["make a decision","v phr","đưa ra quyết định","make a quick decision","signpost"]],
+  bank:["take part","drop","reach","notice","follow","help out","pick up","make a decision","carry","avoid"],
   gaps:[
-   {s:"Did you ___ that the classroom door was open when you left?",a:["notice"]},
    {s:"After the festival, the volunteers stayed behind to ___ litter from the beach.",a:["pick up"]},
-   {s:"Be careful not to ___ the box – there are glasses inside.",a:["drop"]},
-   {s:"Could you help me ___ these chairs to the hall?",a:["carry"]},
-   {s:"Thick smoke filled the stairs, so it took us ten minutes to ___ the exit.",a:["reach"]},
-   {s:"The new volunteers didn't ___ the instructions, so the tables were in the wrong place.",a:["follow"]},
-   {s:"We left home early to ___ the heavy traffic.",a:["avoid"]},
+   {s:"There was no time to ask the manager, so Linh had to ___ quickly.",a:["make a decision"],wide:true},
    {s:"I offered to ___ at the school fair because they needed more people.",a:["help out"]},
+   {s:"The new volunteers didn't ___ the instructions, so the tables were in the wrong place.",a:["follow"]},
+   {s:"Could you help me ___ these chairs to the hall?",a:["carry"]},
+   {s:"We left home early to ___ the heavy traffic.",a:["avoid"]},
    {s:"All students are invited to ___ in the clean-up next Sunday.",a:["take part"]},
-   {s:"There was no time to ask the manager, so Linh had to ___ quickly.",a:["make a decision"],wide:true}]},
+   {s:"Be careful not to ___ the box – there are glasses inside.",a:["drop"]},
+   {s:"Did you ___ that the classroom door was open when you left?",a:["notice"]},
+   {s:"Thick smoke filled the stairs, so it took us ten minutes to ___ the exit.",a:["reach"]}]},
  {words:[
   ["respond","v","phản hồi","respond to a request","reply"],["hesitate","v","do dự","hesitate before acting","pause"],
   ["intervene","v","can thiệp","intervene in a dispute","shield"],["cooperate","v","hợp tác","cooperate with volunteers","link"],
   ["cope","v","ứng phó","cope with pressure","adapt"],["carry out","phr v","tiến hành","carry out a task","clipboard"],
   ["take responsibility","v phr","nhận trách nhiệm","take responsibility for a mistake","flag"],["overlook","v","bỏ sót","overlook a detail","eyeoff"]],
+  bank:["take responsibility","cooperate","respond","carry out","overlook","hesitate","cope","intervene"],
   gaps:[
-   {s:"The council did not ___ to our complaint for three weeks.",a:["respond"]},
-   {s:"When the alarm rang, she didn't ___ – she led everyone outside immediately.",a:["hesitate"]},
-   {s:"Two customers started shouting at each other, so a security guard had to ___.",a:["intervene"]},
-   {s:"The event was a success because all the volunteers were willing to ___ with each other.",a:["cooperate"]},
-   {s:"Some new employees find it hard to ___ with pressure in their first month.",a:["cope"]},
    {s:"Our class plans to ___ a survey about how students travel to school.",a:["carry out"]},
+   {s:"It is easy to ___ small details when you are in a hurry.",a:["overlook"]},
+   {s:"Some new employees find it hard to ___ with pressure in their first month.",a:["cope"]},
+   {s:"The council did not ___ to our complaint for three weeks.",a:["respond"]},
+   {s:"Two customers started shouting at each other, so a security guard had to ___.",a:["intervene"]},
    {s:"The manager decided to ___ for the mistake instead of blaming her team.",a:["take responsibility"],wide:true},
-   {s:"It is easy to ___ small details when you are in a hurry.",a:["overlook"]}]},
+   {s:"When the alarm rang, she didn't ___ – she led everyone outside immediately.",a:["hesitate"]},
+   {s:"The event was a success because all the volunteers were willing to ___ with each other.",a:["cooperate"]}]},
  {words:[
   ["anticipate","v","dự liệu","anticipate a problem","bulb"],["coordinate","v","điều phối","coordinate an evacuation","megaphone"],
   ["refrain","v","kiềm chế không làm","refrain from shouting","stop"],["undertake","v","đảm nhận","undertake a demanding task","briefcase"],
   ["rectify","v","sửa cho đúng","rectify an error","wrench"],["initiative","n","sự chủ động","show initiative","bolt"]],
+  bank:["refrain","anticipate","rectify","coordinate","initiative","undertake"],
   gaps:[
-   {s:"Good organisers ___ problems before they happen.",a:["anticipate"]},
-   {s:"The head teacher's job was to ___ the evacuation of 800 students.",a:["coordinate"]},
-   {s:"Please ___ from using your phone during the ceremony.",a:["refrain"]},
    {s:"Few people wanted to ___ such a demanding task without extra help.",a:["undertake"]},
+   {s:"Nobody asked her to help, but she showed ___ and started organising the queue.",a:["initiative"]},
+   {s:"The head teacher's job was to ___ the evacuation of 800 students.",a:["coordinate"]},
    {s:"The company quickly took action to ___ the error on our bill.",a:["rectify"]},
-   {s:"Nobody asked her to help, but she showed ___ and started organising the queue.",a:["initiative"]}]}
+   {s:"Please ___ from using your phone during the ceremony.",a:["refrain"]},
+   {s:"Good organisers ___ problems before they happen.",a:["anticipate"]}]}
 ];
 const IPA={"notice":"/ˈnəʊtɪs/","pick up":"/pɪk ʌp/","drop":"/drɒp/","carry":"/ˈkæri/","reach":"/riːtʃ/","follow":"/ˈfɒləʊ/",
  "avoid":"/əˈvɔɪd/","help out":"/help aʊt/","take part":"/teɪk pɑːt/","make a decision":"/meɪk ə dɪˈsɪʒn/",
@@ -958,7 +961,7 @@ $("#sets").innerHTML=SETS.map((S,si)=>{
     <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
     <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
    </div></div>`;}).join("");
-SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),S.bank||shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
 seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
 $("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
 function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}

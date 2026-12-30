@@ -89,6 +89,10 @@ trong ngân hàng từ, khung câu, phương án lựa chọn, sơ đồ ý và 
 Vị trí đáp án trắc nghiệm (Listening, Reading, bài tập ngữ pháp, Unit Test): mỗi unit một bộ đáp án riêng;
 bốn chữ A–D xuất hiện đều nhau, không quá 3 câu liền nhau cùng một đáp án và không lặp theo chu kỳ kiểu ABCD.
 
+Từ vựng · Practice 1B / 2B / 3B (Complete the sentences): thứ tự các câu (`gaps`) và các ô từ (`bank`) trong dữ liệu `SETS`
+khác thứ tự danh sách từ: không từ nào giữ vị trí cũ, không có hai từ đứng cạnh nhau như trong danh sách (xuôi hay ngược),
+và chép các ô từ từ trái sang phải không đúng câu nào. Mỗi unit một thứ tự câu riêng.
+
 Lời dẫn đề Writing theo khuôn VSTEP: thời gian gợi ý, số từ tối thiểu và câu
 "Your response will be evaluated in terms of Task Fulfillment, Organization, Vocabulary and Grammar."
 

@@ -911,42 +911,45 @@ const SETS=[
   ["support","v","ủng hộ hoặc hỗ trợ","support each other","care"],["argument","n","cuộc tranh cãi","have an argument","bubbles"],
   ["share","v","chia sẻ","share responsibilities","share"],["relative","n","người họ hàng","a close relative","family"],
   ["neighbour","n","người hàng xóm","a helpful neighbour","home"],["friendship","n","tình bạn","a lasting friendship","heart"]],
+  bank:["neighbour","argument","trust","friendship","relative","get along","support","lose touch","share","keep in touch"],
   gaps:[
-   {s:"It's easier to work in a group if you ___ with your classmates.",a:["get along"]},
-   {s:"After my best friend moved abroad, we promised to ___ by video call every week.",a:["keep in touch"]},
-   {s:"Many people ___ with their school friends after they start work.",a:["lose touch"]},
    {s:"I can ___ my sister completely – she has never told anyone my secrets.",a:["trust"]},
-   {s:"Good friends ___ each other when times are difficult.",a:["support"]},
-   {s:"My brother and I had an ___ about who should use the computer.",a:["argument"]},
-   {s:"In our family, we ___ the housework, so nobody has to do everything.",a:["share"]},
+   {s:"Our ___ began in primary school and has lasted for fifteen years.",a:["friendship"]},
    {s:"My uncle is my closest ___; we meet almost every weekend.",a:["relative"]},
+   {s:"Many people ___ with their school friends after they start work.",a:["lose touch"]},
+   {s:"In our family, we ___ the housework, so nobody has to do everything.",a:["share"]},
+   {s:"After my best friend moved abroad, we promised to ___ by video call every week.",a:["keep in touch"]},
+   {s:"My brother and I had an ___ about who should use the computer.",a:["argument"]},
    {s:"Our ___ looked after our cat while we were on holiday.",a:["neighbour","neighbor"]},
-   {s:"Our ___ began in primary school and has lasted for fifteen years.",a:["friendship"]}]},
+   {s:"It's easier to work in a group if you ___ with your classmates.",a:["get along"]},
+   {s:"Good friends ___ each other when times are difficult.",a:["support"]}]},
  {words:[
   ["resolve","v","giải quyết","resolve a conflict","checkc"],["compromise","v","thỏa hiệp","compromise on a plan","scales"],
   ["mutual","adj","lẫn nhau hoặc chung","mutual respect","swap"],["bond","n","mối gắn kết","a strong bond","link"],
   ["peer pressure","n phr","áp lực đồng trang lứa","resist peer pressure","pressure"],["commitment","n","sự cam kết","a long-term commitment","flag"],
   ["set boundaries","v phr","đặt giới hạn","set healthy boundaries","fence"],["take for granted","v phr","xem là điều đương nhiên","take support for granted","gift"]],
+  bank:["commitment","bond","compromise","set boundaries","mutual","peer pressure","take for granted","resolve"],
   gaps:[
-   {s:"The two friends talked for hours to ___ the conflict.",a:["resolve"]},
-   {s:"I wanted to go out and my roommate wanted to stay in, so we agreed to ___ and invite friends over.",a:["compromise"]},
-   {s:"A good relationship is based on ___ respect.",a:["mutual"]},
-   {s:"Playing in the same team created a strong ___ between the players.",a:["bond"]},
-   {s:"Some teenagers start smoking because of ___ from their friends.",a:["peer pressure"]},
-   {s:"Looking after a pet is a long-term ___.",a:["commitment"]},
    {s:"If a friend keeps calling you late at night, it's important to ___.",a:["set boundaries"]},
-   {s:"Don't ___ your friends' support – say thank you sometimes.",a:["take for granted"],wide:true}]},
+   {s:"A good relationship is based on ___ respect.",a:["mutual"]},
+   {s:"The two friends talked for hours to ___ the conflict.",a:["resolve"]},
+   {s:"Looking after a pet is a long-term ___.",a:["commitment"]},
+   {s:"Playing in the same team created a strong ___ between the players.",a:["bond"]},
+   {s:"Don't ___ your friends' support – say thank you sometimes.",a:["take for granted"],wide:true},
+   {s:"I wanted to go out and my roommate wanted to stay in, so we agreed to ___ and invite friends over.",a:["compromise"]},
+   {s:"Some teenagers start smoking because of ___ from their friends.",a:["peer pressure"]}]},
  {words:[
   ["reconciliation","n","sự hòa giải","seek reconciliation","handshake"],["reciprocity","n","sự có đi có lại","a sense of reciprocity","adapt"],
   ["estranged","adj","xa cách do rạn nứt","an estranged relative","split"],["rapport","n","sự hòa hợp trong giao tiếp","establish rapport","empathy"],
   ["interdependence","n","sự phụ thuộc lẫn nhau","recognise interdependence","puzzle"],["alienation","n","cảm giác bị xa lánh","a sense of alienation","alone"]],
+  bank:["reciprocity","rapport","alienation","reconciliation","estranged","interdependence"],
   gaps:[
-   {s:"After years of silence, the two brothers finally sought ___.",a:["reconciliation"]},
-   {s:"Friendship needs ___: if one person always gives and the other only takes, it won't last.",a:["reciprocity"]},
    {s:"He hasn't spoken to his ___ cousin since a family argument ten years ago.",a:["estranged"]},
-   {s:"A good teacher quickly establishes ___ with new students.",a:["rapport"]},
    {s:"The project showed the ___ of the two teams: neither could succeed alone.",a:["interdependence"]},
-   {s:"Moving to a new country can cause a sense of ___ if you don't know anyone there.",a:["alienation"]}]}
+   {s:"Friendship needs ___: if one person always gives and the other only takes, it won't last.",a:["reciprocity"]},
+   {s:"Moving to a new country can cause a sense of ___ if you don't know anyone there.",a:["alienation"]},
+   {s:"After years of silence, the two brothers finally sought ___.",a:["reconciliation"]},
+   {s:"A good teacher quickly establishes ___ with new students.",a:["rapport"]}]}
 ];
 const IPA={"get along":"/ɡet əˈlɒŋ/","keep in touch":"/kiːp ɪn tʌtʃ/","lose touch":"/luːz tʌtʃ/","trust":"/trʌst/","support":"/səˈpɔːt/","argument":"/ˈɑːɡjumənt/",
  "share":"/ʃeə(r)/","relative":"/ˈrelətɪv/","neighbour":"/ˈneɪbə(r)/","friendship":"/ˈfrendʃɪp/",
@@ -972,7 +975,7 @@ $("#sets").innerHTML=SETS.map((S,si)=>{
     <div class="box"><h4 class="ex-title">${ic("link")}Practice ${si+1}A · Match the words with their meanings</h4><p class="lead">Tap a word, then tap its Vietnamese meaning.</p><div id="m${si}"></div></div>
     <div class="box"><h4 class="ex-title">${ic("pencil")}Practice ${si+1}B · Complete the sentences</h4><p class="lead">Use each word once.</p><div id="g${si}"></div></div>
    </div></div>`;}).join("");
-SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
+SETS.forEach((S,si)=>{clickMatch($("#m"+si),S.words.map(w=>[w[0],w[2]]),si*7+3);gapfill($("#g"+si),S.bank||shuffleSeed(S.words.map(w=>w[0]),si+11),S.gaps);});
 seg("#setTabs","s",s=>{SETS.forEach((_,i)=>$("#set"+i).hidden=String(i)!==s);});
 $("#sets").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("flip");if(c.classList.contains("flip"))say(c.querySelector(".w").textContent);});
 function vmode(cards){$("#vList").setAttribute("aria-pressed",!cards);$("#vCards").setAttribute("aria-pressed",cards);$$(".vlist").forEach(x=>x.hidden=cards);$$(".vcards").forEach(x=>x.hidden=!cards);}
